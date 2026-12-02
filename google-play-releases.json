@@ -76,5 +76,18 @@
       "Android"
     ],
     "packageId": "games.drunkyeti.spacepinball"
+  },
+  {
+    "title": "Nexus Wars — Android",
+    "url": "https://play.google.com/store/apps/details?id=com.drunkyetistudio.nexuswars",
+    "image": "./assets/logo.png",
+    "description": "Place shapes, capture tiles, and connect Nexus crystals in 3D hex strategy. Available on Google Play for Android.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Google Play",
+    "platforms": [
+      "Android"
+    ],
+    "packageId": "com.drunkyetistudio.nexuswars"
   }
 ]
