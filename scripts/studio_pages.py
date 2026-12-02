@@ -12,6 +12,7 @@ R = Path(__file__).resolve().parents[1]
 E = html.escape
 DISCORD_INVITE = 'https://discord.gg/Euxqepsq8T'
 PATREON_CREATOR = 'https://www.patreon.com/DrunkYeti'
+APPLE_DEVELOPER = 'https://apps.apple.com/us/developer/drunk-yeti-studio/id6834707333'
 NAV = '<nav class="studio-nav" aria-label="Main navigation"><a href="/play/">Play</a><a href="/create/">Create</a><a href="/worlds/">Worlds & media</a><a href="/about/">Studio</a><a href="/news/">News</a><a href="/help/">Support</a><a href="/search/">Search</a></nav>'
 FOOTER = (
     '<a href="/play/">Play</a><a href="/create/">Create</a><a href="/worlds/">Worlds &amp; media</a>'
@@ -97,6 +98,8 @@ def build(page, write, cards, products, posts):
         actions = store_link(c['url'], release_label, 'button ink')
         if microsoft_url := p.get('microsoftUrl'):
             actions = store_link(microsoft_url, 'Get it from Microsoft', 'button ink') + store_link(c['url'], release_label, 'button')
+        if app_store_url := p.get('appStoreUrl'):
+            actions += store_link(app_store_url, 'Download on the App Store ↗', 'button')
         if browser_edition := p.get('browserEdition'):
             actions += f'<a class="button browser-edition" href="{E(browser_edition, quote=True)}">Play in browser ↗</a>'
         if steam_url := p.get('steamUrl'):
@@ -132,6 +135,11 @@ def build(page, write, cards, products, posts):
         '<section class="callout"><h2>Play on Android</h2>'
         '<p>Bring a Drunk Yeti game to your Android device.</p>'
         '<a href="/android/">Browse our Google Play releases →</a></section>'
+    )
+    play_intro += (
+        '<section class="callout"><h2>Play on iPhone and iPad</h2>'
+        f'<p><a href="{E(lookup["schmuck-deluxe"]["appStoreUrl"], quote=True)}">Get Schmuck Deluxe on the App Store ↗</a>'
+        f' · <a href="{APPLE_DEVELOPER}">Browse Drunk Yeti Studio on the App Store ↗</a></p></section>'
     )
     play = play_intro+'<section class="wide"><h2>Play on our game servers</h2><p>These experiences open in their own tabs. Give game files time to load; content and controls can differ from the downloadable editions.</p>'+browser_cards(products,catalog)+'</section><section class="wide"><h2>Featured games</h2><div class="spotlight-grid">'+''.join(card(p,catalog) for p in products if p['section']=='games')+'</div></section><section class="callout"><h2>More ways to play</h2><p><a href="https://joystumble.com/g/s239y4r7">Play Avalanca: Downhill Riot on Joystumble ↗</a></p><p><a href="/games/">Browse every game</a> · <a href="/mods/">Explore mods</a> · <a href="https://store.steampowered.com/curator/45875400">Find us on Steam ↗</a> · <a href="/steam/">Browse Steam releases →</a> · <a href="/windows/">Browse Microsoft Store releases →</a></p><p>For membership access, check the current Included or Integration planned status on <a href="/account/#frostpass">Yeti Frostpass</a>. Store editions and browser builds can include different content.</p></section>'
     publish('play','Find your next game','Play Drunk Yeti browser games and discover original arena, downhill, snowboarding, and card-game adventures.',play)

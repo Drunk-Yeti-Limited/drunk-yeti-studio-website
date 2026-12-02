@@ -1,5 +1,28 @@
 [
   {
+    "slug": "schmuck-deluxe-app-store-launch",
+    "date": "2026-12-02",
+    "title": "Schmuck Deluxe is now on the App Store",
+    "summary": "Empty your hand and climb the table in Drunk Yeti Studio’s 3D card game, available free on iPhone and iPad.",
+    "image": "/assets/covers/schmuck-deluxe.webp",
+    "imageAlt": "Cover artwork for Schmuck Deluxe.",
+    "product": "/games/schmuck-deluxe/",
+    "body": [
+      "Schmuck Deluxe is out on the App Store for iPhone and iPad. The goal is simple: empty your hand before everyone else. Where you finish determines where you sit in the next round.",
+      "The Apple release is free to download and requires iOS or iPadOS 16.0 or later. You can also find Schmuck Deluxe on Google Play and play the browser edition on itch.io."
+    ],
+    "links": [
+      {
+        "label": "Download Schmuck Deluxe on the App Store",
+        "url": "https://apps.apple.com/us/app/schmuck-deluxe/id6834707331"
+      },
+      {
+        "label": "Browse Drunk Yeti Studio on the App Store",
+        "url": "https://apps.apple.com/us/developer/drunk-yeti-studio/id6834707333"
+      }
+    ]
+  },
+  {
     "slug": "com-drunkyeti-houseofwilds-android-launch",
     "date": "2026-11-16",
     "title": "House of Wilds is now on Google Play",

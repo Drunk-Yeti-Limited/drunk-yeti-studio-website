@@ -72,11 +72,12 @@
       "section": "games",
       "name": "Schmuck Deluxe",
       "tagline": "Empty your hand. Take the top seat.",
-      "description": "Play Schmuck Deluxe, Drunk Yeti Studio’s 3D climbing card game, on Android or in your browser. Play Classic, Poker combinations, or Collection rules.",
+      "description": "Play Schmuck Deluxe, Drunk Yeti Studio’s 3D climbing card game, on iPhone, iPad, Android, or in your browser.",
       "intro": "Start at the bottom and try to finish as President. Every hand is a chance to climb the table.",
       "image": "./assets/covers/schmuck-deluxe.webp",
       "releaseUrl": "https://play.google.com/store/apps/details?id=games.drunkyeti.schmuck",
       "releaseLabel": "Get it on Google Play ↗",
+      "appStoreUrl": "https://apps.apple.com/us/app/schmuck-deluxe/id6834707331",
       "browserEdition": "https://drunkyeti.itch.io/schmuck-deluxe",
       "privacyUrl": "/privacy/schmuck/",
       "screenshots": [
@@ -102,17 +103,17 @@
           "Practice offline against AI or share an Android device for a local game."
         ]
       ],
-      "edition": "Get the Android edition from Google Play or open the browser edition on itch.io. Available features can vary by edition.",
+      "edition": "Get the iPhone and iPad edition on the App Store, the Android edition on Google Play, or play in your browser on itch.io. Available features can vary by edition.",
       "related": [
         "hexfold",
         "house-of-wilds"
       ],
       "releaseFacts": {
-        "status": "Android on Google Play and browser on itch.io",
-        "requirements": "Check Google Play for compatibility with your Android device. The itch.io build runs in a browser with JavaScript enabled.",
+        "status": "iPhone and iPad on the App Store, Android on Google Play, and browser on itch.io",
+        "requirements": "The Apple release requires iOS or iPadOS 16.0 or later. Check Google Play for Android compatibility. The itch.io build requires JavaScript.",
         "notes": "Free practice is available offline on Android. Some features require an internet connection and a Drunk Yeti account.",
-        "checked": "2026-11-16",
-        "source": "https://play.google.com/store/apps/details?id=games.drunkyeti.schmuck"
+        "checked": "2026-12-02",
+        "source": "https://apps.apple.com/us/app/schmuck-deluxe/id6834707331"
       }
     },
     {
