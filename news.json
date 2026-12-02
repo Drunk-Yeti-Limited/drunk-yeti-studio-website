@@ -1,5 +1,23 @@
 [
   {
+    "slug": "nexus-wars-google-play-launch",
+    "date": "2026-12-02",
+    "title": "Nexus Wars is now on Google Play",
+    "summary": "Claim crystals and capture rival tiles in our 3D hex strategy game for Android.",
+    "image": "/assets/covers/nexus-wars.webp",
+    "imageAlt": "Cover artwork for Nexus Wars.",
+    "body": [
+      "Rotate and place pieces on a 3D hex board to claim energy crystals and capture rival tiles. Preview each move before placing your piece.",
+      "Play challenges or set up a free-for-all or team match with local and computer-controlled players. The base game is free to play on Android."
+    ],
+    "links": [
+      {
+        "label": "Get Nexus Wars on Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.drunkyetistudio.nexuswars"
+      }
+    ]
+  },
+  {
     "slug": "schmuck-deluxe-app-store-launch",
     "date": "2026-12-02",
     "title": "Schmuck Deluxe is now on the App Store",

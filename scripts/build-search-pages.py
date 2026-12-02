@@ -101,7 +101,7 @@ def main():
         hub={'windows':'play','steam':'play','android':'play','games':'play','tools':'create','assets':'create','mods':'play','soundtracks':'worlds','os':'create','comics':'worlds'}[slug]
         intro=f'<aside class="collection-intro"><p>Looking for a place to start? <a href="/{hub}/">Explore our {"games" if hub=="play" else "creative software" if hub=="create" else "worlds and media"} guide →</a></p></aside>'
         if slug == 'games':
-            intro = ('<aside class="collection-intro"><p><a href="/windows/">Browse Microsoft Store releases</a> · <a href="/android/">Browse Android releases</a> · <a href="/steam/">Browse Steam releases</a> · <a href="/play/">Find browser games</a></p><p>'
+            intro = ('<aside class="collection-intro"><p><a href="/windows/">Browse Microsoft Store releases</a> · <a href="/android/">Browse Android releases</a> · <a href="/steam/">Browse Steam releases</a> · <a href="/apple/">Browse App Store releases</a> · <a href="/play/">Find browser games</a></p><p>'
                      + store_link('https://drunkyeti.itch.io/', 'Browse our itch.io catalog ↗', 'release') + '</p></aside>')
         if is_android:
             intro = (
@@ -114,12 +114,34 @@ def main():
         android_development = development_section(items) if is_android else ""
         if android_development:
             intro = '<p class="studio-links"><a href="#android-in-development">Android games in development ↓</a></p>' + intro
+        if slug == 'steam':
+            intro += '<p>' + store_link('https://store.steampowered.com/curator/45875400/', 'Follow Drunk Yeti Studio on Steam ↗', 'release') + '</p>'
         if slug == 'windows':
             intro = '<aside class="collection-intro"><p>' + store_link(MICROSOFT_PUBLISHER, 'Browse the Microsoft Store publisher catalog', 'release') + '</p><p><a href="/games/">All games</a> · <a href="/steam/">Steam releases</a> · <a href="/android/">Google Play releases</a></p></aside>'
         body=intro+'<p class="note"> Availability, prices and platform support are listed on each official release page.</p><div class="grid">'+''.join(markup)+'</div>'+guides.get(slug,'')
         body += android_development
         schema={'@context':'https://schema.org','@type':'CollectionPage','name':title,'description':description,'url':ORIGIN+'/'+slug+'/','mainEntity':{'@type':'ItemList','numberOfItems':len(items),'itemListElement':[{'@type':'ListItem','position':i+1,'name':c['title'],'url':ORIGIN+url if url.startswith('/') else url} for i,(c,url) in enumerate(zip(items,listing_links))]}}
         write(slug+'/index.html',recorded_page('/'+slug+'/',title,description,body,schema));urls.append('/'+slug+'/')
+    apple_cards = []
+    by_slug = {studio_pages.catalog_slug(card['url']): card for card in cards if not card.get('storefront')}
+    for product in products:
+        if not product.get('appStoreUrl'):
+            continue
+        artwork = studio_pages.asset(by_slug[product['catalogSlug']])
+        apple_cards.append(
+            f'<article><a href="{studio_pages.path(product)}">'
+            f'<img src="{esc(artwork, quote=True)}" alt="" loading="lazy" width="315" height="250">'
+            f'<h2>{esc(product["name"])}</h2></a><p>{esc(product["tagline"])}</p>'
+            + store_link(product['appStoreUrl'], 'Download on the App Store ↗', 'release')
+            + '</article>'
+        )
+    apple_intro = '<p>' + store_link(studio_pages.APPLE_DEVELOPER, 'Browse Drunk Yeti Studio on the App Store ↗', 'release') + '</p>'
+    apple_body = apple_intro + '<div class="grid">' + ''.join(apple_cards) + '</div>'
+    write('apple/index.html', recorded_page(
+        '/apple/', 'iPhone & iPad games', 'Browse official Drunk Yeti Studio releases on the Apple App Store.',
+        apple_body,
+    ))
+    urls.append('/apple/')
     write('help/index.html',recorded_page('/help/','Help & support','Get help with Drunk Yeti accounts, Apple sign-in, purchases, Frostpass, browser games, downloads and Desktop Buddy.', SUPPORT_BODY))
     urls.extend(privacy_urls())
     urls.append(game_coverage.build(page, write, cards))
