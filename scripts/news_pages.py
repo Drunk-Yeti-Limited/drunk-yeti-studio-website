@@ -63,10 +63,18 @@ def replace_section(write, file, marker, fragment):
 
 def build(page, write, posts, products, discord_invite):
     urls=['/news/'];items=[];rss=ET.Element('rss',version='2.0');channel=ET.SubElement(rss,'channel')
-    for key,val in [('title','Drunk Yeti Studio News'),('link',ORIGIN+'/news/'),('description','Official releases and studio updates.')]:ET.SubElement(channel,key).text=val
+    atom = 'http://www.w3.org/2005/Atom'
+    ET.register_namespace('atom', atom)
+    ET.SubElement(channel, f'{{{atom}}}link', href=ORIGIN + '/news/feed.xml', rel='self',
+                  type='application/rss+xml')
+    for key,val in [('title','Drunk Yeti Studio News'),('link',ORIGIN+'/news/'),('description','Official releases, studio updates, and development notes.')]:ET.SubElement(channel,key).text=val
     for p in posts:
         path=article_path(p);urls.append(path)
-        body=f'<p class="eyebrow"><time datetime="{p["date"]}">{p["date"]}</time> · Drunk Yeti Studio</p>'
+        category = p.get('category', 'News')
+        label = E(category)
+        read_label = 'Read the devlog' if category == 'Devlog' else 'Read the release update'
+        detail = f' · {label}' if category == 'Devlog' else ''
+        body=f'<p class="eyebrow"><time datetime="{p["date"]}">{p["date"]}</time> · Drunk Yeti Studio{detail}</p>'
         if p.get('image'):
             alt = p.get('imageAlt', p['title'] + ' artwork')
             body += f'<img class="news-image" src="{E(p["image"],quote=True)}" alt="{E(alt,quote=True)}">'
@@ -84,8 +92,9 @@ def build(page, write, posts, products, discord_invite):
         schema={'@context':'https://schema.org','@type':'BlogPosting','headline':p['title'],'description':p['summary'],'datePublished':p['date'],'url':ORIGIN+path,'author':{'@type':'Organization','name':'Drunk Yeti Studio'},'publisher':{'@type':'Organization','name':'Drunk Yeti Studio'}}
         if p.get('image'):schema['image']=ORIGIN+p['image']
         write(path.strip('/')+'/index.html',page(path,p['title'],p['summary'],body,schema,image=p.get('image')))
-        items.append(f'<article class="callout"><time datetime="{p["date"]}">{p["date"]}</time><h2><a href="{path}">{E(p["title"])}</a></h2><p>{E(p["summary"])}</p><a href="{path}">Read the release update →</a></article>')
+        items.append(f'<article class="callout"><time datetime="{p["date"]}">{p["date"]}</time>{detail}<h2><a href="{path}">{E(p["title"])}</a></h2><p>{E(p["summary"])}</p><a href="{path}">{read_label} →</a></article>')
         item=ET.SubElement(channel,'item')
+        ET.SubElement(item, 'category').text = category
         for key,val in [('title',p['title']),('link',ORIGIN+path),('guid',ORIGIN+path),('description',p['summary']),('pubDate',format_datetime(datetime.fromisoformat(p['date']).replace(tzinfo=timezone.utc)))]:ET.SubElement(item,key).text=val
     community = (
         '<div class="studio-links"><a href="/news/feed.xml">Subscribe via RSS ↗</a>'
@@ -94,10 +103,10 @@ def build(page, write, posts, products, discord_invite):
         '<a href="https://mastodon.social/@drunkyetistudio" rel="me">Follow on Mastodon ↗</a>'
         '<a href="https://bsky.app/profile/drunkyetistudio.bsky.social">Follow on Bluesky ↗</a></div>'
     )
-    write('news/index.html',page('/news/','Studio news & releases','Official Drunk Yeti game releases, software updates, and news from across the studio.',community+''.join(items)))
+    write('news/index.html',page('/news/','Studio news & devlogs','Game releases, software updates, and development notes from Drunk Yeti Studio.',community+''.join(items)))
     write('news/feed.xml',ET.tostring(rss,encoding='unicode',xml_declaration=True))
     teasers=''.join(f'<article><p class="eyebrow">{p["date"]}</p><h3><a href="/news/{p["slug"]}/">{E(p["title"])}</a></h3><p>{E(p["summary"])}</p><a href="/news/{p["slug"]}/">Read the update →</a></article>' for p in posts[:3])
-    section='<section class="section" aria-labelledby="latest-news-title"><div class="section-heading"><div><div class="eyebrow">FROM THE STUDIO</div><h2 id="latest-news-title">Release news &amp; updates</h2></div><a href="/news/">All studio news →</a></div><div class="pillar-grid">'+teasers+'</div></section>'
+    section='<section class="section" aria-labelledby="latest-news-title"><div class="section-heading"><div><div class="eyebrow">FROM THE STUDIO</div><h2 id="latest-news-title">Studio news &amp; devlogs</h2></div><a href="/news/">All studio news →</a></div><div class="pillar-grid">'+teasers+'</div></section>'
     replace_section(write, 'index.html', 'STUDIO_NEWS', section)
     replace_section(
         write, 'desktop-buddy/index.html', 'PRODUCT_UPDATES',

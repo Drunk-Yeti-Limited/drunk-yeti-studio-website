@@ -343,5 +343,17 @@
         "url": "https://play.google.com/store/apps/developer?id=Drunk+Yeti+Studio"
       }
     ]
+  },
+  {
+    "slug": "dillingham-designing-the-salmon-line",
+    "date": "2026-12-03",
+    "category": "Devlog",
+    "title": "Dillingham devlog: Designing around the salmon line",
+    "summary": "How the rhythm of an Alaskan seafood plant became the basis for Dillingham: Salmon Run.",
+    "product": "/games/dillingham-salmon-run/",
+    "body": [
+      "Dillingham: Salmon Run draws on work in Bristol Bay during salmon season. The game gives you a concrete job: work the docks and keep a seafood processing line moving. That gives each run a rhythm players can recognize, even if they have never stepped inside a plant.",
+      "A processing line also gives the game a clear way to create pressure. A task can look manageable on its own, but the line keeps moving while you handle it. Starting from that constraint helps give the runner a setting that shapes what you do."
+    ]
   }
 ]
