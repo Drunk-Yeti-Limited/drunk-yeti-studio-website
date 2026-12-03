@@ -13,6 +13,16 @@ E = html.escape
 DISCORD_INVITE = 'https://discord.gg/Euxqepsq8T'
 PATREON_CREATOR = 'https://www.patreon.com/DrunkYeti'
 APPLE_DEVELOPER = 'https://apps.apple.com/us/developer/drunk-yeti-studio/id6834707333'
+JOYSTUMBLE_GAMES = (
+    ('AR3NA: All-Stars', 'be2qiqew'),
+    ('Avalanca: Downhill Riot', 's239y4r7'),
+    ('A Rocket’s Intensity', '6752urss'),
+    ('Block Battler', 'thyz85fx'),
+    ('Carnival Collision', 'kk9rv8yj'),
+    ('MANA', 'hw464wv6'),
+    ('Mosswake', '45az8sr4'),
+    ('Xero: Endless City', '4e62nkpc'),
+)
 
 def storefront_section():
     links = (
@@ -148,7 +158,14 @@ def build(page, write, cards, products, posts):
 
     play_intro = '<section><h2>A quick game. A longer adventure. Your call.</h2><p>Start in your browser or find a downloadable game for your next session. Explore party arenas, downhill adventures, card games, and original worlds. Each project page connects you to its official release, with current editions and requirements.</p></section>'
     play_intro += storefront_section()
-    play = play_intro+'<section class="wide"><h2>Play on our game servers</h2><p>These experiences open in their own tabs. Give game files time to load; content and controls can differ from the downloadable editions.</p>'+browser_cards(products,catalog)+'</section><section class="wide"><h2>Featured games</h2><div class="spotlight-grid">'+''.join(card(p,catalog) for p in products if p['section']=='games')+'</div></section><section class="callout"><h2>More ways to play</h2><p><a href="https://joystumble.com/g/s239y4r7">Play Avalanca: Downhill Riot on Joystumble ↗</a></p><p><a href="/games/">Browse every game</a> · <a href="/mods/">Explore mods</a></p><p>For membership access, check the current Included or Integration planned status on <a href="/account/#frostpass">Yeti Frostpass</a>. Store editions and browser builds can include different content.</p></section>'
+    joystumble = (
+        '<section class="wide" id="joystumble"><h2>Play on Joystumble</h2>'
+        '<p>Open a Drunk Yeti game directly in your browser.</p><ul class="tool-links">'
+        + ''.join(f'<li><a href="https://joystumble.com/g/{game_id}">{E(title)} ↗</a></li>'
+                  for title, game_id in JOYSTUMBLE_GAMES)
+        + '</ul></section>'
+    )
+    play = play_intro+'<section class="wide"><h2>Play on our game servers</h2><p>These experiences open in their own tabs. Give game files time to load; content and controls can differ from the downloadable editions.</p>'+browser_cards(products,catalog)+'</section>'+joystumble+'<section class="wide"><h2>Featured games</h2><div class="spotlight-grid">'+''.join(card(p,catalog) for p in products if p['section']=='games')+'</div></section><section class="callout"><h2>More ways to play</h2><p><a href="/games/">Browse every game</a> · <a href="/mods/">Explore mods</a></p><p>For membership access, check the current Included or Integration planned status on <a href="/account/#frostpass">Yeti Frostpass</a>. Store editions and browser builds can include different content.</p></section>'
     publish('play','Find your next game','Play Drunk Yeti browser games and discover original arena, downhill, snowboarding, and card-game adventures.',play)
 
     def links(slugs):
