@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Sixfold Klondike",
+    "url": "https://apps.apple.com/us/app/sixfold-klondike/id6834985690",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/08/d8/a5/08d8a52b-8b09-6fca-2020-aef820f303e6/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.jpg",
+    "description": "Play six-suit solitaire on iPhone and iPad."
+  },
+  {
+    "name": "YHUE Studio",
+    "url": "https://apps.apple.com/us/app/yhue-studio/id6839299648",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/67/8a/ae/678aaeab-c386-ad67-4c06-1e1efcf71553/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+    "description": "Draw and paint on iPad with Apple Pencil support."
+  },
+  {
+    "name": "Ortega Sauce: Alexandria",
+    "url": "https://apps.apple.com/us/app/ortega-sauce-alexandria/id6835009688",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6c/77/e2/6c77e27b-b2ce-6adc-468f-d3fefd24605e/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.jpg",
+    "description": "Take the runway and step behind the DJ decks on iPhone and iPad."
+  }
+]

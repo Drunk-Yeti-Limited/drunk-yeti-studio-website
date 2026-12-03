@@ -1,5 +1,37 @@
 [
   {
+    "slug": "new-iphone-and-ipad-releases",
+    "date": "2026-12-03",
+    "title": "Ortega Sauce and Sixfold Klondike are out on iPhone and iPad",
+    "summary": "Step onto the runway, play six-suit solitaire, or pick up YHUE Studio for iPad.",
+    "body": [
+      "Ortega Sauce: Alexandria brings runway challenges and DJ sets to iPhone and iPad. Sixfold Klondike brings a six-suit deck to solitaire on both devices.",
+      "YHUE Studio is also available for iPad. Sketch and paint with Apple Pencil, with pressure and tilt support. Schmuck Deluxe joined the App Store earlier this week."
+    ],
+    "links": [
+      {
+        "label": "Download Sixfold Klondike",
+        "url": "https://apps.apple.com/us/app/sixfold-klondike/id6834985690"
+      },
+      {
+        "label": "Download Schmuck Deluxe",
+        "url": "https://apps.apple.com/us/app/schmuck-deluxe/id6834707331"
+      },
+      {
+        "label": "Download YHUE Studio",
+        "url": "https://apps.apple.com/us/app/yhue-studio/id6839299648"
+      },
+      {
+        "label": "Download Ortega Sauce: Alexandria",
+        "url": "https://apps.apple.com/us/app/ortega-sauce-alexandria/id6835009688"
+      },
+      {
+        "label": "See all our Apple releases",
+        "url": "https://www.drunkyetistudio.com/apple/"
+      }
+    ]
+  },
+  {
     "slug": "nexus-wars-google-play-launch",
     "date": "2026-12-02",
     "title": "Nexus Wars is now on Google Play",
