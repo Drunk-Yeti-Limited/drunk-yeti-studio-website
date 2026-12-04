@@ -103,7 +103,19 @@ def build(page, write, posts, products, discord_invite):
         '<a href="https://mastodon.social/@drunkyetistudio" rel="me">Follow on Mastodon ↗</a>'
         '<a href="https://bsky.app/profile/drunkyetistudio.bsky.social">Follow on Bluesky ↗</a></div>'
     )
-    write('news/index.html',page('/news/','Studio news & devlogs','Game releases, software updates, and development notes from Drunk Yeti Studio.',community+''.join(items)))
+    follow = (
+        '<section class="callout" id="follow-updates" aria-labelledby="follow-updates-title">'
+        '<h2 id="follow-updates-title">Follow studio updates</h2>'
+        '<div class="studio-links">'
+        '<a href="/news/feed.xml">Official RSS feed</a>'
+        '<a href="https://drunk-yeti-studio-devlogs.blogspot.com/">Blogger</a>'
+        '<a href="https://drunkyetistudiodevlogs.wordpress.com/latest-from-drunk-yeti-studio/">WordPress</a>'
+        '<a href="https://dev.to/drunkyetistudio">DEV Community</a>'
+        '<a href="https://rssamp.com/drunk-yeti-studio-news">RSSAmp</a>'
+        '<a href="https://flipboard.com/@drunkyeti/drunk-yeti-studio-news-devlogs-e2urr7u8y">Flipboard</a>'
+        '</div></section>'
+    )
+    write('news/index.html',page('/news/','Studio news & devlogs','Game releases, software updates, and development notes from Drunk Yeti Studio.',community+''.join(items)+follow))
     write('news/feed.xml',ET.tostring(rss,encoding='unicode',xml_declaration=True))
     teasers=''.join(f'<article><p class="eyebrow">{p["date"]}</p><h3><a href="/news/{p["slug"]}/">{E(p["title"])}</a></h3><p>{E(p["summary"])}</p><a href="/news/{p["slug"]}/">Read the update →</a></article>' for p in posts[:3])
     section='<section class="section" aria-labelledby="latest-news-title"><div class="section-heading"><div><div class="eyebrow">FROM THE STUDIO</div><h2 id="latest-news-title">Studio news &amp; devlogs</h2></div><a href="/news/">All studio news →</a></div><div class="pillar-grid">'+teasers+'</div></section>'
