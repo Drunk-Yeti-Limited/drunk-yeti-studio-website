@@ -112,6 +112,7 @@ def build(page, write, posts, products, discord_invite):
         '<a href="https://drunkyetistudiodevlogs.wordpress.com/latest-from-drunk-yeti-studio/">WordPress</a>'
         '<a href="https://dev.to/drunkyetistudio">DEV Community</a>'
         '<a href="https://rssamp.com/drunk-yeti-studio-news">RSSAmp</a>'
+        '<a href="https://flipboard.com/@drunkyeti/drunk-yeti-studio-news-devlogs-e2urr7u8y">Flipboard</a>'
         '</div></section>'
     )
     write('news/index.html',page('/news/','Studio news & devlogs','Game releases, software updates, and development notes from Drunk Yeti Studio.',community+''.join(items)+follow))
