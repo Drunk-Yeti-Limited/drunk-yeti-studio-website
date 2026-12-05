@@ -1,5 +1,24 @@
 [
   {
+    "slug": "klay-karts-live-on-crazygames",
+    "date": "2026-12-05",
+    "title": "Klay Karts is live on CrazyGames",
+    "summary": "Race on sculpted clay tracks and shape your own shortcuts in the browser.",
+    "product": "/games/klay-karts/",
+    "image": "/assets/covers/klay-karts.webp",
+    "imageAlt": "Klay Karts cover art.",
+    "body": [
+      "Klay Karts is now playable on CrazyGames. It has entered Basic Launch, where the CrazyGames team introduces the game to a selection of players.",
+      "Race around sculpted clay circuits, drift through corners, and spend clay to build ramps or carve out shortcuts. The route you leave behind can become an opportunity for the next racer."
+    ],
+    "links": [
+      {
+        "label": "Play Klay Karts on CrazyGames",
+        "url": "https://www.crazygames.com/game/klay-karts"
+      }
+    ]
+  },
+  {
     "slug": "new-iphone-and-ipad-releases",
     "date": "2026-12-03",
     "title": "Ortega Sauce and Sixfold Klondike are out on iPhone and iPad",
