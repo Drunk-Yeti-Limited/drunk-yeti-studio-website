@@ -97,7 +97,7 @@ def build(page, write, posts, products, discord_invite):
         ET.SubElement(item, 'category').text = category
         for key,val in [('title',p['title']),('link',ORIGIN+path),('guid',ORIGIN+path),('description',p['summary']),('pubDate',format_datetime(datetime.fromisoformat(p['date']).replace(tzinfo=timezone.utc)))]:ET.SubElement(item,key).text=val
     community = (
-        '<div class="studio-links"><a href="/news/feed.xml">Subscribe via RSS ↗</a>'
+        '<div class="studio-links"><a href="/news/feed.xml">Studio news RSS ↗</a><a href="/news/feeds/">All RSS feeds →</a>'
         '<a href="https://discord.gg/Euxqepsq8T">Join the Drunk Yeti Discord ↗</a>'
         '<a href="https://www.patreon.com/DrunkYeti">Support the studio on Patreon ↗</a>'
         '<a href="https://mastodon.social/@drunkyetistudio" rel="me">Follow on Mastodon ↗</a>'
@@ -118,7 +118,7 @@ def build(page, write, posts, products, discord_invite):
     write('news/index.html',page('/news/','Studio news & devlogs','Game releases, software updates, and development notes from Drunk Yeti Studio.',community+''.join(items)+follow))
     write('news/feed.xml',ET.tostring(rss,encoding='unicode',xml_declaration=True))
     teasers=''.join(f'<article><p class="eyebrow">{p["date"]}</p><h3><a href="/news/{p["slug"]}/">{E(p["title"])}</a></h3><p>{E(p["summary"])}</p><a href="/news/{p["slug"]}/">Read the update →</a></article>' for p in posts[:3])
-    section='<section class="section" aria-labelledby="latest-news-title"><div class="section-heading"><div><div class="eyebrow">FROM THE STUDIO</div><h2 id="latest-news-title">Studio news &amp; devlogs</h2></div><a href="/news/">All studio news →</a></div><div class="pillar-grid">'+teasers+'</div></section>'
+    section='<section class="section" aria-labelledby="latest-news-title"><div class="section-heading"><div><div class="eyebrow">FROM THE STUDIO</div><h2 id="latest-news-title">Studio news &amp; devlogs</h2></div><div><a href="/news/">All studio news →</a> · <a href="/news/feeds/">RSS feeds →</a></div></div><div class="pillar-grid">'+teasers+'</div></section>'
     replace_section(write, 'index.html', 'STUDIO_NEWS', section)
     replace_section(
         write, 'desktop-buddy/index.html', 'PRODUCT_UPDATES',

@@ -6,6 +6,7 @@ from urllib.parse import urlparse
 import game_coverage
 import studio_pages
 import news_pages
+import rss_feeds
 import site_search
 import web_comics
 from android_lineup import development_section
@@ -57,6 +58,10 @@ def main():
     studio_links.update({p['releaseUrl']: studio_pages.path(p) for p in products if p.get('releaseUrl')})
     studio_links.update({p["microsoftUrl"]: studio_pages.path(p) for p in products if p.get("microsoftUrl")})
     microsoft_by_game = {studio_pages.path(p): p["microsoftUrl"] for p in products if p.get("microsoftUrl")}
+    def catalog_destination(card):
+        return (studio_links.get(card['url']) or studio_links.get(card.get('packageId') or studio_pages.catalog_slug(card['url']))
+                or card['url'])
+
     search_pages = {}
 
     def recorded_page(path, title, description, body, schema=None, intro=None, **options):
@@ -85,8 +90,7 @@ def main():
         for c in items:
             assert urlparse(c['url']).scheme=='https' and urlparse(c['url']).hostname in ('drunkyeti.itch.io','store.steampowered.com','play.google.com','apps.microsoft.com')
             img='/'+c['image'].removeprefix('./') if c['image'].startswith('./') else c['image']
-            product_url = studio_links.get(c['url']) or studio_links.get(c.get('packageId') or studio_pages.catalog_slug(c['url']))
-            destination = product_url or c['url']
+            destination = catalog_destination(c)
             listing_links.append(destination)
             store_label = 'Wishlist on Steam' if c.get('storefront') == 'Steam' and c.get('releaseStatus') == 'Coming soon' else 'Get it on Google Play' if c.get('storefront') == 'Google Play' else 'View on Steam' if c.get('storefront') == 'Steam' else 'View on Microsoft Store' if c.get('storefront') == 'Microsoft Store' else 'View on itch.io'
             alternate = microsoft_by_game.get(destination) if slug == "games" and c.get("storefront") is None else None
@@ -156,6 +160,8 @@ def main():
     urls.extend(studio_pages.build(recorded_page, write, cards, products, posts))
     urls.extend(web_comics.build(recorded_page, write, ORIGIN))
     urls.extend(news_pages.build(recorded_page, write, posts, product_titles, studio_pages.DISCORD_INVITE))
+    urls.append(rss_feeds.build(R, page, write, ORIGIN, cards, products, posts, product_titles,
+                               catalog_destination, CATEGORIES))
     urls = list(dict.fromkeys(urls))
     site_search.build(page, write, search_pages, products, posts, cards)
     article_dates = {news_pages.article_path(post): post['date'] for post in posts}
