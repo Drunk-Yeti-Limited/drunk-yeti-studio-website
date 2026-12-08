@@ -2226,5 +2226,17 @@
       "Android"
     ],
     "packageId": "com.drunkyetistudio.nexuswars"
+  },
+  {
+    "title": "Yeti Brawl — CrazyGames",
+    "url": "https://www.crazygames.com/game/yeti-brawl",
+    "image": "./assets/covers/yeti-brawl.webp",
+    "description": "Play Yeti Brawl in your browser on CrazyGames. Approved for Basic Launch.",
+    "category": "Games",
+    "browser": true,
+    "storefront": "CrazyGames",
+    "platforms": [
+      "browser"
+    ]
   }
 ]
