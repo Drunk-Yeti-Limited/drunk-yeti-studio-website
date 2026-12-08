@@ -4,6 +4,7 @@ from pathlib import Path
 import json, html
 from urllib.parse import urlparse
 import game_coverage
+import short_films
 import studio_pages
 import news_pages
 import rss_feeds
@@ -21,7 +22,7 @@ METRICOOL = '<script>function loadScript(a){var b=document.getElementsByTagName(
 nav='<a href="/desktop-buddy/">Desktop Buddy</a>'+''.join(f'<a href="/{slug}/">{esc(title)}</a>' for slug,_,title,_ in CATEGORIES)
 def page(path,title,description,body,schema=None,intro=None,*,image=None,indexable=True):
     url=ORIGIN+path
-    social_image = ORIGIN + (image or '/assets/social-preview-v1.png')
+    social_image = image if image and urlparse(image).scheme == 'https' else ORIGIN + (image or '/assets/social-preview-v1.png')
     robots = 'index,follow,max-image-preview:large' if indexable else 'noindex,follow'
     analytics = METRICOOL if indexable else ''
     social_type = "article" if schema and schema.get("@type") == "BlogPosting" else "website"
@@ -157,6 +158,8 @@ def main():
     urls.append('/apple/')
     write('help/index.html',recorded_page('/help/','Help & support','Get help with Drunk Yeti accounts, Apple sign-in, purchases, Frostpass, browser games, downloads and Desktop Buddy.', SUPPORT_BODY))
     urls.extend(privacy_urls())
+    urls.extend(('/gifs/', '/worlds/field-guide/'))
+    urls.append(short_films.build(recorded_page, write, ORIGIN))
     urls.append(game_coverage.build(page, write, cards))
     urls.extend(studio_pages.build(recorded_page, write, cards, products, posts))
     urls.extend(tabletop_site.build(recorded_page, write))
@@ -170,11 +173,12 @@ def main():
     entries = [
         '<url><loc>' + ORIGIN + url + '</loc>'
         + (f'<lastmod>{article_dates[url]}</lastmod>' if url in article_dates else '')
+        + (short_films.video_sitemap_entry() if url == short_films.PATH else '')
         + '</url>'
         for url in urls
     ]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">'
           + ''.join(entries) + '</urlset>\n')
     write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+ORIGIN+'/sitemap.xml\n')
     print(f'Built {len(urls)} sitemap URLs and {len(CATEGORIES) + len(storefronts)} crawlable collections.')
