@@ -1,1 +1,733 @@
-N∂úy∂úíj,∂∑úz{\jYejÀEäW¨∂∏ßÇXß{Xßöánï·bïÔË¶ﬂ‹°◊±˛ªß∂)û≥˜(uÏiÆ)öØ*Óûÿ¶{˜^•È›zw"zœÈ ÿhü˘bo˙r∂'ﬂ]ø•´añ&È Xß{]5ˆ)Îyß[ ◊¨¬+a±È_¢óßöá^≠∂¨|X•{˙)∑˜(uÏÆÈÌäg¨˝ {käf´ ªß∂)û˝◊©zw^ù»û≥˙r∂'˛Xõ˛ú≠Üâ˜◊oÈjÿeâ∫rñ)ﬁ◊Mwäz)zzﬁ∂ÍÁää)z{ï˘®uÊÓ}˜´äxù äxÆ∫+≤w∞ñ)ﬁ)^6ãE¢È›∫Ë¨JÎûçç¢ÀúÖ¯•zä›ä∑ú∂äÚ
+{
+  "brand": "Yeti Crossroads",
+  "collection": "Riftbreak",
+  "series": 1,
+  "version": "1.0.0",
+  "updated": "2026-12-08",
+  "card_count": 60,
+  "store_url": "https://drunkyetistudio.qpmarketnetwork.com/",
+  "source": "Drunk-Yeti-Limited/board-and-card-games, release source commit bbb638045b0900eb9e8ac31cc3ee5e6a5c9cc1d1; originals: Riftbreak-v1.0.0-QPMN-Proof-Kit.zip in Drive.",
+  "card_back_image": "/assets/tabletop/card-back.webp",
+  "products": [
+    {
+      "product_id": "886854890",
+      "title": "Yeti Crossroads: Riftbreak ‚Äî Series 1 Booster | Drunk Yeti",
+      "cover": "Drunk Yeti",
+      "kind": "8-card booster pack",
+      "description": "An 8-card Riftbreak Series 1 booster featuring Drunk Yeti. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/boosters/RB-S1-W01.webp",
+      "image_alt": "Riftbreak Series 1 booster wrapper featuring Drunk Yeti.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/yeti-crossroads-riftbreak-series-1-booster-drunk-yeti/"
+    },
+    {
+      "product_id": "886975163",
+      "title": "Yeti Crossroads: Riftbreak ‚Äî Series 1 Booster | Meepmop",
+      "cover": "Meepmop",
+      "kind": "8-card booster pack",
+      "description": "An 8-card Riftbreak Series 1 booster featuring Meepmop. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/boosters/RB-S1-W02.webp",
+      "image_alt": "Riftbreak Series 1 booster wrapper featuring Meepmop.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/yeti-crossroads-riftbreak-series-1-booster-meepmop/"
+    },
+    {
+      "product_id": "887438961",
+      "title": "Yeti Crossroads: Riftbreak ‚Äî Series 1 Booster | Moly",
+      "cover": "Moly",
+      "kind": "8-card booster pack",
+      "description": "An 8-card Riftbreak Series 1 booster featuring Moly. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/boosters/RB-S1-W03.webp",
+      "image_alt": "Riftbreak Series 1 booster wrapper featuring Moly.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/yeti-crossroads-riftbreak-series-1-booster-moly/"
+    },
+    {
+      "product_id": "887420196",
+      "title": "Yeti Crossroads: Riftbreak ‚Äî Series 1 Booster | Xero",
+      "cover": "Xero",
+      "kind": "8-card booster pack",
+      "description": "An 8-card Riftbreak Series 1 booster featuring Xero. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/boosters/RB-S1-W04.webp",
+      "image_alt": "Riftbreak Series 1 booster wrapper featuring Xero.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/yeti-crossroads-riftbreak-series-1-booster-xero/"
+    },
+    {
+      "product_id": "887463641",
+      "title": "Yeti Crossroads: Riftbreak ‚Äî Series 1 Booster | Bank Shot",
+      "cover": "Bank Shot",
+      "kind": "8-card booster pack",
+      "description": "An 8-card Riftbreak Series 1 booster featuring Bank Shot. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/boosters/RB-S1-W05.webp",
+      "image_alt": "Riftbreak Series 1 booster wrapper featuring Bank Shot.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/yeti-crossroads-riftbreak-series-1-booster-bank-shot/"
+    },
+    {
+      "product_id": "887748541",
+      "title": "Yeti Crossroads: Riftbreak ‚Äî Series 1 Booster | Cyan Node",
+      "cover": "Cyan Node",
+      "kind": "8-card booster pack",
+      "description": "An 8-card Riftbreak Series 1 booster featuring Cyan Node. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/boosters/RB-S1-W06.webp",
+      "image_alt": "Riftbreak Series 1 booster wrapper featuring Cyan Node.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/yeti-crossroads-riftbreak-series-1-booster-cyan-node/"
+    },
+    {
+      "product_id": "887834062",
+      "title": "Yeti Crossroads: Riftbreak S1 Booster ‚Äî Snowbound",
+      "cover": "Snowbound",
+      "kind": "8-card booster pack",
+      "description": "An 8-card Riftbreak Series 1 booster featuring Snowbound. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/boosters/RB-S1-W07.webp",
+      "image_alt": "Riftbreak Series 1 booster wrapper featuring Snowbound.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/yeti-crossroads-riftbreak-series-1-booster-snowbound/"
+    },
+    {
+      "product_id": "887938323",
+      "title": "Yeti Crossroads: Riftbreak S1 Booster ‚Äî Woodland Gate",
+      "cover": "Woodland Gate",
+      "kind": "8-card booster pack",
+      "description": "An 8-card Riftbreak Series 1 booster featuring Woodland Gate. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/boosters/RB-S1-W08.webp",
+      "image_alt": "Riftbreak Series 1 booster wrapper featuring Woodland Gate.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/yeti-crossroads-riftbreak-s1-booster-woodland-gate/"
+    },
+    {
+      "product_id": "887994626",
+      "title": "Yeti Crossroads: Riftbreak S1 Booster ‚Äî Violet Bumper",
+      "cover": "Violet Bumper",
+      "kind": "8-card booster pack",
+      "description": "An 8-card Riftbreak Series 1 booster featuring Violet Bumper. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/boosters/RB-S1-W09.webp",
+      "image_alt": "Riftbreak Series 1 booster wrapper featuring Violet Bumper.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/yeti-crossroads-riftbreak-s1-booster-violet-bumper/"
+    },
+    {
+      "product_id": "888086633",
+      "title": "Yeti Crossroads: Riftbreak S1 Booster ‚Äî Link Junction",
+      "cover": "Link Junction",
+      "kind": "8-card booster pack",
+      "description": "An 8-card Riftbreak Series 1 booster featuring Link Junction. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/boosters/RB-S1-W10.webp",
+      "image_alt": "Riftbreak Series 1 booster wrapper featuring Link Junction.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/yeti-crossroads-riftbreak-s1-booster-link-junction/"
+    },
+    {
+      "product_id": "888168011",
+      "title": "Yeti Crossroads: Riftbreak S1 Booster ‚Äî Bell Tower",
+      "cover": "Bell Tower",
+      "kind": "8-card booster pack",
+      "description": "An 8-card Riftbreak Series 1 booster featuring Bell Tower. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/boosters/RB-S1-W11.webp",
+      "image_alt": "Riftbreak Series 1 booster wrapper featuring Bell Tower.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/yeti-crossroads-riftbreak-s1-booster-bell-tower/"
+    },
+    {
+      "product_id": "888284957",
+      "title": "Yeti Crossroads: Riftbreak S1 Booster ‚Äî Final Chicane",
+      "cover": "Final Chicane",
+      "kind": "8-card booster pack",
+      "description": "An 8-card Riftbreak Series 1 booster featuring Final Chicane. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/boosters/RB-S1-W12.webp",
+      "image_alt": "Riftbreak Series 1 booster wrapper featuring Final Chicane.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/yeti-crossroads-riftbreak-s1-booster-final-chicane/"
+    },
+    {
+      "product_id": "896946236",
+      "title": "Riftbreak Series 1: Switchback Syndicate Starter Deck",
+      "cover": "Switchback Syndicate",
+      "kind": "24-card starter deck",
+      "description": "A 24-card starter lineup for Riftbreak Series 1, built around Switchback Syndicate. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/starters/switchback-syndicate-front.webp",
+      "image_alt": "Switchback Syndicate starter deck front panel artwork.",
+      "secondary_image": "/assets/tabletop/starters/switchback-syndicate-back.webp",
+      "secondary_alt": "Switchback Syndicate starter deck back panel artwork.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/riftbreak-series-1-switchback-syndicate-starter-deck/"
+    },
+    {
+      "product_id": "891203644",
+      "title": "Riftbreak Series 1: Rift Scouts Starter Deck",
+      "cover": "Rift Scouts",
+      "kind": "24-card starter deck",
+      "description": "A 24-card starter lineup for Riftbreak Series 1, built around Rift Scouts. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/starters/rift-scouts-front.webp",
+      "image_alt": "Rift Scouts starter deck front panel artwork.",
+      "secondary_image": "/assets/tabletop/starters/rift-scouts-back.webp",
+      "secondary_alt": "Rift Scouts starter deck back panel artwork.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/riftbreak-series-1-rift-scouts-starter-deck/"
+    },
+    {
+      "product_id": "890414403",
+      "title": "Riftbreak Series 1: Circuit Rivals Starter Deck",
+      "cover": "Circuit Rivals",
+      "kind": "24-card starter deck",
+      "description": "A 24-card starter lineup for Riftbreak Series 1, built around Circuit Rivals. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/starters/circuit-rivals-front.webp",
+      "image_alt": "Circuit Rivals starter deck front panel artwork.",
+      "secondary_image": "/assets/tabletop/starters/circuit-rivals-back.webp",
+      "secondary_alt": "Circuit Rivals starter deck back panel artwork.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/riftbreak-series-1-circuit-rivals-starter-deck/"
+    },
+    {
+      "product_id": "889394528",
+      "title": "Riftbreak Series 1: Trail Crew Starter Deck",
+      "cover": "Trail Crew",
+      "kind": "24-card starter deck",
+      "description": "A 24-card starter lineup for Riftbreak Series 1, built around Trail Crew. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/starters/trail-crew-front.webp",
+      "image_alt": "Trail Crew starter deck front panel artwork.",
+      "secondary_image": "/assets/tabletop/starters/trail-crew-back.webp",
+      "secondary_alt": "Trail Crew starter deck back panel artwork.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/riftbreak-series-1-trail-crew-starter-deck/"
+    },
+    {
+      "product_id": "888530895",
+      "title": "Riftbreak Series 1 Fixed-Access Pack",
+      "cover": "Riftbreak Series 1",
+      "kind": "12-card fixed set",
+      "description": "A fixed 12-card selection from Riftbreak Series 1. Check QPMN for current print options and pricing.",
+      "image": "/assets/tabletop/cards/YC-025.webp",
+      "image_alt": "Northern Exposure, a card in the Riftbreak Series 1 fixed-access selection.",
+      "buy_url": "https://drunkyetistudio.qpmarketnetwork.com/product/riftbreak-series-1-fixed-access-pack/"
+    }
+  ],
+  "cards": [
+    {
+      "id": "YC-001",
+      "title": "Drunk Yeti",
+      "world": "Drunk Yeti",
+      "kind": "Crew",
+      "energy": 3,
+      "power": 4,
+      "image": "/assets/tabletop/cards/YC-001.webp"
+    },
+    {
+      "id": "YC-002",
+      "title": "Riggins",
+      "world": "Riggins",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-002.webp"
+    },
+    {
+      "id": "YC-003",
+      "title": "Meepmop",
+      "world": "Riggins",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-003.webp"
+    },
+    {
+      "id": "YC-004",
+      "title": "Moly",
+      "world": "Moly, Bart & Skid",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-004.webp"
+    },
+    {
+      "id": "YC-005",
+      "title": "Bart",
+      "world": "Moly, Bart & Skid",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 1,
+      "image": "/assets/tabletop/cards/YC-005.webp"
+    },
+    {
+      "id": "YC-006",
+      "title": "Skid",
+      "world": "Moly, Bart & Skid",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-006.webp"
+    },
+    {
+      "id": "YC-007",
+      "title": "Paper Fold",
+      "world": "Kingdom Kitty",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-007.webp"
+    },
+    {
+      "id": "YC-008",
+      "title": "Salmon Sorter",
+      "world": "Dillingham",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 1,
+      "image": "/assets/tabletop/cards/YC-008.webp"
+    },
+    {
+      "id": "YC-009",
+      "title": "Clay Shortcut",
+      "world": "Klay Karts",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-009.webp"
+    },
+    {
+      "id": "YC-010",
+      "title": "Ink Bridge",
+      "world": "PenPals",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-010.webp"
+    },
+    {
+      "id": "YC-011",
+      "title": "Dock Dispatch",
+      "world": "Dillingham",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 3,
+      "image": "/assets/tabletop/cards/YC-011.webp"
+    },
+    {
+      "id": "YC-012",
+      "title": "The Borrowed Sun",
+      "world": "Riggins",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-012.webp"
+    },
+    {
+      "id": "YC-013",
+      "title": "Xero",
+      "world": "Xero",
+      "kind": "Crew",
+      "energy": 3,
+      "power": 3,
+      "image": "/assets/tabletop/cards/YC-013.webp"
+    },
+    {
+      "id": "YC-014",
+      "title": "Flag Runner",
+      "world": "AR3NA",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-014.webp"
+    },
+    {
+      "id": "YC-015",
+      "title": "Bank Shot",
+      "world": "Flipper Riot",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-015.webp"
+    },
+    {
+      "id": "YC-016",
+      "title": "Nexus Relay",
+      "world": "Nexus Wars",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-016.webp"
+    },
+    {
+      "id": "YC-017",
+      "title": "Top Seat",
+      "world": "Schmuck",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-017.webp"
+    },
+    {
+      "id": "YC-018",
+      "title": "Ring-Out",
+      "world": "Yeti Brawl",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-018.webp"
+    },
+    {
+      "id": "YC-019",
+      "title": "The Silent Bell",
+      "world": "Kingdom Kitty",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 1,
+      "image": "/assets/tabletop/cards/YC-019.webp"
+    },
+    {
+      "id": "YC-020",
+      "title": "Chain Hop",
+      "world": "Chainfall",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-020.webp"
+    },
+    {
+      "id": "YC-021",
+      "title": "Drain Guard",
+      "world": "Flipper Riot",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-021.webp"
+    },
+    {
+      "id": "YC-022",
+      "title": "Cyan Node",
+      "world": "Nexus Wars",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 1,
+      "image": "/assets/tabletop/cards/YC-022.webp"
+    },
+    {
+      "id": "YC-023",
+      "title": "Gravity Switch",
+      "world": "Xero",
+      "kind": "Tactic",
+      "energy": 2,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-023.webp"
+    },
+    {
+      "id": "YC-024",
+      "title": "Match Point",
+      "world": "AR3NA",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-024.webp"
+    },
+    {
+      "id": "YC-025",
+      "title": "Northern Exposure",
+      "world": "3ichael 7ambert",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-025.webp"
+    },
+    {
+      "id": "YC-026",
+      "title": "Afterburn",
+      "world": "A Rocket‚Äôs Intensity",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 3,
+      "image": "/assets/tabletop/cards/YC-026.webp"
+    },
+    {
+      "id": "YC-027",
+      "title": "On the Decks",
+      "world": "Ortega Sauce",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-027.webp"
+    },
+    {
+      "id": "YC-028",
+      "title": "Contact Sheet",
+      "world": "Carmen Melatonin",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-028.webp"
+    },
+    {
+      "id": "YC-029",
+      "title": "Rim Save",
+      "world": "Flipper Riot",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-029.webp"
+    },
+    {
+      "id": "YC-030",
+      "title": "Folded Waymark",
+      "world": "Kingdom Kitty",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-030.webp"
+    },
+    {
+      "id": "YC-031",
+      "title": "Ravine Scout",
+      "world": "Drunk Yeti",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-031.webp"
+    },
+    {
+      "id": "YC-032",
+      "title": "Snowbound Shelter",
+      "world": "Drunk Yeti",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 3,
+      "image": "/assets/tabletop/cards/YC-032.webp"
+    },
+    {
+      "id": "YC-033",
+      "title": "Rope Station",
+      "world": "Drunk Yeti",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-033.webp"
+    },
+    {
+      "id": "YC-034",
+      "title": "Ice Slide",
+      "world": "Drunk Yeti",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-034.webp"
+    },
+    {
+      "id": "YC-035",
+      "title": "Last Light Crossing",
+      "world": "Drunk Yeti",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-035.webp"
+    },
+    {
+      "id": "YC-036",
+      "title": "Clay Watchpost",
+      "world": "Riggins",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-036.webp"
+    },
+    {
+      "id": "YC-037",
+      "title": "Seed Tender",
+      "world": "Riggins",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 1,
+      "image": "/assets/tabletop/cards/YC-037.webp"
+    },
+    {
+      "id": "YC-038",
+      "title": "Acorn Lantern",
+      "world": "Riggins",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 1,
+      "image": "/assets/tabletop/cards/YC-038.webp"
+    },
+    {
+      "id": "YC-039",
+      "title": "Woodland Gate",
+      "world": "Riggins",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-039.webp"
+    },
+    {
+      "id": "YC-040",
+      "title": "Clay Burrow",
+      "world": "Riggins",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-040.webp"
+    },
+    {
+      "id": "YC-041",
+      "title": "Plunger Run",
+      "world": "Flipper Riot",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-041.webp"
+    },
+    {
+      "id": "YC-042",
+      "title": "Side Drain",
+      "world": "Flipper Riot",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-042.webp"
+    },
+    {
+      "id": "YC-043",
+      "title": "Violet Bumper",
+      "world": "Flipper Riot",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 1,
+      "image": "/assets/tabletop/cards/YC-043.webp"
+    },
+    {
+      "id": "YC-044",
+      "title": "Off the Rail",
+      "world": "Flipper Riot",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-044.webp"
+    },
+    {
+      "id": "YC-045",
+      "title": "Flipper Gate",
+      "world": "Flipper Riot",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-045.webp"
+    },
+    {
+      "id": "YC-046",
+      "title": "Amber Relay",
+      "world": "Nexus Wars",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 1,
+      "image": "/assets/tabletop/cards/YC-046.webp"
+    },
+    {
+      "id": "YC-047",
+      "title": "Reserve Station",
+      "world": "Nexus Wars",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-047.webp"
+    },
+    {
+      "id": "YC-048",
+      "title": "Link Junction",
+      "world": "Nexus Wars",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 3,
+      "image": "/assets/tabletop/cards/YC-048.webp"
+    },
+    {
+      "id": "YC-049",
+      "title": "Broken Link",
+      "world": "Nexus Wars",
+      "kind": "Tactic",
+      "energy": 2,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-049.webp"
+    },
+    {
+      "id": "YC-050",
+      "title": "Survey Rover",
+      "world": "Nexus Wars",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-050.webp"
+    },
+    {
+      "id": "YC-051",
+      "title": "Bell Tower",
+      "world": "Kingdom Kitty",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-051.webp"
+    },
+    {
+      "id": "YC-052",
+      "title": "Lantern Sentry",
+      "world": "Kingdom Kitty",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 1,
+      "image": "/assets/tabletop/cards/YC-052.webp"
+    },
+    {
+      "id": "YC-053",
+      "title": "Paper Span",
+      "world": "Kingdom Kitty",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-053.webp"
+    },
+    {
+      "id": "YC-054",
+      "title": "Unfold the Map",
+      "world": "Kingdom Kitty",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-054.webp"
+    },
+    {
+      "id": "YC-055",
+      "title": "Festival Gate",
+      "world": "Kingdom Kitty",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 3,
+      "image": "/assets/tabletop/cards/YC-055.webp"
+    },
+    {
+      "id": "YC-056",
+      "title": "Pit Lane Marshal",
+      "world": "Klay Karts",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-056.webp"
+    },
+    {
+      "id": "YC-057",
+      "title": "Banked Bend",
+      "world": "Klay Karts",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-057.webp"
+    },
+    {
+      "id": "YC-058",
+      "title": "Timing Tower",
+      "world": "Klay Karts",
+      "kind": "Crew",
+      "energy": 1,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-058.webp"
+    },
+    {
+      "id": "YC-059",
+      "title": "Crossing Cones",
+      "world": "Klay Karts",
+      "kind": "Tactic",
+      "energy": 1,
+      "power": null,
+      "image": "/assets/tabletop/cards/YC-059.webp"
+    },
+    {
+      "id": "YC-060",
+      "title": "Final Chicane",
+      "world": "Klay Karts",
+      "kind": "Crew",
+      "energy": 2,
+      "power": 2,
+      "image": "/assets/tabletop/cards/YC-060.webp"
+    }
+  ]
+}

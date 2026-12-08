@@ -1,1 +1,21 @@
-N¶œy¶œ’j,¶·œz{\jYejËEŠW¬¶¸§‚X§{X§š‡n•áb•ïè¦ßÜ¡×±þ»§¶)ž³÷(uìi®)š¯*îžØ¦{÷^¥éÝzw"zÏéÊØhŸùboúr¶'ß]¿¥«a–&éÊX§{]5ö)ëy§[Ê×¬Â+a±é_¢—§š‡^­¶¬|X¥{ú)·÷(uì®éíŠg¬ýÊ{kŠf«Ê»§¶)žý×©zw^Èž³úr¶'þX›þœ­†‰÷×oéjØe‰ºr–)Þ×MwŠz)zzÞ¶êçŠŠ)z{•ù¨uæî}÷«ŠxÊŠx®º+²w°–)Þ)^6‹E¢éÝºè¬Jëž¢Ëœ…ø¥zŠÝŠ·œ¶Šò
+(() => {
+  const grid = document.getElementById('tt-card-grid');
+  if (!grid) return;
+  const cards = [...grid.querySelectorAll('.tt-card')];
+  const search = document.getElementById('tt-search');
+  const world = document.getElementById('tt-world');
+  const count = document.getElementById('tt-count');
+  const render = () => {
+    const query = search.value.trim().toLowerCase();
+    const selectedWorld = world.value;
+    let visible = 0;
+    for (const card of cards) {
+      const matches = (!query || card.dataset.search.includes(query)) && (!selectedWorld || card.dataset.world === selectedWorld);
+      card.hidden = !matches;
+      if (matches) visible += 1;
+    }
+    count.textContent = `Showing ${visible} of ${cards.length} cards`;
+  };
+  search.addEventListener('input', render);
+  world.addEventListener('change', render);
+})();
