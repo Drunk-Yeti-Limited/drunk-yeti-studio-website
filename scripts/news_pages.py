@@ -8,6 +8,11 @@ from xml.etree import ElementTree as ET
 from storefronts import store_link
 ROOT=Path(__file__).resolve().parents[1];ORIGIN='https://www.drunkyetistudio.com';E=html.escape
 
+POST_ALIASES = {
+    'com-drunkyetistudio-nexuswars-android-launch': 'nexus-wars-google-play-launch',
+}
+
+
 def article_path(post):
     return f'/news/{post["slug"]}/'
 
@@ -32,7 +37,8 @@ def read_posts(products):
         validate(post, products)
     if len({post['slug'] for post in posts}) != len(posts):
         raise ValueError('Duplicate news slug')
-    return sorted(posts, key=lambda post: (post['date'], post['slug']), reverse=True)
+    canonical_posts = [post for post in posts if post['slug'] not in POST_ALIASES]
+    return sorted(canonical_posts, key=lambda post: (post['date'], post['slug']), reverse=True)
 
 
 def latest_updates(posts, product_path):
@@ -62,6 +68,14 @@ def replace_section(write, file, marker, fragment):
 
 
 def build(page, write, posts, products, discord_invite):
+    for old_slug, canonical_slug in POST_ALIASES.items():
+        target = ORIGIN + article_path({'slug': canonical_slug})
+        write(f'news/{old_slug}/index.html',
+              '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+              '<title>Nexus Wars on Google Play | Drunk Yeti Studio</title>'
+              f'<link rel="canonical" href="{target}">'
+              f'<meta http-equiv="refresh" content="0; url={target}">'
+              f'</head><body><p><a href="{target}">Read the Nexus Wars launch announcement</a></p></body></html>\n')
     urls=['/news/'];items=[];rss=ET.Element('rss',version='2.0');channel=ET.SubElement(rss,'channel')
     atom = 'http://www.w3.org/2005/Atom'
     ET.register_namespace('atom', atom)

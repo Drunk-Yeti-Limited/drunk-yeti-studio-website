@@ -128,5 +128,7 @@ body.studio-page{font-family:'Trebuchet MS',Arial,sans-serif}.studio-page header
 .webcomic-transcript summary, .webcomic-contents summary { cursor: pointer; font-weight: 750; }
 .studio-page .webcomic-navigation { display: flex; flex-wrap: wrap; gap: 14px 30px; margin-bottom: 36px; }
 .webcomic-navigation a[rel="next"] { margin-inline-start: auto; }
+.film-player { display: block; width: 100%; max-width: 960px; height: auto; aspect-ratio: 16 / 9; border: 0; background: #14242b; }
+
 .tabletop-promo-art { display: block; max-width: 960px; margin: 28px 0; border: 2px solid #14242b; border-radius: 12px; overflow: hidden; background: #14242b; box-shadow: 5px 5px #82dcf5; }
 .tabletop-promo-art img { display: block; width: 100%; max-height: 360px; object-fit: contain; }
