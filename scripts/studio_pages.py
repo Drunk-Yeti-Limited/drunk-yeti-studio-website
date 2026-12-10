@@ -22,6 +22,15 @@ JOYSTUMBLE_GAMES = (
     ('MANA', 'hw464wv6'),
     ('Mosswake', '45az8sr4'),
     ('Xero: Endless City', '4e62nkpc'),
+    ('Allsport Anarchy', 'venh3t4b'),
+    ('DeathWish: The Hour That Would Never End', 'usjahf85'),
+    ('Hexfold', 'aw9rfms6'),
+    ('Klay Karts', 'e5esbp94'),
+    ('Pocket Bellworks', 'tqhewmx3'),
+    ('Pocket Pandemonium', '7qsuk6dm'),
+    ('Riggins', 'qqyxkafj'),
+    ('Riggins and the Borrowed Sun', 'rggq8n47'),
+    ('Tidebreak Desktop Platformer', 'zy687vkf'),
 )
 
 def storefront_section():
