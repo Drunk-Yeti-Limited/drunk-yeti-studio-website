@@ -406,5 +406,41 @@
       "Dillingham: Salmon Run draws on work in Bristol Bay during salmon season. The game gives you a concrete job: work the docks and keep a seafood processing line moving. That gives each run a rhythm players can recognize, even if they have never stepped inside a plant.",
       "A processing line also gives the game a clear way to create pressure. A task can look manageable on its own, but the line keeps moving while you handle it. Starting from that constraint helps give the runner a setting that shapes what you do."
     ]
+  },
+  {
+    "slug": "december-2026-studio-release-roundup",
+    "date": "2026-12-10",
+    "category": "Announcement",
+    "title": "December releases: Space Pinball, Nexus Wars, and Yeti Brawl",
+    "summary": "Play Space Pinball on Apple devices, get Nexus Wars on Android, or try the public Yeti Brawl pre-release in your browser.",
+    "image": "/assets/google-play/games.drunkyeti.spacepinball.png",
+    "imageAlt": "Drunk Yeti Space Pinball cover art.",
+    "body": [
+      "Drunk Yeti Space Pinball is free on the App Store for iPhone, iPad, and Mac. Flip your UFO through an endless orbital pinball table and see how high you can climb before you run out of balls.",
+      "Nexus Wars is available on Google Play. Rotate pieces, claim energy crystals, and take over tiles on a 3D hex board. Our Android catalog has seven public releases, including Sixfold Klondike and Hexfold Hold’em.",
+      "Yeti Brawl has a public pre-release on CrazyGames. Try Stock Brawl or HP Battle in your browser and knock your rivals off the arena."
+    ],
+    "links": [
+      {
+        "label": "Get Space Pinball on the App Store",
+        "url": "https://apps.apple.com/us/app/drunk-yeti-space-pinball/id6835570545"
+      },
+      {
+        "label": "Browse our Apple App Store releases",
+        "url": "https://www.drunkyetistudio.com/apple/"
+      },
+      {
+        "label": "Get Nexus Wars on Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.drunkyetistudio.nexuswars"
+      },
+      {
+        "label": "Browse our Android releases",
+        "url": "https://www.drunkyetistudio.com/android/"
+      },
+      {
+        "label": "Try Yeti Brawl on CrazyGames",
+        "url": "https://www.crazygames.com/game/yeti-brawl"
+      }
+    ]
   }
 ]

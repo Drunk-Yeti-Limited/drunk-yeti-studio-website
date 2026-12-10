@@ -142,17 +142,21 @@ def main():
             + '</article>'
         )
     for release in json.loads((R / 'apple-releases.json').read_text()):
+        coverage = release.get('coverage')
+        coverage_link = store_link(coverage['url'], coverage['label'], 'release') if coverage else ''
         apple_cards.append(
             f'<article><h2>{esc(release["name"])}</h2>'
             f'<img src="{esc(release["image"], quote=True)}" alt="" loading="lazy" width="315" height="250">'
             f'<p>{esc(release["description"])}</p>'
             + store_link(release['url'], 'Download on the App Store ↗', 'release')
+            + coverage_link
             + '</article>'
         )
     apple_intro = '<p>' + store_link(studio_pages.APPLE_DEVELOPER, 'Browse Drunk Yeti Studio on the App Store ↗', 'release') + '</p>'
     apple_body = apple_intro + '<div class="grid">' + ''.join(apple_cards) + '</div>'
     write('apple/index.html', recorded_page(
-        '/apple/', 'iPhone & iPad apps and games', 'Browse official Drunk Yeti Studio releases on the Apple App Store.',
+        '/apple/', 'Apple App Store games & apps',
+        'Browse official Drunk Yeti Studio releases for iPhone, iPad and Mac on the Apple App Store.',
         apple_body,
     ))
     urls.append('/apple/')
