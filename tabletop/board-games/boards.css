@@ -1,0 +1,46 @@
+.bg-promo,.bg-promo:visited{background:#caff61;color:#14242b;padding:22px clamp(16px,4vw,50px);margin:30px 0 42px;border:2px solid;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;box-shadow:5px 5px #14242b;overflow:hidden}
+.bg-promo strong{display:block;font-size:clamp(24px,3.4vw,44px);line-height:1.1;letter-spacing:-.05em;margin-block:6px}
+.bg-promo:hover strong{text-decoration:underline}.bg-promo small,.bg-world,.bg-copy dt{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:800}
+.bg-covers{display:flex;padding:4px 12px 4px 34px}.bg-covers img{width:clamp(88px,10vw,135px);height:auto;margin-left:-20px;transform:rotate(-9deg);box-shadow:3px 5px 10px #0003}
+.bg-covers img:nth-child(2){transform:translateY(-5px);z-index:1}.bg-covers img:last-child{transform:rotate(9deg)}
+.board-page{--ink:#14242b;--rule:#bcc3ba;--paper:#faf6e9}
+.board-page [hidden]{display:none!important}.board-page main{padding-top:26px}
+.board-page main a{color:inherit}.board-page button,.board-page input,.board-page select{color:inherit;font:inherit}
+.board-page button,.board-page select{cursor:pointer}.board-page :is(button,select,input):focus-visible{outline:3px solid #205dce;outline-offset:4px}
+.bg-crumb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:700;margin-bottom:22px}
+.bg-crumb span{color:#68766f}.bg-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:32px}
+.bg-head p{margin:0;max-width:610px;font-size:19px}.bg-head a,.bg-related>a{font-size:15px;font-weight:750}
+.board-page h1{margin:0 0 14px;line-height:1;letter-spacing:-.055em}
+.bg-filters{padding:20px 24px;display:grid;grid-template-columns:2fr 1fr 1fr auto;align-items:end;gap:16px;background:#82dcf5;border:2px solid;border-radius:12px;box-shadow:4px 4px var(--ink)}
+.bg-filters label{font-weight:750;font-size:14px;min-width:0}
+.board-page .bg-filters :is(input,select){width:100%;margin-top:5px;background:#fff;border:1.5px solid;border-radius:5px;font-size:16px;font-weight:480;height:46px;padding:0 12px}
+.board-page .bg-filters button{font-size:14px;font-weight:700;height:46px;text-decoration:underline;text-underline-offset:4px;background:none;border:0}
+.bg-count{margin:30px 0 20px;font-size:15px;font-weight:700}.bg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;gap:42px 26px}
+.bg-game{display:block;text-decoration:none;height:100%;border-bottom:1px solid var(--rule);padding-bottom:24px}
+.bg-art,.bg-view{background:color-mix(in srgb,var(--game) 15%,var(--paper));display:grid;place-items:center;aspect-ratio:1.24;overflow:hidden;border-radius:12px;position:relative}
+.bg-art img{position:absolute;width:auto;height:86%;max-width:92%;object-fit:contain;box-shadow:1px 2px var(--game),2px 4px var(--game),3px 6px var(--game),5px 13px 15px #0003;transition:transform .2s}
+.bg-game:hover img{transform:translateY(-4px) rotate(-1deg)}.bg-game:hover h2{text-decoration:underline}
+.bg-card-text p{margin:0;font-size:16px;line-height:1.5}.bg-card-text .bg-world,.bg-world{font-size:11px;letter-spacing:.09em;margin:20px 0 5px;color:#44545c}
+.bg-card-text h2{font-size:clamp(22px,2.15vw,29px);line-height:1.15;letter-spacing:-.045em;margin:0;display:flex;justify-content:space-between}
+.bg-card-text .bg-meta{margin:8px 0;font-size:14px;font-weight:700}.bg-meta b{margin:0 4px}
+.bg-detail{display:grid;grid-template-columns:1.03fr 1fr;gap:clamp(26px,5vw,76px);align-items:center}.bg-detail>*{min-width:0}
+.bg-gallery{display:flex;flex-direction:column;gap:14px}
+.bg-gallery figure{margin:0}.bg-view{aspect-ratio:1;cursor:zoom-in}.bg-view img{position:absolute;max-width:96%;max-height:96%;box-shadow:0 6px 15px #0003}
+#image-cover img{max-height:86%;box-shadow:1px 2px var(--game),2px 4px var(--game),3px 6px var(--game),6px 14px 20px #0003}
+.bg-gallery figcaption{font-size:13px;text-align:center;margin-top:10px}.bg-thumbs{order:2;display:flex;justify-content:center;gap:6px}
+.board-page .bg-thumbs button{border:1px solid;border-radius:6px;background:none;font-size:15px;font-weight:700;min-height:44px;padding:6px 16px}
+.board-page .bg-thumbs button[aria-pressed=true]{background:var(--game);color:#fff}
+.board-page .bg-copy h1{color:var(--game);font-size:clamp(40px,5.4vw,74px);margin:12px 0 22px}
+.bg-copy .bg-world{font-size:13px;margin:0}.bg-lead{font-size:clamp(18px,1.8vw,23px);line-height:1.5;margin:0}
+.bg-copy dl{display:flex;gap:16px 24px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:18px 0;margin:26px 0}
+.bg-copy dt{color:#46545c;font-size:11px}.bg-copy dd{margin:0;font-weight:750}
+.bg-buy,.bg-check,.bg-rules{font-weight:750;font-size:16px;display:inline-block}
+.bg-buy,.bg-check{background:#caff61;border:2px solid;border-radius:6px;padding:12px 19px;box-shadow:3px 3px var(--ink);text-decoration:none}
+.bg-buy:hover,.bg-check:hover{background:#82dcf5}.bg-small{font-size:14px;color:#46545c}.bg-rules{margin-top:18px}.bg-rules small{font-weight:500;margin:0 5px}
+.bg-info{margin:60px 0;display:grid;grid-template-columns:1.2fr 1fr;gap:6%;padding-block:42px;border-block:2px solid}.bg-info h2,.bg-related>h2{font-size:32px;margin:0 0 16px;letter-spacing:-.04em}
+.bg-info .bg-world:first-child{margin-top:0}.bg-info .bg-world{margin-top:32px}.bg-info p:last-child{margin-bottom:0}.bg-info img{width:100%;height:auto}.bg-info ul{list-style:none;padding:0;margin:0 0 24px}
+.bg-info li{border-bottom:1px solid var(--rule);padding:8px 0}
+@media(max-width:900px){.bg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bg-filters{grid-template-columns:1fr 1fr}.bg-head{display:block}.bg-head p{margin-bottom:14px}.bg-info{gap:32px}.bg-thumbs{flex-wrap:wrap}}
+@media(max-width:720px){.bg-detail,.bg-info{grid-template-columns:1fr}.bg-gallery{width:min(100%,430px);margin:auto}.bg-crumb{font-size:13px}.bg-copy .bg-world{display:none}.bg-info{margin:40px 0;padding:30px 0}.bg-promo{flex-direction:column-reverse;text-align:center}.bg-promo span span{font-size:15px}.bg-covers img{width:80px}.bg-filters{padding:14px;gap:10px}.bg-filters label:first-child,.bg-filters button{grid-column:1/-1}.board-page .bg-filters button{height:35px}.board-page .bg-filters select{padding:0 4px}.board-page .bg-thumbs button{font-size:14px;padding:6px 11px}.bg-info h2{font-size:27px}}
+@media(max-width:550px){.bg-grid{grid-template-columns:1fr;gap:24px}.bg-card-text h2{font-size:26px}.bg-count{margin:25px 0 15px}}
+@media(prefers-reduced-motion:reduce){.bg-art img{transition:none}.bg-game:hover img{transform:none}}

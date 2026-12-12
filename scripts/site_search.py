@@ -1,5 +1,6 @@
 """Index public studio pages, release posts, support topics and catalog releases."""
 import json
+import board_games
 
 from news_pages import article_path
 from studio_pages import path as product_path
@@ -22,7 +23,9 @@ def build(page, write, pages, products, posts, catalog):
     add('/desktop-buddy/', 'Drunk Yeti Desktop Buddy', 'Download our desktop pet and connect it to the studio website.',
         'product', 'Tool', 'virtual companion desktop Windows Mac macOS Linux mascot')
     for url, (title, description) in pages.items():
-        if product := curated.get(url):
+        if game := board_games.BY_URL.get(url):
+            add(url, title, description, 'product', 'Board game', board_games.terms(game))
+        elif product := curated.get(url):
             terms = ' '.join((product['description'], product['edition']))
             add(url, title, description, 'product', product_types.get(product['section'], 'Project'), terms)
         elif post := articles.get(url):

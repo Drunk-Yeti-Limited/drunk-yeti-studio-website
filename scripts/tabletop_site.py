@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 import html
 import json
+import board_games
 
 ROOT = Path(__file__).resolve().parents[1]
 E = html.escape
@@ -56,8 +57,8 @@ def build(page, write):
         )
 
     description = (
-        "Shop Yeti Crossroads: Riftbreak Series 1, Drunk Yeti Studio’s tabletop card game. "
-        "Browse all 60 card designs and shop the active QPMN boosters, starter decks, and fixed set."
+        "Explore 11 board games, their rules and printed components. "
+        "Shop Yeti Crossroads boosters, decks and all 60 cards."
     )
     schema = {
         "@context": "https://schema.org",
@@ -75,12 +76,12 @@ def build(page, write):
         },
     }
 
-    body = (
+    body = board_games.promo() + (
         '<section class="tt-hero" aria-labelledby="tt-hero-title"><div class="tt-hero-copy">'
         '<p class="eyebrow">TABLETOP &amp; CARD GAMES · DRUNK YETI STUDIO</p>'
         '<p class="tt-brandline">YETI CROSSROADS</p><h2 id="tt-hero-title">Riftbreak<br><em>Series 1</em></h2>'
         '<p>Build a crew from worlds across the Drunk Yeti catalog. Play cards into three lanes, read the board, and race to eight points.</p>'
-        '<div class="tt-hero-actions"><a class="button tt-bright" href="#shop">Shop the set ↓</a>'
+        '<div class="tt-hero-actions"><a class="button tt-bright" href="#shop">Shop the set ↓</a><a class="tt-rss" href="#how-to-play">Learn how to play ↓</a><a class="tt-rss" href="#card-gallery">Browse all 60 cards ↓</a>'
         '<a class="tt-rss" href="/news/feeds/tabletop.xml">Follow tabletop updates via RSS ↗</a></div>'
         '<ul class="tt-facts"><li><strong>60</strong><span>card designs</span></li><li><strong>3</strong><span>lanes</span></li><li><strong>8</strong><span>points to win</span></li></ul></div>'
         '<div class="tt-hero-fan" aria-label="Riftbreak Series 1 card artwork">'
@@ -90,15 +91,15 @@ def build(page, write):
         '<img class="tt-fan-card tt-fan-center" src="/assets/tabletop/cards/YC-032.webp" alt="Snowbound Shelter card artwork"></div></section>'
         '<section class="tt-shop" id="shop" aria-labelledby="tt-shop-title"><div class="tt-section-heading">'
         '<div><p class="eyebrow">SERIES 1 · PRINTED CARD PRODUCTS</p><h2 id="tt-shop-title">Choose your pack.</h2></div>'
-        '<p>Current options and pricing are shown on the QPMN product pages.</p></div>'
+        '<p>Choose an 8-card booster to expand your collection, a 24-card starter deck to get playing, or the <a href="#product-888530895">Fixed-Access Pack</a> for a set lineup. QPMN lists current options and prices.</p></div>'
         '<div class="tt-product-grid">' + ''.join(product_markup) + '</div></section>'
-        '<section class="tt-rules" aria-labelledby="tt-rules-title"><div><p class="eyebrow">QUICK START</p>'
+        '<section class="tt-rules" id="how-to-play" aria-labelledby="tt-rules-title"><div><p class="eyebrow">QUICK START</p>'
         '<h2 id="tt-rules-title">Three lanes.<br><em>One shifting battle.</em></h2>'
         '<p>Each player deploys Crew and Tactic cards across three lanes over five rounds. Win a lane to score, and reach eight points first.</p>'
-        '<p>Each starter deck is a 24-card lineup built around a different route into Riftbreak.</p></div>'
+        '<p>Start with a 24-card deck. Pick <a href="#product-896946236">Switchback Syndicate</a>, <a href="#product-891203644">Rift Scouts</a>, <a href="#product-890414403">Circuit Rivals</a>, or <a href="#product-889394528">Trail Crew</a>.</p></div>'
         '<figure class="tt-back-sample"><img src="/assets/tabletop/card-back.webp" alt="The shared back used throughout Riftbreak Series 1" loading="lazy">'
         '<figcaption>Shared card back · Riftbreak Series 1</figcaption></figure></section>'
-        '<section class="tt-archive" aria-labelledby="tt-archive-title"><div class="tt-section-heading">'
+        '<section class="tt-archive" id="card-gallery" aria-labelledby="tt-archive-title"><div class="tt-section-heading">'
         '<div><p class="eyebrow">THE COMPLETE SERIES 1 ART ARCHIVE</p><h2 id="tt-archive-title">Meet the cards.</h2></div>'
         '<p>Browse all 60 front designs from the release.</p></div>'
         '<div class="tt-filters"><label>Search cards <input id="tt-search" type="search" placeholder="Name, world, or card ID" autocomplete="off"></label>'
@@ -113,14 +114,14 @@ def build(page, write):
     )
     output = page(
         "/tabletop/", "Tabletop & card games", description, body, schema,
-        intro="Meet Yeti Crossroads: Riftbreak Series 1, shop every available printed product, and browse all 60 card fronts.",
+        intro="Find a board game for your table or explore all 60 cards in Yeti Crossroads, Riftbreak Series 1.",
         image="/assets/tabletop/boosters/RB-S1-W01.webp",
     )
     output = output.replace('class="studio-page"', 'class="studio-page tabletop-page"', 1)
     output = output.replace(
         '</head>',
-        '<link rel="stylesheet" href="/tabletop/tabletop.css"><script defer src="/tabletop/tabletop.js"></script></head>',
+        '<link rel="stylesheet" href="/tabletop/tabletop.css"><link rel="stylesheet" href="/tabletop/board-games/boards.css"><script defer src="/tabletop/tabletop.js"></script></head>',
         1,
     )
     write("tabletop/index.html", output)
-    return ["/tabletop/"]
+    return ["/tabletop/", *board_games.build(page, write)]

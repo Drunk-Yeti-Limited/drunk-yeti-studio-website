@@ -176,7 +176,7 @@ def build(page, write, cards, products, posts):
                   for title, game_id in JOYSTUMBLE_GAMES)
         + '</ul></section>'
     )
-    play = play_intro+'<section class="wide"><h2>Play on our game servers</h2><p>These experiences open in their own tabs. Give game files time to load; content and controls can differ from the downloadable editions.</p>'+browser_cards(products,catalog)+'</section>'+joystumble+'<section class="wide"><h2>Featured games</h2><div class="spotlight-grid">'+''.join(card(p,catalog) for p in products if p['section']=='games')+'</div></section><section class="callout"><h2>More ways to play</h2><p><a href="/games/">Browse every game</a> · <a href="/tabletop/">Shop tabletop and card games</a> · <a href="/mods/">Explore mods</a></p><p>For membership access, check the current Included or Integration planned status on <a href="/account/#frostpass">Yeti Frostpass</a>. Store editions and browser builds can include different content.</p></section>'
+    play = play_intro+'<section class="wide"><h2>Play on our game servers</h2><p>These experiences open in their own tabs. Give game files time to load; content and controls can differ from the downloadable editions.</p>'+browser_cards(products,catalog)+'</section>'+joystumble+'<section class="wide"><h2>Featured games</h2><div class="spotlight-grid">'+''.join(card(p,catalog) for p in products if p['section']=='games')+'</div></section><section class="callout"><h2>More ways to play</h2><p><a href="/games/">Browse every game</a> · <a href="/tabletop/board-games/">Browse physical board games</a> · <a href="/tabletop/">Shop tabletop and card games</a> · <a href="/mods/">Explore mods</a></p><p>For membership access, check the current Included or Integration planned status on <a href="/account/#frostpass">Yeti Frostpass</a>. Store editions and browser builds can include different content.</p></section>'
     publish('play','Find your next game','Play Drunk Yeti browser games and discover original arena, downhill, snowboarding, and card-game adventures.',play)
 
     def links(slugs):
@@ -202,7 +202,7 @@ def build(page, write, cards, products, posts):
     fragment += (
         '<section class="section tabletop-promo"><div class="section-heading"><div>'
         '<div class="eyebrow">TABLETOP &amp; CARD GAMES</div><h2>Yeti Crossroads:<br><em>Riftbreak.</em></h2>'
-        '</div><a class="text-link" href="/tabletop/">Shop Series 1 &amp; browse all 60 cards →</a></div>'
+        '</div><div><a class="text-link" href="/tabletop/board-games/">Explore 11 board games →</a><br><a class="text-link" href="/tabletop/">Shop Series 1 &amp; browse all 60 cards →</a></div></div>'
         '<a class="tabletop-promo-art" href="/tabletop/"><img src="/assets/tabletop/boosters/RB-S1-W01.webp" '
         'alt="Riftbreak Series 1 Drunk Yeti booster artwork" loading="lazy"></a></section>'
     )
