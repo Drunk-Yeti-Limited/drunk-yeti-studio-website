@@ -1,6 +1,7 @@
 """Index public studio pages, release posts, support topics and catalog releases."""
 import json
 import board_games
+import toys
 
 from news_pages import article_path
 from studio_pages import path as product_path
@@ -23,7 +24,9 @@ def build(page, write, pages, products, posts, catalog):
     add('/desktop-buddy/', 'Drunk Yeti Desktop Buddy', 'Download our desktop pet and connect it to the studio website.',
         'product', 'Tool', 'virtual companion desktop Windows Mac macOS Linux mascot')
     for url, (title, description) in pages.items():
-        if game := board_games.BY_URL.get(url):
+        if toy := toys.BY_URL.get(url):
+            add(url, title, description, 'product', toy['kind'], toys.terms(toy))
+        elif game := board_games.BY_URL.get(url):
             add(url, title, description, 'product', 'Board game', board_games.terms(game))
         elif product := curated.get(url):
             terms = ' '.join((product['description'], product['edition']))
@@ -50,7 +53,7 @@ def build(page, write, pages, products, posts, catalog):
             f'Release · {storefront}', ' '.join(terms))
     write('assets/site-search.json', json.dumps(index, ensure_ascii=False, separators=(',', ':')) + '\n')
 
-    description = 'Find games, tools, release news, and answers to common support questions.'
+    description = 'Find games, action figures, tools, studio news and support.'
     body = '''
     <form class="site-search-form" action="/search/" method="get" role="search" data-studio-search>
         <label class="sr-only" for="site-query">Search the studio</label>

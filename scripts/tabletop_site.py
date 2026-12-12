@@ -5,6 +5,7 @@ from pathlib import Path
 import html
 import json
 import board_games
+import toys
 
 ROOT = Path(__file__).resolve().parents[1]
 E = html.escape
@@ -57,28 +58,24 @@ def build(page, write):
         )
 
     description = (
-        "Explore 11 board games, their rules and printed components. "
-        "Shop Yeti Crossroads boosters, decks and all 60 cards."
+        "Shop Drunk Yeti Studio toys and action figures, browse physical board games "
+        "and discover Yeti Crossroads cards and starter decks."
     )
+    items = [(toy['name'], toys.SITE + url) for url, toy in toys.BY_URL.items()]
+    items.extend((game['title'], toys.SITE + url) for url, game in board_games.BY_URL.items())
+    items.extend((p['title'], p['buy_url']) for p in products)
     schema = {
-        "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        "name": "Yeti Crossroads: Riftbreak Series 1",
-        "description": description,
-        "url": "https://www.drunkyetistudio.com/tabletop/",
-        "mainEntity": {
-            "@type": "ItemList",
-            "numberOfItems": len(products),
-            "itemListElement": [
-                {"@type": "ListItem", "position": index, "name": product["title"], "url": product["buy_url"]}
-                for index, product in enumerate(products, 1)
-            ],
-        },
+        "@context": "https://schema.org", "@type": "CollectionPage", "name": "Tabletop & toys",
+        "description": description, "url": toys.SITE + "/tabletop/",
+        "mainEntity": {"@type": "ItemList", "numberOfItems": len(items),
+            "itemListElement": [{"@type": "ListItem", "position": i, "name": name, "url": url}
+                                for i, (name, url) in enumerate(items, 1)]}
     }
-
-    body = board_games.promo() + (
-        '<section class="tt-hero" aria-labelledby="tt-hero-title"><div class="tt-hero-copy">'
-        '<p class="eyebrow">TABLETOP &amp; CARD GAMES · DRUNK YETI STUDIO</p>'
+    body = ('<div class="dy-title"><h1>Tabletop &amp; toys</h1>'
+            '<a href="/tabletop/toys/">All toys &amp; action figures</a></div>'
+            + toys.showcase(len(board_games.GAMES), len(cards))) + (
+        '<section id="card-games" class="tt-hero" aria-labelledby="tt-hero-title"><div class="tt-hero-copy">'
+        '<p class="eyebrow">CARD GAMES · DRUNK YETI STUDIO</p>'
         '<p class="tt-brandline">YETI CROSSROADS</p><h2 id="tt-hero-title">Riftbreak<br><em>Series 1</em></h2>'
         '<p>Build a crew from worlds across the Drunk Yeti catalog. Play cards into three lanes, read the board, and race to eight points.</p>'
         '<div class="tt-hero-actions"><a class="button tt-bright" href="#shop">Shop the set ↓</a><a class="tt-rss" href="#how-to-play">Learn how to play ↓</a><a class="tt-rss" href="#card-gallery">Browse all 60 cards ↓</a>'
@@ -109,19 +106,20 @@ def build(page, write):
         '<noscript><p class="tt-note">All card designs are shown. Search and world filters need JavaScript.</p></noscript></section>'
         '<section class="tt-next" aria-labelledby="tt-next-title"><p class="eyebrow">THE TABLE HAS ROOM FOR MORE</p>'
         '<h2 id="tt-next-title">More releases are on the way.</h2>'
-        '<p>This is the home for future Drunk Yeti tabletop games, expansions, and card sets.</p>'
+        '<p>Explore <a href="/tabletop/board-games/">board games</a> or meet the characters in our <a href="/tabletop/toys/">toys and action figures</a> collection.</p>'
         '<a href="/news/feeds/tabletop.xml">Subscribe to the tabletop and card RSS feed →</a></section>'
     )
     output = page(
-        "/tabletop/", "Tabletop & card games", description, body, schema,
-        intro="Find a board game for your table or explore all 60 cards in Yeti Crossroads, Riftbreak Series 1.",
+        "/tabletop/", "Tabletop & toys", description, body, schema,
         image="/assets/tabletop/boosters/RB-S1-W01.webp",
     )
+    start = output.index('<main id="main">') + len('<main id="main">')
+    output = output[:start] + body + output[output.index('</main>'):]
     output = output.replace('class="studio-page"', 'class="studio-page tabletop-page"', 1)
     output = output.replace(
         '</head>',
-        '<link rel="stylesheet" href="/tabletop/tabletop.css"><link rel="stylesheet" href="/tabletop/board-games/boards.css"><script defer src="/tabletop/tabletop.js"></script></head>',
+        '<link rel="stylesheet" href="/tabletop/tabletop.css">' + toys.CSS + '<script defer src="/tabletop/tabletop.js"></script></head>',
         1,
     )
     write("tabletop/index.html", output)
-    return ["/tabletop/", *board_games.build(page, write)]
+    return ["/tabletop/", *board_games.build(page, write), *toys.build(page, write)]

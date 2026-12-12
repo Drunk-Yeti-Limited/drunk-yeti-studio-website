@@ -2,6 +2,7 @@
 from html import escape as e
 from pathlib import Path
 import json
+import toys
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,13 +21,6 @@ def terms(g):
         'co-op coop teamwork' if g['mode']=='Cooperative' else 'versus',
         'solo' if g['minimum']==1 else '', g['style'], g['first'], g['second'],
         g['tags'], ' '.join(f'{n} players' for n in range(g['minimum'],g['maximum']+1))])
-
-def promo():
-    covers = ''.join(f'<img src="{PATH}{s}/cover.webp" alt="" width="150" height="150" loading="lazy">'
-                 for s in ['the-folded-bell','kiln-circuit','gravity-well'])
-    return (f'<a class="bg-promo" href="{PATH}"><span><small>PHYSICAL BOARD GAMES</small>'
-            f'<strong>Explore all {len(GAMES)} games →</strong><span>Find a game by player count or play style.</span></span>'
-            f'<span class="bg-covers">{covers}</span></a>')
 
 def tile(g, i):
     slug = g['slug']
@@ -76,9 +70,9 @@ def details(g):
     <a href="{PATH}">Browse all board games →</a></div>"""
 
 def collection():
-    return f"""<div class="bg-crumb"><a href="/tabletop/">← Tabletop</a></div>
+    return f"""{toys.nav(PATH)}
     <div class="bg-head"><div><h1>Board games</h1><p>From a solo lantern walk to a four-player kart race. Explore both sides of each board and read the rules before you play.</p></div>
-    <a href="/tabletop/#card-gallery">Looking for card games? →</a></div>
+    <a href="/tabletop/#card-gallery">Browse the card gallery</a></div>
     <form class="bg-filters" role="search" hidden>
      <label>Search games<input name="q" type="search" maxlength="100" placeholder="Try Klay Karts, solo, or puzzle"></label>
      <label>Players<select name="players"><option value="">Any number</option><option value="1">1 · Solo</option><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select></label>
@@ -96,6 +90,8 @@ def build(page,write):
         out=out[:start]+body+out[out.index('</main>'):]
         out=out.replace('class="studio-page"', 'class="studio-page board-page"',1)
         out=out.replace('</head>',f'<link rel="stylesheet" href="{PATH}boards.css"><script src="{PATH}boards.js" defer></script></head>')
+        if url == PATH:
+            out = out.replace('</head>', toys.CSS + '</head>')
         write(url[1:]+'index.html',out)
     entries=[{'@type':'ListItem','position':i,'name':g['title'],'url':SITE+url} for i,(url,g) in enumerate(BY_URL.items(),1)]
     emit(PATH,'Board games','Browse physical board games from Drunk Yeti Studio by player count and style. See the boards, cards and rules for each game.',collection(),

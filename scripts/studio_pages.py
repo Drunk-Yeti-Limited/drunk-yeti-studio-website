@@ -2,6 +2,8 @@
 from pathlib import Path
 from urllib.parse import urlsplit
 import json, html, re
+import toys
+import board_games
 
 from game_coverage import PATH as GAME_COVERAGE_PATH
 from news_pages import latest_updates
@@ -48,9 +50,9 @@ def storefront_section():
         + '</p></section>'
     )
 
-NAV = '<nav class="studio-nav" aria-label="Main navigation"><a href="/play/">Play</a><a href="/tabletop/">Tabletop</a><a href="/create/">Create</a><a href="/worlds/">Worlds & media</a><a href="/about/">Studio</a><a href="/news/">News</a><a href="/help/">Support</a><a href="/search/">Search</a></nav>'
+NAV = '<nav class="studio-nav" aria-label="Main navigation"><a href="/play/">Play</a><a href="/tabletop/">Tabletop &amp; toys</a><a href="/create/">Create</a><a href="/worlds/">Worlds & media</a><a href="/about/">Studio</a><a href="/news/">News</a><a href="/help/">Support</a><a href="/search/">Search</a></nav>'
 FOOTER = (
-    '<a href="/play/">Play</a><a href="/tabletop/">Tabletop &amp; cards</a><a href="/create/">Create</a><a href="/worlds/">Worlds &amp; media</a>'
+    '<a href="/play/">Play</a><a href="/tabletop/">Tabletop &amp; toys</a><a href="/create/">Create</a><a href="/worlds/">Worlds &amp; media</a>'
     '<a href="/desktop-buddy/">Desktop Buddy</a><a href="/about/">Studio</a><a href="/press/">Press &amp; contact</a>'
     '<a href="/news/">News</a><a href="https://play.google.com/store/apps/developer?id=Drunk+Yeti+Studio">Google Play</a>'
     f'<a href="{DISCORD_INVITE}">Discord</a><a href="{PATREON_CREATOR}">Patreon</a>'
@@ -158,6 +160,10 @@ def build(page, write, cards, products, posts):
             f'{release}{latest_updates(posts, url)}'
             f'<section class="related"><h2>Keep exploring</h2><div class="spotlight-grid">{related}</div></section>'
         )
+        for toy_url, toy in toys.BY_URL.items():
+            if any(link['url'] == url for link in toy.get('related', [])):
+                body += (f'<section class="callout"><h2>{E(toy["name"])} {E(toy["kind"].lower())}</h2>'
+                         f'<p>{E(toy["summary"])}</p><a class="button ink" href="{toy_url}">See the figure</a></section>')
         schema = {'@context':'https://schema.org','@graph':[
             {'@type':'WebPage','name':p['name'],'description':p['description'],'url':'https://www.drunkyetistudio.com'+url,'about':{'@type':'CreativeWork','name':p['name'],'url':c['url'],'creator':{'@type':'Organization','name':'Drunk Yeti Studio'}}},
             {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':'https://www.drunkyetistudio.com/'},{'@type':'ListItem','position':2,'name':p['section'].title(),'item':'https://www.drunkyetistudio.com/'+p['section']+'/'},{'@type':'ListItem','position':3,'name':p['name'],'item':'https://www.drunkyetistudio.com'+url}]}]}
@@ -176,7 +182,7 @@ def build(page, write, cards, products, posts):
                   for title, game_id in JOYSTUMBLE_GAMES)
         + '</ul></section>'
     )
-    play = play_intro+'<section class="wide"><h2>Play on our game servers</h2><p>These experiences open in their own tabs. Give game files time to load; content and controls can differ from the downloadable editions.</p>'+browser_cards(products,catalog)+'</section>'+joystumble+'<section class="wide"><h2>Featured games</h2><div class="spotlight-grid">'+''.join(card(p,catalog) for p in products if p['section']=='games')+'</div></section><section class="callout"><h2>More ways to play</h2><p><a href="/games/">Browse every game</a> · <a href="/tabletop/board-games/">Browse physical board games</a> · <a href="/tabletop/">Shop tabletop and card games</a> · <a href="/mods/">Explore mods</a></p><p>For membership access, check the current Included or Integration planned status on <a href="/account/#frostpass">Yeti Frostpass</a>. Store editions and browser builds can include different content.</p></section>'
+    play = play_intro+'<section class="wide"><h2>Play on our game servers</h2><p>These experiences open in their own tabs. Give game files time to load; content and controls can differ from the downloadable editions.</p>'+browser_cards(products,catalog)+'</section>'+joystumble+'<section class="wide"><h2>Featured games</h2><div class="spotlight-grid">'+''.join(card(p,catalog) for p in products if p['section']=='games')+'</div></section><section class="callout"><h2>More ways to play</h2><p><a href="/games/">Browse every game</a> · <a href="/tabletop/board-games/">Browse physical board games</a> · <a href="/tabletop/#card-games">Shop card games</a> · <a href="/tabletop/toys/">Toys &amp; action figures</a> · <a href="/mods/">Explore mods</a></p><p>For membership access, check the current Included or Integration planned status on <a href="/account/#frostpass">Yeti Frostpass</a>. Store editions and browser builds can include different content.</p></section>'
     publish('play','Find your next game','Play Drunk Yeti browser games and discover original arena, downhill, snowboarding, and card-game adventures.',play)
 
     def links(slugs):
@@ -199,12 +205,12 @@ def build(page, write, cards, products, posts):
 
     home=R/'index.html'
     fragment='<section class="section browser-section" id="play-now"><div class="section-heading"><div><div class="eyebrow">STRAIGHT INTO THE ACTION</div><h2>Open a tab.<br><em>Enter a world.</em></h2></div><a class="text-link" href="/play/">Find your next game →</a></div>'+browser_cards(products,catalog)+'</section><section class="section highlights" id="featured"><div class="section-heading"><div><div class="eyebrow">FEATURED PROJECTS</div><h2>A few places<br><em>to begin.</em></h2></div><p>Original games, useful tools, and stories with somewhere to go.</p></div><div class="spotlight-grid">'+''.join(card(lookup[s],catalog) for s in ['snowlight','ar3na','yeti-forge','moly-bart-skid'])+'</div></section>'
+    card_total = json.loads((R/'assets/tabletop/catalog.json').read_text())['card_count']
     fragment += (
-        '<section class="section tabletop-promo"><div class="section-heading"><div>'
-        '<div class="eyebrow">TABLETOP &amp; CARD GAMES</div><h2>Yeti Crossroads:<br><em>Riftbreak.</em></h2>'
-        '</div><div><a class="text-link" href="/tabletop/board-games/">Explore 11 board games →</a><br><a class="text-link" href="/tabletop/">Shop Series 1 &amp; browse all 60 cards →</a></div></div>'
-        '<a class="tabletop-promo-art" href="/tabletop/"><img src="/assets/tabletop/boosters/RB-S1-W01.webp" '
-        'alt="Riftbreak Series 1 Drunk Yeti booster artwork" loading="lazy"></a></section>'
+        '<section class="section tabletop-promo" aria-labelledby="shop-title"><div class="section-heading">'
+        '<h2 id="shop-title">Tabletop &amp; toys</h2>'
+        '<a class="text-link" href="/tabletop/">Browse all collections</a></div>'
+        + toys.showcase(len(board_games.GAMES), card_total, home=True) + '</section>'
     )
     fragment += storefront_section()
     android = [c for c in cards if c.get('storefront') == 'Google Play']

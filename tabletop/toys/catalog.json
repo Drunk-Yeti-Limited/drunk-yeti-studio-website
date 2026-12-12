@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "xero-classic",
+    "name": "Xero Classic",
+    "kind": "Action figure",
+    "world": "Xero",
+    "keywords": "Classic Zero Zero Classic Xéro action figures collectible toy physical kit silver robot",
+    "description": "Build a 120 mm Xero display figure from six unpainted white nylon pieces. Preview the kit and turn the painted model through 360°.",
+    "story": "The swept-back helmet, rounded fists and little jet pack come straight from Xero’s original GameMaker sprites. The head turns, and the shoulders and hips pivot so you can give him your favorite stance.",
+    "summary": "Build and pose a 120 mm Xero from six unpainted white nylon parts.",
+    "specs": {"Height": "120 mm (4.7 in)", "Material": "White PA12 nylon", "Assembly": "Press-fit"},
+    "contents": "One helmeted head, one body, two arms and two legs. The six parts arrive unpainted and require assembly. Paint and display stand are not included.",
+    "vendor": "Thangs",
+    "shop": "https://thangs.com/designer/drunkyetilimited/3d-model/1677744",
+    "art": "pose.webp",
+    "preview": "Painted preview",
+    "alt": "Xero with a swept-back silver helmet, graphite fists and one arm raised",
+    "views": [
+      {"label": "White kit", "file": "nylon.webp", "alt": "Assembled Xero in unpainted white nylon", "caption": "White nylon render. The kit ships in six separate pieces."},
+      {"label": "Painted 360°", "file": "turn-00.webp", "alt": "Silver and graphite paint example of Xero", "caption": "Optional paint scheme. The kit comes unpainted.", "frames": 24},
+      {"label": "Pose", "file": "pose.webp", "alt": "Painted Xero posing with a raised fist", "caption": "Painted pose study showing the turning head and pivoting shoulders."}
+    ],
+    "related": [
+      {"url": "/games/xero/", "label": "Play Xero in Endless City"},
+      {"url": "/tabletop/#product-887420196", "label": "See the Xero booster pack"}
+    ]
+  }
+]

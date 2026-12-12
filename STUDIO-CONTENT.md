@@ -1,6 +1,6 @@
 # Studio website editorial content
 
-The public site is organized around Play, Create, Worlds & Media, Studio, and Support. The complete collections and interactive homepage catalog remain available.
+The public site is organized around Play, Tabletop & Toys, Create, Worlds & Media, Studio, and Support. The complete collections and interactive homepage catalog remain available.
 
 ## Studio credit
 
@@ -38,3 +38,11 @@ node scripts/tests/buddy-client.mjs
 ```
 
 Check the homepage, Play, Create, a project page, and navigation on phone and desktop widths before publishing. Keep the Google verification meta tag, AdSense loader, account routes, Buddy pairing policy, and catalog filter IDs intact.
+
+## Publishing toys and action figures
+
+Add one entry per available physical product in `tabletop/toys/catalog.json`. The first entry is featured on the homepage and tabletop page. Follow Xero Classic for the fields. The stable slug becomes the product URL. Use a public vendor link and include search aliases in `keywords`. Keep unpublished prototypes, production geometry, vendor dashboards and manufacturing costs out of this public repository.
+
+Store preview images in `assets/toys/<slug>/`. The first view should reflect what arrives. Label any examples of custom finishes. For optional rotation, supply sequential `turn-00.webp` through `turn-NN.webp` images and the total frame count in `frames`. Other views need just the image, label, alt text and caption. A related link to a studio game page adds a link back to the toy on that page.
+
+Run `python scripts/build-search-pages.py`, then `python -m unittest discover -s scripts/tests -p 'test_toys.py'`. Review the generated homepage, toy collection, product pages, sitemap and search index together. The toy category adds a search field automatically when there are multiple entries. Keep existing card IDs, board-game slugs and sales links stable.
