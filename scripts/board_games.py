@@ -25,7 +25,7 @@ def promo():
     covers = ''.join(f'<img src="{PATH}{s}/cover.webp" alt="" width="150" height="150" loading="lazy">'
                  for s in ['the-folded-bell','kiln-circuit','gravity-well'])
     return (f'<a class="bg-promo" href="{PATH}"><span><small>PHYSICAL BOARD GAMES</small>'
-            f'<strong>Explore all {len(GAMES)} games ↗</strong><span>Find a game by player count or play style.</span></span>'
+            f'<strong>Explore all {len(GAMES)} games →</strong><span>Find a game by player count or play style.</span></span>'
             f'<span class="bg-covers">{covers}</span></a>')
 
 def tile(g, i):
@@ -35,7 +35,7 @@ def tile(g, i):
     <a class="bg-game" href="{PATH}{slug}/">
       <div class="bg-art" style="--game:{g['color']}"><img{lazy} src="{PATH}{slug}/cover.webp" alt="{e(g['alt'])}"></div>
       <div class="bg-card-text"><p class="bg-world">{e(g['series'])}</p>
-        <h2>{e(g['title'])}<span aria-hidden="true">↗</span></h2>
+        <h2>{e(g['title'])}<span aria-hidden="true">→</span></h2>
         <p class="bg-meta">{g['players']} players <b>·</b> {g['mode']}</p>
         <p>{e(g['pitch'])}</p></div>
     </a></li>"""
@@ -47,14 +47,14 @@ def gallery(g):
     pics=[('cover','Box',g['alt']),('A','Side A',g['first']+' board'),('B','Side B',g['second']+' board'),('cards','Cards',g['title']+' card fronts and back')]
     return ('<div class="bg-gallery"><div class="bg-thumbs" hidden role="group" aria-label="Choose a preview">'+
         ''.join(f'<button type="button" aria-pressed="{str(i==0).lower()}" aria-controls="image-{f}">{label}</button>' for i,(f,label,_) in enumerate(pics))+
-        '</div>'+''.join(f'<figure id="image-{f}">{img(f,alt,"fetchpriority=high" if not i else "loading=lazy")}<figcaption>{name} · {e(label)} · <a href="{f}.webp">Full size ↗</a></figcaption></figure>' for i,(f,label,alt) in enumerate(pics))+'</div>')
+        '</div>'+''.join(f'<figure id="image-{f}">{img(f,alt,"fetchpriority=high" if not i else "loading=lazy")}<figcaption>{name} · {e(label)} · <a href="{f}.webp">Full size →</a></figcaption></figure>' for i,(f,label,alt) in enumerate(pics))+'</div>')
 
 def details(g):
     shop=e(g['shop'])
-    cta = (f'<a class="bg-buy" href="{shop}">Buy at The Game Crafter ↗</a>'
+    cta = (f'<a class="bg-buy" href="{shop}">Buy at The Game Crafter →</a>'
            '<p class="bg-small">Printed to order. See the current price and shipping options at The Game Crafter.</p>'
            if g['available'] else
-           f'<p class="bg-pending">Ordering is not open yet.</p><a class="bg-check" href="{shop}">Check availability at The Game Crafter ↗</a>')
+           f'<p class="bg-pending">Ordering is not open yet.</p><a class="bg-check" href="{shop}">Check availability at The Game Crafter →</a>')
     things = ['1 double-sided folding board','2 eight-sided dice'] if g['slug']=='the-shift' else ['1 double-sided play mat','1 guide mat']
     things += [str(g['cards'])+' cards',str(g['tokens'])+(' tokens' if g['tokens']!=1 else ' token'),str(g['cubes'])+' wooden cubes','1 two-sided rule sheet']
     related = [x for x in GAMES if x['mode']==g['mode'] and x!=g]
@@ -65,7 +65,7 @@ def details(g):
     <div class="bg-copy"><p class="bg-world">{e(g['series'])}</p><h1>{e(g['title'])}</h1>
     <p class="bg-lead">{e(g['pitch'])}</p>
     <dl><div><dt>Players</dt><dd>{g['players']}</dd></div><div><dt>Play</dt><dd>{g['mode']}</dd></div><div><dt>Style</dt><dd>{g['style']}</dd></div></dl>
-    {cta}<a class="bg-rules" href="rules.pdf">Read the rules <small>PDF · 2 pages</small> ↗</a>
+    {cta}<a class="bg-rules" href="rules.pdf">Read the rules <small>PDF · 2 pages</small> →</a>
     </div></div>
     <div class="bg-info"><div><p class="bg-world">SIDE A</p><h2>{e(g['first'])}</h2><p>{e(g['how'])}</p><p>{e(g['win'])}</p>
     <p class="bg-world">SIDE B</p><h2>{e(g['second'])}</h2><p>{e(g['variant'])}</p></div>

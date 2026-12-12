@@ -47,7 +47,7 @@
     "alt": "A yellow bus crossing the city at sunset",
     "tags": "town high school transport routes race stamps",
     "shop": "https://www.thegamecrafter.com/games/raiders:-sunday-lines-last-bus-home-r3-",
-    "available": false
+    "available": true
   },
   {
     "slug": "the-lamp-walk",
@@ -72,7 +72,7 @@
     "alt": "A lantern glowing in a pine forest at dusk",
     "tags": "forest light trails path puzzle Meepmop",
     "shop": "https://www.thegamecrafter.com/games/riggins-and-the-borrowed-sun-the-lamp-walk-r3-",
-    "available": false
+    "available": true
   },
   {
     "slug": "the-folded-bell",
@@ -97,7 +97,7 @@
     "alt": "An orange folded paper cat against green treetops",
     "tags": "origami paper mirror cat rescue puzzle",
     "shop": "https://www.thegamecrafter.com/games/kingdom-kitty-the-folded-bell-r3-",
-    "available": false
+    "available": true
   },
   {
     "slug": "conversion-field",
@@ -147,7 +147,7 @@
     "alt": "Three radio towers above a mountain valley",
     "tags": "hexagon signal network territory strategy duel connection",
     "shop": "https://www.thegamecrafter.com/games/nexus-wars-three-relays-r3-",
-    "available": false
+    "available": true
   },
   {
     "slug": "gravity-well",
@@ -172,7 +172,7 @@
     "alt": "A bright pink and turquoise cube above a violet grid",
     "tags": "gravity rotate matching grid physics puzzle pairs",
     "shop": "https://www.thegamecrafter.com/games/quadrift:-gravity-riot-gravity-well-r3-",
-    "available": false
+    "available": true
   },
   {
     "slug": "shared-kiln",
@@ -247,7 +247,7 @@
     "alt": "A warm mountain lodge surrounded by snow and firs",
     "tags": "snow winter pickup delivery route planning sled",
     "shop": "https://www.thegamecrafter.com/games/yeti-lost-found-lodge-return-r3-",
-    "available": false
+    "available": true
   },
   {
     "slug": "kiln-circuit",
@@ -272,6 +272,6 @@
     "alt": "A teal kart speeding past a checkered flag",
     "tags": "clay kart cars race speed shortcuts track driving",
     "shop": "https://www.thegamecrafter.com/games/klay-karts-kiln-circuit-r3-",
-    "available": false
+    "available": true
   }
 ]
