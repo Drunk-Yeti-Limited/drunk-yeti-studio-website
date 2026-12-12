@@ -6,6 +6,7 @@ import html
 import json
 import board_games
 import toys
+import card_games
 
 ROOT = Path(__file__).resolve().parents[1]
 E = html.escape
@@ -59,10 +60,11 @@ def build(page, write):
 
     description = (
         "Shop Drunk Yeti Studio toys and action figures, browse physical board games "
-        "and discover Yeti Crossroads cards and starter decks."
+        "find card games and multi-suit decks, and explore AR3NA and Riftbreak cards."
     )
     items = [(toy['name'], toys.SITE + url) for url, toy in toys.BY_URL.items()]
     items.extend((game['title'], toys.SITE + url) for url, game in board_games.BY_URL.items())
+    items.extend((g["title"], toys.SITE + url) for url, g in card_games.BY_URL.items())
     items.extend((p['title'], p['buy_url']) for p in products)
     schema = {
         "@context": "https://schema.org", "@type": "CollectionPage", "name": "Tabletop & toys",
@@ -73,8 +75,8 @@ def build(page, write):
     }
     body = ('<div class="dy-title"><h1>Tabletop &amp; toys</h1>'
             '<a href="/tabletop/toys/">All toys &amp; action figures</a></div>'
-            + toys.showcase(len(board_games.GAMES), len(cards))) + (
-        '<section id="card-games" class="tt-hero" aria-labelledby="tt-hero-title"><div class="tt-hero-copy">'
+            + toys.showcase(len(board_games.GAMES), len(cards)) + card_games.gateway()) + (
+        '<section id="riftbreak" class="tt-hero" aria-labelledby="tt-hero-title"><div class="tt-hero-copy">'
         '<p class="eyebrow">CARD GAMES · DRUNK YETI STUDIO</p>'
         '<p class="tt-brandline">YETI CROSSROADS</p><h2 id="tt-hero-title">Riftbreak<br><em>Series 1</em></h2>'
         '<p>Build a crew from worlds across the Drunk Yeti catalog. Play cards into three lanes, read the board, and race to eight points.</p>'
@@ -118,8 +120,9 @@ def build(page, write):
     output = output.replace('class="studio-page"', 'class="studio-page tabletop-page"', 1)
     output = output.replace(
         '</head>',
-        '<link rel="stylesheet" href="/tabletop/tabletop.css">' + toys.CSS + '<script defer src="/tabletop/tabletop.js"></script></head>',
+        '<link rel="stylesheet" href="/tabletop/tabletop.css">' + toys.CSS + card_games.CSS + '<script defer src="/tabletop/tabletop.js"></script></head>',
         1,
     )
     write("tabletop/index.html", output)
-    return ["/tabletop/", *board_games.build(page, write), *toys.build(page, write)]
+    return ["/tabletop/", *board_games.build(page, write), *toys.build(page, write),
+            *card_games.build(page, write, catalog)]

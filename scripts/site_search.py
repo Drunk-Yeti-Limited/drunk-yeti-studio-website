@@ -2,6 +2,7 @@
 import json
 import board_games
 import toys
+import card_games
 
 from news_pages import article_path
 from studio_pages import path as product_path
@@ -24,7 +25,16 @@ def build(page, write, pages, products, posts, catalog):
     add('/desktop-buddy/', 'Drunk Yeti Desktop Buddy', 'Download our desktop pet and connect it to the studio website.',
         'product', 'Tool', 'virtual companion desktop Windows Mac macOS Linux mascot')
     for url, (title, description) in pages.items():
-        if toy := toys.BY_URL.get(url):
+        if edition := card_games.BY_URL.get(url):
+            label = 'Playing deck' if 'suits' in edition else 'Card game'
+            add(url, title, description, 'product', label, card_games.terms(edition))
+        elif url == card_games.ARENA:
+            add(url, title, description, 'page', 'Trading card preview', 'arena tcg trading card game cards signal foundry fast break trap line')
+            for card in card_games.CARDS:
+                add(url + '#' + card['id'], card['name'] + ' · ' + card['id'], card_games.rule(card),
+                    'page', 'AR3NA card', ' '.join(['ar3na arena three lanes', card['type'],
+                                                   *card['starters'], *card['boosters']]))
+        elif toy := toys.BY_URL.get(url):
             add(url, title, description, 'product', toy['kind'], toys.terms(toy))
         elif game := board_games.BY_URL.get(url):
             add(url, title, description, 'product', 'Board game', board_games.terms(game))

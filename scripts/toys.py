@@ -64,7 +64,9 @@ def showcase(game_count, card_count, home=False):
         return '<span class="dy-fan">' + ''.join(
             f'<img alt="" loading="lazy" src="{folder}/{name}.webp">' for name in names) + '</span>'
     boxes = fan('/tabletop/board-games', ['kiln-circuit/cover','the-folded-bell/cover','gravity-well/cover'])
-    cards = fan('/assets/tabletop/cards', ['YC-013','YC-001','YC-032'])
+    cards = ('<span class="dy-fan"><img alt="" loading="lazy" src="/tabletop/card-games/the-gravity-rail/back.webp">'
+             '<img alt="" loading="lazy" src="/tabletop/ar3na-three-lanes/cards/F01.webp">'
+             '<img alt="" loading="lazy" src="/assets/tabletop/cards/YC-032.webp"></span>')
     return f"""<div class="dy-shelf">
     <div class="dy-feature">
       <div class="dy-copy"><a class="dy-label" href="{PATH}">Toys &amp; action figures</a>
@@ -74,8 +76,8 @@ def showcase(game_count, card_count, home=False):
     </div>
     <a class="dy-collection dy-boards" href="/tabletop/board-games/"><span><strong>Board games</strong>
     <span>Explore all {game_count} games</span></span>{boxes}</a>
-    <a class="dy-collection dy-cards" href="/tabletop/#card-games"><span><strong>Card games</strong>
-    <span>Riftbreak · {card_count} cards</span></span>{cards}</a></div>"""
+    <a class="dy-collection dy-cards" href="/tabletop/card-games/"><span><strong>Card games</strong>
+    <span>Games, decks &amp; trading cards</span></span>{cards}</a></div>"""
 
 
 def collection():

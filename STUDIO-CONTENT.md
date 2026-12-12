@@ -46,3 +46,11 @@ Add one entry per available physical product in `tabletop/toys/catalog.json`. Th
 Store preview images in `assets/toys/<slug>/`. The first view should reflect what arrives. Label any examples of custom finishes. For optional rotation, supply sequential `turn-00.webp` through `turn-NN.webp` images and the total frame count in `frames`. Other views need just the image, label, alt text and caption. A related link to a studio game page adds a link back to the toy on that page.
 
 Run `python scripts/build-search-pages.py`, then `python -m unittest discover -s scripts/tests -p 'test_toys.py'`. Review the generated homepage, toy collection, product pages, sitemap and search index together. The toy category adds a search field automatically when there are multiple entries. Keep existing card IDs, board-game slugs and sales links stable.
+
+## Card games and trading card galleries
+
+Use `tabletop/card-games/catalog.json` for available MPC editions. Verify each public marketplace URL before adding a listing. Keep the original slug stable. Put the small front and back previews and player rules in the matching game folder. The deck editions reuse the merchant's ace previews. The studio catalog links directly to MPC for current pricing and shipping.
+
+`tabletop/ar3na-three-lanes/cards.json` records one entry per design. Starter values are copy counts. Booster values are slot numbers. The gallery and downloadable checklist use this same file. AR3NA Three Lanes is a preview only. Match Point is the fixed-deck game. Keep print masters and merchant workspaces private. Riftbreak still uses `assets/tabletop/catalog.json` and existing tabletop anchors.
+
+After editing, run `python scripts/build-search-pages.py` and `python -m unittest discover -s scripts/tests -p 'test_card_games.py'`. Check the card filters, enlarged art, printed rules, shop links, site search, and mobile layout.

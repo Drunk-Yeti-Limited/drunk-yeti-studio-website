@@ -1,0 +1,595 @@
+[
+  {
+    "slug": "the-gravity-rail",
+    "series": "Xero",
+    "title": "The Gravity Rail",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/xero-the-gravity-rail.html",
+    "style": "Gravity puzzle",
+    "pitch": "Flip gravity to open a new path across the rails. Pick up the objective in the middle district and escape before the threats wear down your hull.",
+    "play": "Read the two facing exits before you move. You share two actions each beat. An inverter can open a shortcut, but using it leaves less time to guard.",
+    "players": "1–2",
+    "minutes": "30–40 min",
+    "count": 72,
+    "extra": "pencil, markers",
+    "mode": "Cooperative",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "match-point-rc4",
+    "series": "AR3NA All-Stars",
+    "title": "Match Point RC4",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/ar3na-match-point-rc4.html",
+    "style": "Sports battler",
+    "pitch": "Play a two-player duel or a two-on-two match. Eight modes share a court, from Magic Soccer to Stock Battle and Sumo.",
+    "play": "Start with Magic Soccer. Commit a card or write down a move, then reveal together. Fast plays go first. Score three goals or lead when time runs out.",
+    "players": "2 or 4",
+    "minutes": "",
+    "count": 108,
+    "extra": "paper, pencil, markers and counters",
+    "mode": "Competitive",
+    "art": [
+      "front"
+    ]
+  },
+  {
+    "slug": "yeti-lost-and-found",
+    "series": "Wide Border",
+    "title": "Yeti Lost & Found",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/yeti-lost-found-wide-border.html",
+    "style": "Push your luck",
+    "pitch": "Pack the lost ski gear and catch a lift. Take the heavy trunk for extra points and one cable snag can cost you the whole pack.",
+    "play": "A load weighing five or less rides safely. If you carry more, lighten the pack or flip a card. A snag sends everything in your pack to the discard pile.",
+    "players": "2–5",
+    "minutes": "15–25 min",
+    "count": 54,
+    "extra": "",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "wet-track",
+    "series": "Klay Karts",
+    "title": "Wet Track",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/klay-karts-wet-track.html",
+    "style": "Racing",
+    "pitch": "Drift to soften the clay, then spend a mold to cut a shortcut. One racer behind you can still use it.",
+    "play": "Pick a maneuver in secret each round. Time a sprint for the right stretch and keep an eye on the wet edges. Finish the round when a racer reaches 16.",
+    "players": "2–4",
+    "minutes": "25–35 min",
+    "count": 72,
+    "extra": "four markers, paper",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "bridges-under-siege",
+    "series": "Nexus Wars",
+    "title": "Bridges Under Siege",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/nexus-wars-bridges-under-siege.html",
+    "style": "Route building",
+    "pitch": "One bridge will get you across. It takes two independent routes to claim a Nexus, and a second round to secure it.",
+    "play": "Lay edges from your home toward a Nexus. Your two routes must use separate paths. Protect both connections through the next pulse to start scoring.",
+    "players": "2–4",
+    "minutes": "35–50 min",
+    "count": 72,
+    "extra": "pencil, four colors of markers",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "tidewatch-commons",
+    "series": "Mosswake",
+    "title": "Tidewatch Commons",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/mosswake-tidewatch-commons.html",
+    "style": "Shared resources",
+    "pitch": "High tide cuts off the shore where you left your supplies. Spend a reed to cross or stay and restore the habitat.",
+    "play": "Share four actions per tide. Finish three orders in six tides while keeping at least three habitats healthy. Every harvest leaves a shore depleted.",
+    "players": "1–4",
+    "minutes": "30–45 min",
+    "count": 72,
+    "extra": "resource counters or a tally, pencil",
+    "mode": "Cooperative",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "follow-the-flow",
+    "series": "Raiders: Sunday Lines",
+    "title": "Follow the Flow",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/raiders-follow-the-flow.html",
+    "style": "Route planning",
+    "pitch": "Chain paths across Aurora and stop for a photo before sunset. The best view might cost the last minute on your clock.",
+    "play": "Match the next route to your last exit. Spend your ten units of time on travel, scouting and photos. Solo players aim for 14 points.",
+    "players": "1–4",
+    "minutes": "25–40 min",
+    "count": 72,
+    "extra": "pencil and markers",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "bottle-the-forecast",
+    "series": "Bottled Tuesdays",
+    "title": "Bottle the Forecast",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/bottled-tuesdays-bottle-the-forecast.html",
+    "style": "Weather & trading",
+    "pitch": "The first drink sold each day sets tomorrow’s weather. Pick a recipe that helps your next harvest before someone else changes the forecast.",
+    "play": "Take two turns a day to gather ingredients and fill orders. Match your Collector for a bonus and count stars after the sixth market day.",
+    "players": "1–4",
+    "minutes": "25–35 min",
+    "count": 54,
+    "extra": "pencil and score sheet",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "folded-kingdom",
+    "series": "Kingdom Kitty: Fold and Behold!",
+    "title": "Folded Kingdom",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/kingdom-kitty-folded-kingdom.html",
+    "style": "Tile puzzle",
+    "pitch": "Fold the street to line up matching doors. Wake the neighbors and get a cat back to the bell.",
+    "play": "Take two actions each turn to walk, cast a spell or change the map. Wake four neighbors by turn nine, or try for all five.",
+    "players": "1–4",
+    "minutes": "20–35 min",
+    "count": 54,
+    "extra": "pencil, 4 markers",
+    "mode": "Cooperative",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "the-office-remembers",
+    "series": "Clock Out, Ghost In",
+    "title": "The Office Remembers",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/clock-out-ghost-in-the-office-remembers.html",
+    "style": "Action planning",
+    "pitch": "Leave a ghost at the front desk to replay your last shift. A well-timed visit to the printer could save the whole office.",
+    "play": "Program three actions in order. Record a worker’s route between shifts and let the ghost repeat it while the team handles new jobs and clears jams.",
+    "players": "1–4",
+    "minutes": "25–35 min",
+    "count": 54,
+    "extra": "pencil and six markers",
+    "mode": "Cooperative",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "core-shift",
+    "series": "Quadrift: Gravity Riot",
+    "title": "Core Shift",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/quadrift-core-shift.html",
+    "style": "Grid strategy",
+    "pitch": "Choose gravity in secret and send a card sliding out of the core. A match shifts the wall for the next player.",
+    "play": "Choose a line on the four-by-four grid. Score two points by landing beside a matching glyph, then slide the strip. The game lasts up to eight rounds.",
+    "players": "2–4",
+    "minutes": "25–35 min",
+    "count": 54,
+    "extra": "pencil and markers",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "current-below",
+    "series": "Blackout Salvage",
+    "title": "Current Below",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/blackout-salvage-current-below.html",
+    "style": "Underwater salvage",
+    "pitch": "Send divers into a dark wreck where switching the power helps one room and seals another. Save enough time for the trip back.",
+    "play": "Use lights and air tanks to reach the cargo. Unload four pieces and get every diver to the surface by the end of the seventh tide.",
+    "players": "1–4",
+    "minutes": "30–40 min",
+    "count": 72,
+    "extra": "markers and pencil",
+    "mode": "Cooperative",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "the-last-dispatch",
+    "series": "Parcel Junction",
+    "title": "The Last Dispatch",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/parcel-junction-the-last-dispatch.html",
+    "style": "Network puzzle",
+    "pitch": "A train of parcels is heading for the exits. Flip one switch or hold one parcel while the others keep moving.",
+    "play": "Pass dispatcher duty around the table and plan for the next tick. Meet the timetable’s delivery quota before the third incident.",
+    "players": "1–4",
+    "minutes": "20–30 min",
+    "count": 54,
+    "extra": "six markers, pencil",
+    "mode": "Cooperative",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "mail-between-the-lines",
+    "series": "PenPals: Battle for the Blank",
+    "title": "Mail Between the Lines",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/penpals-mail-between-the-lines.html",
+    "style": "Hidden routes",
+    "pitch": "Draw a postal map one stroke at a time. Read the symbols on a rival’s route and earn a point by forwarding their letter.",
+    "play": "Post an envelope with a hidden address and symbol. Each delivery is worth three points to its sender, plus one to the last person who helped it along.",
+    "players": "2–4",
+    "minutes": "25–40 min",
+    "count": 54,
+    "extra": "pencil, paper, 12 small markers",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "one-light-left",
+    "series": "Lastlight Battery",
+    "title": "One Light Left",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/lastlight-battery-one-light-left.html",
+    "style": "Lighthouse defense",
+    "pitch": "Keep the beacon lit for eight waves. Heat limits how you can turn, and one badly timed pulse can cost the next refit.",
+    "play": "Track the six sectors around the lighthouse. Use two actions each wave and decide when to cool down. Any beacon health left after wave eight wins.",
+    "players": "1–2",
+    "minutes": "20–35 min",
+    "count": 54,
+    "extra": "pencil, six markers",
+    "mode": "Cooperative",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "frame-of-reference",
+    "series": "3ichael 7ambert: In My Own World",
+    "title": "Frame of Reference",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/3ichael-7ambert-frame-of-reference.html",
+    "style": "Visual puzzle",
+    "pitch": "Choose a shot, a lens and a commission. Your crop hides one band of the picture, and a rival can take your first choice.",
+    "play": "Read only the two bands your lens reveals. Match the commission’s tags, look for details shared by adjacent images and score four gallery hangs.",
+    "players": "2–4",
+    "minutes": "20–30 min",
+    "count": 54,
+    "extra": "pencil",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "the-second-mix",
+    "series": "A Rocket’s Intensity: Spread Love Like Wildfire",
+    "title": "The Second Mix",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/a-rockets-intensity-the-second-mix.html",
+    "style": "Music & prediction",
+    "pitch": "Write down the cue you think will close the phrase. The next player can remix a motif and change the ending.",
+    "play": "Insert or remix a motif, then reveal everyone’s predictions. A correct read of the lead slot’s exit earns a point.",
+    "players": "2–4",
+    "minutes": "20–35 min",
+    "count": 54,
+    "extra": "pencil",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "fivefold-blush-yeti",
+    "series": "Fivefold",
+    "title": "Fivefold Blush Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/fivefold-blush-yeti.html",
+    "style": "Blush Yeti",
+    "count": 65,
+    "suits": 5,
+    "art": [
+      "decks/blush-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "fivefold-classic-borderless",
+    "series": "Fivefold",
+    "title": "Fivefold Classic – Borderless",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/fivefold-classic-borderless.html",
+    "style": "Classic – Borderless",
+    "count": 65,
+    "suits": 5,
+    "art": [
+      "decks/classic-borderless.jpg"
+    ]
+  },
+  {
+    "slug": "fivefold-dark-yeti",
+    "series": "Fivefold",
+    "title": "Fivefold Dark Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/fivefold-dark-yeti.html",
+    "style": "Dark Yeti",
+    "count": 65,
+    "suits": 5,
+    "art": [
+      "decks/dark-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "fivefold-drunk-yeti",
+    "series": "Fivefold",
+    "title": "Fivefold Drunk Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/fivefold-drunk-yeti.html",
+    "style": "Drunk Yeti",
+    "count": 65,
+    "suits": 5,
+    "art": [
+      "decks/drunk-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "sixfold-blush-yeti",
+    "series": "Sixfold",
+    "title": "Sixfold Blush Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/sixfold-blush-yeti.html",
+    "style": "Blush Yeti",
+    "count": 78,
+    "suits": 6,
+    "art": [
+      "decks/blush-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "sixfold-classic-borderless",
+    "series": "Sixfold",
+    "title": "Sixfold Classic – Borderless",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/sixfold-classic-borderless.html",
+    "style": "Classic – Borderless",
+    "count": 78,
+    "suits": 6,
+    "art": [
+      "decks/classic-borderless.jpg"
+    ]
+  },
+  {
+    "slug": "sixfold-dark-yeti",
+    "series": "Sixfold",
+    "title": "Sixfold Dark Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/sixfold-dark-yeti.html",
+    "style": "Dark Yeti",
+    "count": 78,
+    "suits": 6,
+    "art": [
+      "decks/dark-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "sixfold-drunk-yeti",
+    "series": "Sixfold",
+    "title": "Sixfold Drunk Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/sixfold-drunk-yeti.html",
+    "style": "Drunk Yeti",
+    "count": 78,
+    "suits": 6,
+    "art": [
+      "decks/drunk-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "sevenfold-blush-yeti",
+    "series": "Sevenfold",
+    "title": "Sevenfold Blush Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/sevenfold-blush-yeti.html",
+    "style": "Blush Yeti",
+    "count": 91,
+    "suits": 7,
+    "art": [
+      "decks/blush-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "sevenfold-classic",
+    "series": "Sevenfold",
+    "title": "Sevenfold Classic",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/sevenfold-classic.html",
+    "style": "Classic",
+    "count": 91,
+    "suits": 7,
+    "art": [
+      "decks/classic.jpg"
+    ]
+  },
+  {
+    "slug": "sevenfold-dark-yeti",
+    "series": "Sevenfold",
+    "title": "Sevenfold Dark Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/sevenfold-dark-yeti.html",
+    "style": "Dark Yeti",
+    "count": 91,
+    "suits": 7,
+    "art": [
+      "decks/dark-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "sevenfold-drunk-yeti",
+    "series": "Sevenfold",
+    "title": "Sevenfold Drunk Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/sevenfold-drunk-yeti.html",
+    "style": "Drunk Yeti",
+    "count": 91,
+    "suits": 7,
+    "art": [
+      "decks/drunk-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "eightfold-blush-yeti",
+    "series": "Eightfold",
+    "title": "Eightfold Blush Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/eightfold-blush-yeti.html",
+    "style": "Blush Yeti",
+    "count": 104,
+    "suits": 8,
+    "art": [
+      "decks/blush-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "eightfold-classic",
+    "series": "Eightfold",
+    "title": "Eightfold Classic",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/eightfold-classic.html",
+    "style": "Classic",
+    "count": 104,
+    "suits": 8,
+    "art": [
+      "decks/classic.jpg"
+    ]
+  },
+  {
+    "slug": "eightfold-dark-yeti",
+    "series": "Eightfold",
+    "title": "Eightfold Dark Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/eightfold-dark-yeti.html",
+    "style": "Dark Yeti",
+    "count": 104,
+    "suits": 8,
+    "art": [
+      "decks/dark-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "eightfold-drunk-yeti",
+    "series": "Eightfold",
+    "title": "Eightfold Drunk Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/eightfold-drunk-yeti.html",
+    "style": "Drunk Yeti",
+    "count": 104,
+    "suits": 8,
+    "art": [
+      "decks/drunk-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "ninefold-blush-yeti",
+    "series": "Ninefold",
+    "title": "Ninefold Blush Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/ninefold-blush-yeti.html",
+    "style": "Blush Yeti",
+    "count": 117,
+    "suits": 9,
+    "art": [
+      "decks/blush-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "ninefold-classic",
+    "series": "Ninefold",
+    "title": "Ninefold Classic",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/ninefold-classic.html",
+    "style": "Classic",
+    "count": 117,
+    "suits": 9,
+    "art": [
+      "decks/classic.jpg"
+    ]
+  },
+  {
+    "slug": "ninefold-dark-yeti",
+    "series": "Ninefold",
+    "title": "Ninefold Dark Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/ninefold-dark-yeti.html",
+    "style": "Dark Yeti",
+    "count": 117,
+    "suits": 9,
+    "art": [
+      "decks/dark-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "ninefold-drunk-yeti",
+    "series": "Ninefold",
+    "title": "Ninefold Drunk Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/ninefold-drunk-yeti.html",
+    "style": "Drunk Yeti",
+    "count": 117,
+    "suits": 9,
+    "art": [
+      "decks/drunk-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "tenfold-blush-yeti",
+    "series": "Tenfold",
+    "title": "Tenfold Blush Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/tenfold-blush-yeti.html",
+    "style": "Blush Yeti",
+    "count": 130,
+    "suits": 10,
+    "art": [
+      "decks/blush-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "tenfold-classic",
+    "series": "Tenfold",
+    "title": "Tenfold Classic",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/tenfold-classic.html",
+    "style": "Classic",
+    "count": 130,
+    "suits": 10,
+    "art": [
+      "decks/classic.jpg"
+    ]
+  },
+  {
+    "slug": "tenfold-dark-yeti",
+    "series": "Tenfold",
+    "title": "Tenfold Dark Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/tenfold-dark-yeti.html",
+    "style": "Dark Yeti",
+    "count": 130,
+    "suits": 10,
+    "art": [
+      "decks/dark-yeti.jpg"
+    ]
+  },
+  {
+    "slug": "tenfold-drunk-yeti",
+    "series": "Tenfold",
+    "title": "Tenfold Drunk Yeti",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/tenfold-drunk-yeti.html",
+    "style": "Drunk Yeti",
+    "count": 130,
+    "suits": 10,
+    "art": [
+      "decks/drunk-yeti.jpg"
+    ]
+  }
+]

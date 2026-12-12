@@ -160,6 +160,11 @@ def build(page, write, cards, products, posts):
             f'{release}{latest_updates(posts, url)}'
             f'<section class="related"><h2>Keep exploring</h2><div class="spotlight-grid">{related}</div></section>'
         )
+        if url == '/games/ar3na/':
+            body += ('<section class="callout"><h2>AR3NA at the table</h2>'
+                     '<p>Play eight modes with the 108-card Match Point deck, or explore the Three Lanes trading card preview.</p>'
+                     '<p><a href="/tabletop/card-games/match-point-rc4/">Match Point RC4</a> · '
+                     '<a href="/tabletop/ar3na-three-lanes/">Three Lanes card gallery</a></p></section>')
         for toy_url, toy in toys.BY_URL.items():
             if any(link['url'] == url for link in toy.get('related', [])):
                 body += (f'<section class="callout"><h2>{E(toy["name"])} {E(toy["kind"].lower())}</h2>'
@@ -182,7 +187,7 @@ def build(page, write, cards, products, posts):
                   for title, game_id in JOYSTUMBLE_GAMES)
         + '</ul></section>'
     )
-    play = play_intro+'<section class="wide"><h2>Play on our game servers</h2><p>These experiences open in their own tabs. Give game files time to load; content and controls can differ from the downloadable editions.</p>'+browser_cards(products,catalog)+'</section>'+joystumble+'<section class="wide"><h2>Featured games</h2><div class="spotlight-grid">'+''.join(card(p,catalog) for p in products if p['section']=='games')+'</div></section><section class="callout"><h2>More ways to play</h2><p><a href="/games/">Browse every game</a> · <a href="/tabletop/board-games/">Browse physical board games</a> · <a href="/tabletop/#card-games">Shop card games</a> · <a href="/tabletop/toys/">Toys &amp; action figures</a> · <a href="/mods/">Explore mods</a></p><p>For membership access, check the current Included or Integration planned status on <a href="/account/#frostpass">Yeti Frostpass</a>. Store editions and browser builds can include different content.</p></section>'
+    play = play_intro+'<section class="wide"><h2>Play on our game servers</h2><p>These experiences open in their own tabs. Give game files time to load; content and controls can differ from the downloadable editions.</p>'+browser_cards(products,catalog)+'</section>'+joystumble+'<section class="wide"><h2>Featured games</h2><div class="spotlight-grid">'+''.join(card(p,catalog) for p in products if p['section']=='games')+'</div></section><section class="callout"><h2>More ways to play</h2><p><a href="/games/">Browse every game</a> · <a href="/tabletop/board-games/">Browse physical board games</a> · <a href="/tabletop/card-games/">Shop card games</a> · <a href="/tabletop/ar3na-three-lanes/">AR3NA card gallery</a> · <a href="/tabletop/toys/">Toys &amp; action figures</a> · <a href="/mods/">Explore mods</a></p><p>For membership access, check the current Included or Integration planned status on <a href="/account/#frostpass">Yeti Frostpass</a>. Store editions and browser builds can include different content.</p></section>'
     publish('play','Find your next game','Play Drunk Yeti browser games and discover original arena, downhill, snowboarding, and card-game adventures.',play)
 
     def links(slugs):

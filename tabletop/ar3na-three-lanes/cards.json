@@ -1,0 +1,758 @@
+[
+  {
+    "id": "F01",
+    "name": "Fire Drive Red",
+    "type": "Athlete",
+    "stats": [
+      2,
+      0,
+      1
+    ],
+    "starters": {
+      "Signal": 1
+    },
+    "boosters": {
+      "Series 01": 8,
+      "Fast Break": 8
+    }
+  },
+  {
+    "id": "F02",
+    "name": "Slipstream Cap",
+    "type": "Athlete",
+    "stats": [
+      0,
+      2,
+      1
+    ],
+    "starters": {
+      "Signal": 1
+    },
+    "boosters": {
+      "Series 01": 8,
+      "Fast Break": 8
+    }
+  },
+  {
+    "id": "F03",
+    "name": "Prism Pink",
+    "type": "Athlete",
+    "stats": [
+      1,
+      0,
+      2
+    ],
+    "starters": {
+      "Signal": 1
+    },
+    "boosters": {
+      "Series 01": 8,
+      "Fast Break": 8
+    }
+  },
+  {
+    "id": "F04",
+    "name": "Iron Silver",
+    "type": "Athlete",
+    "stats": [
+      0,
+      1,
+      2
+    ],
+    "starters": {
+      "Foundry": 1
+    },
+    "boosters": {
+      "Series 01": 8,
+      "Trap Line": 8
+    }
+  },
+  {
+    "id": "F05",
+    "name": "Shadow Beanie",
+    "type": "Athlete",
+    "stats": [
+      2,
+      1,
+      0
+    ],
+    "starters": {
+      "Foundry": 1
+    },
+    "boosters": {
+      "Series 01": 8,
+      "Trap Line": 8
+    }
+  },
+  {
+    "id": "F06",
+    "name": "Gate Runner",
+    "type": "Athlete",
+    "stats": [
+      1,
+      2,
+      0
+    ],
+    "starters": {
+      "Foundry": 1
+    },
+    "boosters": {
+      "Series 01": 8,
+      "Fast Break": 8
+    }
+  },
+  {
+    "id": "F07",
+    "name": "Glass Striker",
+    "type": "Athlete",
+    "stats": [
+      2,
+      0,
+      1
+    ],
+    "starters": {},
+    "boosters": {
+      "Series 01": 8,
+      "Fast Break": 8
+    }
+  },
+  {
+    "id": "F08",
+    "name": "Lantern Keeper",
+    "type": "Athlete",
+    "stats": [
+      0,
+      2,
+      1
+    ],
+    "starters": {},
+    "boosters": {
+      "Series 01": 8,
+      "Trap Line": 8
+    }
+  },
+  {
+    "id": "F09",
+    "name": "Rooftop Ace",
+    "type": "Athlete",
+    "stats": [
+      1,
+      0,
+      2
+    ],
+    "starters": {},
+    "boosters": {
+      "Series 01": 8,
+      "Trap Line": 8
+    }
+  },
+  {
+    "id": "F10",
+    "name": "Night Sweeper",
+    "type": "Athlete",
+    "stats": [
+      0,
+      1,
+      2
+    ],
+    "starters": {},
+    "boosters": {
+      "Series 01": 8,
+      "Trap Line": 8
+    }
+  },
+  {
+    "id": "F11",
+    "name": "Cherry Marshal",
+    "type": "Athlete",
+    "stats": [
+      2,
+      1,
+      0
+    ],
+    "starters": {},
+    "boosters": {
+      "Series 01": 8,
+      "Trap Line": 8
+    }
+  },
+  {
+    "id": "F12",
+    "name": "Lunar Winger",
+    "type": "Athlete",
+    "stats": [
+      1,
+      2,
+      0
+    ],
+    "starters": {},
+    "boosters": {
+      "Series 01": 8,
+      "Fast Break": 8
+    }
+  },
+  {
+    "id": "P01",
+    "name": "Lane Change",
+    "type": "Play",
+    "stance": "Drive",
+    "base": 2,
+    "rules": "+1 in a different lane from your rival.",
+    "starters": {
+      "Signal": 3,
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 1,
+      "Fast Break": 1
+    }
+  },
+  {
+    "id": "P02",
+    "name": "Body Check",
+    "type": "Play",
+    "stance": "Force",
+    "base": 2,
+    "rules": "+2 in the same lane as your rival.",
+    "starters": {
+      "Signal": 3,
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 2,
+      "Trap Line": 2
+    }
+  },
+  {
+    "id": "P03",
+    "name": "First Touch",
+    "type": "Play",
+    "stance": "Touch",
+    "base": 2,
+    "rules": "+1 in Center.",
+    "starters": {
+      "Signal": 3,
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 3,
+      "Fast Break": 3
+    }
+  },
+  {
+    "id": "P04",
+    "name": "Second Wind",
+    "type": "Support",
+    "stance": "Drive",
+    "base": 1,
+    "rules": "+2 if you lost the previous beat.",
+    "starters": {
+      "Signal": 3,
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 4,
+      "Trap Line": 4
+    }
+  },
+  {
+    "id": "P05",
+    "name": "Bench Signal",
+    "type": "Support",
+    "stance": "Touch",
+    "base": 1,
+    "rules": "Gain 1 charge after this contest.",
+    "starters": {
+      "Signal": 3,
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 5,
+      "Fast Break": 5
+    }
+  },
+  {
+    "id": "P06",
+    "name": "Crowd Roar",
+    "type": "Support",
+    "stance": "Force",
+    "base": 1,
+    "rules": "+2 if trailing on the scoreboard.",
+    "starters": {
+      "Signal": 3,
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 1,
+      "Trap Line": 1
+    }
+  },
+  {
+    "id": "P07",
+    "name": "Cut Inside",
+    "type": "Play",
+    "stance": "Drive",
+    "base": 2,
+    "rules": "+1 in Center.",
+    "starters": {
+      "Signal": 3
+    },
+    "boosters": {
+      "Series 01": 2,
+      "Fast Break": 2
+    }
+  },
+  {
+    "id": "P08",
+    "name": "Bow and Arrow",
+    "type": "Gear",
+    "stance": "Touch",
+    "base": 1,
+    "rules": "+2 if you and your rival chose opposite outer lanes.",
+    "starters": {
+      "Signal": 3
+    },
+    "boosters": {
+      "Series 01": 3,
+      "Fast Break": 3
+    }
+  },
+  {
+    "id": "P09",
+    "name": "Return Boomerang",
+    "type": "Gear",
+    "stance": "Touch",
+    "base": 1,
+    "rules": "On a loss, return this card to your hand.",
+    "starters": {
+      "Signal": 3
+    },
+    "boosters": {
+      "Series 01": 4,
+      "Fast Break": 4
+    }
+  },
+  {
+    "id": "P10",
+    "name": "Fire Drive",
+    "type": "Magic",
+    "stance": "Force",
+    "base": 2,
+    "rules": "+1 in Left or Right.",
+    "starters": {
+      "Signal": 3
+    },
+    "boosters": {
+      "Series 01": 5,
+      "Fast Break": 5
+    }
+  },
+  {
+    "id": "P11",
+    "name": "Slipstream",
+    "type": "Play",
+    "stance": "Drive",
+    "base": 1,
+    "rules": "+2 if you won the previous beat.",
+    "starters": {
+      "Signal": 3
+    },
+    "boosters": {
+      "Series 01": 1,
+      "Fast Break": 1
+    }
+  },
+  {
+    "id": "P12",
+    "name": "Soft Lob",
+    "type": "Play",
+    "stance": "Touch",
+    "base": 2,
+    "rules": "+1 in a different lane from your rival.",
+    "starters": {
+      "Signal": 3
+    },
+    "boosters": {
+      "Series 01": 2,
+      "Fast Break": 2
+    }
+  },
+  {
+    "id": "P13",
+    "name": "Prism Feint",
+    "type": "Magic",
+    "stance": "Touch",
+    "base": 1,
+    "rules": "+2 against Gear or Magic.",
+    "starters": {
+      "Signal": 3
+    },
+    "boosters": {
+      "Series 01": 3,
+      "Fast Break": 3
+    }
+  },
+  {
+    "id": "P14",
+    "name": "Throwing Hammer",
+    "type": "Gear",
+    "stance": "Force",
+    "base": 1,
+    "rules": "+2 if your lanes are adjacent.",
+    "starters": {
+      "Signal": 3
+    },
+    "boosters": {
+      "Series 01": 4,
+      "Trap Line": 4
+    }
+  },
+  {
+    "id": "P15",
+    "name": "Home Support",
+    "type": "Support",
+    "stance": "Touch",
+    "base": 1,
+    "rules": "+2 if you lost the previous beat.",
+    "starters": {
+      "Signal": 3
+    },
+    "boosters": {
+      "Series 01": 5,
+      "Trap Line": 5
+    }
+  },
+  {
+    "id": "P16",
+    "name": "Scouting Pass",
+    "type": "Support",
+    "stance": "Drive",
+    "base": 2,
+    "rules": "After resolution you may discard one more hand card.",
+    "starters": {
+      "Signal": 3
+    },
+    "boosters": {
+      "Series 01": 1,
+      "Trap Line": 1
+    }
+  },
+  {
+    "id": "P17",
+    "name": "Floor Slide",
+    "type": "Play",
+    "stance": "Drive",
+    "base": 2,
+    "rules": "+1 in Left or Right.",
+    "starters": {
+      "Signal": 3
+    },
+    "boosters": {
+      "Series 01": 2,
+      "Fast Break": 2
+    }
+  },
+  {
+    "id": "P18",
+    "name": "Mirror Bubble",
+    "type": "Magic",
+    "stance": "Touch",
+    "base": 2,
+    "rules": "+1 against Play or Support.",
+    "starters": {
+      "Signal": 3
+    },
+    "boosters": {
+      "Series 01": 3,
+      "Trap Line": 3
+    }
+  },
+  {
+    "id": "P19",
+    "name": "Volley Strike",
+    "type": "Play",
+    "stance": "Force",
+    "base": 2,
+    "rules": "+1 in Center.",
+    "starters": {
+      "Signal": 3
+    },
+    "boosters": {
+      "Series 01": 4,
+      "Fast Break": 4
+    }
+  },
+  {
+    "id": "P20",
+    "name": "Bombs Ahoy",
+    "type": "Gear",
+    "stance": "Force",
+    "base": 1,
+    "rules": "Mark your lane. Next beat gain +3 if your rival enters it. Then clear.",
+    "starters": {
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 5,
+      "Trap Line": 5
+    }
+  },
+  {
+    "id": "P21",
+    "name": "Iron Quake",
+    "type": "Play",
+    "stance": "Force",
+    "base": 1,
+    "rules": "+2 if you won the previous beat.",
+    "starters": {
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 1,
+      "Trap Line": 1
+    }
+  },
+  {
+    "id": "P22",
+    "name": "Guard Break",
+    "type": "Play",
+    "stance": "Force",
+    "base": 2,
+    "rules": "+1 in a different lane from your rival.",
+    "starters": {
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 2,
+      "Trap Line": 2
+    }
+  },
+  {
+    "id": "P23",
+    "name": "Banana Peel",
+    "type": "Gear",
+    "stance": "Drive",
+    "base": 1,
+    "rules": "Mark your lane. Next beat gain +3 if your rival enters it. Then clear.",
+    "starters": {
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 3,
+      "Trap Line": 3
+    }
+  },
+  {
+    "id": "P24",
+    "name": "Spear Line",
+    "type": "Gear",
+    "stance": "Force",
+    "base": 2,
+    "rules": "+2 if you and your rival chose opposite outer lanes.",
+    "starters": {
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 4,
+      "Fast Break": 4
+    }
+  },
+  {
+    "id": "P25",
+    "name": "Shadow Step",
+    "type": "Play",
+    "stance": "Drive",
+    "base": 2,
+    "rules": "+1 against Play or Support.",
+    "starters": {
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 5,
+      "Fast Break": 5
+    }
+  },
+  {
+    "id": "P26",
+    "name": "Frost Relay",
+    "type": "Magic",
+    "stance": "Touch",
+    "base": 1,
+    "rules": "+2 if you won the previous beat.",
+    "starters": {
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 1,
+      "Fast Break": 1
+    }
+  },
+  {
+    "id": "P27",
+    "name": "Cinder Orb",
+    "type": "Magic",
+    "stance": "Force",
+    "base": 1,
+    "rules": "Gain 1 charge after this contest.",
+    "starters": {
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 2,
+      "Trap Line": 2
+    }
+  },
+  {
+    "id": "P28",
+    "name": "Glove Save",
+    "type": "Gear",
+    "stance": "Touch",
+    "base": 2,
+    "rules": "+2 in the same lane as your rival.",
+    "starters": {
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 3,
+      "Trap Line": 3
+    }
+  },
+  {
+    "id": "P29",
+    "name": "Rink Captain",
+    "type": "Support",
+    "stance": "Drive",
+    "base": 1,
+    "rules": "+2 if trailing on the scoreboard.",
+    "starters": {
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 4,
+      "Trap Line": 4
+    }
+  },
+  {
+    "id": "P30",
+    "name": "Sideboard Disc",
+    "type": "Gear",
+    "stance": "Touch",
+    "base": 1,
+    "rules": "+2 if your lanes are adjacent.",
+    "starters": {
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 5,
+      "Trap Line": 5
+    }
+  },
+  {
+    "id": "P31",
+    "name": "Rocket Lane",
+    "type": "Gear",
+    "stance": "Drive",
+    "base": 1,
+    "rules": "+2 if you and your rival chose opposite outer lanes.",
+    "starters": {
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 6,
+      "Fast Break": 6
+    }
+  },
+  {
+    "id": "P32",
+    "name": "Steel Shuriken",
+    "type": "Gear",
+    "stance": "Drive",
+    "base": 2,
+    "rules": "+2 in the same lane as your rival.",
+    "starters": {
+      "Foundry": 3
+    },
+    "boosters": {
+      "Series 01": 7,
+      "Trap Line": 7
+    }
+  },
+  {
+    "id": "P33",
+    "name": "Ground Mine",
+    "type": "Gear",
+    "stance": "Touch",
+    "base": 1,
+    "rules": "Mark your lane. Next beat gain +3 if your rival enters it. Then clear.",
+    "starters": {},
+    "boosters": {
+      "Series 01": 6,
+      "Trap Line": 6
+    }
+  },
+  {
+    "id": "P34",
+    "name": "Power Wand",
+    "type": "Magic",
+    "stance": "Drive",
+    "base": 1,
+    "rules": "+2 against Gear or Magic.",
+    "starters": {},
+    "boosters": {
+      "Series 01": 7,
+      "Fast Break": 7
+    }
+  },
+  {
+    "id": "P35",
+    "name": "First Aid",
+    "type": "Support",
+    "stance": "Force",
+    "base": 1,
+    "rules": "+2 if you lost the previous beat.",
+    "starters": {},
+    "boosters": {
+      "Series 01": 6,
+      "Trap Line": 6
+    }
+  },
+  {
+    "id": "P36",
+    "name": "Blade Rush",
+    "type": "Gear",
+    "stance": "Force",
+    "base": 2,
+    "rules": "+1 against Play or Support.",
+    "starters": {},
+    "boosters": {
+      "Series 01": 7,
+      "Fast Break": 7
+    }
+  },
+  {
+    "id": "P37",
+    "name": "Keeper Switch",
+    "type": "Play",
+    "stance": "Touch",
+    "base": 1,
+    "rules": "+2 if you won the previous beat.",
+    "starters": {},
+    "boosters": {
+      "Series 01": 6,
+      "Fast Break": 6
+    }
+  },
+  {
+    "id": "P38",
+    "name": "Rain Screen",
+    "type": "Magic",
+    "stance": "Drive",
+    "base": 2,
+    "rules": "After resolution you may discard one more hand card.",
+    "starters": {},
+    "boosters": {
+      "Series 01": 7,
+      "Trap Line": 7
+    }
+  }
+]
