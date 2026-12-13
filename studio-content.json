@@ -166,6 +166,11 @@
       "tagline": "Find your line. Make some trouble.",
       "description": "Explore Avalanca: Downhill Riot, a cel-shaded downhill arcade game with drifting, tricks, multiple rides, and a browser edition.",
       "intro": "Carve downhill from a bird’s-eye view, drift around trouble, and turn a good line into a better run. Avalanca mixes cel-shaded courses with tricks, side punches, and rides that go beyond a snowboard.",
+      "featuredLinks": [
+        {"label": "Journiarc showcase ↗", "url": "https://journiarc.com/project/130cbd5d-9850-4b5a-b91c-7e4450e00cbd/overview"},
+        {"label": "IGNI Creator Hub feature ↗", "url": "https://igni-creators-hub.yumihiro.chatgpt.site/works/en/avalanca"},
+        {"label": "Play the demo on NimbleFox", "url": "https://nimblefox.ai/g/BC8zaRQCpn"}
+      ],
       "features": [
         [
           "Pick your ride",
@@ -285,6 +290,9 @@
       "tagline": "Six suits. A whole new hand.",
       "description": "Discover Hexfold, a six-suit 3D card game from Drunk Yeti with a 78-card deck, AI opponents, and themed lounges.",
       "intro": "Cups and Shields join the deck in a six-suit twist on Texas Hold’em. Hexfold introduces a new set of hands and invites you to learn them around a 3D table with five AI regulars.",
+      "featuredLinks": [
+        {"label": "Download on the Mac App Store ↗", "url": "https://apps.apple.com/us/app/hexfold-holdem/id6835485119?mt=12"}
+      ],
       "features": [
         [
           "Learn the house hands",
@@ -489,6 +497,7 @@
       "description": "Race clay karts through sculpted circuits, build ramps and turn wet tire tracks into boosts.",
       "intro": "Race clay karts through sculpted circuits, build ramps and turn wet tire tracks into boosts.",
       "image": "./assets/covers/klay-karts.webp",
+      "crazyGamesUrl": "https://www.crazygames.com/game/klay-karts",
       "releaseUrl": "https://drunkyeti.itch.io/klay-karts",
       "releaseLabel": "Play or download on itch.io ↗",
       "microsoftUrl": "https://apps.microsoft.com/detail/9p02nb5kkxvd?hl=en-US&gl=US",

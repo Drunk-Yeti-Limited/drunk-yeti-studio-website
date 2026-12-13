@@ -12,6 +12,46 @@ ROOT = Path(__file__).resolve().parents[1]
 E = html.escape
 
 
+def collection_navigation():
+    toy_url, toy = next(iter(toys.BY_URL.items()))
+    return f"""
+        <section class="tt-collection-lead" aria-labelledby="tt-title">
+            <div class="tt-collection-copy">
+                <h1 id="tt-title">Tabletop games, cards &amp; toys</h1>
+                <p>Find a board game for your next game night, build a deck from the studio’s original worlds, or bring home an action figure.</p>
+                <p class="tt-collection-links"><a href="/tabletop/board-games/">Board games</a>
+                    <a href="/tabletop/card-games/">Card games &amp; decks</a>
+                    <a href="/tabletop/toys/">Toys &amp; figures</a></p>
+            </div>
+            <div class="tt-collection-art" aria-hidden="true">
+                <img class="tt-collection-box" src="/tabletop/board-games/kiln-circuit/cover.webp" alt="" fetchpriority="high">
+                <img class="tt-collection-card" src="/tabletop/ar3na-three-lanes/cards/F01.webp" alt="">
+                <img class="tt-collection-toy" src="/assets/toys/xero-classic/pose.webp" alt="">
+            </div>
+        </section>
+        <section id="card-games" class="tt-featured-releases" aria-labelledby="tt-featured-title">
+            <h2 id="tt-featured-title">Featured releases</h2>
+            <div class="tt-release-grid">
+                <a href="/tabletop/ar3na-three-lanes/">
+                    <img src="/tabletop/ar3na-three-lanes/cards/F01.webp" alt="" loading="lazy" decoding="async">
+                    <div><h3>AR3NA Three Lanes</h3><p>Compare starter decks and boosters, browse the card gallery, and print the court.</p></div>
+                </a>
+                <a href="/tabletop/board-games/kiln-circuit/">
+                    <img src="/tabletop/board-games/kiln-circuit/cover.webp" alt="" loading="lazy" decoding="async">
+                    <div><h3>Klay Karts: Kiln Circuit</h3><p>See the board game, its components, and the rules.</p></div>
+                </a>
+                <a href="{E(toy_url, quote=True)}">
+                    <img src="/assets/toys/xero-classic/pose.webp" alt="" loading="lazy" decoding="async">
+                    <div><h3>{E(toy['name'])}</h3><p>View the articulated figure from multiple angles and see its material options.</p></div>
+                </a>
+            </div>
+            <p class="tt-quick-links"><a href="/tabletop/riftbreak/">Riftbreak card game</a>
+                <a href="/games/hexfold/">Hexfold Hold’em digital game</a>
+                <a href="/news/feeds/tabletop.xml">Tabletop release feed</a></p>
+        </section>
+    """
+
+
 def build(page, write):
     catalog = json.loads((ROOT / "assets/tabletop/catalog.json").read_text())
     products = catalog["products"]
@@ -59,23 +99,20 @@ def build(page, write):
         )
 
     description = (
-        "Shop Drunk Yeti Studio toys and action figures, browse physical board games "
-        "find card games and multi-suit decks, and explore AR3NA and Riftbreak cards."
+        "Explore Drunk Yeti Studio board games, multi-suit playing cards, AR3NA and Riftbreak trading cards, and collectible action figures."
     )
     items = [(toy['name'], toys.SITE + url) for url, toy in toys.BY_URL.items()]
     items.extend((game['title'], toys.SITE + url) for url, game in board_games.BY_URL.items())
     items.extend((g["title"], toys.SITE + url) for url, g in card_games.BY_URL.items())
     items.extend((p['title'], p['buy_url']) for p in products)
     schema = {
-        "@context": "https://schema.org", "@type": "CollectionPage", "name": "Tabletop & toys",
+        "@context": "https://schema.org", "@type": "CollectionPage", "name": "Tabletop games, cards & toys",
         "description": description, "url": toys.SITE + "/tabletop/",
         "mainEntity": {"@type": "ItemList", "numberOfItems": len(items),
             "itemListElement": [{"@type": "ListItem", "position": i, "name": name, "url": url}
                                 for i, (name, url) in enumerate(items, 1)]}
     }
-    body = ('<div class="dy-title"><h1>Tabletop &amp; toys</h1>'
-            '<a href="/tabletop/toys/">All toys &amp; action figures</a></div>'
-            + toys.showcase(len(board_games.GAMES), len(cards)) + card_games.gateway()) + (
+    body = collection_navigation() + (
         '<section id="riftbreak" class="tt-hero" aria-labelledby="tt-hero-title"><div class="tt-hero-copy">'
         '<p class="eyebrow">CARD GAMES · DRUNK YETI STUDIO</p>'
         '<p class="tt-brandline">YETI CROSSROADS</p><h2 id="tt-hero-title">Riftbreak<br><em>Series 1</em></h2>'
@@ -112,7 +149,7 @@ def build(page, write):
         '<a href="/news/feeds/tabletop.xml">Subscribe to the tabletop and card RSS feed →</a></section>'
     )
     output = page(
-        "/tabletop/", "Tabletop & toys", description, body, schema,
+        "/tabletop/", "Tabletop games, cards & toys", description, body, schema,
         image="/assets/tabletop/boosters/RB-S1-W01.webp",
     )
     start = output.index('<main id="main">') + len('<main id="main">')
@@ -120,7 +157,7 @@ def build(page, write):
     output = output.replace('class="studio-page"', 'class="studio-page tabletop-page"', 1)
     output = output.replace(
         '</head>',
-        '<link rel="stylesheet" href="/tabletop/tabletop.css">' + toys.CSS + card_games.CSS + '<script defer src="/tabletop/tabletop.js"></script></head>',
+        '<link rel="stylesheet" href="/tabletop/tabletop.css?v=2">' + toys.CSS + card_games.CSS + '<script defer src="/tabletop/tabletop.js"></script></head>',
         1,
     )
     write("tabletop/index.html", output)
