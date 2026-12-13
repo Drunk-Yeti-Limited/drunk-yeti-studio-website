@@ -222,7 +222,7 @@ def arena_product(p):
     return f"""<article class="tl-item" id="{p['slug']}">
       <div class="tl-pack">{visual}</div><div class="tl-copy">
       <small>{label}</small><h3>{name} {kind.lower()}</h3><p>{e(p['description'])}</p>
-      <div class="cg-links"><a class="button" href="{p['shop']}">Buy {name} · ${p['price']} ↗</a>
+      <div class="cg-links"><a class="button" href="{p['shop']}">Buy {name} · ${p['price']}</a>
       <a href="#gallery" data-pool="{name}">See eligible cards ↓</a></div></div></article>"""
 
 
@@ -249,8 +249,8 @@ def arena():
     <section class="wide tl-guide" id="play-guide"><div><small>Play a match</small><h2>Three lanes, 24 beats</h2>
     <p>Set an athlete in each lane. Choose a card and a lane in secret, then reveal together. The athlete you just used rests next beat. Will your rival see the opening?</p>
     <p>Use paper and a pencil or counters to track the match. The rules include all three modes, a scoring example and a match clock.</p></div>
-    <div class="cg-links"><a href="{ARENA}rules.pdf">Read the rules (PDF) ↗</a>
-    <a href="{ARENA}court.pdf">Print the court (PDF) ↗</a>
+    <div class="cg-links"><a href="{ARENA}rules.pdf">Read the rules (PDF)</a>
+    <a href="{ARENA}court.pdf">Print the court (PDF)</a>
     <a href="{ARENA}checklist.csv" download>Download the card checklist (CSV) ↓</a></div></section>
     <section class="cg-group wide cg-archive" id="gallery"><h2>Card gallery</h2><p>Select a card to enlarge it. The × count shows copies in a starter. Holo marks the holographic athlete slot in a booster.</p>{controls}
     <ul class="cg-grid">{''.join(card(c) for c in CARDS)}</ul></section>
