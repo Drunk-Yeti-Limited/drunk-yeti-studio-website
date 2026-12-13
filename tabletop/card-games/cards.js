@@ -42,6 +42,14 @@
     render();
   });
   bar.querySelector('button').addEventListener('click', () => { reset(); search.focus(); });
+  document.querySelectorAll('[data-pool]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      reset();
+      bar.querySelector('[data-key="source"]').value = link.dataset.pool;
+      render();
+    });
+  });
   function revealTarget() {
     const target = document.getElementById(location.hash.slice(1));
     if (target?.hidden && target.matches('.cg-group,[data-item]')) {

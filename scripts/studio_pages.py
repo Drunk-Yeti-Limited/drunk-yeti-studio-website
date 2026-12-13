@@ -162,9 +162,9 @@ def build(page, write, cards, products, posts):
         )
         if url == '/games/ar3na/':
             body += ('<section class="callout"><h2>AR3NA at the table</h2>'
-                     '<p>Play eight modes with the 108-card Match Point deck, or explore the Three Lanes trading card preview.</p>'
+                     '<p>Play eight modes with the 108-card Match Point deck, or build a team with a Three Lanes starter deck.</p>'
                      '<p><a href="/tabletop/card-games/match-point-rc4/">Match Point RC4</a> · '
-                     '<a href="/tabletop/ar3na-three-lanes/">Three Lanes card gallery</a></p></section>')
+                     '<a href="/tabletop/ar3na-three-lanes/">Three Lanes starters, boosters and cards</a></p></section>')
         for toy_url, toy in toys.BY_URL.items():
             if any(link['url'] == url for link in toy.get('related', [])):
                 body += (f'<section class="callout"><h2>{E(toy["name"])} {E(toy["kind"].lower())}</h2>'

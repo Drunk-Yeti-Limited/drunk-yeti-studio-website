@@ -123,3 +123,29 @@
  .cg-card{padding:4px}
 }
 @media(max-width:360px){.cg-grid{grid-template-columns:1fr}.cg-art{height:195px}}
+
+/* Three Lanes product lineup and downloadable play materials */
+.tl-shop,.tl-item,.tl-guide{scroll-margin-top:30px}
+.tl-shop>p,.tl-guide p,.tl-item p,.cg-archive>p{font-size:1.05rem;line-height:1.55;margin:0 0 1.25em;max-width:78ch}
+.tl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:24px 0}
+.tl-row.tl-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tl-item{border:2px solid var(--ink);box-shadow:4px 4px var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8}
+.tl-pack{display:grid;place-items:center;background:var(--peach);padding:26px 12px;border-bottom:2px solid var(--ink)}
+.tl-item:nth-child(2) .tl-pack{background:var(--sky)}
+.tl-item .cg-fan{width:min(360px,100%);height:210px;margin:10px auto}
+.tl-three .tl-pack{background:#94e8dc}
+.tl-three .tl-item:nth-child(2) .tl-pack{background:#ffbd70}
+.tl-three .tl-item:nth-child(3) .tl-pack{background:#d5b2fc}
+.tl-wrapper{height:245px;width:auto;max-width:100%;object-fit:contain;transform:rotate(-5deg);filter:drop-shadow(7px 10px 3px #14242b40)}
+.tl-copy{padding:clamp(18px,2vw,29px);display:flex;flex:1;flex-direction:column}
+.cg-page .tl-copy h3{font:900 clamp(1.5rem,2.2vw,2rem)/1.08 Arial,sans-serif;letter-spacing:-.04em;color:inherit;margin:8px 0 14px}
+.tl-copy .cg-links{margin-top:auto;gap:16px 20px}
+.cg-page .tl-copy .button{display:inline-block;padding:14px 17px;text-decoration:none;line-height:1.35;white-space:normal}
+.tl-shop .tl-note{font-size:.94rem}
+.tl-guide{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;background:#142137;color:white;padding:clamp(23px,3vw,40px);border-radius:16px;margin:40px 0 0}
+.cg-page .tl-guide h2{margin:7px 0 20px}
+.tl-guide p:last-child{margin:0}
+.tl-guide small,.tl-guide .cg-links{color:var(--lime)}
+.tl-guide .cg-links{align-content:center;align-items:flex-start;justify-content:center;flex-direction:column;gap:22px;line-height:1.5}
+@media(max-width:850px){.tl-row.tl-three,.tl-guide{grid-template-columns:1fr}.tl-three .tl-item{display:grid;grid-template-columns:34% 1fr}.tl-three .tl-pack{border:0;border-right:2px solid var(--ink)}}
+@media(max-width:650px){.tl-row{grid-template-columns:1fr}.tl-three .tl-item{display:flex}.tl-three .tl-pack{border:0;border-bottom:2px solid var(--ink)}.tl-wrapper{height:220px}.tl-item .cg-fan{height:165px}}

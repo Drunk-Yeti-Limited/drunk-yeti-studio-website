@@ -77,7 +77,17 @@ class CardPages(unittest.TestCase):
 
     def test_gallery(self):
         gallery = Document(self.page(cg.ARENA))
-        self.assertFalse(any('makeplayingcards.com' in u or 'qpmarketnetwork.com' in u for u in gallery.links))
+        shops = [u for u in gallery.links if 'qpmarketnetwork.com' in u]
+        self.assertEqual(len(set(shops)), 5)
+        self.assertEqual(shops, [p['shop'] for p in cg.PRODUCTS])
+        for p in cg.PRODUCTS:
+            self.assertEqual(p['shop'], 'https://drunkyetistudio.qpmarketnetwork.com/product/ar3na-three-lanes-' + p['slug'] + '/')
+            self.assertIn(p['slug'], gallery.ids)
+            self.assertIn(cg.ARENA+'#'+p['slug'],self.index)
+        for name in ('rules.pdf','court.pdf','checklist.csv'):
+            self.assertIn(cg.ARENA+name, gallery.links)
+            self.assertTrue((ROOT / cg.ARENA[1:] / name).is_file())
+        self.assertNotIn('Preview only', self.page(cg.ARENA))
         with (ROOT / cg.ARENA[1:] / 'checklist.csv').open() as file:
             rows = list(csv.DictReader(file))
         self.assertEqual([c['id'] for c in cg.CARDS],[c['ID'] for c in rows])

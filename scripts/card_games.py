@@ -1,4 +1,4 @@
-"""Public card shop and the separate AR3NA playtest gallery."""
+"""Public card shop and the AR3NA Three Lanes shop and gallery."""
 from collections import Counter
 from html import escape as e
 import csv
@@ -16,6 +16,7 @@ RIFT = '/tabletop/riftbreak/'
 MERCHANT = 'https://www.makeplayingcards.com/sell/marketplace/'
 CATALOG = json.loads((ROOT / PATH[1:] / 'catalog.json').read_text())
 CARDS = json.loads((ROOT / ARENA[1:] / 'cards.json').read_text())
+PRODUCTS = json.loads((ROOT / ARENA[1:] / 'products.json').read_text())
 BY_URL = {PATH + g['slug'] + '/': g for g in CATALOG}
 GAMES = [g for g in CATALOG if 'suits' not in g]
 DECKS = [g for g in CATALOG if 'suits' in g]
@@ -101,8 +102,8 @@ def gateway():
     return f"""<section id="card-games" class="cg-doors wide" aria-label="Card collections">
       <a class="sky" href="{PATH}"><span><small>Physical editions</small><strong>Card games</strong>
       {len(GAMES)} games · {len(DECKS)} playing decks →</span>{fan([pictures(GAMES[0])[0],pictures(GAMES[1])[0]])}</a>
-      <a class="peach" href="{ARENA}"><span><small>AR3NA · Preview</small><strong>Three Lanes</strong>
-      Explore {len(CARDS)} cards →</span>{fan([ARENA+'cards/F03.webp',ARENA+'cards/F01.webp'])}</a>
+      <a class="peach" href="{ARENA}"><span><small>AR3NA · Trading cards</small><strong>Three Lanes</strong>
+      2 starters · 3 boosters →</span>{fan([ARENA+'cards/F03.webp',ARENA+'cards/F01.webp'])}</a>
       <a class="lime" href="{RIFT}"><span><small>Yeti Crossroads</small><strong>Riftbreak</strong>
       Starters and boosters →</span>{fan(['/assets/tabletop/cards/YC-013.webp','/assets/tabletop/cards/YC-001.webp'])}</a>
     </section>"""
@@ -139,7 +140,7 @@ def collection():
     <h1>Card games &amp; decks</h1>
     <p>Find a game for your group, read the rules or pick a deck with up to ten suits.</p>
     <div class="cg-links"><a href="#games">{len(GAMES)} games ↓</a><a href="#decks">{len(DECKS)} decks ↓</a>
-    <a href="{RIFT}">Riftbreak →</a><a href="{ARENA}">AR3NA card gallery →</a></div></div>
+    <a href="{RIFT}">Riftbreak →</a><a href="{ARENA}">AR3NA starters &amp; boosters →</a></div></div>
     {fan([pictures(GAMES[2])[0],pictures(GAMES[0])[0],pictures(GAMES[1])[0]])}</section>
     {controls}{groups}"""
 
@@ -211,6 +212,19 @@ def card(c):
       <p>{text}</p><span>{source}</span><span>Series 01 · {' · '.join(pack)}{finish}</span></div></li>"""
 
 
+def arena_product(p):
+    name, kind = p['name'], p['kind']
+    starter = kind == 'Starter deck'
+    label = '60 cards · One player' if starter else '8 cards · One holo athlete'
+    art = [ARENA + f for f in p['art']]
+    visual = fan(art) if starter else f'<img class="tl-wrapper" src="{art[0]}" width="414" height="780" alt="{name} booster pack">'
+    return f"""<article class="tl-item" id="{p['slug']}">
+      <div class="tl-pack">{visual}</div><div class="tl-copy">
+      <small>{label}</small><h3>{name} {kind.lower()}</h3><p>{e(p['description'])}</p>
+      <div class="cg-links"><a class="button" href="{p['shop']}">Buy {name} · ${p['price']} ↗</a>
+      <a href="#gallery" data-pool="{name}">See eligible cards ↓</a></div></div></article>"""
+
+
 def arena():
     controls = filters('Card name, ID or effect', [
         ('kind','Type','All types',list(Counter(c['type'] for c in CARDS))),
@@ -219,16 +233,25 @@ def arena():
     return f"""<div class="cg-links"><a href="{PATH}">← Card games &amp; decks</a>
     <a href="/games/ar3na/">AR3NA All-Stars</a><a href="{MATCH}">Match Point · Fixed deck</a></div>
     <section class="cg-lead cg-night wide"><div>
-    <small>Trading card preview · Series 01 · Playtest 02</small><h1>AR3NA<br>Three Lanes</h1>
+    <small>Trading card game · Series 01 · 2 players</small><h1>AR3NA<br>Three Lanes</h1>
     <p>Pick three athletes. Read your rival’s next move in Stock Battle, Magic Soccer or Capture the Flag.</p>
-    <div class="cg-links"><a href="#gallery">All {len(CARDS)} cards ↓</a>
-    <a href="{ARENA}checklist.csv" download>Download checklist</a></div></div>
+    <div class="cg-links"><a href="#starters">Shop starters ↓</a><a href="#boosters">Shop boosters ↓</a>
+    <a href="#play-guide">Rules &amp; court ↓</a><a href="#gallery">All {len(CARDS)} cards ↓</a></div></div>
     {fan([ARENA+'cards/F05.webp',ARENA+'cards/F03.webp',ARENA+'cards/F01.webp'])}</section>
-    <section class="cg-explain wide"><div><h2>Two starters</h2>
-    <p>Signal and Foundry each have three athletes and 19 other designs with three copies apiece. The × count shows how many you get.</p></div>
-    <div><h2>Three boosters</h2><p>Series 01 draws from all 50 designs. Fast Break and Trap Line each draw from 25. Each eight-card pack includes one holographic athlete.</p></div>
-    <div><h2>Preview only</h2><p>Three Lanes is in playtesting. The starters and boosters are unavailable for purchase. Select a card to see the artwork up close.</p></div></section>
-    <section class="cg-group wide cg-archive" id="gallery"><h2>Card gallery</h2>{controls}
+    <section class="wide tl-shop" id="starters"><h2>Choose a starter deck</h2>
+    <p>Each player needs one 60-card deck. For a first match, try Signal against Foundry. Each starter includes three athletes and three copies of 19 action cards. You can play all three modes with just the two decks.</p>
+    <div class="tl-row">{''.join(arena_product(p) for p in PRODUCTS if p['kind']=='Starter deck')}</div></section>
+    <section class="wide tl-shop" id="boosters"><h2>Booster packs</h2>
+    <p>Each optional pack adds seven full-color action cards and one holographic athlete. All eight cards are different within a pack. Cards can repeat across packs. The featured athletes are examples.</p>
+    <div class="tl-row tl-three">{''.join(arena_product(p) for p in PRODUCTS if p['kind']=='Booster')}</div>
+    <p class="tl-note">Prices in USD. DrunkYetiStudio on QPMN handles printing and checkout. Check shipping and taxes there.</p></section>
+    <section class="wide tl-guide" id="play-guide"><div><small>Play a match</small><h2>Three lanes, 24 beats</h2>
+    <p>Set an athlete in each lane. Choose a card and a lane in secret, then reveal together. The athlete you just used rests next beat. Will your rival see the opening?</p>
+    <p>Use paper and a pencil or counters to track the match. The rules include all three modes, a scoring example and a match clock.</p></div>
+    <div class="cg-links"><a href="{ARENA}rules.pdf">Read the rules (PDF) ↗</a>
+    <a href="{ARENA}court.pdf">Print the court (PDF) ↗</a>
+    <a href="{ARENA}checklist.csv" download>Download the card checklist (CSV) ↓</a></div></section>
+    <section class="cg-group wide cg-archive" id="gallery"><h2>Card gallery</h2><p>Select a card to enlarge it. The × count shows copies in a starter. Holo marks the holographic athlete slot in a booster.</p>{controls}
     <ul class="cg-grid">{''.join(card(c) for c in CARDS)}</ul></section>
     <dialog aria-label="Enlarged card"><button type="button" data-close>Close ×</button>
     <img src="{ARENA}cards/F01.webp" alt="Fire Drive Red"><div><button type="button" data-prev>← Previous</button>
@@ -275,7 +298,7 @@ def build(page, write, manifest):
     for g in CATALOG:
         title = g['title'] + ('' if 'suits' in g else ' — ' + g['series'])
         emit(url(g),title,pitch(g),detail(g),pictures(g)[0],'Product' if 'suits' in g else 'Game')
-    emit(ARENA,'AR3NA Three Lanes · Card gallery','Explore all 50 cards in the AR3NA Three Lanes trading card preview by starter, booster, type and stance.',
+    emit(ARENA,'AR3NA Three Lanes · Starters, boosters & card gallery','Shop the Signal and Foundry starter decks and three AR3NA booster packs. Get the rules, print the court and browse all 50 cards.',
          arena(),ARENA+'cards/F01.webp',entries=[(c['name'],ARENA+'#'+c['id']) for c in CARDS])
     emit(RIFT,'Yeti Crossroads · Riftbreak','Choose a starter deck, see booster packs and browse every Riftbreak Series 1 card.',rift(manifest),'/assets/tabletop/cards/YC-001.webp','Game')
     out = io.StringIO()

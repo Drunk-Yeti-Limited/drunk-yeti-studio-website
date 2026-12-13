@@ -1,0 +1,61 @@
+[
+  {
+    "name": "Signal",
+    "slug": "signal-starter-deck",
+    "kind": "Starter deck",
+    "price": "27.99",
+    "description": "Fire Drive Red, Slipstream Cap and Prism Pink. Try Lane Change when you expect your rival to play in another lane.",
+    "art": [
+      "cards/F02.webp",
+      "cards/F03.webp",
+      "cards/F01.webp"
+    ],
+    "shop": "https://drunkyetistudio.qpmarketnetwork.com/product/ar3na-three-lanes-signal-starter-deck/"
+  },
+  {
+    "name": "Foundry",
+    "slug": "foundry-starter-deck",
+    "kind": "Starter deck",
+    "price": "27.99",
+    "description": "Iron Silver, Shadow Beanie and Gate Runner. Set a trap with Banana Peel or defend with Glove Save.",
+    "art": [
+      "cards/F04.webp",
+      "cards/F06.webp",
+      "cards/F05.webp"
+    ],
+    "shop": "https://drunkyetistudio.qpmarketnetwork.com/product/ar3na-three-lanes-foundry-starter-deck/"
+  },
+  {
+    "name": "Series 01",
+    "slug": "series-01-booster",
+    "kind": "Booster",
+    "price": "24.99",
+    "description": "Draw from the complete set of 50 designs. Any of the 12 athletes can appear in the holographic slot.",
+    "art": [
+      "series-01.webp"
+    ],
+    "shop": "https://drunkyetistudio.qpmarketnetwork.com/product/ar3na-three-lanes-series-01-booster/"
+  },
+  {
+    "name": "Fast Break",
+    "slug": "fast-break-booster",
+    "kind": "Booster",
+    "price": "24.99",
+    "description": "Change lanes and press the attack. This 25-card pool includes six athletes, from Fire Drive Red to Lunar Winger.",
+    "art": [
+      "fast-break.webp"
+    ],
+    "shop": "https://drunkyetistudio.qpmarketnetwork.com/product/ar3na-three-lanes-fast-break-booster/"
+  },
+  {
+    "name": "Trap Line",
+    "slug": "trap-line-booster",
+    "kind": "Booster",
+    "price": "24.99",
+    "description": "Set traps and make saves. This 25-card pool includes six athletes, from Iron Silver to Cherry Marshal.",
+    "art": [
+      "trap-line.webp"
+    ],
+    "shop": "https://drunkyetistudio.qpmarketnetwork.com/product/ar3na-three-lanes-trap-line-booster/"
+  }
+]

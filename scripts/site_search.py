@@ -29,7 +29,10 @@ def build(page, write, pages, products, posts, catalog):
             label = 'Playing deck' if 'suits' in edition else 'Card game'
             add(url, title, description, 'product', label, card_games.terms(edition))
         elif url == card_games.ARENA:
-            add(url, title, description, 'page', 'Trading card preview', 'arena tcg trading card game cards signal foundry fast break trap line')
+            add(url, title, description, 'page', 'Trading card game', 'arena tcg trading card game cards signal foundry fast break trap line')
+            for item in card_games.PRODUCTS:
+                add(url + '#' + item['slug'], 'AR3NA Three Lanes · ' + item['name'] + ' ' + item['kind'],
+                    item['description'], 'product', item['kind'], 'arena ar3na trading cards tcg shop buy packs')
             for card in card_games.CARDS:
                 add(url + '#' + card['id'], card['name'] + ' · ' + card['id'], card_games.rule(card),
                     'page', 'AR3NA card', ' '.join(['ar3na arena three lanes', card['type'],
