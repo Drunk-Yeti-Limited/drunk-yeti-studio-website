@@ -2,6 +2,7 @@
 from collections import Counter
 from html import escape as e
 import csv
+from hashlib import sha256
 import io
 import json
 from pathlib import Path
@@ -290,7 +291,13 @@ def build(page, write, manifest):
         marker = '<main id="main">'
         out = out[:out.index(marker)+len(marker)] + body + out[out.index('</main>'):]
         out = out.replace('class="studio-page"', 'class="studio-page cg-page"',1)
-        out = out.replace('</head>',toys.CSS+CSS+(JS if path in (PATH,ARENA) else '')+'</head>')
+        assets = CSS + (JS if path in (PATH, ARENA) else '')
+        if path == ARENA:
+            # Returning visitors may have the old gallery cached at the same URL.
+            for filename in ('cards.css', 'cards.js'):
+                version = sha256((ROOT / PATH[1:] / filename).read_bytes()).hexdigest()[:12]
+                assets = assets.replace(filename + '"', filename + '?v=' + version + '"')
+        out = out.replace('</head>', toys.CSS + assets + '</head>')
         write(path[1:]+'index.html',out)
         urls.append(path)
     emit(PATH,'Card games & decks','Browse physical games and multi-suit playing decks by player count, suit count or style. Read rules and shop each edition.',

@@ -77,6 +77,8 @@ class CardPages(unittest.TestCase):
 
     def test_gallery(self):
         gallery = Document(self.page(cg.ARENA))
+        for asset in ('cards.js', 'cards.css'):
+            self.assertIn(cg.PATH + asset + '?v=', self.page(cg.ARENA))
         shops = [u for u in gallery.links if 'qpmarketnetwork.com' in u]
         self.assertEqual(len(set(shops)), 5)
         self.assertEqual(shops, [p['shop'] for p in cg.PRODUCTS])
