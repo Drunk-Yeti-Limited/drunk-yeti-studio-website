@@ -1,0 +1,482 @@
+[
+  {
+    "name": "AR3NA: All-Stars",
+    "slug": "ar3na",
+    "description": "Survive the arena and clear each wave of hunters.",
+    "sub": "ORBITAL ARENA",
+    "accent": "59efff",
+    "rounds": 3,
+    "controls": "Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.",
+    "genre": "Arena",
+    "files": {
+      "z64": {
+        "path": "n64/ar3na.z64",
+        "size": 1052672,
+        "sha256": "f01e310d9f9f7da43e2b12ff236b5893df143b80697721b1b9a5e4f8d9b0df55",
+        "image": "media/ar3na-n64.png"
+      },
+      "sfc": {
+        "path": "snes/ar3na.sfc",
+        "size": 65536,
+        "sha256": "301b545993129b5058ee3ce02b8380e40203b52a30166354666ffe7cc17f4697",
+        "image": "media/ar3na-snes.png"
+      },
+      "md": {
+        "path": "genesis/ar3na.md",
+        "size": 131072,
+        "sha256": "3ecfc0d318f3011dc3741aaedacfbc273e8ab5fcac9d419c4fdfe9e87e0804d0",
+        "image": "media/ar3na-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "Avalanca: Downhill Riot",
+    "slug": "avalanca",
+    "description": "Steer downhill between the pines, jump obstacles and collect route flags.",
+    "sub": "TUNDRA RUN",
+    "accent": "76efdb",
+    "rounds": 3,
+    "controls": "Steer through flags and press A to jump over trees.",
+    "genre": "Downhill",
+    "files": {
+      "z64": {
+        "path": "n64/avalanca.z64",
+        "size": 1052672,
+        "sha256": "a43a89c011a51d11b48463247ab5627c3dccafd31de0056609e6412b5649086b",
+        "image": "media/avalanca-n64.png"
+      },
+      "sfc": {
+        "path": "snes/avalanca.sfc",
+        "size": 65536,
+        "sha256": "b0de54065a5b54c3f1858bc88375a48ca826995127727f570284f518a7d0c8dd",
+        "image": "media/avalanca-snes.png"
+      },
+      "md": {
+        "path": "genesis/avalanca.md",
+        "size": 131072,
+        "sha256": "d9429feed5034724186a35415bd59744e62897233cc48e048458b80fcaf36c6b",
+        "image": "media/avalanca-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "A Rocket’s Intensity",
+    "slug": "rockets-intensity",
+    "description": "Pilot a rocket, line up shots and destroy drones before they pass.",
+    "sub": "INTENSITY",
+    "accent": "ffb858",
+    "rounds": 3,
+    "controls": "Steer left or right. Hold A to fire. Save B for a group of drones. You get two pulses.",
+    "genre": "Arcade",
+    "files": {
+      "z64": {
+        "path": "n64/rockets-intensity.z64",
+        "size": 1052672,
+        "sha256": "0be43a50d2d5740c71971862969ec82b55b85500e4a7eb2b7707d1a70142833a",
+        "image": "media/rockets-intensity-n64.png"
+      },
+      "sfc": {
+        "path": "snes/rockets-intensity.sfc",
+        "size": 65536,
+        "sha256": "c09787966025254f1c9f32a87378fb68cf545fad2c01a5c492ef57e7a4ac600c",
+        "image": "media/rockets-intensity-snes.png"
+      },
+      "md": {
+        "path": "genesis/rockets-intensity.md",
+        "size": 131072,
+        "sha256": "737a79425aa0deec99218bd102d850e96bd5fde6c12bb314d6729da175585df3",
+        "image": "media/rockets-intensity-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "Snowlight",
+    "slug": "snowlight",
+    "description": "Launch off neon ramps and land a midair trick before touching down.",
+    "sub": "NEON TRICKS",
+    "accent": "ff8ded",
+    "rounds": 3,
+    "controls": "Press A to jump or ride over a ramp. Tap B in the air and land the trick.",
+    "genre": "Tricks",
+    "files": {
+      "z64": {
+        "path": "n64/snowlight.z64",
+        "size": 1052672,
+        "sha256": "0afacfdcc8f323b8b1cdf565b4e858695c3e302eba1b13b9e9f9dc6848669f92",
+        "image": "media/snowlight-n64.png"
+      },
+      "sfc": {
+        "path": "snes/snowlight.sfc",
+        "size": 65536,
+        "sha256": "b3687f8de4cca79ed8b3233cae3e6203487faa55133c3fc1e8b9f0638f9daebb",
+        "image": "media/snowlight-snes.png"
+      },
+      "md": {
+        "path": "genesis/snowlight.md",
+        "size": 131072,
+        "sha256": "d66cbced5c0cf68668582be54cabe3ec62cff894dfc2a56bd68307561d2c4915",
+        "image": "media/snowlight-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "Mosswake",
+    "slug": "mosswake",
+    "description": "Explore a grove, collect all the trail marks and return to the gate.",
+    "sub": "WOODLAND ATLAS",
+    "accent": "ace754",
+    "rounds": 3,
+    "controls": "Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.",
+    "genre": "Exploration",
+    "files": {
+      "z64": {
+        "path": "n64/mosswake.z64",
+        "size": 1052672,
+        "sha256": "bbb0632a51db259285b3b69425d46030d37cfec15beb2e76d80913679f61ecc5",
+        "image": "media/mosswake-n64.png"
+      },
+      "sfc": {
+        "path": "snes/mosswake.sfc",
+        "size": 65536,
+        "sha256": "192a0294be7176ba5010df773d2b482bc45c54c1162c5de33c688c7e11e3caf6",
+        "image": "media/mosswake-snes.png"
+      },
+      "md": {
+        "path": "genesis/mosswake.md",
+        "size": 131072,
+        "sha256": "8263733860c70d9be8e1a9bb27c2ca421cd4afea93b9652ee1225b0cb0dffd1b",
+        "image": "media/mosswake-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "Xero · Endless City",
+    "slug": "xero",
+    "description": "Collect energy cells between towers and reach the lift before the patrol.",
+    "sub": "ENDLESS CITY",
+    "accent": "56e7eb",
+    "rounds": 3,
+    "controls": "Use the D-pad to collect cells, then head for the lift. Press A to dash.",
+    "genre": "Chase",
+    "files": {
+      "z64": {
+        "path": "n64/xero.z64",
+        "size": 1052672,
+        "sha256": "8ca7d23523d111a3a32bcf4458512f6779e214920a0c90de1354e665ef130519",
+        "image": "media/xero-n64.png"
+      },
+      "sfc": {
+        "path": "snes/xero.sfc",
+        "size": 65536,
+        "sha256": "eee3d1ef3a76ce2aaeb07e071aaf759fdcc581023cbb55d3c0ba767869731f5f",
+        "image": "media/xero-snes.png"
+      },
+      "md": {
+        "path": "genesis/xero.md",
+        "size": 131072,
+        "sha256": "f0165effb9461345775c959c8922160dac68d3b108e29bf49a04e054171d820f",
+        "image": "media/xero-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "Klay Karts",
+    "slug": "klay-karts",
+    "description": "Gather clay on the track. Spend it to build a ramp and vault the barriers.",
+    "sub": "CLAY CUP",
+    "accent": "ffe26b",
+    "rounds": 3,
+    "controls": "Steer into clay. Press A just before a barrier and line up with it to score.",
+    "genre": "Racing",
+    "files": {
+      "z64": {
+        "path": "n64/klay-karts.z64",
+        "size": 1052672,
+        "sha256": "179b58c468b02bbb240dcd29eedee122a9896cdf08f08424ef73cd3c444a3575",
+        "image": "media/klay-karts-n64.png"
+      },
+      "sfc": {
+        "path": "snes/klay-karts.sfc",
+        "size": 65536,
+        "sha256": "509e008dc569b464fed4e6573c67efcd829c59f0ca03c87cb82dde196aded065",
+        "image": "media/klay-karts-snes.png"
+      },
+      "md": {
+        "path": "genesis/klay-karts.md",
+        "size": 131072,
+        "sha256": "8b6117b3fa51daaa0b17bc1fca622599264e019e758509cba182c172a7a2aad0",
+        "image": "media/klay-karts-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "PenPals: Battle for the Blank",
+    "slug": "penpals",
+    "description": "Sketch a path across the ink channels and reach the far side with every pencil.",
+    "sub": "INK BRIDGES",
+    "accent": "ffe3a0",
+    "rounds": 3,
+    "controls": "Hold A while crossing ink. Collect every pencil and head for the gate.",
+    "genre": "Drawing",
+    "files": {
+      "z64": {
+        "path": "n64/penpals.z64",
+        "size": 1052672,
+        "sha256": "2d721e2bf71d32458779c260c8dac6e0dd2060059f20618076dc70cb3c940658",
+        "image": "media/penpals-n64.png"
+      },
+      "sfc": {
+        "path": "snes/penpals.sfc",
+        "size": 65536,
+        "sha256": "ef24e3d4d3978a4d3ba486933fb31d5115b22634e9d64b5d100662a370359623",
+        "image": "media/penpals-snes.png"
+      },
+      "md": {
+        "path": "genesis/penpals.md",
+        "size": 131072,
+        "sha256": "30fdaa18f162afac89f5636d8264d0a1b94d4ff8348a750704b99d8dba899026",
+        "image": "media/penpals-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "Yeti Brawl",
+    "slug": "yeti-brawl",
+    "description": "Jump onto ledges and smash the rival off the edge of the ice.",
+    "sub": "ICE RING",
+    "accent": "99ecff",
+    "rounds": 3,
+    "controls": "Move left or right. Press A to jump and B to knock a nearby rival toward the edge.",
+    "genre": "Brawler",
+    "files": {
+      "z64": {
+        "path": "n64/yeti-brawl.z64",
+        "size": 1052672,
+        "sha256": "5d464c66a4dda17257aca62a43da60f0a4ecbe438b8e25de5c239c539238d63a",
+        "image": "media/yeti-brawl-n64.png"
+      },
+      "sfc": {
+        "path": "snes/yeti-brawl.sfc",
+        "size": 65536,
+        "sha256": "fefc3b313512d62e6b5a34de1844c4978e92f01385fc1a94108e8bbc2aef14a2",
+        "image": "media/yeti-brawl-snes.png"
+      },
+      "md": {
+        "path": "genesis/yeti-brawl.md",
+        "size": 131072,
+        "sha256": "e725720e42c7b4e4c6d6af4dbe42599fe0922d2b9f61738c8a1642e9a982f054",
+        "image": "media/yeti-brawl-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "Dillingham: Salmon Run",
+    "slug": "dillingham-salmon-run",
+    "description": "Catch the salmon in a crate and sort out the boots before the next delivery.",
+    "sub": "SALMON RUN",
+    "accent": "ffa28b",
+    "rounds": 3,
+    "controls": "Move the crate under salmon. Hold A to sort out boots.",
+    "genre": "Catching",
+    "files": {
+      "z64": {
+        "path": "n64/dillingham-salmon-run.z64",
+        "size": 1052672,
+        "sha256": "06fdce9186073e7f5e4723492de76f78926ad26d4073adef642a4197555d2a95",
+        "image": "media/dillingham-salmon-run-n64.png"
+      },
+      "sfc": {
+        "path": "snes/dillingham-salmon-run.sfc",
+        "size": 65536,
+        "sha256": "d5cd5895f950574118e5cab4495d63abc158963466df0bbe2d9bd352febe90a0",
+        "image": "media/dillingham-salmon-run-snes.png"
+      },
+      "md": {
+        "path": "genesis/dillingham-salmon-run.md",
+        "size": 131072,
+        "sha256": "9d0b3c1dc9b152d85838da9924a3118e409c971450d38a4d08e5e389aaa7efca",
+        "image": "media/dillingham-salmon-run-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "Allsport Anarchy",
+    "slug": "allsport-anarchy",
+    "description": "Protect the goal, angle serves and bounce a ball past the moving blocker.",
+    "sub": "RICOCHET CUP",
+    "accent": "f6e15f",
+    "rounds": 3,
+    "controls": "Move left or right to block. Press A to serve left or B to serve right.",
+    "genre": "Sports",
+    "files": {
+      "z64": {
+        "path": "n64/allsport-anarchy.z64",
+        "size": 1052672,
+        "sha256": "4a7c08c0dc609af0b0b06728443843ff442332ab704d875d94c157d7e3336ccf",
+        "image": "media/allsport-anarchy-n64.png"
+      },
+      "sfc": {
+        "path": "snes/allsport-anarchy.sfc",
+        "size": 65536,
+        "sha256": "4b347de731f36767c590c12e09dc0c28923c562b6a6bf56a8937ff736bad1636",
+        "image": "media/allsport-anarchy-snes.png"
+      },
+      "md": {
+        "path": "genesis/allsport-anarchy.md",
+        "size": 131072,
+        "sha256": "a2d1c591658cef8eb5b5c8aa502f99fec3174532a0c82f08d90b98db7630dd72",
+        "image": "media/allsport-anarchy-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "Carnival Collision",
+    "slug": "carnival-collision",
+    "description": "Move your ring across the booths and land it on flashing prizes before they vanish.",
+    "sub": "RIFT TOSS",
+    "accent": "ffd45d",
+    "rounds": 3,
+    "controls": "Use the D-pad to find the star. Press A before the countdown runs out.",
+    "genre": "Carnival",
+    "files": {
+      "z64": {
+        "path": "n64/carnival-collision.z64",
+        "size": 1052672,
+        "sha256": "c74eaa496c0e515d6f00fe2d72b02356d5e61dab253730ca2684c4568c805a9b",
+        "image": "media/carnival-collision-n64.png"
+      },
+      "sfc": {
+        "path": "snes/carnival-collision.sfc",
+        "size": 65536,
+        "sha256": "d8e43d90f114ae0c66974d2c4d583ef674799bd049e72e08924bf52f8fcdef36",
+        "image": "media/carnival-collision-snes.png"
+      },
+      "md": {
+        "path": "genesis/carnival-collision.md",
+        "size": 131072,
+        "sha256": "b2ebcf28d2e918d6be5d3c8a79c3ed750c516de7893c091712fec0e966d53ab4",
+        "image": "media/carnival-collision-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "Odonis Orphane: Event Horizon",
+    "slug": "odonis-orphane-event-horizon",
+    "description": "Dodge the sentry and reflect its energy to climb through the industrial chambers.",
+    "sub": "EVENT HORIZON",
+    "accent": "ff9862",
+    "rounds": 3,
+    "controls": "Jump with A. Tap B as an orb approaches to send it back to the sentry.",
+    "genre": "Reflex",
+    "files": {
+      "z64": {
+        "path": "n64/odonis-orphane-event-horizon.z64",
+        "size": 1052672,
+        "sha256": "eadb88b7742a8f9be0897ffabddceb1c8f44c27612bed2858e584a9c9cf369e2",
+        "image": "media/odonis-orphane-event-horizon-n64.png"
+      },
+      "sfc": {
+        "path": "snes/odonis-orphane-event-horizon.sfc",
+        "size": 65536,
+        "sha256": "601b254d0ff8ed4957cc3cbf9bb6388025b92bffa7254a26fd592bfd8a5018c0",
+        "image": "media/odonis-orphane-event-horizon-snes.png"
+      },
+      "md": {
+        "path": "genesis/odonis-orphane-event-horizon.md",
+        "size": 131072,
+        "sha256": "9b7110df2e1bc4ae072a263a40bd6557f9eb9086ac31f1136c3bfb910ee74675",
+        "image": "media/odonis-orphane-event-horizon-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "Drunk Yeti’s House of Wilds",
+    "slug": "house-of-wilds",
+    "description": "Freeze three reels to match symbols. One nudge per spin. Play for points only.",
+    "sub": "FROST LOCK",
+    "accent": "ffd858",
+    "rounds": 3,
+    "controls": "Press A to lock each reel. B nudges the current reel once per spin. Match any two symbols.",
+    "genre": "Reels",
+    "files": {
+      "z64": {
+        "path": "n64/house-of-wilds.z64",
+        "size": 1052672,
+        "sha256": "10a289dab3206b5510e935ede9a7e39e31bac01f798460e06e513197ee7bce53",
+        "image": "media/house-of-wilds-n64.png"
+      },
+      "sfc": {
+        "path": "snes/house-of-wilds.sfc",
+        "size": 65536,
+        "sha256": "205ff8155fc11e2b28191cdb8294006c3fe74a92b2a73941020857fc461b8aa2",
+        "image": "media/house-of-wilds-snes.png"
+      },
+      "md": {
+        "path": "genesis/house-of-wilds.md",
+        "size": 131072,
+        "sha256": "987a7af9ecb1c6d7dabcced47a7bf19c4309a5f6415fde8474bb39d0b055eb74",
+        "image": "media/house-of-wilds-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "Schmuck Deluxe",
+    "slug": "schmuck-deluxe",
+    "description": "Climb the pile by playing higher cards. Choose the right time to pass and clear the hand.",
+    "sub": "DELUXE",
+    "accent": "ffef9c",
+    "rounds": 3,
+    "controls": "Select with left or right. Press A to play a higher card or B to reset the pile at the cost of a heart.",
+    "genre": "Cards",
+    "files": {
+      "z64": {
+        "path": "n64/schmuck-deluxe.z64",
+        "size": 1052672,
+        "sha256": "d48fea55246819f55f0d4f0780e780e72b1053f7136e95a7e5298b8fe45c6926",
+        "image": "media/schmuck-deluxe-n64.png"
+      },
+      "sfc": {
+        "path": "snes/schmuck-deluxe.sfc",
+        "size": 65536,
+        "sha256": "fd7089d8f703ecc9b6a61e01ccb66526fdc43cb4a2aa552414dd5bbc4508dea1",
+        "image": "media/schmuck-deluxe-snes.png"
+      },
+      "md": {
+        "path": "genesis/schmuck-deluxe.md",
+        "size": 131072,
+        "sha256": "5abd42adc600df7ad755e39845796e2a394b72bc8522fbe6c1abfd6657387f43",
+        "image": "media/schmuck-deluxe-genesis.png"
+      }
+    }
+  },
+  {
+    "name": "Hexfold",
+    "slug": "hexfold",
+    "description": "Match suits from a six-suit deck. Pick a pair and redraw the board for practice points.",
+    "sub": "SIX SUITS",
+    "accent": "e2a9ff",
+    "rounds": 3,
+    "controls": "Move left or right and press A to pick each card in a pair. Press B to redraw at the cost of a heart.",
+    "genre": "Cards",
+    "files": {
+      "z64": {
+        "path": "n64/hexfold.z64",
+        "size": 1052672,
+        "sha256": "bc9a8102b37ee40f2eb8405bc46ae89dbba51b25ee7a85051e05e4dbeb0e37ff",
+        "image": "media/hexfold-n64.png"
+      },
+      "sfc": {
+        "path": "snes/hexfold.sfc",
+        "size": 65536,
+        "sha256": "9929f5dda2fb4f6575a57a6772f87eddd843649366bd42ae34c12f141be43c09",
+        "image": "media/hexfold-snes.png"
+      },
+      "md": {
+        "path": "genesis/hexfold.md",
+        "size": 131072,
+        "sha256": "6892391862a2abff94d4b56699caf27701984738866910ab28e8ba4b0c4aa410",
+        "image": "media/hexfold-genesis.png"
+      }
+    }
+  }
+]

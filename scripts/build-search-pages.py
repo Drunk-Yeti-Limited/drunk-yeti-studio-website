@@ -6,6 +6,7 @@ from urllib.parse import urlparse
 import game_coverage
 import short_films
 import retro_games
+import retro_collection
 import studio_pages
 import news_pages
 import rss_feeds
@@ -177,6 +178,7 @@ def main():
     urls.append(rss_feeds.build(R, page, write, ORIGIN, cards, products, posts, product_titles,
                                catalog_destination, CATEGORIES, category_cards))
     urls.append(retro_games.build(recorded_page, write, ORIGIN))
+    urls.append(retro_collection.build(recorded_page, write, ORIGIN))
     urls = list(dict.fromkeys(urls))
     site_search.build(page, write, search_pages, products, posts, cards)
     article_dates = {news_pages.article_path(post): post.get('updated', post['date']) for post in posts}

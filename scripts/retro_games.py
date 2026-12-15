@@ -1,9 +1,10 @@
 """Build the studio ROM collection and its search and video metadata together."""
 from html import escape
+import retro_collection
 
 PATH = '/roms/'
 TITLE = 'ROMs & emulation'
-INTRO = 'Play Arena Circuit for Game Boy and AR3NA Circuit for NES in your browser, or download the ROMs for your emulator.'
+INTRO = 'Play Arena Circuit for Game Boy and AR3NA Circuit for NES in your browser, or download 48 retro adaptations for N64, SNES and Genesis.'
 DATE = '2026-12-15'
 GAMES = (
     dict(slug='game-boy', name='Arena Circuit', platform='Game Boy', player='/roms/play/', media='gb', youtube='pyYPECueySo',
@@ -28,7 +29,8 @@ PROMO = ('<section class="callout"><h2>ROMs &amp; emulation</h2>'
          '<p>Try the 120-round Game Boy circuit or take on four wardens in the NES edition.</p>'
          '<p><a href="/roms/play/">Play Arena Circuit (Game Boy)</a> · '
          '<a href="/roms/play-nes/">Play AR3NA Circuit (NES)</a> · '
-         '<a href="/roms/">Watch gameplay and download both ROMs</a></p></section>')
+         '<a href="/roms/">Watch gameplay and download both ROMs</a> · '
+         '<a href="/roms/retro/">Browse 16 games on N64, SNES and Genesis</a></p></section>')
 
 
 def video(game, origin):
@@ -103,7 +105,7 @@ def build(page, write, origin):
         for g in GAMES]
     schema = {'@context': 'https://schema.org', '@type': 'CollectionPage',
               'name': TITLE, 'url': url, 'description': INTRO, 'hasPart': games}
-    body = '<section class="wide rom-library" aria-label="Games">' + ''.join(map(entry, GAMES)) + '''
+    body = retro_collection.BANNER + '<section class="wide rom-library" aria-label="Games">' + ''.join(map(entry, GAMES)) + '''
     </section>
     <section class="wide rom-help"><h2>How to play</h2>
     <div><h3>In your browser</h3><p>Choose <a href="/roms/play/">Game Boy</a> or

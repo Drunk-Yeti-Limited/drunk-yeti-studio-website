@@ -1,0 +1,6 @@
+genesis/*.md binary
+n64/*.z64 binary
+snes/*.sfc binary
+*.zip binary
+play-guide.txt text eol=lf
+catalog.json text eol=lf

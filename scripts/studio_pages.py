@@ -5,6 +5,7 @@ import json, html, re
 import toys
 import board_games
 import retro_games
+import retro_collection
 
 from game_coverage import PATH as GAME_COVERAGE_PATH
 from news_pages import latest_updates
@@ -175,6 +176,7 @@ def build(page, write, cards, products, posts):
             f'{release}{latest_updates(posts, url)}'
             f'<section class="related"><h2>Keep exploring</h2><div class="spotlight-grid">{related}</div></section>'
         )
+        body += retro_collection.product_link(url)
         if url == '/games/ar3na/':
             body += retro_games.PROMO
             body += ('<section class="callout"><h2>AR3NA at the table</h2>'

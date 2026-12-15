@@ -1,3 +1,13 @@
+.port-call {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  flex-wrap: wrap; background: #14242b; color: #fff; margin-top: 24px;
+  border-radius: 12px; padding: 18px 24px;
+}
+.port-call strong { color: #caff61; font-size: 21px; }
+.port-call p { font-size: 16px; margin: 3px 0 0; }
+.port-call a { color: #14242b; background: #82dcf5; font-size: 16px; padding: 12px 18px;
+  border-radius: 6px; text-decoration: none; font-weight: bold; }
+.port-call a:hover { background: #caff61; }
 .rom-library, .rom-help {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

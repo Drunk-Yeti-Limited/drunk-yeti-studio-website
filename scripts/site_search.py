@@ -4,6 +4,7 @@ import board_games
 import toys
 import card_games
 import retro_games
+import retro_collection
 
 from news_pages import article_path
 from studio_pages import path as product_path
@@ -25,6 +26,11 @@ def build(page, write, pages, products, posts, catalog):
     add('/', 'Drunk Yeti Studio', 'Independent games, creative software, comics and music.', 'page', 'Studio')
     add('/desktop-buddy/', 'Drunk Yeti Desktop Buddy', 'Download our desktop pet and connect it to the studio website.',
         'product', 'Tool', 'virtual companion desktop Windows Mac macOS Linux mascot')
+    for game in retro_collection.GAMES:
+        add(retro_collection.PATH + '#' + game['slug'], game['name'] + ' · Retro edition',
+            game['description'], 'product', 'Game',
+            'N64 Nintendo 64 SNES Super Nintendo Sega Genesis Mega Drive z64 sfc md ROM retro emulator download '
+            + game['genre'] + ' ' + game['sub'])
     for game in retro_games.GAMES:
         add(retro_games.PATH + '#' + game['slug'], game['name'] + ' · ' + game['platform'],
             game['description'], 'product', 'Game',
