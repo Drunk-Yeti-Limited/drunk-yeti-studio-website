@@ -12,6 +12,7 @@ import studio_pages
 import news_pages
 import rss_feeds
 import site_search
+import navigation
 import web_comics
 import tabletop_site
 from android_lineup import development_section
@@ -31,7 +32,11 @@ def page(path,title,description,body,schema=None,intro=None,*,image=None,indexab
     social_type = "article" if schema and schema.get("@type") == "BlogPosting" else "website"
     metadata={'@context':'https://schema.org','@type':'WebPage','name':title,'description':description,'url':url} if schema is None else schema
     data=json.dumps(metadata,ensure_ascii=False).replace('<','\\u003c')
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Drunk Yeti Studio</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{url}"><meta name="robots" content="{robots}"><meta property="og:type" content="{social_type}"><meta property="og:site_name" content="Drunk Yeti Studio"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{esc(social_image,quote=True)}"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/rss+xml" title="Drunk Yeti Studio News" href="/news/feed.xml"><link rel="alternate" type="application/rss+xml" title="Yeti Crossroads tabletop releases" href="/news/feeds/tabletop.xml"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/collections.css"><link rel="stylesheet" href="/studio.css?v=3"><script type="application/ld+json">{data}</script>{analytics}</head><body class="studio-page"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">DRUNK YETI <small>STUDIO</small></a><a href="/account/">Your account ↗</a></header>{studio_pages.NAV}<main id="main"><p class="eyebrow">INDEPENDENT GAMES · CREATIVE SOFTWARE · ORIGINAL WORLDS</p><h1>{esc(title)}</h1><p class="intro">{esc(intro if intro is not None else description)}</p>{body}</main><footer>{studio_pages.FOOTER}</footer></body></html>'''
+    lead = (f'<p class="eyebrow">INDEPENDENT GAMES · CREATIVE SOFTWARE · ORIGINAL WORLDS</p><h1>{esc(title)}</h1>'
+            f'<p class="intro">{esc(intro if intro is not None else description)}</p>')
+    if path == retro_maker.PATH:
+        lead = '<div class="dy-crumb"><a href="/">Studio</a> / <a href="/tools/">Tools</a> / Retro Maker</div>'
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Drunk Yeti Studio</title><meta name="description" content="{esc(description,quote=True)}"><link rel="canonical" href="{url}"><meta name="robots" content="{robots}"><meta property="og:type" content="{social_type}"><meta property="og:site_name" content="Drunk Yeti Studio"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{esc(social_image,quote=True)}"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/rss+xml" title="Drunk Yeti Studio News" href="/news/feed.xml"><link rel="alternate" type="application/rss+xml" title="Yeti Crossroads tabletop releases" href="/news/feeds/tabletop.xml"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/collections.css"><link rel="stylesheet" href="/studio.css?v=3"><script type="application/ld+json">{data}</script>{analytics}{navigation.ASSETS}</head><body class="studio-page"><a class="skip" href="#main">Skip to content</a>{navigation.header(path)}<main id="main">{lead}{body}</main><footer>{studio_pages.FOOTER}</footer></body></html>'''
 def write(path,data):
     p=R/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(data)
 class IndexMetadata(HTMLParser):
@@ -60,6 +65,7 @@ def main():
     product_titles = studio_pages.product_titles(products)
     posts = news_pages.read_posts(product_titles)
     studio_links = {p['catalogSlug']: studio_pages.path(p) for p in products}
+    studio_links[retro_maker.STORE]=retro_maker.PATH
     studio_links.update({p['releaseUrl']: studio_pages.path(p) for p in products if p.get('releaseUrl')})
     studio_links.update({p["microsoftUrl"]: studio_pages.path(p) for p in products if p.get("microsoftUrl")})
     microsoft_by_game = {studio_pages.path(p): p["microsoftUrl"] for p in products if p.get("microsoftUrl")}
@@ -113,6 +119,8 @@ def main():
             )
         hub={'windows':'play','steam':'play','android':'play','games':'play','tools':'create','assets':'create','mods':'play','soundtracks':'worlds','os':'create','comics':'worlds'}[slug]
         intro=f'<aside class="collection-intro"><p>Looking for a place to start? <a href="/{hub}/">Explore our {"games" if hub=="play" else "creative software" if hub=="create" else "worlds and media"} guide →</a></p></aside>'
+        if slug == 'tools':
+            intro = navigation.PROMO
         if slug == 'games':
             intro = ('<aside class="collection-intro"><p><a href="/windows/">Browse Microsoft Store releases</a> · <a href="/android/">Browse Android releases</a> · <a href="/steam/">Browse Steam releases</a> · <a href="/apple/">Browse App Store releases</a> · <a href="/play/">Find browser games</a> · <a href="/roms/">ROMs &amp; emulation</a> · <a href="/tabletop/board-games/">Browse board games</a></p><p>'
                      + store_link('https://drunkyeti.itch.io/', 'Browse our itch.io catalog ↗', 'release') + '</p></aside>')
@@ -131,6 +139,9 @@ def main():
             intro += '<p>' + store_link('https://store.steampowered.com/curator/45875400/', 'Follow Drunk Yeti Studio on Steam ↗', 'release') + '</p>'
         if slug == 'windows':
             intro = '<aside class="collection-intro"><p>' + store_link(MICROSOFT_PUBLISHER, 'Browse the Microsoft Store publisher catalog', 'release') + '</p><p><a href="/games/">All games</a> · <a href="/steam/">Steam releases</a> · <a href="/android/">Google Play releases</a></p></aside>'
+        if len(items) >= 7:
+            intro += ('<div class="dy-filter" data-dy-filter hidden><label for="collection-filter">Filter this collection</label>'
+                      '<input type="search" id="collection-filter" placeholder="Title or keyword" maxlength="100"><output aria-live="polite"></output></div>')
         body=intro+'<p class="note"> Availability, prices and platform support are listed on each official release page.</p><div class="grid">'+''.join(markup)+'</div>'+guides.get(slug,'')
         body += android_development
         schema={'@context':'https://schema.org','@type':'CollectionPage','name':title,'description':description,'url':ORIGIN+'/'+slug+'/','mainEntity':{'@type':'ItemList','numberOfItems':len(items),'itemListElement':[{'@type':'ListItem','position':i+1,'name':c['title'],'url':ORIGIN+url if url.startswith('/') else url} for i,(c,url) in enumerate(zip(items,listing_links))]}}
@@ -181,9 +192,13 @@ def main():
     urls.append(retro_games.build(recorded_page, write, ORIGIN))
     urls.append(retro_collection.build(recorded_page, write, ORIGIN))
     urls.append(retro_maker.build(recorded_page, write, ORIGIN))
+    urls.append(retro_maker.guide(recorded_page,write,ORIGIN))
+    urls.append(navigation.directory(recorded_page,write,search_pages,ORIGIN))
+    navigation.update_static()
     urls = list(dict.fromkeys(urls))
     site_search.build(page, write, search_pages, products, posts, cards)
     article_dates = {news_pages.article_path(post): post.get('updated', post['date']) for post in posts}
+    article_dates.update({u:'2026-12-15' for u in [retro_maker.PATH,navigation.GUIDE,'/explore/']})
     entries = [
         '<url><loc>' + ORIGIN + url + '</loc>'
         + (f'<lastmod>{article_dates[url]}</lastmod>' if url in article_dates else '')

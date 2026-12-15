@@ -1,0 +1,139 @@
+DRUNK YETI RETRO MAKER   /   2.1
+GAME EVENTS AND 3D MODELS
+
+FIRST SCRIPT
+
+Open examples/gate-run.json. Choose Script. Start the game and move
+one step right. Look for SECRET BONUS and a score of 025. Try changing
+points 25 to points 50. Editing restarts the preview. Save a JSON copy
+of the game to keep your changes. Build ROM includes your script.
+
+Here is a smaller example. Each third press of A awards 25 points.
+
+on a
+  add v0 1
+  if v0 >= 3
+    points 25
+    say BONUS
+    sound 4
+    set v0 0
+  end
+end
+
+Use one instruction per line. Case and indentation are optional.
+A # starts a comment. Close every event and condition with end. The
+editor shows the first error with its line number. Blank lines are fine.
+
+WHEN CODE RUNS
+
+on start       Start or retry a stage, room or island.
+on tick        Every active game update, including the first.
+on a           Press the first action button (Z in the preview).
+on b           Press the second action button (X in the preview).
+on pickup      Gain a collectible or advance the objective counter.
+on enter 2 7   Arrive at grid position X 2, Y 7. Count from zero.
+on every 60    Each 60 active updates. Use a period from 1 to 999.
+
+These events extend the selected template. Actions still trigger the
+game's normal controls. The 2D engine runs scripts after its normal
+update. A stage-ending move can skip the remaining commands. In games
+with no movable character, prefer button and timer events. The adventure
+grid runs from (0,0) at top left to (13,8) at bottom right. Island grids
+run from (0,0) at bottom left to (11,11) at top right. Turning the camera
+does not change the map coordinates. Update speed varies by console.
+
+VALUES AND CONDITIONS
+
+Each stage starts with v0 through v7 set to zero. Script variables hold
+whole numbers from 0 through 999. Add and sub stop at the end of this
+range. The watch panel shows variables and coordinates while playing.
+
+set v0 5       Store 5.
+add v0 2       Increase by 2.
+sub v0 1       Decrease by 1.
+set v1 count   Copy the current objective count.
+random v2 6    Choose 0 through 5. Use a range size of 2 to 32.
+
+Use a variable or a game value on the left of a comparison. The right
+side can also be a number. The available comparisons are ==, !=, < and >=.
+Read hp, stage, px, py, score, count and goal. In an adventure room,
+power is 1 when the exit switch is active. Else is optional.
+
+on pickup
+  if count >= goal
+    say ALL FOUND
+  else
+    heal 1
+  end
+end
+
+GAME ACTIONS
+
+say FOUND IT   Display a message. Up to 26 letters, digits, spaces or
+               . ! ? + : / & - characters. Short messages fit best.
+sound 3        Play a cue. Use 1 to 5 in 2D or 1 to 4 on an island.
+heal 1         Restore 1 to 9 hearts or lives, up to 9 total.
+hurt           Apply one point of damage unless shielded.
+shield 45      Shield for 1 to 999 updates.
+points 10      Add 1 to 999 points. The script award caps at 999.
+win            Complete the current stage.
+lose           Trigger a retry.
+
+ADVENTURE ROOMS
+
+power 1        Power a gate. Use power 0 to turn it off again.
+warp 1 7       Move to X 1, Y 7. Choose a clear tile in every room.
+               The next update draws the player at the new location.
+
+N64 ISLANDS
+
+jump 48        Launch the player. Use a strength from 10 to 60.
+speed 25       Set movement speed from 12 to 45 for this island.
+turn 1         Rotate the camera by 1 to 3 quarter turns.
+zoom 0         Use the close camera. Use zoom 1 for the wide view.
+
+The language allows 6000 characters, 128 operations and six nested
+conditions. There are no unbounded loops, external scripts or network
+calls. Larger scripts may reach a target's code or variable budget first.
+Use fewer events or shorter messages if the compiler reports a limit.
+
+IMPORT A MODEL
+
+1. In the 3D workshop, open examples/beacons.json. Try playing the first
+   island and moving one step right. The example uses both an imported
+   model and a script. Open the Model library below the play controls.
+2. Choose an empty slot. Select Y up for standard OBJ exports or Z up if
+   your file keeps its vertical axis on Z. Click Import OBJ and choose
+   examples/beacon.obj or your own Wavefront OBJ. The import tool fits
+   your model to a tile, centers it and places its base on the ground.
+3. The brush selects the new slot. Click an empty grid tile. Use Size
+   to adjust the scale from 25% to 150%. Try a different rotation or
+   color. Changes apply to every instance of this slot.
+4. Enable Block movement for a solid tile. Collision uses the whole
+   square. Leave it clear to allow walking through the prop. Right click
+   on a tile to remove a prop. Choose a Player model to replace the main
+   character. Choose Built-in to restore it. An assigned model stays in
+   its slot until you remove its instances and player assignment.
+5. Save project stores the converted geometry inside JSON. Keep your
+   original OBJ separately for further modeling. Build N64 ROM includes
+   your mesh and events in the .z64 cartridge.
+
+PREPARE ART
+
+Use a static mesh and apply transforms before export. Triangulate
+complex faces. Simple polygons, quads, relative vertex references and
+standard OBJ vertex/texture/normal indices are supported. Each OBJ
+becomes one mesh. UVs, texture images, material libraries, rigs and
+animation tracks are ignored. The renderer uses flat shaded polygons.
+For multiple colors, name materials Palette0 through Palette7 in your
+modeling tool. These use sky, grass, rock, suit, gem, tree, hazard and
+shadow in order. Other faces use the selected material.
+
+Each project has four slots. Each accepts an OBJ up to 1 MiB and 144
+triangles after triangulation. Placed props can total 1536 triangles
+per island. Simplify fine details for the 320 by 240 display. Very thin
+faces may disappear when rounded. Intersecting faces may overlap in
+the wrong order. Test the exported cartridge from all four camera angles.
+
+The included examples are for learning. Use your own content or licensed
+assets for games you distribute. Read LICENSE.txt for commercial terms.

@@ -91,12 +91,13 @@ function setupSearch() {
         }
     }
 
+    input.addEventListener('input', refresh);
     if (preview) {
-        input.addEventListener('input', refresh);
         if (input.value) refresh();
     } else {
         input.value = (new URLSearchParams(window.location.search).get('q') ?? '').slice(0, 120);
         refresh();
+        if (!input.value) input.focus({preventScroll:true});
     }
 }
 

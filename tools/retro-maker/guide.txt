@@ -1,9 +1,21 @@
-DRUNK YETI STUDIO    /    RETRO MAKER    /    2.0
+DRUNK YETI STUDIO    /    RETRO MAKER    /    2.1
 
 Extract this whole ZIP into a folder. Open Retro Maker.html in a recent
 desktop Chrome or Edge browser. Choose 3D workshop in the top bar for
 the N64 terrain editor. Both tools work locally without an account,
 server, external SDK or network connection. Keep the two HTML files together.
+
+NEW IN 2.1
+
+Open examples/gate-run.json in the 2D editor. Click Script, then Start.
+Move one tile right to trigger a 25-point bonus. Change the amount in
+the script and try again. The variable display shows how v0 changes.
+
+Open examples/beacons.json in the N64 workshop. Move right to visit
+the first beacon. To use your own model, select a slot, choose the up
+axis, click Import OBJ and paint on the grid. Try examples/beacon.obj.
+See SCRIPT AND MODEL GUIDE.txt for commands, limits and an OBJ tutorial.
+Your version 2.0 projects still open. Save a separate 2.1 JSON copy.
 
 QUICK START  /  FIRST 2D GAME
 
@@ -62,6 +74,16 @@ PS1     .exe    PCSX-ReARMed with direct PS-X EXE loading
                 256 × 240 with a 224-line playfield and RGB555 output.
                 This is PlayStation software. Load it inside your emulator.
                 Do not run it as a Windows executable. No CD image included.
+SMS     .sms    Genesis Plus GX
+                Master System, 256 × 192 and 6-bit colors. Use the console
+                Pause button to begin or pause. Use buttons 1 and 2 to play.
+GB      .gb     mGBA
+                Game Boy, 160 × 144 and four shades. MBC5 cartridge.
+GBC     .gbc    mGBA
+                Game Boy Color, 160 × 144 with eight background palettes.
+                Color hardware mode required. Use Start, A and B on both.
+                Handheld layouts condense the playfield. The editor preview
+                retains the original colors. Check contrast after export.
 GG      .gg     Genesis Plus GX
                 160 × 144. 4bpp tiles with 12-bit palette colors.
                 The display uses a compact HUD, smaller sprites and
@@ -91,7 +113,7 @@ Use arrows to walk, Z to jump, X to rotate the camera by a quarter turn,
 C for the wide view and Enter to pause. The N64 build uses the D-pad or
 stick, A, B, Z and Start. The 3D preview and cartridge share a fixed-point
 renderer and game rules. The editor places built-in 3D objects on a
-12 × 12 height grid. It has no external mesh importer. Its project files
+12 × 12 height grid. It also imports static OBJ models. Its project files
 are separate from the 2D editor's JSON projects.
 
 HELP

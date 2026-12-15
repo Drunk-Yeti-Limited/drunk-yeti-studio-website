@@ -26,3 +26,21 @@
 .rm-special img{image-rendering:pixelated}
 .rm summary{cursor:pointer;font-weight:bold}
 @media(max-width:820px){.rm .rm-hero,.rm-grid{grid-template-columns:minmax(0,1fr)}.rm .rm-special{grid-template-columns:1fr 1fr}.rm-special div{grid-column:1/-1}.rm section{margin:25px 0}}
+
+.rm-demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:center}
+.rm-demo pre{padding:20px;overflow:auto;background:#142c38;color:#cafa7c;border-radius:9px;font:15px/1.5 Consolas,monospace}
+.rm-demo img{border-radius:10px;border:1px solid #aac0c8}
+.rm li{padding:6px;overflow-wrap:anywhere}
+.rm-view{padding:0;border:0;border-radius:12px;width:fit-content;max-width:96vw;max-height:96dvh;background:#142c38;color:white}
+.rm-view::backdrop{background:#081924d9}
+.rm-view img{display:block;max-width:96vw;max-height:calc(92dvh - 80px);object-fit:contain}
+.rm-view div{display:flex;gap:10px;align-items:center;padding:10px}
+.rm-view strong{flex:1;font-size:15px;line-height:1.2}
+.rm-view button{padding:10px 14px;font:bold 15px Arial;background:#e4f0ef;color:#142c38;border:0;border-radius:6px;cursor:pointer}
+@media(max-width:760px){.rm-demo{grid-template-columns:1fr}.rm-view button{padding:9px}.rm-view strong{font-size:13px}.rm .rm-tbl table{min-width:0}.rm-tbl tr{display:grid;grid-template-columns:1fr auto;background:#fffdf7;border-radius:10px;padding:12px;margin-bottom:12px}.rm-tbl thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}.rm-tbl td,.rm-tbl th{padding:4px;border:0}.rm-tbl td:nth-child(n+3){grid-column:1/-1}.rm-tbl td:last-child::before{content:"Tested in "}.rm-tbl td:last-child{font-size:14px;color:#275f7f}}
+
+.rm section.rm-hero{margin-top:12px;margin-bottom:18px}
+.rm-hero h1{font-size:clamp(36px,5vw,72px);letter-spacing:-.055em;line-height:1;color:#fff;margin:8px 0 18px}
+.rm-hero>div{min-width:0}
+.rm .rm-hero p{font-weight:400}
+@media(max-width:550px){.rm-hero strong{font-size:13px}.rm .rm-hero img{max-width:290px;margin:auto}.rm-hero h1{font-size:clamp(30px,8.8vw,42px)}.rm .rm-hero p{font-size:16px}.rm .rm-hero .rm-fine{font-size:14px}}

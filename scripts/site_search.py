@@ -5,6 +5,8 @@ import toys
 import card_games
 import retro_games
 import retro_collection
+import retro_maker
+import navigation
 
 from news_pages import article_path
 from studio_pages import path as product_path
@@ -37,7 +39,13 @@ def build(page, write, pages, products, posts, catalog):
             'arena ar3na retro rom emulator gameplay video youtube screenshots download ' +
             ('gameboy gb studio html5 browser' if game['media'] == 'gb' else 'nesmaker nintendo html5 browser playable'))
     for url, (title, description) in pages.items():
-        if edition := card_games.BY_URL.get(url):
+        if url == retro_maker.PATH:
+            add(url,title,description,'product','Game development tool',retro_maker.KEYWORDS)
+        elif url == navigation.GUIDE:
+            add(url,title,description,'support','Maker guide','install setup tutorial instructions getting started scripting code commands 3D OBJ model import')
+            add(url+'#scripting','Scripting in Retro Maker','Add rewards, triggers, timers and conditions with an editable example.','support','Script reference','retro maker 2.1 scripting event script programming variables')
+            add(url+'#models','Import a 3D model into Retro Maker','Load a Wavefront OBJ and place props on an N64 island.','support','OBJ tutorial','retro maker n64 obj import models meshes 3d')
+        elif edition := card_games.BY_URL.get(url):
             label = 'Playing deck' if 'suits' in edition else 'Card game'
             add(url, title, description, 'product', label, card_games.terms(edition))
         elif url == card_games.ARENA:
@@ -68,6 +76,7 @@ def build(page, write, pages, products, posts, catalog):
     for anchor, title, description in SEARCH_TOPICS:
         add(f'/help/#{anchor}', title, description, 'support', 'Support')
     for release in catalog:
+        if release['url']==retro_maker.STORE:continue
         storefront = release.get('storefront') or release['category']
         terms = [release['category'], *(release.get('platforms') or [])]
         if release.get('browser'):
@@ -82,15 +91,16 @@ def build(page, write, pages, products, posts, catalog):
     body = '''
     <form class="site-search-form" action="/search/" method="get" role="search" data-studio-search>
         <label class="sr-only" for="site-query">Search the studio</label>
-        <input type="search" id="site-query" name="q" placeholder="Try House of Wilds or password reset" maxlength="120" required>
+        <input type="search" id="site-query" name="q" placeholder="Search games, tools, guides and support" maxlength="120" required>
         <button class="button ink" type="submit">Search</button>
     </form>
+    <div class="dy-jumps"><a href="/tools/retro-maker/">Retro Maker 2.1</a><a href="/roms/">ROMs &amp; emulation</a><a href="/play/">Play online</a><a href="/explore/">Browse the directory</a></div>
     <div data-search-results>
         <p role="status" data-search-status>Enter a title, topic, or platform.</p>
         <ol class="site-search-list" data-search-list></ol>
     </div>
     <noscript><p>Enable JavaScript to search, or browse <a href="/games/">Games</a>,
     <a href="/tools/">Tools</a>, <a href="/news/">News</a>, and <a href="/help/">Support</a>.</p></noscript>
-    <script type="module" src="/studio-search.js?v=1"></script>
+    <script type="module" src="/studio-search.js?v=21"></script>
     '''
     write('search/index.html', page('/search/', 'Search the studio', description, body, indexable=False))

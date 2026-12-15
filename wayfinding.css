@@ -1,0 +1,77 @@
+/* One responsive header across the editorial pages and the home catalog. */
+:root{--dy-ink:#142c38;--dy-paper:#faf6e9;--dy-blue:#17678c;--dy-lime:#cafa7c;scroll-padding-top:94px}
+body header.dy-head{display:block;position:sticky;top:0;width:100%;max-width:none;height:auto;margin:0;padding:0;border:0;border-bottom:2px solid var(--dy-ink);background:var(--dy-paper);color:var(--dy-ink);z-index:45}
+.dy-bar,.dy-brand,.dy-utils,.dy-direct,.dy-menu summary,.dy-end,.dy-search{display:flex;align-items:center}
+.dy-bar{max-width:1480px;padding:0 clamp(16px,4vw,60px);margin:auto;height:74px;gap:22px;justify-content:space-between;font:700 15px/1.25 'Trebuchet MS',Arial,sans-serif}
+.dy-head *{box-sizing:border-box}
+.dy-head a,.dy-head summary{font:inherit;text-decoration:none;color:inherit;cursor:pointer}
+.dy-head .dy-brand{gap:9px;font:900 17px/.95 Arial,sans-serif;letter-spacing:-.65px;white-space:nowrap}
+.dy-brand img{width:49px;height:42px;object-fit:contain}
+.dy-brand small{font:800 10px/1 Arial,sans-serif;display:block;margin-top:5px;letter-spacing:4px}
+.dy-head nav.dy-direct{margin:0;padding:0;gap:clamp(2px,1vw,18px);font:inherit;flex-wrap:nowrap;white-space:nowrap}
+.dy-direct a,.dy-account,.dy-menu summary,.dy-search{padding:11px 10px;border-radius:7px}
+.dy-head .dy-direct a[href="/tools/retro-maker/"]{background:var(--dy-lime);color:var(--dy-ink);padding-inline:15px}
+.dy-head .dy-direct a[aria-current]{box-shadow:inset 0 -3px var(--dy-blue)}
+.dy-head a:hover,.dy-menu summary:hover,.dy-menu[open] summary{background-color:#d9eced;color:#0b4965}
+.dy-head .dy-brand:hover{background:transparent}
+.dy-utils{gap:5px;white-space:nowrap}
+.dy-head .dy-account{border:1px solid #a4b6b7;margin-left:6px;font-size:14px}
+.dy-head summary{list-style:none;gap:8px}
+.dy-head summary::-webkit-details-marker{display:none}
+.dy-head summary i{width:15px;height:12px;border:solid currentColor;border-width:2px 0;display:grid;align-items:center}
+.dy-head summary i:before{content:'';height:2px;background:currentColor}
+.dy-drawer{position:absolute;top:100%;right:max(calc((100% - 1360px)/2),4%);width:min(900px,92%);max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;white-space:normal;background:#fffdf7;border:2px solid var(--dy-ink);border-radius:0 0 16px 16px;box-shadow:0 16px 26px #13293626}
+.dy-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:24px}
+.dy-cols strong{font:800 12px/1.5 monospace;letter-spacing:.08em;color:#286689;text-transform:uppercase;display:block;padding:4px 8px 10px}
+.dy-head .dy-cols a{display:block;padding:10px 8px;border-radius:5px}
+.dy-head .dy-end{background:#e4f0ef;justify-content:space-between;gap:16px;padding:8px 24px}
+.dy-end a{padding:10px 8px}
+.dy-head :focus-visible,.dy-promo a:focus-visible,.dy-directory :focus-visible,.dy-jumps a:focus-visible{outline:3px solid #437cd9;outline-offset:2px}
+body .skip:focus{z-index:99}
+.dy-promo{display:grid;align-items:center;grid-template-columns:clamp(154px,18vw,246px) auto auto;gap:clamp(18px,3vw,44px);margin:32px auto;padding:22px 32px 22px 22px;background:#122b3c;color:white;border-radius:16px;max-width:1192px}
+.dy-promo .dy-cover img{width:100%;height:auto;display:block;border-radius:8px;aspect-ratio:1.26}
+.dy-promo span{font:bold 12px/1.5 Consolas,monospace;letter-spacing:.09em;color:#92e6ff}
+body .dy-promo h2{font:900 clamp(31px,3vw,48px)/1.1 'Trebuchet MS',sans-serif;letter-spacing:-.045em;margin:5px 0;text-transform:none}
+body .dy-promo p{font:normal 17px/1.5 'Trebuchet MS',sans-serif;max-width:500px;color:#edf7fc;margin:8px 0 0}
+.dy-promo h2 a,.dy-promo-actions a{color:inherit;text-decoration:none}
+.dy-promo-actions{display:grid;gap:10px;text-align:center;justify-self:end}
+.dy-promo-actions a{font:700 15px/1.35 'Trebuchet MS',sans-serif;padding:12px 16px;white-space:nowrap}
+.dy-promo-actions a:first-child{background:var(--dy-lime);color:var(--dy-ink);border-radius:8px}
+.dy-promo a:hover{text-decoration:underline;text-underline-offset:5px}
+body:not(.studio-page) .dy-promo{width:90%;margin-block:40px}
+body:not(.studio-page) .hero{min-height:0}
+body:not(.studio-page) .hero-copy{padding-block:clamp(36px,4.2vw,70px)}
+body:not(.studio-page) .hero h1{font-size:clamp(50px,5.15vw,82px)}
+.dy-jumps,.dy-directory form{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:20px 0}
+.dy-jumps a,.dy-directory button,.dy-directory input,.dy-filter select,.dy-filter input{border:1px solid #9cb3b6;font:700 15px/1.3 'Trebuchet MS',Arial,sans-serif;padding:11px 14px;border-radius:7px;background:#fffdf7;color:var(--dy-ink);text-decoration:none;max-width:100%}
+.dy-directory input,.dy-filter input{width:100%;min-width:0;flex:1 1 240px;font-size:16px}
+.dy-directory button,.dy-jumps a:hover{background:var(--dy-ink);color:white;cursor:pointer}
+.dy-directory [data-dy-section]{margin:36px 0;border-top:1px solid #adbfbc;padding:22px 0 0}
+.dy-directory h2{margin:0 0 16px}
+.dy-directory ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));padding:0;list-style:none;gap:6px 22px}
+.dy-directory li a{display:block;text-decoration:none;line-height:1.4;padding:8px 0}
+.dy-directory li a:hover{text-decoration:underline}
+.dy-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+.dy-filter label{font-weight:bold}
+.dy-filter output{font-size:14px}
+.dy-filter[hidden],.grid article[hidden],.dy-directory [hidden]{display:none!important}
+@media(max-width:1150px){.dy-head .dy-direct a[href="/worlds/"],.dy-head .dy-direct a[href="/tabletop/"]{display:none}.dy-bar{gap:10px}}
+@media(max-width:900px){.dy-head .dy-account{display:none}.dy-cols{grid-template-columns:repeat(2,1fr)}.dy-promo{grid-template-columns:145px 1fr}.dy-promo-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-self:center}}
+@media(max-width:735px){.dy-head .dy-direct a:not([href="/tools/retro-maker/"]){display:none}.dy-bar{height:64px}.dy-head .dy-direct{margin-left:auto!important}.dy-head .dy-brand{font-size:15px}.dy-brand img{width:39px;height:36px}.dy-head .dy-direct a[href="/tools/retro-maker/"]{padding-inline:10px}.dy-head .dy-menu summary span{position:absolute;clip-path:inset(100%);width:1px;overflow:hidden}.dy-menu summary,.dy-search{width:40px;height:42px;justify-content:center}.dy-cols{gap:14px 8px;padding:16px 10px}.dy-head .dy-end{padding:8px;flex-wrap:wrap;gap:0}.dy-bar{font-size:14px}.dy-head .dy-brand{gap:5px}.dy-utils{gap:1px}}
+@media(max-width:550px){.dy-promo{display:flex;flex-direction:column;align-items:flex-start;padding:20px}.dy-cover{width:100%;max-width:290px;align-self:center}.dy-promo-actions{gap:2px}.dy-promo-actions a{padding-inline:12px}.dy-bar{padding-inline:12px;gap:4px}.dy-directory button{width:100%}}
+@media(max-width:380px){.dy-brand span{display:none}.dy-head .dy-direct{margin-inline:auto!important}.dy-cols{font-size:13px}.dy-head .dy-cols a{padding:10px 5px}.dy-brand img{width:38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+.dy-head .dy-direct{order:0;width:auto;flex:0 0 auto}
+body .dy-head details.dy-menu{padding:0;border:0;margin:0}
+body .dy-head .dy-menu summary{font:inherit;padding:11px 10px}
+.dy-find{display:flex;align-items:center;gap:5px;max-width:435px;background:white;border:1.5px solid #55717a;border-radius:8px;padding:5px;margin:26px 5% 0 0}
+.dy-find input{background:none;font:16px/1.3 'Trebuchet MS',sans-serif;border:0;flex:1;width:0;min-width:0;padding:8px 6px}
+.dy-find button{background:var(--dy-ink);color:white;cursor:pointer;font:700 14px/1.4 'Trebuchet MS',sans-serif;border:0;border-radius:5px;padding:10px 16px}
+.dy-shortcuts{display:flex;gap:9px 18px;font-size:14px;font-weight:700;flex-wrap:wrap;margin-top:13px}
+.dy-shortcuts a,.dy-crumb a{text-underline-offset:4px;text-decoration:underline;color:#155e78}
+.dy-crumb{font:700 15px/1.5 'Trebuchet MS',sans-serif;margin:0 0 16px}
+body .hero .hand-note{display:none}
+body .hero h1 em:after{bottom:1px;height:5px;border-bottom-width:3px;transform:rotate(-3deg)}
+body .hero h1{line-height:1}
+@media(max-width:735px){.dy-find{margin-right:0}.dy-shortcuts{font-size:13px}.dy-find input{font-size:16px}.dy-find button{padding-inline:11px}.dy-head nav.dy-direct{margin:0 0 0 auto}.hero-copy .hero-links{gap:14px}}

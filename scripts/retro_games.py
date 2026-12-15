@@ -116,7 +116,7 @@ def build(page, write, origin):
     <div><h3>In an emulator</h3><p>Download the file for your system. Use your emulator’s Open or Load ROM command
     to select the .gb or .nes file, then map the D-pad, A, B, Start and Select. Enable battery saves for Game Boy.</p></div>
     </section>
-    <section class="callout"><h2>Make your own game</h2><a href="/tools/retro-maker/">Explore Retro Maker for six consoles →</a></section>
+    <section class="callout"><h2>Make your own game</h2><a href="/tools/retro-maker/">Explore Retro Maker for nine consoles →</a></section>
     <dialog id="rom-viewer" aria-label="Screenshot"><form method="dialog"><button>Close ×</button></form>
     <img alt=""><p></p></dialog><script src="/roms/gallery.js" defer></script>'''
     html = page(PATH, TITLE, INTRO, body, schema, image='/roms/media/nes-1.png')

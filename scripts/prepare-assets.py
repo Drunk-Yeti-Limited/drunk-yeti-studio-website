@@ -281,6 +281,8 @@ def main():
         warnings = [warning for warning in pool.map(
             lambda card: refresh_cover(card, previous.get(card['url'])), cards) if warning]
     warnings = description_warnings + warnings
+    from retro_maker import include_release
+    include_release(cards)
     frostpass_count = sum(card.get('frostpass') is True for card in cards)
     changed = write_if_changed(old_path, (json.dumps(cards, ensure_ascii=False, indent=2) + '\n').encode())
     categories = dict(sorted(Counter(card['category'] for card in cards).items()))

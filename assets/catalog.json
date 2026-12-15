@@ -1,5 +1,20 @@
 [
   {
+    "title": "Retro Maker 2.1",
+    "url": "https://drunkyeti.itch.io/drunk-yeti-retro-maker",
+    "studioPath": "/tools/retro-maker/",
+    "category": "Tools",
+    "browser": false,
+    "image": "./tools/retro-maker/cover.png",
+    "keywords": "retro maker retromaker 2.1 scripting event scripts OBJ import 3D models N64 Nintendo 64 SNES Super Nintendo Mode 7 Sega Genesis Mega Drive Master System SMS PlayStation PS1 PSX Game Gear GG Game Boy Gameboy Color GB GBC Advance GBA ROM compiler editor pixel art music",
+    "description": "Build games for nine classic consoles. Script events and import 3D models for N64.",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ]
+  },
+  {
     "title": "Raiders: Sunday Lines",
     "url": "https://drunkyeti.itch.io/raiders-sunday-lines",
     "image": "./assets/covers/raiders-sunday-lines.webp",
