@@ -20,11 +20,11 @@
         "three": {
           "path": "n64/ar3na.3d.z64",
           "size": 1052672,
-          "sha256": "f9298bf4c4cbbd1f73a3319c8bd5fdc60495693a1e7ba0edefdf275d8984faaa",
+          "sha256": "1a41da7e37f23385b659eac4a0f766086f877850095c94bee94f1ce74c322863",
           "image": "media/ar3na.3d-n64.png",
-          "imageSha256": "3dc81c2c61c091331a6acda999b62bea63868686909dff699b756d9c8f8ccf3e",
+          "imageSha256": "0dda954226ea7ab2ac68ac9995db5dc0c5c5b88f46dfc53621197c815aa8b77d",
           "rom": "n64/ar3na.3d.z64",
-          "romSha256": "f9298bf4c4cbbd1f73a3319c8bd5fdc60495693a1e7ba0edefdf275d8984faaa"
+          "romSha256": "1a41da7e37f23385b659eac4a0f766086f877850095c94bee94f1ce74c322863"
         }
       },
       "sfc": {
@@ -55,12 +55,12 @@
         "romSha256": "9fe70db523d98540eb760f0a4f64740b40122eb07d0767170a9cb3587742ca52",
         "three": {
           "path": "ps1/ar3na.3d.psx.zip",
-          "size": 133242,
-          "sha256": "950c33d21ed75cdd13387419147934c47e1ca8389e75579d03d38283a0978b18",
+          "size": 788602,
+          "sha256": "0fb042f2ccaa429375ebac9be549c218deb14a4fabfdbd282852b6077ac2bcdb",
           "image": "media/ar3na.3d-ps1.png",
-          "imageSha256": "fd3f5e569711f1f52aac30cc75bb3628582784bdbc0fa3c06e7f573da16d0bed",
+          "imageSha256": "8b373d44a0fe51588666855b017be43077f23c3bb0369e0c78fe29d251064a09",
           "rom": "ps1/ar3na.3d.exe",
-          "romSha256": "313516faa38c17599c160bc972ffc8e7fd3e33ee60d1d76729c6fe574b214d47"
+          "romSha256": "b4cc7a74758b1438d151f4986c9a612741ee90395ea80d92391949c2af829003"
         }
       },
       "gg": {
@@ -123,7 +123,22 @@
       ],
       "help": "Survive waves of hunters. On alternating stages, stand in the center to recharge pulses. Later waves send armored rivals.",
       "keys": "Move to aim and hold A to fire. B spends a close-range pulse. L raises a shield.",
-      "tip": "MOVE AIM   A FIRE   B PULSE   L GUARD"
+      "tip": "MOVE AIM   A FIRE   B PULSE   L GUARD",
+      "modes": [
+        "Court vs CPU",
+        "2P party court"
+      ],
+      "rules": [
+        "Magic soccer",
+        "Stock battle",
+        "Capture the flag",
+        "King of the hill",
+        "Tag",
+        "Sumo",
+        "Orb rush"
+      ],
+      "how": "Move to aim. Strike with A or B and guard with L. In soccer the blue player attacks the right goal. Return the rival flag to your starting side in Capture the flag.",
+      "song": "Triumphal Arch"
     }
   },
   {
@@ -147,11 +162,11 @@
         "three": {
           "path": "n64/avalanca.3d.z64",
           "size": 1052672,
-          "sha256": "76f960eb6f70b93380e6c9bc22f013f1b38e6734f7880b1e7b730d990bbbbb5b",
+          "sha256": "d2272324379c39095801d7556be7e01ea3a32183213f0218abc16f6f670a8501",
           "image": "media/avalanca.3d-n64.png",
-          "imageSha256": "5bd7248f3652c6f2e4b6f17ac08930cf55549c9e34ae84b3be9c7bcadb132917",
+          "imageSha256": "98ca823c9436dcd347efe710f470aaa8afb3dfb0d90a9719b31977bf52834141",
           "rom": "n64/avalanca.3d.z64",
-          "romSha256": "76f960eb6f70b93380e6c9bc22f013f1b38e6734f7880b1e7b730d990bbbbb5b"
+          "romSha256": "d2272324379c39095801d7556be7e01ea3a32183213f0218abc16f6f670a8501"
         }
       },
       "sfc": {
@@ -182,12 +197,12 @@
         "romSha256": "a0a22ab37318399e9955276405c82db967edc3b31dc923bfb66743400f02ea46",
         "three": {
           "path": "ps1/avalanca.3d.psx.zip",
-          "size": 133248,
-          "sha256": "a385efc18a028eff35c447a672dd64e3fb970ce5adbba504ebf09fd80e9e142c",
+          "size": 788608,
+          "sha256": "3959614c7d009deb6079f3a9fa3a2c116f3a8709e1a4605a0740986d2423f73e",
           "image": "media/avalanca.3d-ps1.png",
-          "imageSha256": "4e11d87cd51b40f24c0482159376eb0f3ba49bd2e6be62ed4b09702a57c3bde6",
+          "imageSha256": "91f24cf30cfdcd63432288de7c959ff034fba91691c48b025025cef7f41f5ee6",
           "rom": "ps1/avalanca.3d.exe",
-          "romSha256": "8f81c7264a569c3a939f839b59e6a9e23d6f6888a32ea32f5fc8d7f17d32ed2f"
+          "romSha256": "45e52e5b1b2f385d445d22247db9ec953b04e9f312bfb80563c9792749391f2a"
         }
       },
       "gg": {
@@ -250,7 +265,18 @@
       ],
       "help": "Read the bends ahead and clear the flag quota. Brake with Down on tight turns or accelerate with Up for a faster run.",
       "keys": "Steer between paired flags. A jumps the pines. Hold B for a tighter drift and tap L for speed.",
-      "tip": "STEER   A JUMP   B DRIFT   L BOOST"
+      "tip": "STEER   A JUMP   B DRIFT   L BOOST",
+      "modes": [
+        "Downhill tour",
+        "2P split race"
+      ],
+      "rules": [
+        "Snowboard",
+        "Bike",
+        "Jet ski"
+      ],
+      "how": "Steer and accelerate with Up. A jumps, B drifts and L boosts. Tap B beside the rival to slow their run. Reach the finish first.",
+      "song": "OMG We Like to Party"
     }
   },
   {
@@ -274,11 +300,11 @@
         "three": {
           "path": "n64/rockets-intensity.3d.z64",
           "size": 1052672,
-          "sha256": "3ed1a2a93024d286c1acda7c7714f4da414286cc808b76db7ff789c290ea75ae",
+          "sha256": "5caf50b6a0acbfde5cc7cd16490e9d7c033f282bd7770d6daced683025bc9271",
           "image": "media/rockets-intensity.3d-n64.png",
-          "imageSha256": "977dace5d191a812b63cbcbca1dd2319839c352e20a47df9e7fc65d65d2a7ecd",
+          "imageSha256": "7cdfdaace3c68887ca4676b95dec6372b8c3d805076b42ace932f60b184c51d8",
           "rom": "n64/rockets-intensity.3d.z64",
-          "romSha256": "3ed1a2a93024d286c1acda7c7714f4da414286cc808b76db7ff789c290ea75ae"
+          "romSha256": "5caf50b6a0acbfde5cc7cd16490e9d7c033f282bd7770d6daced683025bc9271"
         }
       },
       "sfc": {
@@ -309,12 +335,12 @@
         "romSha256": "6cfe2fcbed6e379390b7799c91af1942a713b90a5abe8c53f93d709ceb8aa80f",
         "three": {
           "path": "ps1/rockets-intensity.3d.psx.zip",
-          "size": 133266,
-          "sha256": "c5299db8b0624daf4dd66a980130f28593c4cb2abe77900f7ee99d189edeca74",
+          "size": 788626,
+          "sha256": "36793b12e6d4bb0447e7019a29189ddced5e9d1be6f180b6c6d3eb97ae4fdde6",
           "image": "media/rockets-intensity.3d-ps1.png",
-          "imageSha256": "5d7f6b49dcd6b596b364cf1c2dd3310fcf4797017bd3623a67152806a8918ffb",
+          "imageSha256": "95a4e459ac9f6b0abe5b22896ef5eeca93a2191ee52d35dde433e54f39c30b35",
           "rom": "ps1/rockets-intensity.3d.exe",
-          "romSha256": "d59c2c3ce6520bab0ee2ea37677d2c7a623bb47752f2ea2183ceed458a56cc6b"
+          "romSha256": "b018ab99a723fc6cb81264fc2f959a96581d89f2b4e3850d2f0e905435e8637f"
         }
       },
       "gg": {
@@ -377,7 +403,20 @@
       ],
       "help": "Stop drones before they pass the cockpit. Track drifting formations at different altitudes and break through reinforced hulls.",
       "keys": "Steer and climb or dive to line up shots. Hold A to fire. B spends a pulse and L starts a shielded boost.",
-      "tip": "MOVE   A FIRE   B PULSE   L SHIELD"
+      "tip": "MOVE   A FIRE   B PULSE   L SHIELD",
+      "modes": [
+        "Hangar missions",
+        "2P split flight"
+      ],
+      "rules": [
+        "Dogfight",
+        "Convoy escort",
+        "Survival",
+        "Rift race",
+        "Free flight"
+      ],
+      "how": "Fly with the D-pad. Hold A to shoot, B for a pulse and L for a shield. Race for distance in Rift race. In Escort a shield can protect the other pilot.",
+      "song": "Are You Out There"
     }
   },
   {
@@ -401,11 +440,11 @@
         "three": {
           "path": "n64/snowlight.3d.z64",
           "size": 1052672,
-          "sha256": "11ecf2550757710b4144cac4df7e3f7085a0fa31d394cd391e8f20a81d41339f",
+          "sha256": "43b99a0cd5fa5d1d2ac0eef7edaac56e52946a9080816d74975d7e948876ebe7",
           "image": "media/snowlight.3d-n64.png",
-          "imageSha256": "707ef9054ee26723df3c110a875dcb20637ea3d41b89b7b8c2ea36d92fc70a08",
+          "imageSha256": "30d55413dee91c35811adb08929d0e810e7114bb4befed0aa783406afdab7363",
           "rom": "n64/snowlight.3d.z64",
-          "romSha256": "11ecf2550757710b4144cac4df7e3f7085a0fa31d394cd391e8f20a81d41339f"
+          "romSha256": "43b99a0cd5fa5d1d2ac0eef7edaac56e52946a9080816d74975d7e948876ebe7"
         }
       },
       "sfc": {
@@ -436,12 +475,12 @@
         "romSha256": "b1de7851c3476da5efbc6aebb6a3005cb464db7c975cc1ad20e4b9b042b2aeeb",
         "three": {
           "path": "ps1/snowlight.3d.psx.zip",
-          "size": 133250,
-          "sha256": "16472018c1b3f00307ddb611b274e3d3f2dd5433e201ffd84046f5a4b212e5f8",
+          "size": 788610,
+          "sha256": "8c1c10d6f9d4f7df88c2ba6e78595eebd484a0f615226fe9ee62a28b98532f2f",
           "image": "media/snowlight.3d-ps1.png",
-          "imageSha256": "53a412cf45a268860582f7b848574488a2640e29dfe87d83e172c3db0db110db",
+          "imageSha256": "28ccfc161e5604a40264dcd051c8605fb47b10b7b0f249f7524634e945e4b9ff",
           "rom": "ps1/snowlight.3d.exe",
-          "romSha256": "25537537b63797ab573e2a20d794b20f878b57d4f24282f6c25e6bf8053d47a7"
+          "romSha256": "bb4237caaf6c2a79ad53b09214d21770daa61011fe586508f5cc3fd1674201b8"
         }
       },
       "gg": {
@@ -504,7 +543,18 @@
       ],
       "help": "Follow glowing ramps through eight downhill parks. Longer jumps make room for more spins. Clear trees and chain landings for bigger scores.",
       "keys": "Jump with A or hit a launch ramp. Tap B up to three times in the air. Land safely to bank the trick.",
-      "tip": "A JUMP   B TRICK IN AIR   L BOOST"
+      "tip": "A JUMP   B TRICK IN AIR   L BOOST",
+      "modes": [
+        "Mountain tour",
+        "2P split race"
+      ],
+      "rules": [
+        "Freestyle",
+        "Time trial",
+        "Trick combo"
+      ],
+      "how": "A jumps. Tap B in the air and land spins for speed. In Trick combo add L during your jump. Race to the finish.",
+      "song": "Think About Me Later"
     }
   },
   {
@@ -528,11 +578,11 @@
         "three": {
           "path": "n64/mosswake.3d.z64",
           "size": 1052672,
-          "sha256": "70bcc62e7e8b3083fee5e2d06b0288a0d6689ffb3f4fb15e2a0f7e171a5c8412",
+          "sha256": "a51ad096fb12fc70f4e9d7e6abdeaf733d6956a7de2c1be4b2805a514483af3b",
           "image": "media/mosswake.3d-n64.png",
-          "imageSha256": "4ba2e8b015155f1331df8cf85918e7023d241d9035b04314a1f844d9d8eded89",
+          "imageSha256": "717f6b7c4bbdac3d8966e43f222f97ffe278e27777cdf2fb538244b4f7ecf4b1",
           "rom": "n64/mosswake.3d.z64",
-          "romSha256": "70bcc62e7e8b3083fee5e2d06b0288a0d6689ffb3f4fb15e2a0f7e171a5c8412"
+          "romSha256": "a51ad096fb12fc70f4e9d7e6abdeaf733d6956a7de2c1be4b2805a514483af3b"
         }
       },
       "sfc": {
@@ -563,12 +613,12 @@
         "romSha256": "9206b9160a01e44aa57e948fc3f9ea0ec27e54bf205c4d64b627e18779d6a843",
         "three": {
           "path": "ps1/mosswake.3d.psx.zip",
-          "size": 133248,
-          "sha256": "df5f6d9dcf6b4d4c4594e4f0e9900425464e70d2bae9ce8f74e2b15c149c7b06",
+          "size": 788608,
+          "sha256": "59401de3fa3af44a8495d481be3ee3026a8e5f36651d86eac397171f38193241",
           "image": "media/mosswake.3d-ps1.png",
-          "imageSha256": "a1b0c8ec1ba62d49e75a0cbc61971f4d55c826253d3113f0a803115f4a563bc6",
+          "imageSha256": "c86afd63323027d4788f3853550f804c5af44be950d29e48f20b3588235ef660",
           "rom": "ps1/mosswake.3d.exe",
-          "romSha256": "247ac6cee9fbdd3ccb58c4b408e6d96b492a50f41eaed79700e5fd35077afe86"
+          "romSha256": "fca9e94024ca8477e85616fdcfe8eca7eef3ebe71519c60949a3223c3d10d46f"
         }
       },
       "gg": {
@@ -631,7 +681,15 @@
       ],
       "help": "Explore terraced woodland trails. Track remaining leaves on the atlas, time your dash and watch for a second wisp in the deeper groves.",
       "keys": "Gather leaves and return to the arch. A dashes through wisps and L opens the field map.",
-      "tip": "FIND LEAVES   A DASH   L ATLAS"
+      "tip": "FIND LEAVES   A DASH   L ATLAS",
+      "modes": [
+        "Field journal"
+      ],
+      "rules": [
+        "Atlas and notes"
+      ],
+      "how": "Find the leaves and take them to the gate. B opens your journal. Browse with Left and Right. L reveals the atlas.",
+      "song": "As the Rain"
     }
   },
   {
@@ -655,11 +713,11 @@
         "three": {
           "path": "n64/xero.3d.z64",
           "size": 1052672,
-          "sha256": "528e296f71da32f487193c4da389127ee14a1a81bfc07a50c0ced323bedf3564",
+          "sha256": "2c6f6437b0eecaebe88069292ace7e57a3f58e26057eb7e0be018ef3668a794f",
           "image": "media/xero.3d-n64.png",
-          "imageSha256": "b7c477df3d405f069decad3480ac22942c5fdf299b15f42e60b003903929c5eb",
+          "imageSha256": "10a0c3bba1207adb17b3e09c04ebcd73ef41fae5ff56d39226b77fe755429da1",
           "rom": "n64/xero.3d.z64",
-          "romSha256": "528e296f71da32f487193c4da389127ee14a1a81bfc07a50c0ced323bedf3564"
+          "romSha256": "2c6f6437b0eecaebe88069292ace7e57a3f58e26057eb7e0be018ef3668a794f"
         }
       },
       "sfc": {
@@ -690,12 +748,12 @@
         "romSha256": "a0758d79172dfe8c1626ee40cd20399abf3c5a77e927e523b532a37805c7c86f",
         "three": {
           "path": "ps1/xero.3d.psx.zip",
-          "size": 133240,
-          "sha256": "7e8283d28dd326bea53124febec903adc83872c319456183ddec17892cb3ddd3",
+          "size": 788600,
+          "sha256": "2d12817ffeec41350dd408c03dd41902fec48186ad0399f6c429c11b1a7c974a",
           "image": "media/xero.3d-ps1.png",
-          "imageSha256": "d051dfc8a20523a45e94b138dfd4c4a2b688676f7e0d483f37e4e355e5fbdaff",
+          "imageSha256": "6e92b677fca659a44a7bd1431a8a8ecb7dca335635fe5e4b5d1520499a15b78d",
           "rom": "ps1/xero.3d.exe",
-          "romSha256": "ad49a468e97f6a81d899da7c8485ca6711f14217fcdf1d7111936b57efcfcb2d"
+          "romSha256": "9d2ee738080eb710edd2161b2b1b671a806d3897e6c5fa2b1e7e542f5b77dac7"
         }
       },
       "gg": {
@@ -758,7 +816,18 @@
       ],
       "help": "Trace a rooftop route between towers. Avoid live red security tiles and outrun the patrol drones that converge on your position.",
       "keys": "Find the energy cells and enter the lift. Dash with A. L reveals the map and disrupts patrols.",
-      "tip": "FIND CELLS   A DASH   L JAM"
+      "tip": "FIND CELLS   A DASH   L JAM",
+      "modes": [
+        "Siege vs CPU",
+        "2P city duel",
+        "2P co-op siege"
+      ],
+      "rules": [
+        "Black signal",
+        "Neon pursuit"
+      ],
+      "how": "Aim as you move. A fires a laser. B slashes at close range. L guards and activates the jetpack in Neon pursuit. In co-op, both players score against the red rival.",
+      "song": "Whom I Am"
     }
   },
   {
@@ -782,11 +851,11 @@
         "three": {
           "path": "n64/klay-karts.3d.z64",
           "size": 1052672,
-          "sha256": "6404cea08f31521f6b59aa29f638ad7f30792a44f02862600fedc0f5a40a1bd7",
+          "sha256": "b4013319f7e27f9a3673ad00dee241660932dd7967ed552f44859a5525e7ee60",
           "image": "media/klay-karts.3d-n64.png",
-          "imageSha256": "11e2c3e0b615153d7f48d19c65ce1cede8dcbc107b2bb75533e18302f7bf73c4",
+          "imageSha256": "b0e415ba0d7750e4dcea2b7c2a780f82b37174c8254f9b9b028efd5124a7c5cb",
           "rom": "n64/klay-karts.3d.z64",
-          "romSha256": "6404cea08f31521f6b59aa29f638ad7f30792a44f02862600fedc0f5a40a1bd7"
+          "romSha256": "b4013319f7e27f9a3673ad00dee241660932dd7967ed552f44859a5525e7ee60"
         }
       },
       "sfc": {
@@ -817,12 +886,12 @@
         "romSha256": "6b103c43889e5782784e1301f01e53310328090dbe94d6be17fe3873f8551948",
         "three": {
           "path": "ps1/klay-karts.3d.psx.zip",
-          "size": 133252,
-          "sha256": "a65d48c800065b65338de58fe65a6fd49c1ffbaa4a034e24119ea928a65c2f55",
+          "size": 788612,
+          "sha256": "942048505bf7e1f13f908941d8d94916b236eacc0e440fbbfb1de87bec47c7ac",
           "image": "media/klay-karts.3d-ps1.png",
-          "imageSha256": "748c8dc0c52584bfd0ab9d0d32af774d7a0163783094b7800a17055b1cb9327b",
+          "imageSha256": "b1837cb6ca5cfb6908f837726be13909cb4f91e62715ce4448c311baba6390f8",
           "rom": "ps1/klay-karts.3d.exe",
-          "romSha256": "ad3e15e8e55799c589ff51930f68a8aee0a9bbec13faa805e64ab05bb341170e"
+          "romSha256": "973ead336f41df955965e82776c734279370c2de3f2de9ccb3cd7d3da9eb64df"
         }
       },
       "gg": {
@@ -885,7 +954,18 @@
       ],
       "help": "Line up with each barrier to score a vault. Wet blue strips accelerate the kart. Watch the rival ahead and save clay for the next bank.",
       "keys": "Collect clay and press A just before an orange barrier to vault it. Spend spare clay with B or use L for a timed boost.",
-      "tip": "A BUILD RAMP   B BURST   L BOOST"
+      "tip": "A BUILD RAMP   B BURST   L BOOST",
+      "modes": [
+        "Clay tour",
+        "2P split karts"
+      ],
+      "rules": [
+        "Quick race",
+        "Time trial",
+        "Grand Clay Tour"
+      ],
+      "how": "Spend clay with A to leave a jump for both drivers. Hit wet strips to accelerate. B spends clay on a burst. The Tour takes three laps.",
+      "song": "The Feeling I Get"
     }
   },
   {
@@ -909,11 +989,11 @@
         "three": {
           "path": "n64/penpals.3d.z64",
           "size": 1052672,
-          "sha256": "38025753a6fdc07d85eb25df8f63738d243ecdad823f11ed45f4ed7eb035d337",
+          "sha256": "63afea260c7d27c60b3764f266f163ee21e18ae0183da0d1f312f7e1dcb9d723",
           "image": "media/penpals.3d-n64.png",
-          "imageSha256": "b3c55c6402a2dd94c80863ded998a018784e013a6483d7f5c913f392b74648ec",
+          "imageSha256": "1d046f0eff0a7620facb832b86d9783c5f6a4d66e0419f3190258e65d479b07e",
           "rom": "n64/penpals.3d.z64",
-          "romSha256": "38025753a6fdc07d85eb25df8f63738d243ecdad823f11ed45f4ed7eb035d337"
+          "romSha256": "63afea260c7d27c60b3764f266f163ee21e18ae0183da0d1f312f7e1dcb9d723"
         }
       },
       "sfc": {
@@ -944,12 +1024,12 @@
         "romSha256": "e244f536819d7cd728c1372aa1140c0fbd59be220da437fc1250b029646762f7",
         "three": {
           "path": "ps1/penpals.3d.psx.zip",
-          "size": 133246,
-          "sha256": "9b0840dcc2df771dabf89abb3118f5c6cd58163b1b916db1bc465b72b0c7bef4",
+          "size": 788606,
+          "sha256": "23424116f47f966c0d38b9bec1a01f6e92cc367350080b2732dc430fe59b5ca4",
           "image": "media/penpals.3d-ps1.png",
-          "imageSha256": "41f1bfa8739ad6860d9b7f9d886ba6bb7609ee9be2560913a8e3928f05ed7a1a",
+          "imageSha256": "358f05ef8f10112fbd828719a54c8244c47866aed56c8610db4bec092328ea48",
           "rom": "ps1/penpals.3d.exe",
-          "romSha256": "cef4a6b4edfe0e0d97b9b7cfd4724034e668a25aef8cc36944b76c88b41dcae8"
+          "romSha256": "8c87fe0b781896fc2ddf3a945fdd509f4b242be455abc5ab2b25a707372fc1d8"
         }
       },
       "gg": {
@@ -1012,7 +1092,17 @@
       ],
       "help": "Collect the pencils, then cross to the exit. Drawn tiles stay in place, so you can reuse a bridge or trace a new shortcut.",
       "keys": "Hold A to draw bridges over ink. B refills the pen. Use L beside a blot to trap it in a loop.",
-      "tip": "HOLD A DRAW   B REFILL   L LOOP"
+      "tip": "HOLD A DRAW   B REFILL   L LOOP",
+      "modes": [
+        "Graphite Garden",
+        "2P draw together"
+      ],
+      "rules": [
+        "Ink rescue",
+        "Ruler battle"
+      ],
+      "how": "Hold A to draw across gaps. Collect every pencil and bring P1 to the exit. B refills shared ink. L loops a nearby enemy.",
+      "song": "Hello My Friend Hello"
     }
   },
   {
@@ -1036,11 +1126,11 @@
         "three": {
           "path": "n64/yeti-brawl.3d.z64",
           "size": 1052672,
-          "sha256": "dbf26186e756d38efd2d6b50f3d1e4d3acfee41417b274206dcc8b11bb1217dd",
+          "sha256": "630c36f2dfabfb1e8cacdd5889b5b876aebf0fb1798a4618dd8f29c598de7f73",
           "image": "media/yeti-brawl.3d-n64.png",
-          "imageSha256": "706c09b7f2753dda5155fddd85b97fc115be8e88210ee909198efd1c3cd9f96d",
+          "imageSha256": "fdbb11bf7dffecbe529ab0d33e89e04d74fcc5516daaaccae70e1d1c902a6f29",
           "rom": "n64/yeti-brawl.3d.z64",
-          "romSha256": "dbf26186e756d38efd2d6b50f3d1e4d3acfee41417b274206dcc8b11bb1217dd"
+          "romSha256": "630c36f2dfabfb1e8cacdd5889b5b876aebf0fb1798a4618dd8f29c598de7f73"
         }
       },
       "sfc": {
@@ -1071,12 +1161,12 @@
         "romSha256": "6d40388cc5411dc3c11ea4fc187fa247eacdba0f7d8ab73ffa22c08460439be5",
         "three": {
           "path": "ps1/yeti-brawl.3d.psx.zip",
-          "size": 133252,
-          "sha256": "d48d4aa792834bab4200322436588889f89f853c8f0ecd80620fde4524a9fc0e",
+          "size": 788612,
+          "sha256": "8a0ecd8750b5771fe3c1a5ac20f96813b4f5d9eb7a3f60a96f84006e723656b1",
           "image": "media/yeti-brawl.3d-ps1.png",
-          "imageSha256": "5ff02154f08981257422516939b097fcb17f40cb561e7c5839cdda23aceb2c8e",
+          "imageSha256": "ec2c57cf18b3667aa37a8b6eab7c7faadf3d2ce735d3fc5e783b33d8bac39a7e",
           "rom": "ps1/yeti-brawl.3d.exe",
-          "romSha256": "6825a05cdc7a0593a8e2bc5ad2984834507b7ca12e1f376724202bd45efb4b50"
+          "romSha256": "d9a1ea6b693d9dd7f2ad36bdb990af12e32bcf4ab5a102c2dce4c560d423b616"
         }
       },
       "gg": {
@@ -1139,7 +1229,23 @@
       ],
       "help": "Aim for a ring-out before the rival can retaliate. The ice shrinks across the stages. Jump to recover and follow up before the rival lands.",
       "keys": "Close in on the CPU rival. B smashes in the direction you hold. Jump with A for a stronger hit. L guards.",
-      "tip": "A JUMP   B SMASH   L GUARD"
+      "tip": "A JUMP   B SMASH   L GUARD",
+      "modes": [
+        "Brawl vs CPU",
+        "2P versus",
+        "2P co-op brawl"
+      ],
+      "rules": [
+        "Yeti",
+        "Dash",
+        "Frost",
+        "Heavy",
+        "Spring",
+        "Guardian",
+        "Comet"
+      ],
+      "how": "Jump with A, smash in a direction with B and guard with L. Fight for three ring-outs. In co-op the red rival fights both players.",
+      "song": "Treasure"
     }
   },
   {
@@ -1163,11 +1269,11 @@
         "three": {
           "path": "n64/dillingham-salmon-run.3d.z64",
           "size": 1052672,
-          "sha256": "48834f39e2f2e0f0a82091cef867c8dcf2a25084adb945b0781468d4500db1b8",
+          "sha256": "118297060d705269cb0913de905f2c882d7d13b9459e7a632341227ab1cd686a",
           "image": "media/dillingham-salmon-run.3d-n64.png",
-          "imageSha256": "2a136086104bf090ddf0873b081e76cde1ad0b945da2b30b8454a29746a7ba78",
+          "imageSha256": "91f791f2e19a67999a0fa6098d20bea5e6811c57b1dd7e4af6a2de28cc8321c8",
           "rom": "n64/dillingham-salmon-run.3d.z64",
-          "romSha256": "48834f39e2f2e0f0a82091cef867c8dcf2a25084adb945b0781468d4500db1b8"
+          "romSha256": "118297060d705269cb0913de905f2c882d7d13b9459e7a632341227ab1cd686a"
         }
       },
       "sfc": {
@@ -1198,12 +1304,12 @@
         "romSha256": "e7f33267b0b369a11b2207979197b834f9fb4b03d834edce0a6246be90580473",
         "three": {
           "path": "ps1/dillingham-salmon-run.3d.psx.zip",
-          "size": 133274,
-          "sha256": "aa430a4022af44e8c78b8c43eda2089c17766bba83bf7bd495125cb7d500b63c",
+          "size": 788634,
+          "sha256": "6facef74768f36d505ca2464101398435d8de43765f1d79b220a6ac0415b836d",
           "image": "media/dillingham-salmon-run.3d-ps1.png",
-          "imageSha256": "10d24d8db92b1c0b1444b6a0c5f2c1bba7d50713e6f9113bba1eee0653566bf4",
+          "imageSha256": "52c1779605b465dda767272c4683bc104f6059509f0e8808b5400a11ef61c46d",
           "rom": "ps1/dillingham-salmon-run.3d.exe",
-          "romSha256": "217773de2114ea74351b7ce27dd0a994f9169b7066ccaae15aae4e7881078a4b"
+          "romSha256": "a544e22c9de72ffd3b5f261253580aa1869fa638f1077750134d2e2142b5b70f"
         }
       },
       "gg": {
@@ -1266,7 +1372,18 @@
       ],
       "help": "Keep up with the processing line. Later deliveries slide sideways, so read their movement early and save the slowdown for a tight catch.",
       "keys": "Move your crate under the salmon. Hold A to sort boots, B to dash across the belt and L to slow the line.",
-      "tip": "CATCH FISH   A SORT   B DASH   L SLOW"
+      "tip": "CATCH FISH   A SORT   B DASH   L SLOW",
+      "modes": [
+        "Cannery shift",
+        "2P crew"
+      ],
+      "rules": [
+        "Full shift",
+        "Radio watch",
+        "Rush hour"
+      ],
+      "how": "Move to Dock, Pin, Box and Ship in order. Tap A to work at each station or repair the header. B hands a load to your partner. L dashes.",
+      "song": "Dad"
     }
   },
   {
@@ -1290,11 +1407,11 @@
         "three": {
           "path": "n64/allsport-anarchy.3d.z64",
           "size": 1052672,
-          "sha256": "c573807b0193680bb5629272bf7d39e1db8d0181b84f0c28c93fd32fe7f76afc",
+          "sha256": "cbfd7f10cd59332f11b2537bf551c8b25cea03139f32c2abc91c9e40c299ebbb",
           "image": "media/allsport-anarchy.3d-n64.png",
-          "imageSha256": "1227cf929de8706e46f7ce9414341a9e143652d27cd3c76cacbdf672c181e16e",
+          "imageSha256": "bf55a5847f57f31a060b2e07464b94aa9b3ab5f97fed2b1c99b4478b0bc653b6",
           "rom": "n64/allsport-anarchy.3d.z64",
-          "romSha256": "c573807b0193680bb5629272bf7d39e1db8d0181b84f0c28c93fd32fe7f76afc"
+          "romSha256": "cbfd7f10cd59332f11b2537bf551c8b25cea03139f32c2abc91c9e40c299ebbb"
         }
       },
       "sfc": {
@@ -1325,12 +1442,12 @@
         "romSha256": "5d06c28a730d307fd0c0344572ccd501560da10d94b8738bdb4afb2925185589",
         "three": {
           "path": "ps1/allsport-anarchy.3d.psx.zip",
-          "size": 133264,
-          "sha256": "d39d7831a4a9f91d82796b526de3a65eb9089262c04b6333d2de29699a7fe39a",
+          "size": 788624,
+          "sha256": "c261841de7ad751ee51259aac3ff936003205b9460b750c4f04396d06f934001",
           "image": "media/allsport-anarchy.3d-ps1.png",
-          "imageSha256": "0b5eb9918170370fd87ff3d76d7985505b8c0549e4577dfb6f41ae32044a7a11",
+          "imageSha256": "25d4c17f6820e87cd1712485380fc0941ff8f87d72b43cd8bf41a37263b5bda2",
           "rom": "ps1/allsport-anarchy.3d.exe",
-          "romSha256": "ea4ba28f32dbeb74a766957558ba6e6417e78a3e0420f3250260fbb20f8b4dea"
+          "romSha256": "bed9dc36b6dc2e9767562739809c2a3defc341c721fb71d68640942709c718e5"
         }
       },
       "gg": {
@@ -1393,7 +1510,19 @@
       ],
       "help": "Score past a moving blocker on eight courts. Bank shots off the side rails. Later matches speed up the ball and widen the defense.",
       "keys": "Serve left with A or right with B. Move across your goal and angle the return with the edge of the paddle. L widens your reach.",
-      "tip": "A LEFT SERVE   B RIGHT SERVE   L WIDE"
+      "tip": "A LEFT SERVE   B RIGHT SERVE   L WIDE",
+      "modes": [
+        "Court vs CPU",
+        "2P court"
+      ],
+      "rules": [
+        "Soccer",
+        "Ice hockey",
+        "Court rally",
+        "Bank shots"
+      ],
+      "how": "Move toward the ball. Aim with the D-pad, tap A to strike or B for power. Blue attacks the right goal. Play to three.",
+      "song": "Do You Remember"
     }
   },
   {
@@ -1417,11 +1546,11 @@
         "three": {
           "path": "n64/carnival-collision.3d.z64",
           "size": 1052672,
-          "sha256": "ad8354e36d709589a18e5f06f1e8adef8143a7a9d06124b5f1d2fb67dc02d2e0",
+          "sha256": "3c9dcc70bdaba2349086216efd8c7dc31a6259ea94edea0a7bee21894157f221",
           "image": "media/carnival-collision.3d-n64.png",
-          "imageSha256": "e08ca1addf9eef81ad839a41b0aa84e49a2d4bffc6be342ef65d300a328e81f3",
+          "imageSha256": "d5a9a5a7b445ca0a6bbb8081f4c57eb5800745bd0ccc14fce1c726abc908051a",
           "rom": "n64/carnival-collision.3d.z64",
-          "romSha256": "ad8354e36d709589a18e5f06f1e8adef8143a7a9d06124b5f1d2fb67dc02d2e0"
+          "romSha256": "3c9dcc70bdaba2349086216efd8c7dc31a6259ea94edea0a7bee21894157f221"
         }
       },
       "sfc": {
@@ -1452,12 +1581,12 @@
         "romSha256": "4f8fec0a601969423b795721f199efd3ac73c9cdb1dbebc1dfdd72db327f47fd",
         "three": {
           "path": "ps1/carnival-collision.3d.psx.zip",
-          "size": 133268,
-          "sha256": "63303fb8c3d396a4193b27be22c3f93d4a8fc33fde8bb5a255739f3e0d465d20",
+          "size": 788628,
+          "sha256": "d7255b597139be562987597fe9c9b1196b41b9981583ffc5cbaa15ec83581e52",
           "image": "media/carnival-collision.3d-ps1.png",
-          "imageSha256": "f42190635bdd319e8f22e55c65ecf03c7fed66ee0724ddf4e8097af674381a8f",
+          "imageSha256": "98cfa10bfbb5fde92c64d18c027e2a4cadf0a4161e3f1095680633399dc8a616",
           "rom": "ps1/carnival-collision.3d.exe",
-          "romSha256": "f41d1c90f7f8056b433d028a06a138262f03f1ad2ce75368a9ad44908d64f314"
+          "romSha256": "11ac152f8a6545221f66a2204e822834010c6b5ee21a345eb427ec9b1f5394ff"
         }
       },
       "gg": {
@@ -1520,7 +1649,19 @@
       ],
       "help": "Clear the carnival booths as their windows get shorter. The more time left on the clock when you throw, the higher the prize.",
       "keys": "Move the ring onto the flashing star. Press A to throw before time runs out. B spends one of three time extensions.",
-      "tip": "MOVE RING   A TOSS   B EXTRA TIME"
+      "tip": "MOVE RING   A TOSS   B EXTRA TIME",
+      "modes": [
+        "Rift Circuit",
+        "2P Rift Circuit"
+      ],
+      "rules": [
+        "Expedition",
+        "Ring toss",
+        "Quick draw",
+        "Memory lane"
+      ],
+      "how": "Move the cursor. Press A on the gold target, wait for the flash in Quick draw or remember the hidden target in Memory lane. Expedition rotates events.",
+      "song": "Carnival"
     }
   },
   {
@@ -1544,11 +1685,11 @@
         "three": {
           "path": "n64/odonis-orphane-event-horizon.3d.z64",
           "size": 1052672,
-          "sha256": "33f454cd200fafc98a86d644a99399590fecc870c1ba93b88a7087de464e94f7",
+          "sha256": "fac281aa78f9296ffe2740da0fd7a3e126889038644f27b3eb82985daf93b22f",
           "image": "media/odonis-orphane-event-horizon.3d-n64.png",
-          "imageSha256": "76def11f7a62f663e7da7a3efbb00c987e8be7d879e784ffe139486dc7c34006",
+          "imageSha256": "d054ef3afc1c09114b6a37f4cdca91e6864bccf44fa965612c00312268f7d4fc",
           "rom": "n64/odonis-orphane-event-horizon.3d.z64",
-          "romSha256": "33f454cd200fafc98a86d644a99399590fecc870c1ba93b88a7087de464e94f7"
+          "romSha256": "fac281aa78f9296ffe2740da0fd7a3e126889038644f27b3eb82985daf93b22f"
         }
       },
       "sfc": {
@@ -1579,12 +1720,12 @@
         "romSha256": "70f62210e8c0205211f65fd87f5c84404cb9b35d470877e0785847e0d0a30b24",
         "three": {
           "path": "ps1/odonis-orphane-event-horizon.3d.psx.zip",
-          "size": 133288,
-          "sha256": "d0f537d5c1ac9d03bcdc6d234161814e28d09890043904dca4836b5dd1d856fd",
+          "size": 788648,
+          "sha256": "99fea66b71c594504dd743afa53233b16b8d8d75c08d4fc3e1314b2c21b885c7",
           "image": "media/odonis-orphane-event-horizon.3d-ps1.png",
-          "imageSha256": "f5595dc975fbd11aa4fcffecd9148fc6c07df4c6a3b4a8ae36ec7be4edc3ded7",
+          "imageSha256": "42dc96ade1db29e0a4765860653dfaa1c0864b2f62b90b2bcdc68ea271edc137",
           "rom": "ps1/odonis-orphane-event-horizon.3d.exe",
-          "romSha256": "b3c7e5d51858a2ea332fe7fa83010d90a0823700e62ea8b370166e72d7ecb601"
+          "romSha256": "f97c606da1e27caa5b92400a9c383ebf72c31a54e5a394a6f8fd7bb8addf3630"
         }
       },
       "gg": {
@@ -1647,7 +1788,16 @@
       ],
       "help": "Send the energy back to the moving sentry. Watch for alternating high and low orbs. Use L for an emergency shield between reflections.",
       "keys": "Step into the orb path and tap B as it reaches you. Jump with A to reach high shots. Jump again near a wall to kick off it.",
-      "tip": "A JUMP   B REFLECT   L SHIELD"
+      "tip": "A JUMP   B REFLECT   L SHIELD",
+      "modes": [
+        "Polar Spire"
+      ],
+      "rules": [
+        "Wall ascent",
+        "Sentry duel"
+      ],
+      "how": "Jump with A again beside a wall. B swings the blade and reflects incoming energy. L sends an energy attack and shields you.",
+      "song": "Without"
     }
   },
   {
@@ -1671,11 +1821,11 @@
         "three": {
           "path": "n64/house-of-wilds.3d.z64",
           "size": 1052672,
-          "sha256": "e15cda016b437c19f4b2afda22b29b049a21e697f8d9111151ff2b0bd38b1edd",
+          "sha256": "00013ea34dbaf1cbb7d9cd790014dc863035343fbbb6a23bc37de8ef1eac467a",
           "image": "media/house-of-wilds.3d-n64.png",
-          "imageSha256": "b7214afb526c754dba4439e02dc2accd8cf54fdbc97fae9cfb7d567b8db878a2",
+          "imageSha256": "993e1aadd52e4f3919853744dd46783d4fbc803b816680bf71ee5b6f71ed7d03",
           "rom": "n64/house-of-wilds.3d.z64",
-          "romSha256": "e15cda016b437c19f4b2afda22b29b049a21e697f8d9111151ff2b0bd38b1edd"
+          "romSha256": "00013ea34dbaf1cbb7d9cd790014dc863035343fbbb6a23bc37de8ef1eac467a"
         }
       },
       "sfc": {
@@ -1706,12 +1856,12 @@
         "romSha256": "7b0902788c9a3715bfeae51d40ccb3bef412b865584301c1d5e379d5762df0f1",
         "three": {
           "path": "ps1/house-of-wilds.3d.psx.zip",
-          "size": 133260,
-          "sha256": "5fe4115f6d646274d92e3262075b145e694e9c4c48c95b4aac8f86b740edea83",
+          "size": 788620,
+          "sha256": "155f4f628602b13dbb92701cd1b3d22ee5533412808360ec3a3c655d0044e824",
           "image": "media/house-of-wilds.3d-ps1.png",
-          "imageSha256": "9e8bfcfb114466ac217823581111075e33daad8d252ddd7039301e9b6988131f",
+          "imageSha256": "1a021d15b48a8e450303d86d1606e3c7c66c647c75adb1de6b07707a911ae596",
           "rom": "ps1/house-of-wilds.3d.exe",
-          "romSha256": "26b1c1d00c93696a509b9ae53d7932fe202e47e2cd7096f1f57bd8a7d8079f77"
+          "romSha256": "ef9e0b4a26417431abf7457a7033310acea2876ffdb4619355d8e852e8a40918"
         }
       },
       "gg": {
@@ -1774,7 +1924,16 @@
       ],
       "help": "Chase a three-of-a-kind bonus across eight faster tables. This is a points-only game with no purchases or real rewards.",
       "keys": "A locks one reel at a time. B nudges the current reel once per spin. Match two symbols or stop on a gold W.",
-      "tip": "A LOCK   B NUDGE ONCE   GOLD IS WILD"
+      "tip": "A LOCK   B NUDGE ONCE   GOLD IS WILD",
+      "modes": [
+        "House table"
+      ],
+      "rules": [
+        "PenPals Draw",
+        "Seven nights"
+      ],
+      "how": "A holds or releases a selected card. B draws replacements. In Seven nights, A spins the wheel. Points only.",
+      "song": "Last Night"
     }
   },
   {
@@ -1798,11 +1957,11 @@
         "three": {
           "path": "n64/schmuck-deluxe.3d.z64",
           "size": 1052672,
-          "sha256": "24f83c2b9cd9908cb7a76d5afedabad040b5af30ae695362aaf1e20e31808014",
+          "sha256": "5b36de6aca2964293b5de24f9e8a4bc01572670bebb06da492b652e43354cc3d",
           "image": "media/schmuck-deluxe.3d-n64.png",
-          "imageSha256": "5d896130ea0c61b4d66fe78e004e17336fafc8ae9f6d31a22a1e35d7e758bd67",
+          "imageSha256": "52a8ce01a0fe419d38f6938accbef3d34dbd004886f73baeadfdb50c546a6d0f",
           "rom": "n64/schmuck-deluxe.3d.z64",
-          "romSha256": "24f83c2b9cd9908cb7a76d5afedabad040b5af30ae695362aaf1e20e31808014"
+          "romSha256": "5b36de6aca2964293b5de24f9e8a4bc01572670bebb06da492b652e43354cc3d"
         }
       },
       "sfc": {
@@ -1833,12 +1992,12 @@
         "romSha256": "5a873eafa1a5607ea02744493d572f21226673fa4c61927d7387113e9fc94403",
         "three": {
           "path": "ps1/schmuck-deluxe.3d.psx.zip",
-          "size": 133260,
-          "sha256": "9b8b756fe568d4e3c5bac6692ab5512e8545a722e43815a75091840f18680f80",
+          "size": 788620,
+          "sha256": "843e891103501c48c059114b11760f403861fd65354cf62e29b0b3f3a5e34c41",
           "image": "media/schmuck-deluxe.3d-ps1.png",
-          "imageSha256": "e23a6ab587cb244f40d479e0da4da33fb47ba76003fa2e3864f379187ce409b9",
+          "imageSha256": "6eb5e0e4a8e846987b8cd5efbeed56f26d654583d1e6664b0220b07673ce543a",
           "rom": "ps1/schmuck-deluxe.3d.exe",
-          "romSha256": "e8de33c49e724e81f5e9d365b350abbae0d7a2083ea59cd8aa508f17e888163c"
+          "romSha256": "16714512848afb269bdedce74a63eb191057fbf646484349b86b8f2dba6fda55"
         }
       },
       "gg": {
@@ -1901,7 +2060,20 @@
       ],
       "help": "Empty a five, six or seven-card hand in ascending order. Save your passes for the low cards that would otherwise strand you.",
       "keys": "Choose a card and press A to beat the pile. B resets the pile at the cost of a heart. L highlights playable cards.",
-      "tip": "LEFT RIGHT   A PLAY   B PASS   L TIP"
+      "tip": "LEFT RIGHT   A PLAY   B PASS   L TIP",
+      "modes": [
+        "Climb vs CPU",
+        "2P pass and play",
+        "3P pass and play",
+        "4P pass and play"
+      ],
+      "rules": [
+        "Classic sets",
+        "Poker runs",
+        "Collection"
+      ],
+      "how": "Pass the controller and press A to see your hand. Pick a card, use L to choose a set size and press A to play. B passes. Match the pile size with a higher set.",
+      "song": "Oh Alyssa"
     }
   },
   {
@@ -1925,11 +2097,11 @@
         "three": {
           "path": "n64/hexfold.3d.z64",
           "size": 1052672,
-          "sha256": "97719566b374a1b1ece8645572f7cfe027280a47d1ac54b54e74d15011a60674",
+          "sha256": "d0b1c9f35413ff52c1e729dff79cb44a7361d35a074d7a8519babc94ef014b25",
           "image": "media/hexfold.3d-n64.png",
-          "imageSha256": "94e414a9bc2e43855870f2fdca87d42cc3f700af526568d2901b48040ff97de2",
+          "imageSha256": "d705f24d5be0c2dcd38b533e0d948483ae422391f28febfb1cbb9b1616e36174",
           "rom": "n64/hexfold.3d.z64",
-          "romSha256": "97719566b374a1b1ece8645572f7cfe027280a47d1ac54b54e74d15011a60674"
+          "romSha256": "d0b1c9f35413ff52c1e729dff79cb44a7361d35a074d7a8519babc94ef014b25"
         }
       },
       "sfc": {
@@ -1960,12 +2132,12 @@
         "romSha256": "70304853cd253bd212f5f0d361e3d0fc58b4454346bbea5ef31b10c2d9405508",
         "three": {
           "path": "ps1/hexfold.3d.psx.zip",
-          "size": 133246,
-          "sha256": "e28f35c5f62369a425263a0cd0f13879ca9a3fd093521a373dd02b9edc436679",
+          "size": 788606,
+          "sha256": "52b86d8b6d5e03ddce16db55c54d8787493617f0494c89a43cac663b028427c2",
           "image": "media/hexfold.3d-ps1.png",
-          "imageSha256": "4f8fecec2d49e76851665400ecb8e746bc47ffabd4cf385af654fb7a65a70a2a",
+          "imageSha256": "f86115022ab30f9f47e36bedc6c56e9db2664eeba9971ea9392f03c510f445ee",
           "rom": "ps1/hexfold.3d.exe",
-          "romSha256": "0f1d4414a8350ab15639ac761f9b73fa3c5ced9d1638a2f8c0a8bf65d23846fa"
+          "romSha256": "51057fa57b1bf7b6b3feb7625439026d5f750118b331397df4e6ccd607bd559a"
         }
       },
       "gg": {
@@ -2028,7 +2200,16 @@
       ],
       "help": "Play a six-suit, 78-card deck on eight themed tables. Match the symbols across different ranks and chain pairs for a multiplier.",
       "keys": "Choose two cards of the same suit with A. Select the first card again to cancel. B redraws for one heart. L reveals the matching suits.",
-      "tip": "LEFT RIGHT   A PICK   B REDRAW   L TIP"
+      "tip": "LEFT RIGHT   A PICK   B REDRAW   L TIP",
+      "modes": [
+        "Six-suit Hold’em"
+      ],
+      "rules": [
+        "Points table",
+        "Freezeout"
+      ],
+      "how": "Play against five CPU seats with a 78-card deck. A checks or calls, B folds and L raises. A deals the next hand. Ranks run from 2 to 14. Points only.",
+      "song": "Yin Yang"
     }
   }
 ]

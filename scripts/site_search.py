@@ -28,6 +28,10 @@ def build(page, write, pages, products, posts, catalog):
     add('/', 'Drunk Yeti Studio', 'Independent games, creative software, comics and music.', 'page', 'Studio')
     add('/desktop-buddy/', 'Drunk Yeti Desktop Buddy', 'Download our desktop pet and connect it to the studio website.',
         'product', 'Tool', 'virtual companion desktop Windows Mac macOS Linux mascot')
+    for game in retro_collection.SHORTS:
+        add(retro_collection.PATH+'brands/#'+game['slug'], game['name']+' · Arcade Shorts',
+            game['description'], 'product', 'Retro game',
+            'nine consoles retro ROM game download play browser Nintendo N64 Sega Genesis SNES PS1 Game Boy GBA Game Gear Master System '+game['genre']+' '+game['sub'])
     for game in retro_collection.GAMES:
         add(retro_collection.PATH + '#' + game['slug'], game['name'] + ' · Retro edition',
             game['description'], 'product', 'Game',
@@ -39,7 +43,7 @@ def build(page, write, pages, products, posts, catalog):
                 add(retro_collection.PATH + folder + '/?edition=' + key + '#' + game['slug'],
                     game['name'] + ' · ' + label, note + ' ' + feature, 'product', 'Retro game',
                     'play download ROM emulation ' + aliases + ' ' + game['genre'] + ' ' + game['sub']
-                    + (' 3D campaign ' + game['course']['name'] + ' ' + ' '.join(game['course']['levels']) if key.endswith('-3d') else ''))
+                    + (' 3D campaign ' + ' '.join(game['course']['modes']+game['course']['rules']) + (' local multiplayer ' if len(game['course']['modes'])>1 else ' ') + game['course']['name'] + ' ' + ' '.join(game['course']['levels']) if key.endswith('-3d') else ''))
     for game in retro_games.GAMES:
         add(retro_games.PATH + '#' + game['slug'], game['name'] + ' · ' + game['platform'],
             game['description'], 'product', 'Game',

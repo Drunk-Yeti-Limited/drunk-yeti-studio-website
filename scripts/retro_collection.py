@@ -7,8 +7,9 @@ import retro_maker
 ROOT = Path(__file__).resolve().parents[1] / 'roms' / 'retro'
 PATH = '/roms/retro/'
 TITLE = 'Retro arcade'
-INTRO = '16 games on nine consoles. Jump into any edition, compare real emulator screenshots or download the ROMs.'
+INTRO = 'Explore 16 featured games on nine consoles. Open 3D campaigns for local multiplayer, or try 60 more games in Arcade Shorts.'
 GAMES = json.loads((ROOT / 'catalog.json').read_bytes())
+SHORTS = json.loads((ROOT / 'brands/catalog.json').read_bytes())
 BY_PAGE = {'/games/' + game['slug'] + '/': game for game in GAMES}
 SYSTEMS = [
     ('z64', 'Nintendo 64', 'n64', 'Choose an eight-stage 3D campaign or the classic arcade game. In 3D, Z changes the view.'),
@@ -22,10 +23,10 @@ SYSTEMS = [
     ('gbc', 'Game Boy Color', 'game-boy-color', 'Eight color palettes and a compact 160 × 144 display.'),
 ]
 ALIASES = dict(z64='N64', sfc='SNES Mode 7', md='Mega Drive Genesis', exe='PSX PS1', gg='GG', gba='GBA', sms='SMS', gb='GB DMG', gbc='GBC')
-CAMPAIGNS = ('both', '3D campaigns', '3d', 'Each single-player campaign has eight stages on Nintendo 64 and PlayStation. Choose a stage, learn it in Practice or chase a high score on Expert.')
-LINKS = f'<a href="{PATH}3d/">3D campaigns</a>' + ''.join(f'<a href="{PATH}{folder}/">{name}</a>' for _,name,folder,_ in SYSTEMS)
+CAMPAIGNS = ('both', '3D campaigns', '3d', 'Play a quick match or an eight-stage solo campaign. Twelve games support local multiplayer. Each PlayStation game features an instrumental by A Rocket’s Intensity.')
+LINKS = f'<a href="{PATH}brands/">Arcade Shorts</a><a href="{PATH}3d/">3D campaigns</a>' + ''.join(f'<a href="{PATH}{folder}/">{name}</a>' for _,name,folder,_ in SYSTEMS)
 BANNER = f"""<section class="wide port-call"><div><strong>16 games · 144 console editions</strong>
-<p>Play in the browser or download a ROM. Explore 16 eight-stage 3D campaigns on Nintendo 64 and PlayStation.</p>
+<p>Play in the browser or download a ROM. Try local multiplayer and 3D campaigns on N64 and PlayStation, plus 60 more titles in Arcade Shorts.</p>
 <p class="arc-links">{LINKS}</p></div><a href="{PATH}">Open retro arcade →</a></section>"""
 
 
@@ -77,7 +78,13 @@ def card(i, g, platforms):
         if key.endswith('-3d'):
             controls = g['course']['keys']
             links = ''.join(f'<li><a href="{E(url)}&amp;stage={j}">{E(stage)}</a></li>' for j,stage in enumerate(g['course']['levels'], 1))
-            stages = f'<details><summary>Choose a stage · 8</summary><ol>{links}</ol></details>'
+            c = g['course']
+            music = f'<p>♫ {E(c["song"])} · A Rocket’s Intensity</p>' if key.startswith('exe') else ''
+            modes = ''.join(f'<li><a href="{E(url)}&amp;match={j}">{E(m)}</a></li>' for j,m in enumerate(c['modes'],1))
+            local = f'<p><a href="{E(url)}&amp;match=2">Play locally · {E(c["modes"][1])} →</a></p>' if len(c['modes'])>1 else ''
+            stages = f'{local}<details><summary>Match rules and modes</summary><p>{E(c["how"])}</p><p>{E(" · ".join(c["rules"]))}</p><ul>{modes}</ul>{music}</details><details><summary>Solo campaign · 8 stages</summary><ol>{links}</ol></details>'
+            note = c['how']
+            controls = 'Solo campaign · ' + c['keys']
         panes += f"""
           <section class="arc-edition" data-build="{key}">
             <h3>{label}</h3>
@@ -86,7 +93,7 @@ def card(i, g, platforms):
             <a href="{PATH}{f['path']}" download aria-label="Download {alt}">↓ {suffix}</a></div>
             <p>{E(note)}</p><details><summary>Controls and features</summary><p>{E(controls)} {E(feature)}</p></details>{stages}
           </section>"""
-    return f"""<article class="arc-game" id="{slug}" data-text="{name} {E(g['genre'])} {E(g['sub'])} {E(g['course']['name'])} {E(' '.join(g['course']['levels']))}">
+    return f"""<article class="arc-game" id="{slug}" data-text="{name} {E(g['genre'])} {E(g['sub'])} {E(g['course']['name'])} {E(' '.join(g['course']['levels']))} {E(' '.join(g['course'].get('modes',[])))} {E(' '.join(g['course'].get('rules',[])))} {'multiplayer local' if len(g['course'].get('modes',[]))>1 else ''}">
         <div class="arc-kicker"><span>{i:02d} / {E(g['genre'])}</span><span>{E(g['sub'])}</span></div>
         <h2><a href="/games/{slug}/">{name}</a></h2>
         <select hidden aria-label="Choose edition of {name}">{options}</select>{panes}</article>"""
@@ -106,6 +113,8 @@ def build(page, write, origin):
         featured = ''
         if is3d:
             featured = f'<p class="arc-systems"><a href="{PATH}drunk-yeti-3d-campaigns.zip" download>Download all 32 builds ↓</a><a href="{PATH}play-guide.txt">Controls and stage guide</a></p>'
+        if is3d:
+            featured += big_intro()
         cover = next(versions(GAMES[0],platforms))[2]['image']
         options = ''.join(f'<option value="{key}">{label}</option>' for key,label,*_ in versions(GAMES[0],platforms))
         cards = ''.join(card(i,g,platforms) for i,g in enumerate(GAMES,1))
@@ -118,8 +127,9 @@ def build(page, write, origin):
             <p>Tested in ParaLLEl N64, Snes9x, Genesis Plus GX, mGBA and PCSX-ReARMed. Physical consoles are untested. Browser versions use the same game logic with web graphics and audio. Timing can differ.</p>
             <p><a href="{PATH}play-guide.txt">Read the controls</a> · <a href="{PATH}drunk-yeti-3d-original.zip" download>Original three-course games (archive)</a> · <a href="{PATH}catalog.json">File checksums</a> · <a href="/roms/">Original NES and Game Boy games</a></p>
           </details>
+          <p><a href="{PATH}brands/">Arcade Shorts · 60 additional games on all nine consoles →</a></p>
           <div class="arc-tools" hidden>
-            <label>Find a game<input type="search" id="arc-filter" placeholder="Title, stage or genre"></label>
+            <label>Find a game<input type="search" id="arc-filter" placeholder="Title, mode or genre"></label>
             <label>Show edition<select id="arc-choose">{options}</select></label>
             <output aria-live="polite">16 games</output><button type="button">Reset</button>
           </div>
@@ -145,4 +155,47 @@ def build(page, write, origin):
         html=html.replace('</head>', f'<link rel="stylesheet" href="{PATH}library.css?v=9"></head>')
         write(path.strip('/')+'/index.html', html)
         urls.append(path)
+    urls.append(build_shorts(page,write,origin))
     return urls
+
+
+def big_intro():
+    return """<details class="arc-packs"><summary>Local multiplayer and controls</summary>
+    <p>Choose a game, a mode and a rule. Player 1 uses arrows, Z, X and Q. Player 2 uses WASD, F, G and R. You can also connect two standard gamepads. On a console, press B at the title to choose a mode, L for a rule, then Start. On PlayStation use Circle and Square.</p>
+    <p>Race in split screen, share a court or work together at the cannery. Schmuck Deluxe supports up to four people sharing one controller. These compact adaptations use local play. The original online services and account features are separate.</p></details>"""
+
+
+def build_shorts(page,write,origin):
+    path=PATH+'brands/'
+    title='Arcade Shorts'
+    intro='60 studio spin-offs, nine consoles and 540 playable editions. Pick a game, try a three-round challenge or download a console pack.'
+    buttons=''.join(f'<a href="{path}shorts-{key}.zip" download>{name}<small>ZIP ↓</small></a>' for key,name in [('all','All 540 games')]+[(folder,name) for _,name,folder,_ in SYSTEMS])
+    options=''.join(f'<option value="{ext}">{name}</option>' for ext,name,_,_ in SYSTEMS)
+    cards=[]
+    for i,g in enumerate(SHORTS,1):
+        c=card(i,{**g,'course':{'name':'','levels':[]}},SYSTEMS)
+        c=c.replace('play/?game=', 'play/?collection=arcade&amp;game=')
+        c=c.replace('Enlarge ','Open browser capture of ')
+        c=c.replace(f'<a href="/games/{g["slug"]}/">{E(g["name"])}</a>',E(g['name']))
+        cards.append(c)
+    body=f"""
+    <div class="wide arcade">
+      <nav aria-label="Arcade library" class="arc-systems"><a href="/roms/">ROMs and emulation</a><a href="{PATH}">Featured games</a><a href="{PATH}3d/">3D campaigns</a><a href="{path}" aria-current="page">Arcade Shorts</a></nav>
+      <p>These short games share a set of arcade rules. Each card describes the challenge you’ll play here. The screenshots show the browser players. For larger adventures and multiplayer, visit <a href="{PATH}3d/">3D campaigns</a>.</p>
+      <details class="arc-packs"><summary>Download all 540 games or choose a console</summary><div class="arc-pack-grid">{buttons}</div>
+      <p>Extract each ZIP. PS-X EXE files open inside a PlayStation emulator. <a href="{path}play-guide.txt">Controls</a> · <a href="{path}catalog.json">Checksums</a></p></details>
+      <div class="arc-tools" hidden><label>Find a game<input id="arc-filter" type="search" placeholder="Title or genre"></label>
+      <label>Show console<select id="arc-choose">{options}</select></label><output aria-live="polite">60 games</output><button type="button">Reset</button></div>
+      <div class="arc-grid">{''.join(cards)}</div><p class="arc-empty" hidden>No matching games. Clear the filter to see all games.</p>
+      <a class="arc-top" href="#main">Back to the top ↑</a>
+      <dialog class="arc-zoom" aria-label="Browser screenshot"><form method="dialog"><button>Close ×</button></form><img alt=""><p></p></dialog>
+    </div><script src="{PATH}library.js?v=9" defer></script>"""
+    items=[{'@type':'VideoGame','name':g['name'],'description':g['description'],'url':origin+path+'#'+g['slug'],
+            'gamePlatform':[n for _,n,_,_ in SYSTEMS],
+            'downloadUrl':[origin+PATH+v['path'] for v in g['files'].values()],
+            'screenshot':[origin+PATH+v['image'] for v in g['files'].values()],
+            'potentialAction':[{'@type':'PlayAction','target':origin+PATH+'play/?collection=arcade&game='+g['slug']+'&system='+e} for e in g['files']]} for g in SHORTS]
+    schema={'@context':'https://schema.org','@type':'CollectionPage','name':title,'url':origin+path,'description':intro,'hasPart':items}
+    html=page(path,title,intro,body,schema,image=PATH+SHORTS[0]['files']['md']['image'])
+    write(path.strip('/')+'/index.html',html.replace('</head>',f'<link rel="stylesheet" href="{PATH}library.css?v=9"></head>'))
+    return path

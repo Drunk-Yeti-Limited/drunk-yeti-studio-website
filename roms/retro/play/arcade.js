@@ -6,18 +6,18 @@
 function unpack(bytes,ext){
  if(ext!=='exe')return bytes
  const z=new DataView(bytes)
- if(z.getUint32(0,true)!==0x04034b50||z.getUint16(8,true)!==0||z.getUint32(22,true)!==0x20800)throw Error('Invalid PS1 package')
+ if(z.getUint32(0,true)!==0x04034b50||z.getUint16(8,true)!==0||![0x20800,0xc0800].includes(z.getUint32(22,true)))throw Error('Invalid PS1 package')
  const start=30+z.getUint16(26,true)+z.getUint16(28,true)
- const rom=bytes.slice(start,start+0x20800)
+ const rom=bytes.slice(start,start+z.getUint32(22,true))
  if(new TextDecoder().decode(rom.slice(0,8))!=='PS-X EXE')throw Error('Missing PS1 program')
  return rom
 }
 function course(ext,bytes,w){
  const mem=new Uint16Array(128),pixels=new Uint16Array(w.memory.buffer,w.video(),320*240)
- new Uint8Array(w.memory.buffer,w.config(),16384).set(new Uint8Array(bytes,ext==='exe'?0x1c800:0x60000,16384))
- function reset(stage=0){w.init(stage);mem.fill(0)}
+ new Uint8Array(w.memory.buffer,w.config(),16384).set(new Uint8Array(bytes,ext==='exe'?0x30800:0x60000,16384))
+ function reset(stage=0,variant=0,rule=0){w.init(stage);w.selectMode(variant,rule);mem.fill(0)}
  function run(keys){
-  mem[2]=w.step(keys);mem[1]=mem[2]?6:0
+  w.second(keys>>>16);mem[2]=w.step(keys&65535);mem[12]=w.position(26);mem[13]=w.position(27);mem[14]=w.position(28);mem[1]=mem[2]?6:0
   const s=w.status();mem[7]=s&15;mem[9]=(s>>12)+1;mem[10]=w.position(24);mem[11]=w.position(16)+([2,3].includes(mem[7])?0:w.position(17))
  }
  function draw(image){

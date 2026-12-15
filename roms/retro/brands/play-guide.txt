@@ -1,0 +1,192 @@
+DRUNK YETI STUDIO  /  ARCADE SHORTS
+
+60 small score challenges on nine consoles. These are original arcade spin-offs.
+They use a shared set of rules, with their own maps or tuning, palettes and sprites.
+Play and compare all versions at https://www.drunkyetistudio.com/roms/retro/brands/
+
+Press Start to begin, pause, continue or retry. Use the directional pad.
+Game Gear and Master System use 1 and 2. Master System uses Pause for Start.
+SNES uses A, X, L and R for rotation, and Select for zoom.
+Genesis uses A or C and B. On PlayStation use Cross and Circle. For other
+systems use A and B. Extract PS-X EXE files and load them in a PS1 emulator.
+No BIOS or emulator is included. The studio retains game and artwork rights.
+
+Raiders: Sunday Lines / AURORA SLALOM
+Steer through flags and press A to jump over trees.
+
+Dillingham: Outbound / DOCK DISPATCH
+Move the crate under salmon. Hold A to sort out boots.
+
+Wilderfront / ELEMENTAL SIEGE
+Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
+
+Voxel Royale / JUNGLE RING OUT
+Move left or right. Press A to jump and B to knock a nearby rival toward the edge.
+
+Desktop Daydream / CLOUD POCKETS
+Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+
+Pocket Bellworks / CHIME BANK
+Move left or right to block. Press A to serve left or B to serve right.
+
+Tidebreak / TIDAL BRIDGES
+Hold A while crossing ink. Collect every pencil and head for the gate.
+
+DeathWish: Everafter Garden / SPIRIT LANTERNS
+Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+
+Raiders: Margin Play / FIND THE DOORS
+Use the D-pad to collect cells, then head for the lift. Press A to dash.
+
+MANA / MANA STORM
+Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
+
+Mannequin Fighter / AFTER HOURS
+Move left or right. Press A to jump and B to knock a nearby rival toward the edge.
+
+Kingdom Kitty / PAPER FOLDS
+Hold A while crossing ink. Collect every pencil and head for the gate.
+
+Kingdom Kitty II / THE SILENT BELL
+Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+
+Riggins / PAPER CITY
+Use the D-pad to collect cells, then head for the lift. Press A to dash.
+
+The Paper Arcade / INK GALLERY
+Use the D-pad to find the star. Press A before the countdown runs out.
+
+Mikeyland / AN INKED ODYSSEY
+Hold A while crossing ink. Collect every pencil and head for the gate.
+
+Ex, Can & Spray / THE GREAT LID OFF
+Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
+
+Riggins and the Borrowed Sun / MEEPMOP MEADOW
+Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+
+Brassroot Hallow / MOON HARVEST
+Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+
+FIGURE / GALLERY LIGHTS
+Use the D-pad to find the star. Press A before the countdown runs out.
+
+Hope & Despair: The Cruet / ESCAPE THE SHADOW
+Use the D-pad to collect cells, then head for the lift. Press A to dash.
+
+Punk Skeleton / THE LAST NERVE
+Move left or right. Press A to jump and B to knock a nearby rival toward the edge.
+
+DeathWish: The Hour That Would Never End / THE ENDLESS HOUR
+Use the D-pad to collect cells, then head for the lift. Press A to dash.
+
+PenPals: Postcards After Dark / NIGHT INK
+Hold A while crossing ink. Collect every pencil and head for the gate.
+
+Splinter & Fuse / BREAK THE PLAN
+Use the D-pad to collect cells, then head for the lift. Press A to dash.
+
+Cross World Overdive / TURBO CIRCUIT
+Steer into clay. Press A just before a barrier and line up with it to score.
+
+Sixfold / SIX SUIT PAIRS
+Move left or right and press A to pick each card in a pair. Press B to redraw at the cost of a heart.
+
+Comet Kettle / ORBIT BANK
+Move left or right to block. Press A to serve left or B to serve right.
+
+Moonlight Commons / ROOFTOP HARVEST
+Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+
+MOLY, BART & SKID / THE LOST SPRING
+Steer through flags and press A to jump over trees.
+
+Bottle Tuesdays / WEATHER JARS
+Move the crate under salmon. Hold A to sort out boots.
+
+Orbitbreak / ALIEN FRONTIER
+Steer left or right. Hold A to fire. Save B for a group of drones. You get two pulses.
+
+Desktop Impact / TASKBAR RUMBLE
+Move left or right. Press A to jump and B to knock a nearby rival toward the edge.
+
+Lastlight Battery / LIGHTHOUSE WATCH
+Steer left or right. Hold A to fire. Save B for a group of drones. You get two pulses.
+
+Quadrift: Gravity Riot / GRAVITY RIOT
+Move the crate under salmon. Hold A to sort out boots.
+
+Parcel Junction / SORT THE FREIGHT
+Move the crate under salmon. Hold A to sort out boots.
+
+Flipper Riot / DRAIN DEFENSE
+Move left or right to block. Press A to serve left or B to serve right.
+
+Pocket Pandemonium / GUMMY BANK SHOTS
+Move left or right to block. Press A to serve left or B to serve right.
+
+Blackout Salvage / RECOVER THE CARGO
+Use the D-pad to collect cells, then head for the lift. Press A to dash.
+
+Bubble Buddies / MATCH THE CHARMS
+Move left or right and press A to pick each card in a pair. Press B to redraw at the cost of a heart.
+
+Oddly Stacked / CRATE THE SCULPTURES
+Move the crate under salmon. Hold A to sort out boots.
+
+Midnight Loot / GHOST MARKET
+Use the D-pad to collect cells, then head for the lift. Press A to dash.
+
+Cornerfall / CHAOS CIRCUIT
+Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
+
+Chainfall / CHAIN BRIDGES
+Hold A while crossing ink. Collect every pencil and head for the gate.
+
+Nexus Wars / CRYSTAL GUARD
+Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
+
+Snowball Showdown / SNOW FORT SIEGE
+Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
+
+AR3NA: Foosball Circuit / SPRING CUP
+Move left or right to block. Press A to serve left or B to serve right.
+
+Yeti Below / MINE THE CAVERN
+Hold A while crossing ink. Collect every pencil and head for the gate.
+
+Odd Fixes / QUICK REPAIRS
+Use the D-pad to find the star. Press A before the countdown runs out.
+
+Pocket Patch / TINY HARVEST
+Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+
+Rubberband Frenzy / BOUNCE CUP
+Move left or right to block. Press A to serve left or B to serve right.
+
+Hover Rancher / LOST HERD
+Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+
+Squirrel Idle Tycoon / ACORN FACTORY
+Move the crate under salmon. Hold A to sort out boots.
+
+Emu Empire / NEST PATROL
+Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+
+Block Battler / QUICK BLOCKS
+Use the D-pad to find the star. Press A before the countdown runs out.
+
+Dillingham / NIGHT SHIFT
+Move the crate under salmon. Hold A to sort out boots.
+
+Goat Nuclear Clicker / MELTDOWN
+Use the D-pad to find the star. Press A before the countdown runs out.
+
+Space Pinball / COSMIC RETURN
+Move left or right to block. Press A to serve left or B to serve right.
+
+Ortega Sauce: Alexandria / RUNWAY LIGHTS
+Use the D-pad to find the star. Press A before the countdown runs out.
+
+Rillward / RIVER PATH
+Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.

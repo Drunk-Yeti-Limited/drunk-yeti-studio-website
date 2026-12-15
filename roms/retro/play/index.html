@@ -3,14 +3,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Retro player · Drunk Yeti Studio</title>
 <meta name="description" content="Play 16 compact Drunk Yeti Studio games for nine consoles with optional 3D campaigns in your browser.">
-<link rel="stylesheet" href="player.css?v=3d3">
-<script defer src="cartridge.js"></script><script defer src="arcade.js?v=3d3"></script><script defer src="player.js?v=3d3"></script>
+<link rel="stylesheet" href="player.css?v=mult4">
+<script defer src="cartridge.js"></script><script defer src="arcade.js?v=mult4"></script><script defer src="player.js?v=mult4"></script>
 </head><body>
 <header><a id="back" href="../">← Retro collection</a><a href="/">DRUNK YETI <small>STUDIO</small></a></header>
 <main>
 <section id="unit" aria-label="Game console">
 <div class="top"><h1 id="title">Retro player</h1><select id="system" aria-label="Switch console"></select></div>
-<a id="variant" hidden></a><div class="panel">
+<a id="variant" hidden></a><div id="matchbar" hidden>
+<label>Game mode<select id="match"></select></label>
+<label id="rulesName">Rules or kit<select id="rules"></select></label></div>
+<div id="competition" hidden><span id="player2text"></span></div>
+<div class="panel">
 <div class="glass"><canvas width="256" height="224" tabindex="0" aria-label="Game display"></canvas></div>
 <div id="pad">
 <div class="dpad" aria-label="Move">
@@ -20,6 +24,13 @@
 <div class="fire"><button data-key="16384" aria-label="Secondary action">B</button><button data-key="32768" aria-label="Primary action">A</button></div>
 </div>
 </div>
+<div id="pad2" hidden>
+<div class="dpad" aria-label="P2 Move">
+<button data-guest="1" data-key="2048" aria-label="P2 Up">▲</button><button data-guest="1" data-key="512" aria-label="P2 Left">◀</button>
+<button data-guest="1" data-key="256" aria-label="P2 Right">▶</button><button data-guest="1" data-key="1024" aria-label="P2 Down">▼</button>
+</div>
+<div class="fire"><button data-guest="1" data-key="16384" aria-label="P2 Secondary action">B</button><button data-guest="1" data-key="32768" aria-label="P2 Primary action">A</button></div>
+<button data-guest="1" data-key="32">L</button></div>
 <div id="extras" hidden><button data-key="32" id="special">Action</button><button data-key="16" id="right">Rotate right</button><button data-key="8192" id="view">View</button></div><div class="toolbar">
 <button id="start" disabled>Start</button><button id="mute" aria-pressed="false">Sound on</button>
 <button id="reset">Reset</button><button id="full">Full screen</button>
@@ -28,8 +39,11 @@
 </section>
 <aside>
 <div class="stripe"><span id="genre">Play guide</span><a download id="download">Get ROM ↓</a></div>
-<section id="stages" hidden><h2></h2><label for="level">Choose a starting stage</label>
-<select id="level"></select><div id="records"></div><p>On the title screen, Left and Right change the stage. Up and Down switch between Standard, Practice and Expert. Practice gives unlimited lives. Pause and press B to return to the menu.</p></section>
+<p id="matchHelp" hidden></p>
+<div id="scoreMusic" hidden><strong>A Rocket’s Intensity</strong><br><span id="song"></span>
+<label for="volume">Music volume</label><input id="volume" type="range" min="0" max="100" value="44"></div>
+<section id="stages" hidden><h2></h2><label for="level">Starting stage or venue</label>
+<select id="level"></select><div id="records"></div><p>On the title screen, Left and Right change the stage. Up and Down switch between Standard, Practice and Expert. B changes modes and L cycles the rule or kit. Practice gives unlimited lives in Solo campaign. Pause and press B to return to the menu.</p></section>
 <p id="instructions"></p><p class="hint" id="keyboard">Use the arrow keys or WASD to move. Z is the first action and X is the second. Press Enter to start, pause or retry. You can also use the buttons on screen.</p>
 <p class="feature" id="feature"></p><a id="capture" target="_blank" rel="noopener">See emulator screenshot ↗</a><label for="chooser">Change game</label> <select id="chooser"></select>
 <p class="hint" id="progress-note">Switching the game or console starts a new run. Progress lasts while this page stays open. This web player uses the studio game logic and data from the selected ROM. Sound and timing can differ from a console. The player supports standard gamepads.</p>
