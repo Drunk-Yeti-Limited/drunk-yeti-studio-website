@@ -14,11 +14,11 @@ function unpack(bytes,ext){
 }
 function course(ext,bytes,w){
  const mem=new Uint16Array(128),pixels=new Uint16Array(w.memory.buffer,w.video(),320*240)
- new Uint8Array(w.memory.buffer,w.config(),16384).set(new Uint8Array(bytes,ext==='exe'?0x10800:0x60000,16384))
- function reset(){w.init(0);mem.fill(0)}
+ new Uint8Array(w.memory.buffer,w.config(),16384).set(new Uint8Array(bytes,ext==='exe'?0x1c800:0x60000,16384))
+ function reset(stage=0){w.init(stage);mem.fill(0)}
  function run(keys){
   mem[2]=w.step(keys);mem[1]=mem[2]?6:0
-  const s=w.status();mem[7]=s&15;mem[9]=(s>>12)+1
+  const s=w.status();mem[7]=s&15;mem[9]=(s>>12)+1;mem[10]=w.position(24);mem[11]=w.position(16)+([2,3].includes(mem[7])?0:w.position(17))
  }
  function draw(image){
   const dest=image.data

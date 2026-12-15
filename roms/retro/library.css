@@ -61,6 +61,7 @@
 .studio-page main:has(>.arcade)>p:not(.eyebrow){margin:8px 0;max-width:78ch;font-size:18px;line-height:1.42}
 .studio-page main:has(>.arcade)>.eyebrow{display:none}
 .studio-page .arcade .arc-systems{padding:0;margin:0;gap:6px;justify-content:flex-start;border:none;background:none}
+.studio-page .arcade p.arc-systems{flex-wrap:wrap;margin:6px 0 12px}
 .arcade .arc-systems a{font-size:14px;padding:8px 10px;min-height:38px}
 .arcade .arc-shot img{aspect-ratio:4/3;width:100%;height:auto;max-height:none;min-width:0}
 .arcade [data-build^=gb] .arc-shot img,.arcade [data-build=gg] .arc-shot img{width:100%;max-height:none;aspect-ratio:4/3;object-fit:contain}

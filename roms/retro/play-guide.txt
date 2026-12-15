@@ -1,9 +1,9 @@
 DRUNK YETI STUDIO  /  NINE-CONSOLE ARCADE
 
 16 titles, 144 console editions. Each has the original three-round arcade game.
-N64 and PlayStation also include a separate three-course 3D game for each title.
-3D files have .3d. in their name. Each campaign awards the win after course 3.
-Play online at https://www.drunkyetistudio.com/roms/retro/
+Nintendo 64 and PlayStation each add 16 single-player 3D campaigns with
+eight stages per title. Look for .3d. in the filename. Play in your browser
+at https://www.drunkyetistudio.com/roms/retro/3d/
 
 Open the extracted file in a suitable emulator. PS-X EXE files are PlayStation
 programs. Load them inside a PS1 emulator. They cannot run as desktop apps.
@@ -18,70 +18,110 @@ toggle zoom with Select. On Genesis use A or C for the first action, B for
 the second. Watch for the line scroll effect in the center of the screen.
 On PS1 use Cross and Circle. On the other systems use A and B.
 
-In 3D use A or Cross to jump, B or Circle to rotate the camera, Z or Triangle
-to change distance, and L or Square for the special action. Collect all the
-objectives, then enter the gold gate. Spikes and falls cost a life.
+3D CAMPAIGNS
 
-AR3NA: All-Stars
-Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
-3D / Orbit patrol - Pulse each drone from a nearby tile. Evade the red patrol.
+Select a starting stage with Left and Right. Switch between Standard, Practice
+(unlimited lives) and Expert with Up and Down. Press Start to play, advance,
+pause or retry. When paused, press B to return to the menu.
 
-Avalanca: Downhill Riot
-Steer through flags and press A to jump over trees.
-3D / Glacier slalom - Descend the ridge through the numbered flags in order. Jump the drifts.
+Nintendo 64     A, B, L. Z changes view.
+PlayStation     Cross = A, Circle = B, Square = L. Triangle changes view.
+Web             Z = A, X = B, Q = L, C changes view. Arrows or WASD to move.
+                Enter starts or pauses. Standard and Expert stage clears and
+                high scores save locally when browser storage is available.
 
-A Rocket’s Intensity
-Steer left or right. Hold A to fire. Save B for a group of drones. You get two pulses.
-3D / Star ignition - Leap through the floating stars. Tap jump again in flight for a boost.
+AR3NA: All-Stars / Orbit League
+Survive waves of hunters. On alternating stages, stand in the center to recharge pulses. Later waves send armored rivals.
+Move to aim and hold A to fire. B spends a close-range pulse. L raises a shield.
+Dock Nine · Hill Shift · Relay Grid · Solar Court · Plasma Yard · Iron Crown · Night Patrol · Core Siege
+Classic arcade / Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
 
-Snowlight
-Press A to jump or ride over a ramp. Tap B in the air and land the trick.
-3D / Afterglow - Jump and tap action in the air for a flip. Land on each glowing marker.
+Avalanca: Downhill Riot / Glacier Slalom
+Read the bends ahead and clear the flag quota. Brake with Down on tight turns or accelerate with Up for a faster run.
+Steer between paired flags. A jumps the pines. Hold B for a tighter drift and tap L for speed.
+Pine Start · Wind Crest · Blue Cut · Alpine Rush · Cloud Shelf · Ice Tunnel · Storm Line · Summit Riot
+Classic arcade / Steer through flags and press A to jump over trees.
 
-Mosswake
-Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
-3D / Fern trail - Gather the leaves, dodge the wisp and use action to sprint through the grove.
+A Rocket’s Intensity / Rift Squadron
+Stop drones before they pass the cockpit. Track drifting formations at different altitudes and break through reinforced hulls.
+Steer and climb or dive to line up shots. Hold A to fire. B spends a pulse and L starts a shielded boost.
+First Flight · Drone Sweep · Crosswind · Relay Run · Double Hull · Vector Rift · Night Sortie · The Long Burn
+Classic arcade / Steer left or right. Hold A to fire. Save B for a group of drones. You get two pulses.
 
-Xero · Endless City
-Use the D-pad to collect cells, then head for the lift. Press A to dash.
-3D / Neon rooftops - Dash between rooftops to charge all the cells. Dodge the red patrol.
+Snowlight / Neon Tricks
+Follow glowing ramps through eight downhill parks. Longer jumps make room for more spins. Clear trees and chain landings for bigger scores.
+Jump with A or hit a launch ramp. Tap B up to three times in the air. Land safely to bank the trick.
+First Tracks · Rail Park · Violet Ice · Dusk Run · Beacon Bowl · Blue Hour · Ghost Valley · Aurora Finals
+Classic arcade / Press A to jump or ride over a ramp. Tap B in the air and land the trick.
 
-Klay Karts
-Steer into clay. Press A just before a barrier and line up with it to score.
-3D / Clay rush - Hit the clay checkpoints in order. Use action to launch over the banks.
+Mosswake / Woodland Atlas
+Explore terraced woodland trails. Track remaining leaves on the atlas, time your dash and watch for a second wisp in the deeper groves.
+Gather leaves and return to the arch. A dashes through wisps and L opens the field map.
+Fernwood · Hollow Path · Lantern Fen · Silver Bark · Foxglove · Moon Glade · Old Orchard · Heart Tree
+Classic arcade / Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
 
-PenPals: Battle for the Blank
-Hold A while crossing ink. Collect every pencil and head for the gate.
-3D / Inkway - Hold action as you cross the void to draw a permanent bridge. Find every pen.
+Xero · Endless City / Endless City
+Trace a rooftop route between towers. Avoid live red security tiles and outrun the patrol drones that converge on your position.
+Find the energy cells and enter the lift. Dash with A. L reveals the map and disrupts patrols.
+Low Grid · Train Roofs · Cell Block · Signal Alley · Hot Wire · Black Market · Glass Mile · Sky Lift
+Classic arcade / Use the D-pad to collect cells, then head for the lift. Press A to dash.
 
-Yeti Brawl
-Move left or right. Press A to jump and B to knock a nearby rival toward the edge.
-3D / Icebreaker - Strike the ice rivals with action from an adjacent tile. Avoid the roaming rival.
+Klay Karts / Grand Clay Tour
+Line up with each barrier to score a vault. Wet blue strips accelerate the kart. Watch the rival ahead and save clay for the next bank.
+Collect clay and press A just before an orange barrier to vault it. Spend spare clay with B or use L for a timed boost.
+Kiln Loop · Clay Pits · Rainway · Split Ridge · Pottery Pass · Wet Circuit · Quarry Bend · Clay Cup
+Classic arcade / Steer into clay. Press A just before a barrier and line up with it to score.
 
-Dillingham: Salmon Run
-Move the crate under salmon. Hold A to sort out boots.
-3D / River rescue - Catch one salmon at a time. Bring each fish to the marked crate at the start.
+PenPals: Battle for the Blank / Graphite Garden
+Collect the pencils, then cross to the exit. Drawn tiles stay in place, so you can reuse a bridge or trace a new shortcut.
+Hold A to draw bridges over ink. B refills the pen. Use L beside a blot to trap it in a loop.
+First Stroke · Paper Lake · Pencil Bay · Wet Ink · Twin Nibs · Book Fold · Deep Wash · Final Draft
+Classic arcade / Hold A while crossing ink. Collect every pencil and head for the gate.
 
-Allsport Anarchy
-Move left or right to block. Press A to serve left or B to serve right.
-3D / Volley park - Bounce on every ball and spring toward the next one. Avoid the moving blocker.
+Yeti Brawl / Ice Ring
+Aim for a ring-out before the rival can retaliate. The ice shrinks across the stages. Jump to recover and follow up before the rival lands.
+Close in on the CPU rival. B smashes in the direction you hold. Jump with A for a stronger hit. L guards.
+First Clash · Frost Shelf · Ice Gate · Snow Arena · Glacier Rock · Cold Snap · Final Floe · Crown Match
+Classic arcade / Move left or right. Press A to jump and B to knock a nearby rival toward the edge.
 
-Carnival Collision
-Use the D-pad to find the star. Press A before the countdown runs out.
-3D / Midway lights - Use action next to a prize when its lamp is gold. Watch the timing.
+Dillingham: Salmon Run / Bristol Bay Shift
+Keep up with the processing line. Later deliveries slide sideways, so read their movement early and save the slowdown for a tight catch.
+Move your crate under the salmon. Hold A to sort boots, B to dash across the belt and L to slow the line.
+First Haul · Dock Two · Cold Store · Fast Belt · Night Shift · Cross Current · High Tide · Last Delivery
+Classic arcade / Move the crate under salmon. Hold A to sort out boots.
 
-Odonis Orphane: Event Horizon
-Jump with A. Tap B as an orb approaches to send it back to the sentry.
-3D / Mirror field - Hold action to raise your shield and approach each energy core. Avoid the sentry.
+Allsport Anarchy / Ricochet Cup
+Score past a moving blocker on eight courts. Bank shots off the side rails. Later matches speed up the ball and widen the defense.
+Serve left with A or right with B. Move across your goal and angle the return with the edge of the paddle. L widens your reach.
+Serve School · Bank Court · Split Court · Volley Dome · Club Finals · Crossbar · Neon League · Grand Final
+Classic arcade / Move left or right to block. Press A to serve left or B to serve right.
 
-Drunk Yeti’s House of Wilds
-Press A to lock each reel. B nudges the current reel once per spin. Match any two symbols.
-3D / Frost vault - Use action near each lock while the light is gold to freeze it in place.
+Carnival Collision / Rift Midway
+Clear the carnival booths as their windows get shorter. The more time left on the clock when you throw, the higher the prize.
+Move the ring onto the flashing star. Press A to throw before time runs out. B spends one of three time extensions.
+Ticket Booth · Star Lane · Big Top · Balloon Row · Magic Hour · Mirror Hall · Flash Fair · Last Ticket
+Classic arcade / Use the D-pad to find the star. Press A before the countdown runs out.
 
-Schmuck Deluxe
-Select with left or right. Press A to play a higher card or B to reset the pile at the cost of a heart.
-3D / Royal ascent - Play the numbered cards from lowest to highest. Jump onto the higher terraces.
+Odonis Orphane: Event Horizon / Polar Spire
+Send the energy back to the moving sentry. Watch for alternating high and low orbs. Use L for an emergency shield between reflections.
+Step into the orb path and tap B as it reaches you. Jump with A to reach high shots. Jump again near a wall to kick off it.
+Boiler Room · Glass Wastes · High Voltage · Furnace · Mirror Bay · Spire Wall · Core Array · The Heart
+Classic arcade / Jump with A. Tap B as an orb approaches to send it back to the sentry.
 
-Hexfold
-Move left or right and press A to pick each card in a pair. Press B to redraw at the cost of a heart.
-3D / Twin glyphs - Touch two matching numbers in succession to bank a pair. A mismatch resets your pick.
+Drunk Yeti’s House of Wilds / Frost Lock
+Chase a three-of-a-kind bonus across eight faster tables. This is a points-only game with no purchases or real rewards.
+A locks one reel at a time. B nudges the current reel once per spin. Match two symbols or stop on a gold W.
+First Night · Lake Lodge · Silver Room · Velvet Hall · Snow Table · Wild Lounge · Crown Suite · Last Call
+Classic arcade / Press A to lock each reel. B nudges the current reel once per spin. Match any two symbols.
+
+Schmuck Deluxe / High Hand
+Empty a five, six or seven-card hand in ascending order. Save your passes for the low cards that would otherwise strand you.
+Choose a card and press A to beat the pile. B resets the pile at the cost of a heart. L highlights playable cards.
+Opening Deal · Short Stack · Rose Room · Six High · Cold Deck · Cobalt Hall · Seven Seats · Royal Table
+Classic arcade / Select with left or right. Press A to play a higher card or B to reset the pile at the cost of a heart.
+
+Hexfold / Six Suits
+Play a six-suit, 78-card deck on eight themed tables. Match the symbols across different ranks and chain pairs for a multiplier.
+Choose two cards of the same suit with A. Select the first card again to cancel. B redraws for one heart. L reveals the matching suits.
+First Pair · Sea Lounge · Copper Table · Six Stars · Glass Club · Emerald Room · Royal Pair · Hex Final
+Classic arcade / Move left or right and press A to pick each card in a pair. Press B to redraw at the cost of a heart.

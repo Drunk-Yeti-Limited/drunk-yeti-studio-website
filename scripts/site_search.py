@@ -39,7 +39,7 @@ def build(page, write, pages, products, posts, catalog):
                 add(retro_collection.PATH + folder + '/?edition=' + key + '#' + game['slug'],
                     game['name'] + ' · ' + label, note + ' ' + feature, 'product', 'Retro game',
                     'play download ROM emulation ' + aliases + ' ' + game['genre'] + ' ' + game['sub']
-                    + (' ' + game['course']['name'] if key.endswith('-3d') else ''))
+                    + (' 3D campaign ' + game['course']['name'] + ' ' + ' '.join(game['course']['levels']) if key.endswith('-3d') else ''))
     for game in retro_games.GAMES:
         add(retro_games.PATH + '#' + game['slug'], game['name'] + ' · ' + game['platform'],
             game['description'], 'product', 'Game',

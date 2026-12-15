@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Retro player · Drunk Yeti Studio</title>
 <meta name="description" content="Play 16 compact Drunk Yeti Studio games for nine consoles with optional 3D campaigns in your browser.">
-<link rel="stylesheet" href="player.css?v=9">
-<script defer src="cartridge.js"></script><script defer src="arcade.js?v=9"></script><script defer src="player.js?v=9"></script>
+<link rel="stylesheet" href="player.css?v=3d2">
+<script defer src="cartridge.js"></script><script defer src="arcade.js?v=3d2"></script><script defer src="player.js?v=3d2"></script>
 </head><body>
 <header><a id="back" href="../">← Retro collection</a><a href="/">DRUNK YETI <small>STUDIO</small></a></header>
 <main>
@@ -28,8 +28,10 @@
 </section>
 <aside>
 <div class="stripe"><span id="genre">Play guide</span><a download id="download">Get ROM ↓</a></div>
-<p id="instructions"></p><p class="hint">Use the arrow keys or WASD to move. Z is the first action and X is the second. Press Enter to start, pause or retry. You can also use the buttons on screen.</p>
+<section id="stages" hidden><h2></h2><label for="level">Choose a starting stage</label>
+<select id="level"></select><div id="records"></div><p>On the title screen, Left and Right change the stage. Up and Down switch between Standard, Practice and Expert. Practice gives unlimited lives. Pause and press B to return to the menu.</p></section>
+<p id="instructions"></p><p class="hint" id="keyboard">Use the arrow keys or WASD to move. Z is the first action and X is the second. Press Enter to start, pause or retry. You can also use the buttons on screen.</p>
 <p class="feature" id="feature"></p><a id="capture" target="_blank" rel="noopener">See emulator screenshot ↗</a><label for="chooser">Change game</label> <select id="chooser"></select>
-<p class="hint">Switching the game or console starts a new run. Progress lasts while this page stays open. This web player uses the studio game logic and data from the selected ROM. Sound and timing can differ from a console. The player supports standard gamepads.</p>
+<p class="hint" id="progress-note">Switching the game or console starts a new run. Progress lasts while this page stays open. This web player uses the studio game logic and data from the selected ROM. Sound and timing can differ from a console. The player supports standard gamepads.</p>
 </aside>
 </main></body></html>

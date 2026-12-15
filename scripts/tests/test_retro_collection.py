@@ -111,3 +111,24 @@ class RetroCollection(unittest.TestCase):
             self.assertIn(f'/roms/retro/{folder}/?edition={ext}'+('-3d' if three else '')+'#'+slug,urls)
             self.assertIn(f'id="{slug}"',PAGE)
             self.assertIn(link,(ROOT / 'games' / slug / 'index.html').read_text(encoding='utf8'))
+
+    def test_campaigns(self):
+        hub = (FOLDER / '3d/index.html').read_text(encoding='utf8')
+        self.assertEqual(hub.count('class="arc-buttons"'), 32)
+        self.assertNotIn('mode=arcade', hub)
+        self.assertIn('/roms/retro/3d/</loc>', (ROOT / 'sitemap.xml').read_text(encoding='utf8'))
+        self.assertIn('/roms/retro/3d/', {e['url'] for e in json.loads((ROOT / 'assets/site-search.json').read_bytes())})
+        self.assertEqual((FOLDER / 'play/courses.wasm').read_bytes()[:4], b'\0asm')
+        with ZipFile(FOLDER / 'drunk-yeti-3d-campaigns.zip') as current, ZipFile(FOLDER / 'drunk-yeti-3d-original.zip') as old:
+            self.assertEqual(len(current.namelist()), 34)
+            self.assertEqual(set(current.namelist()), set(old.namelist()))
+            for g, ext, f, three in files():
+                if not three:
+                    continue
+                self.assertEqual(len(set(g['course']['levels'])), 8)
+                self.assertIn(f['image'], hub)
+                self.assertIn(f['path'], hub)
+                for i in range(1,9):
+                    self.assertIn(f'play/?game={g["slug"]}&amp;system={ext}&amp;stage={i}"', hub)
+                self.assertEqual(hashlib.sha256(current.read(f['rom'])).hexdigest(), f['romSha256'])
+                self.assertNotEqual(current.read(f['rom']), old.read(f['rom']))

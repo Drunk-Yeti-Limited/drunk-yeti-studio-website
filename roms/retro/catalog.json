@@ -20,11 +20,11 @@
         "three": {
           "path": "n64/ar3na.3d.z64",
           "size": 1052672,
-          "sha256": "60d88acdddb1c2f1408671e9c4e24cdf5ca2851f4e6ad5497e49b1de0308d646",
+          "sha256": "f9298bf4c4cbbd1f73a3319c8bd5fdc60495693a1e7ba0edefdf275d8984faaa",
           "image": "media/ar3na.3d-n64.png",
-          "imageSha256": "5980950b3d4099118fe9742ce37f8617d82a260476ce3afefd2ef9ff318557c1",
+          "imageSha256": "3dc81c2c61c091331a6acda999b62bea63868686909dff699b756d9c8f8ccf3e",
           "rom": "n64/ar3na.3d.z64",
-          "romSha256": "60d88acdddb1c2f1408671e9c4e24cdf5ca2851f4e6ad5497e49b1de0308d646"
+          "romSha256": "f9298bf4c4cbbd1f73a3319c8bd5fdc60495693a1e7ba0edefdf275d8984faaa"
         }
       },
       "sfc": {
@@ -56,11 +56,11 @@
         "three": {
           "path": "ps1/ar3na.3d.psx.zip",
           "size": 133242,
-          "sha256": "ea0ac1981edd8fa0e290e87cc751b1f2481e65ef181e831d4d250223b10dbac7",
+          "sha256": "1a068b3e27e21625f67e3be9d23289c26baf4852a029c50c85baaf28aa4119ba",
           "image": "media/ar3na.3d-ps1.png",
-          "imageSha256": "11b7fde8dcee5bc07ffcb3fc394d6a41dd649f67d5297e4f6236bc1983c470d2",
+          "imageSha256": "ed5c08dfdd6fa327d959ec5f432dad95bcc2552c8b44b5fd1eea5e0ea70c8c7a",
           "rom": "ps1/ar3na.3d.exe",
-          "romSha256": "df64e799861afe258eeab293c3c9949a8511e329053bec34cd4916c682dc13e6"
+          "romSha256": "89d455228a7f6ae960c1b798f54356c0cb4dcb602559106d17d4f79588bc430c"
         }
       },
       "gg": {
@@ -110,8 +110,20 @@
       }
     },
     "course": {
-      "name": "Orbit patrol",
-      "help": "Pulse each drone from a nearby tile. Evade the red patrol."
+      "name": "Orbit League",
+      "levels": [
+        "Dock Nine",
+        "Hill Shift",
+        "Relay Grid",
+        "Solar Court",
+        "Plasma Yard",
+        "Iron Crown",
+        "Night Patrol",
+        "Core Siege"
+      ],
+      "help": "Survive waves of hunters. On alternating stages, stand in the center to recharge pulses. Later waves send armored rivals.",
+      "keys": "Move to aim and hold A to fire. B spends a close-range pulse. L raises a shield.",
+      "tip": "MOVE AIM   A FIRE   B PULSE   L GUARD"
     }
   },
   {
@@ -135,11 +147,11 @@
         "three": {
           "path": "n64/avalanca.3d.z64",
           "size": 1052672,
-          "sha256": "8b07beb534a11c9ce56de971041ecd0c6a3868dd2712aa35aec67d419d4f5a76",
+          "sha256": "76f960eb6f70b93380e6c9bc22f013f1b38e6734f7880b1e7b730d990bbbbb5b",
           "image": "media/avalanca.3d-n64.png",
-          "imageSha256": "ea39bcf80c4f45b5827431da543a32175360ceb1e76d7acb69b5ad1c84cd2f24",
+          "imageSha256": "5bd7248f3652c6f2e4b6f17ac08930cf55549c9e34ae84b3be9c7bcadb132917",
           "rom": "n64/avalanca.3d.z64",
-          "romSha256": "8b07beb534a11c9ce56de971041ecd0c6a3868dd2712aa35aec67d419d4f5a76"
+          "romSha256": "76f960eb6f70b93380e6c9bc22f013f1b38e6734f7880b1e7b730d990bbbbb5b"
         }
       },
       "sfc": {
@@ -171,11 +183,11 @@
         "three": {
           "path": "ps1/avalanca.3d.psx.zip",
           "size": 133248,
-          "sha256": "3af7352c6bb6fa7a1cb9ff5ced21f87dca57bcf3ff009b4aaecf7821258d5dd6",
+          "sha256": "02e4a04662ca855381a77748c639537e0e43484110d36f1ec8c38f48e203db14",
           "image": "media/avalanca.3d-ps1.png",
-          "imageSha256": "7765478d0d5607a125e182d4a69941ba83d7427ba65679b50d7d8aa232194e4d",
+          "imageSha256": "f35c2eb85bdc7b841ab0d7b3504d64bb626910f76aa6f14ae1f2c37d666ff82f",
           "rom": "ps1/avalanca.3d.exe",
-          "romSha256": "de40b5c6f139d112fc063d5f4e02bd461a7b3fea5deb315174fdbb8e058a3e9a"
+          "romSha256": "227779f6d66acc4ea5273f0796d3b5fe8f185def89cc564d3779c23a34b3f6cc"
         }
       },
       "gg": {
@@ -225,8 +237,20 @@
       }
     },
     "course": {
-      "name": "Glacier slalom",
-      "help": "Descend the ridge through the numbered flags in order. Jump the drifts."
+      "name": "Glacier Slalom",
+      "levels": [
+        "Pine Start",
+        "Wind Crest",
+        "Blue Cut",
+        "Alpine Rush",
+        "Cloud Shelf",
+        "Ice Tunnel",
+        "Storm Line",
+        "Summit Riot"
+      ],
+      "help": "Read the bends ahead and clear the flag quota. Brake with Down on tight turns or accelerate with Up for a faster run.",
+      "keys": "Steer between paired flags. A jumps the pines. Hold B for a tighter drift and tap L for speed.",
+      "tip": "STEER   A JUMP   B DRIFT   L BOOST"
     }
   },
   {
@@ -250,11 +274,11 @@
         "three": {
           "path": "n64/rockets-intensity.3d.z64",
           "size": 1052672,
-          "sha256": "c732e890bf7905c06c1fafb4d6b57ebcd4674a1b9a1f2f89ca12724bbf8c0f25",
+          "sha256": "3ed1a2a93024d286c1acda7c7714f4da414286cc808b76db7ff789c290ea75ae",
           "image": "media/rockets-intensity.3d-n64.png",
-          "imageSha256": "3e5bb6654f6e8b1a8475316813695cb8364d6bf0307975a8601d9d42c6676559",
+          "imageSha256": "977dace5d191a812b63cbcbca1dd2319839c352e20a47df9e7fc65d65d2a7ecd",
           "rom": "n64/rockets-intensity.3d.z64",
-          "romSha256": "c732e890bf7905c06c1fafb4d6b57ebcd4674a1b9a1f2f89ca12724bbf8c0f25"
+          "romSha256": "3ed1a2a93024d286c1acda7c7714f4da414286cc808b76db7ff789c290ea75ae"
         }
       },
       "sfc": {
@@ -286,11 +310,11 @@
         "three": {
           "path": "ps1/rockets-intensity.3d.psx.zip",
           "size": 133266,
-          "sha256": "7dfa8630ba444888130e81eaea6377b5788e3ee2343886055f5a8bd6be72db9b",
+          "sha256": "48e79fbb5b53cf3bb2e13aa7c1a0b04d04aa14d0c9d83a23d206454dd6cebc45",
           "image": "media/rockets-intensity.3d-ps1.png",
-          "imageSha256": "ca85d5b5b6374fc121132188df926569f48894ebd90a82025d7360bde59bc793",
+          "imageSha256": "3542837b08986a070c57287d31d4f73505f63de78b125c70848be392f11067cf",
           "rom": "ps1/rockets-intensity.3d.exe",
-          "romSha256": "add68007b0fe74b3918077e7dd57460b6e56720ef772114132de8784df2a87af"
+          "romSha256": "3b5d8616c4bd08671a3e858978b03d2139a0dada386639e345c7a0a4709c0e0d"
         }
       },
       "gg": {
@@ -340,8 +364,20 @@
       }
     },
     "course": {
-      "name": "Star ignition",
-      "help": "Leap through the floating stars. Tap jump again in flight for a boost."
+      "name": "Rift Squadron",
+      "levels": [
+        "First Flight",
+        "Drone Sweep",
+        "Crosswind",
+        "Relay Run",
+        "Double Hull",
+        "Vector Rift",
+        "Night Sortie",
+        "The Long Burn"
+      ],
+      "help": "Stop drones before they pass the cockpit. Track drifting formations at different altitudes and break through reinforced hulls.",
+      "keys": "Steer and climb or dive to line up shots. Hold A to fire. B spends a pulse and L starts a shielded boost.",
+      "tip": "MOVE   A FIRE   B PULSE   L SHIELD"
     }
   },
   {
@@ -365,11 +401,11 @@
         "three": {
           "path": "n64/snowlight.3d.z64",
           "size": 1052672,
-          "sha256": "25528cf1d73c63ccc250ca664d2a196cd88406b2b0cc3a7e29d4e0a5fc78fb97",
+          "sha256": "11ecf2550757710b4144cac4df7e3f7085a0fa31d394cd391e8f20a81d41339f",
           "image": "media/snowlight.3d-n64.png",
-          "imageSha256": "0ce5e0c1edc4ee2315d70ab598124eff82620d92b4f2eadf028f378df7061fa4",
+          "imageSha256": "707ef9054ee26723df3c110a875dcb20637ea3d41b89b7b8c2ea36d92fc70a08",
           "rom": "n64/snowlight.3d.z64",
-          "romSha256": "25528cf1d73c63ccc250ca664d2a196cd88406b2b0cc3a7e29d4e0a5fc78fb97"
+          "romSha256": "11ecf2550757710b4144cac4df7e3f7085a0fa31d394cd391e8f20a81d41339f"
         }
       },
       "sfc": {
@@ -401,11 +437,11 @@
         "three": {
           "path": "ps1/snowlight.3d.psx.zip",
           "size": 133250,
-          "sha256": "389c831b4b81e8b9001f1852cea4295b81d5ae8dee8ec541df4ea06995f9f8ed",
+          "sha256": "03ea62db326cbd872ffa0aab8bdf35a54d6f72e1a4d2c0c47669dac377feb23f",
           "image": "media/snowlight.3d-ps1.png",
-          "imageSha256": "f5478fef5ae2ae24e3028f780ced7baf4058be6f1c3d2bbaf8f6f3e87a90ff90",
+          "imageSha256": "f1a5a05d8f8b459c91ae90d4027fb682c21131b5fcdc72b91427c950b685b959",
           "rom": "ps1/snowlight.3d.exe",
-          "romSha256": "bc59fd8e52a54c5e02ff6a7f90966c15de2e5203c313721936b2cc01426e5f01"
+          "romSha256": "a2147383a6557393141d1f68c948e8ab44708d27e5843fb396fc5e13a6cbbc87"
         }
       },
       "gg": {
@@ -455,8 +491,20 @@
       }
     },
     "course": {
-      "name": "Afterglow",
-      "help": "Jump and tap action in the air for a flip. Land on each glowing marker."
+      "name": "Neon Tricks",
+      "levels": [
+        "First Tracks",
+        "Rail Park",
+        "Violet Ice",
+        "Dusk Run",
+        "Beacon Bowl",
+        "Blue Hour",
+        "Ghost Valley",
+        "Aurora Finals"
+      ],
+      "help": "Follow glowing ramps through eight downhill parks. Longer jumps make room for more spins. Clear trees and chain landings for bigger scores.",
+      "keys": "Jump with A or hit a launch ramp. Tap B up to three times in the air. Land safely to bank the trick.",
+      "tip": "A JUMP   B TRICK IN AIR   L BOOST"
     }
   },
   {
@@ -480,11 +528,11 @@
         "three": {
           "path": "n64/mosswake.3d.z64",
           "size": 1052672,
-          "sha256": "2d378d8f2a0f307066e8bec86681aa0947d3cabe67842c55fad4f1f72af4626c",
+          "sha256": "70bcc62e7e8b3083fee5e2d06b0288a0d6689ffb3f4fb15e2a0f7e171a5c8412",
           "image": "media/mosswake.3d-n64.png",
-          "imageSha256": "6feb7f16d8eb55fcf39ab31db04c5a6299a4a8ef60eb78b970f90f1ecf9f8a1a",
+          "imageSha256": "4ba2e8b015155f1331df8cf85918e7023d241d9035b04314a1f844d9d8eded89",
           "rom": "n64/mosswake.3d.z64",
-          "romSha256": "2d378d8f2a0f307066e8bec86681aa0947d3cabe67842c55fad4f1f72af4626c"
+          "romSha256": "70bcc62e7e8b3083fee5e2d06b0288a0d6689ffb3f4fb15e2a0f7e171a5c8412"
         }
       },
       "sfc": {
@@ -516,11 +564,11 @@
         "three": {
           "path": "ps1/mosswake.3d.psx.zip",
           "size": 133248,
-          "sha256": "a0e5679507e49228ff1591ef10e766e8e7e6f683b54b7b4261cca1b75c1ef529",
+          "sha256": "e066a2ac61de941854ccf89b72b94963ba7ebc9f56f3e636964b6be9613396ee",
           "image": "media/mosswake.3d-ps1.png",
-          "imageSha256": "c3067fbb390ce1dd20a464478cd8d84560f384bd37b239a7b50cde64f7ca3471",
+          "imageSha256": "13142445ce64b1a99f54e0daa8f36429ffe2ad6f49261f5d7d1c6fcc140c7602",
           "rom": "ps1/mosswake.3d.exe",
-          "romSha256": "f9b8069a0cdaa3aee7548b923c6a21ae63427d6d0b142e726991e9a017de8c27"
+          "romSha256": "c80c074175ac8a7db231ca0b7779cdaa7b3f9adc4bf6ecd78973189ffa90cb6c"
         }
       },
       "gg": {
@@ -570,8 +618,20 @@
       }
     },
     "course": {
-      "name": "Fern trail",
-      "help": "Gather the leaves, dodge the wisp and use action to sprint through the grove."
+      "name": "Woodland Atlas",
+      "levels": [
+        "Fernwood",
+        "Hollow Path",
+        "Lantern Fen",
+        "Silver Bark",
+        "Foxglove",
+        "Moon Glade",
+        "Old Orchard",
+        "Heart Tree"
+      ],
+      "help": "Explore terraced woodland trails. Track remaining leaves on the atlas, time your dash and watch for a second wisp in the deeper groves.",
+      "keys": "Gather leaves and return to the arch. A dashes through wisps and L opens the field map.",
+      "tip": "FIND LEAVES   A DASH   L ATLAS"
     }
   },
   {
@@ -595,11 +655,11 @@
         "three": {
           "path": "n64/xero.3d.z64",
           "size": 1052672,
-          "sha256": "4f38da7be99f2ac25e52993223c71674dcf7046fd2d5f88cba9e5095b7d4acc8",
+          "sha256": "528e296f71da32f487193c4da389127ee14a1a81bfc07a50c0ced323bedf3564",
           "image": "media/xero.3d-n64.png",
-          "imageSha256": "4a18a683a8a8de6bb21168610b18244c9c7091bb92786fadda8e85944628c5a0",
+          "imageSha256": "b7c477df3d405f069decad3480ac22942c5fdf299b15f42e60b003903929c5eb",
           "rom": "n64/xero.3d.z64",
-          "romSha256": "4f38da7be99f2ac25e52993223c71674dcf7046fd2d5f88cba9e5095b7d4acc8"
+          "romSha256": "528e296f71da32f487193c4da389127ee14a1a81bfc07a50c0ced323bedf3564"
         }
       },
       "sfc": {
@@ -631,11 +691,11 @@
         "three": {
           "path": "ps1/xero.3d.psx.zip",
           "size": 133240,
-          "sha256": "0ecc8bab3cbdeb1ecf263c6b19cd678284bd6d40a6bc796d21754b96b5d2d2f0",
+          "sha256": "62755d7bbb76facc31778f4a0d748a69b6ff817c0222f647fd20b5c69ff24cba",
           "image": "media/xero.3d-ps1.png",
-          "imageSha256": "abaa1715be2dea01d812dbabbabfdc855b801bf5542d27ecb6c5167183b57d38",
+          "imageSha256": "6cf2fd480a791f95512a18ba799c9f07676591f4f148852d51ffa2a9f5c15b59",
           "rom": "ps1/xero.3d.exe",
-          "romSha256": "e502c2fb5a68162feb6253fa1a85277517cef29cc0bd45186b7318c1a97d8ffc"
+          "romSha256": "30e10d7a4c8b8bbbed9ea981d0ad7b4464763aeee2dd17f04a038d8735f541cf"
         }
       },
       "gg": {
@@ -685,8 +745,20 @@
       }
     },
     "course": {
-      "name": "Neon rooftops",
-      "help": "Dash between rooftops to charge all the cells. Dodge the red patrol."
+      "name": "Endless City",
+      "levels": [
+        "Low Grid",
+        "Train Roofs",
+        "Cell Block",
+        "Signal Alley",
+        "Hot Wire",
+        "Black Market",
+        "Glass Mile",
+        "Sky Lift"
+      ],
+      "help": "Trace a rooftop route between towers. Avoid live red security tiles and outrun the patrol drones that converge on your position.",
+      "keys": "Find the energy cells and enter the lift. Dash with A. L reveals the map and disrupts patrols.",
+      "tip": "FIND CELLS   A DASH   L JAM"
     }
   },
   {
@@ -710,11 +782,11 @@
         "three": {
           "path": "n64/klay-karts.3d.z64",
           "size": 1052672,
-          "sha256": "3898d3bd3a7ba9b74a70a569b488c6dcf4ebe8a461a7c280a77b3eec9f6e67d5",
+          "sha256": "6404cea08f31521f6b59aa29f638ad7f30792a44f02862600fedc0f5a40a1bd7",
           "image": "media/klay-karts.3d-n64.png",
-          "imageSha256": "3a180c763fd33dc6c4f7e3fe049438990d5b909d1135f88c81cd928b31bd3e0a",
+          "imageSha256": "11e2c3e0b615153d7f48d19c65ce1cede8dcbc107b2bb75533e18302f7bf73c4",
           "rom": "n64/klay-karts.3d.z64",
-          "romSha256": "3898d3bd3a7ba9b74a70a569b488c6dcf4ebe8a461a7c280a77b3eec9f6e67d5"
+          "romSha256": "6404cea08f31521f6b59aa29f638ad7f30792a44f02862600fedc0f5a40a1bd7"
         }
       },
       "sfc": {
@@ -746,11 +818,11 @@
         "three": {
           "path": "ps1/klay-karts.3d.psx.zip",
           "size": 133252,
-          "sha256": "344a583f92860ff53c7c1f26953311a12dacae2f7b3f9fd346ca3cd5bd358e92",
+          "sha256": "f903e81f46f4b217ca825799bedadd373dc9bb5a537d6ecd6008628e02114ae6",
           "image": "media/klay-karts.3d-ps1.png",
-          "imageSha256": "ad1add9185bd36d0516f7aaf07aee7c3100058b3810ddcb96556b8a0c9dea7fd",
+          "imageSha256": "5cc4de58b04802e926b509329415364ae424fc3050692891be3de552164ffc5c",
           "rom": "ps1/klay-karts.3d.exe",
-          "romSha256": "fef76ab991f9916e0d53d238ac9ea635fefb127da4530cf150ccb12703f958d8"
+          "romSha256": "408b9bdbdb998122820c7694008099ebc117f2caedec9be6f252e8dff4e50dc5"
         }
       },
       "gg": {
@@ -800,8 +872,20 @@
       }
     },
     "course": {
-      "name": "Clay rush",
-      "help": "Hit the clay checkpoints in order. Use action to launch over the banks."
+      "name": "Grand Clay Tour",
+      "levels": [
+        "Kiln Loop",
+        "Clay Pits",
+        "Rainway",
+        "Split Ridge",
+        "Pottery Pass",
+        "Wet Circuit",
+        "Quarry Bend",
+        "Clay Cup"
+      ],
+      "help": "Line up with each barrier to score a vault. Wet blue strips accelerate the kart. Watch the rival ahead and save clay for the next bank.",
+      "keys": "Collect clay and press A just before an orange barrier to vault it. Spend spare clay with B or use L for a timed boost.",
+      "tip": "A BUILD RAMP   B BURST   L BOOST"
     }
   },
   {
@@ -825,11 +909,11 @@
         "three": {
           "path": "n64/penpals.3d.z64",
           "size": 1052672,
-          "sha256": "c72c2888b58a1e990a7273196a07ddeb3787327feac9474fa45b9e4c2304a9f5",
+          "sha256": "38025753a6fdc07d85eb25df8f63738d243ecdad823f11ed45f4ed7eb035d337",
           "image": "media/penpals.3d-n64.png",
-          "imageSha256": "0ad4ccce8940b6e2e25b74fa9b2f4b789299dda36f75e99d3843085816ddaba6",
+          "imageSha256": "b3c55c6402a2dd94c80863ded998a018784e013a6483d7f5c913f392b74648ec",
           "rom": "n64/penpals.3d.z64",
-          "romSha256": "c72c2888b58a1e990a7273196a07ddeb3787327feac9474fa45b9e4c2304a9f5"
+          "romSha256": "38025753a6fdc07d85eb25df8f63738d243ecdad823f11ed45f4ed7eb035d337"
         }
       },
       "sfc": {
@@ -861,11 +945,11 @@
         "three": {
           "path": "ps1/penpals.3d.psx.zip",
           "size": 133246,
-          "sha256": "2a85ed9fb1b35695e9555998b2a6eda65892d6c51ee55a803e89a67a69e3f6c0",
+          "sha256": "0dc2523cac61650f68a9dccc20fbac50b08395d7c0ffa796f1d903a3010e2685",
           "image": "media/penpals.3d-ps1.png",
-          "imageSha256": "dd0d3207c940523497f3b30f9133d53539667e145882fba384e360106ab0126e",
+          "imageSha256": "0832415bdc5e8601fc35bfd23e56f9c332065a7f81684469c7195ae8eb88e625",
           "rom": "ps1/penpals.3d.exe",
-          "romSha256": "be4ce12243c12ad1f9613c4a5d3f3692c79f63ef68bb1af478cdd9ee3c1bc5fa"
+          "romSha256": "23d27ee09c4108556df9d3d7ca6b46a456a6a6b43e842bac2769e694f3ba9b8a"
         }
       },
       "gg": {
@@ -915,8 +999,20 @@
       }
     },
     "course": {
-      "name": "Inkway",
-      "help": "Hold action as you cross the void to draw a permanent bridge. Find every pen."
+      "name": "Graphite Garden",
+      "levels": [
+        "First Stroke",
+        "Paper Lake",
+        "Pencil Bay",
+        "Wet Ink",
+        "Twin Nibs",
+        "Book Fold",
+        "Deep Wash",
+        "Final Draft"
+      ],
+      "help": "Collect the pencils, then cross to the exit. Drawn tiles stay in place, so you can reuse a bridge or trace a new shortcut.",
+      "keys": "Hold A to draw bridges over ink. B refills the pen. Use L beside a blot to trap it in a loop.",
+      "tip": "HOLD A DRAW   B REFILL   L LOOP"
     }
   },
   {
@@ -940,11 +1036,11 @@
         "three": {
           "path": "n64/yeti-brawl.3d.z64",
           "size": 1052672,
-          "sha256": "34573c49857c2b868f540106b67dbc2a6844ebd8cdc966d0254e865cdce5ba27",
+          "sha256": "dbf26186e756d38efd2d6b50f3d1e4d3acfee41417b274206dcc8b11bb1217dd",
           "image": "media/yeti-brawl.3d-n64.png",
-          "imageSha256": "f080f9256d81a82dce0cafcaa36db3c6740dc68a8adf0f0ee6d608c5fb7cbfc6",
+          "imageSha256": "706c09b7f2753dda5155fddd85b97fc115be8e88210ee909198efd1c3cd9f96d",
           "rom": "n64/yeti-brawl.3d.z64",
-          "romSha256": "34573c49857c2b868f540106b67dbc2a6844ebd8cdc966d0254e865cdce5ba27"
+          "romSha256": "dbf26186e756d38efd2d6b50f3d1e4d3acfee41417b274206dcc8b11bb1217dd"
         }
       },
       "sfc": {
@@ -976,11 +1072,11 @@
         "three": {
           "path": "ps1/yeti-brawl.3d.psx.zip",
           "size": 133252,
-          "sha256": "2ae18f013e970521551bface4c06323f731020cc3b5f5958fd1e7bb881f1a0da",
+          "sha256": "312d031b7d3c55adc0245f8aed81c4f1bff40b9eb000bf39d659ae0ba8ba075a",
           "image": "media/yeti-brawl.3d-ps1.png",
-          "imageSha256": "6670e251a02f442eb5833c5e196f38fca7ca4b0ad5adce749ffeded85443976f",
+          "imageSha256": "b13607a7c536fc394477187d297d1f187ebee532e5b2d205df4a0546a14e4870",
           "rom": "ps1/yeti-brawl.3d.exe",
-          "romSha256": "5e333d2d0923b37392955824aaac33c26345d5ccdce35f8d3e2339a9a6dcde95"
+          "romSha256": "061fa1a2b1b711d50ca5bab31ae7756fb4550bbabb7d51c50bfd75e4f582ef49"
         }
       },
       "gg": {
@@ -1030,8 +1126,20 @@
       }
     },
     "course": {
-      "name": "Icebreaker",
-      "help": "Strike the ice rivals with action from an adjacent tile. Avoid the roaming rival."
+      "name": "Ice Ring",
+      "levels": [
+        "First Clash",
+        "Frost Shelf",
+        "Ice Gate",
+        "Snow Arena",
+        "Glacier Rock",
+        "Cold Snap",
+        "Final Floe",
+        "Crown Match"
+      ],
+      "help": "Aim for a ring-out before the rival can retaliate. The ice shrinks across the stages. Jump to recover and follow up before the rival lands.",
+      "keys": "Close in on the CPU rival. B smashes in the direction you hold. Jump with A for a stronger hit. L guards.",
+      "tip": "A JUMP   B SMASH   L GUARD"
     }
   },
   {
@@ -1055,11 +1163,11 @@
         "three": {
           "path": "n64/dillingham-salmon-run.3d.z64",
           "size": 1052672,
-          "sha256": "f658f7d7185153850426a02d2b25375d27426ee04989f9aa7665d1a90b3c2d03",
+          "sha256": "48834f39e2f2e0f0a82091cef867c8dcf2a25084adb945b0781468d4500db1b8",
           "image": "media/dillingham-salmon-run.3d-n64.png",
-          "imageSha256": "012052615c06ec9a93a9fed3451879bfe565829b2ecd1541f5d27a1d18e9d115",
+          "imageSha256": "2a136086104bf090ddf0873b081e76cde1ad0b945da2b30b8454a29746a7ba78",
           "rom": "n64/dillingham-salmon-run.3d.z64",
-          "romSha256": "f658f7d7185153850426a02d2b25375d27426ee04989f9aa7665d1a90b3c2d03"
+          "romSha256": "48834f39e2f2e0f0a82091cef867c8dcf2a25084adb945b0781468d4500db1b8"
         }
       },
       "sfc": {
@@ -1091,11 +1199,11 @@
         "three": {
           "path": "ps1/dillingham-salmon-run.3d.psx.zip",
           "size": 133274,
-          "sha256": "7de39b6c7e5bc5a5e652fc06df25f63eb04e82e432e76360aa3ff9b0ef1bd468",
+          "sha256": "ccd250af5478ff02e9356a79ce7a9be3f17b24821402813ed1270f7b7931e64b",
           "image": "media/dillingham-salmon-run.3d-ps1.png",
-          "imageSha256": "5ab372e5f951b7cb442462d522a22afb641f1577855ad80beeb0d15a84a3ca31",
+          "imageSha256": "830118d762fbef9bbe85b29fe389aeb179ffec370b1e7011aea89f873ca48db8",
           "rom": "ps1/dillingham-salmon-run.3d.exe",
-          "romSha256": "84b58ce815d18c033a14f289a39af9dee118f111fcb9d9a4b0ec8f14a9879c1e"
+          "romSha256": "d4876464589b0758e50bd48c0f4bed93313a04eaf4f93678bc89d181936a2d62"
         }
       },
       "gg": {
@@ -1145,8 +1253,20 @@
       }
     },
     "course": {
-      "name": "River rescue",
-      "help": "Catch one salmon at a time. Bring each fish to the marked crate at the start."
+      "name": "Bristol Bay Shift",
+      "levels": [
+        "First Haul",
+        "Dock Two",
+        "Cold Store",
+        "Fast Belt",
+        "Night Shift",
+        "Cross Current",
+        "High Tide",
+        "Last Delivery"
+      ],
+      "help": "Keep up with the processing line. Later deliveries slide sideways, so read their movement early and save the slowdown for a tight catch.",
+      "keys": "Move your crate under the salmon. Hold A to sort boots, B to dash across the belt and L to slow the line.",
+      "tip": "CATCH FISH   A SORT   B DASH   L SLOW"
     }
   },
   {
@@ -1170,11 +1290,11 @@
         "three": {
           "path": "n64/allsport-anarchy.3d.z64",
           "size": 1052672,
-          "sha256": "af7aae31cb6476254ba5b0731929ffd66563a9c4f29c4df1cb16df527c9c5fcd",
+          "sha256": "c573807b0193680bb5629272bf7d39e1db8d0181b84f0c28c93fd32fe7f76afc",
           "image": "media/allsport-anarchy.3d-n64.png",
-          "imageSha256": "d54243f2833c7bc4d5af02a3e743dfc9bcb87cf3fbee85b27a07a5bcdf3c0c26",
+          "imageSha256": "1227cf929de8706e46f7ce9414341a9e143652d27cd3c76cacbdf672c181e16e",
           "rom": "n64/allsport-anarchy.3d.z64",
-          "romSha256": "af7aae31cb6476254ba5b0731929ffd66563a9c4f29c4df1cb16df527c9c5fcd"
+          "romSha256": "c573807b0193680bb5629272bf7d39e1db8d0181b84f0c28c93fd32fe7f76afc"
         }
       },
       "sfc": {
@@ -1206,11 +1326,11 @@
         "three": {
           "path": "ps1/allsport-anarchy.3d.psx.zip",
           "size": 133264,
-          "sha256": "d5d073e073a765590d4a132139c3d2dd1b1165fef3bcaa5c0eeabaa1f65c52de",
+          "sha256": "c8f0287dad25fa3753b4a943378f251490717e12bd6db3c69ce0eda73bc070cb",
           "image": "media/allsport-anarchy.3d-ps1.png",
-          "imageSha256": "e15e3e482619555bd07fd1a1ba3af2010cf3626b044e9840f9fb1c823da0b8bf",
+          "imageSha256": "7967b9325e15e4a2b01d94aac191c7053635a45c7694903ca5ca92599aac1a61",
           "rom": "ps1/allsport-anarchy.3d.exe",
-          "romSha256": "d15376415c639a6bd20422e84fead1730cf7efdb1d0c5e746b0a22cbdcb223ac"
+          "romSha256": "17516dedc5d8761d3107634863e547855374ac6d265a84ea10d00e0c1f6f1144"
         }
       },
       "gg": {
@@ -1260,8 +1380,20 @@
       }
     },
     "course": {
-      "name": "Volley park",
-      "help": "Bounce on every ball and spring toward the next one. Avoid the moving blocker."
+      "name": "Ricochet Cup",
+      "levels": [
+        "Serve School",
+        "Bank Court",
+        "Split Court",
+        "Volley Dome",
+        "Club Finals",
+        "Crossbar",
+        "Neon League",
+        "Grand Final"
+      ],
+      "help": "Score past a moving blocker on eight courts. Bank shots off the side rails. Later matches speed up the ball and widen the defense.",
+      "keys": "Serve left with A or right with B. Move across your goal and angle the return with the edge of the paddle. L widens your reach.",
+      "tip": "A LEFT SERVE   B RIGHT SERVE   L WIDE"
     }
   },
   {
@@ -1285,11 +1417,11 @@
         "three": {
           "path": "n64/carnival-collision.3d.z64",
           "size": 1052672,
-          "sha256": "fccd0e2d3f7e9546d3d1d5f8c60c55f690c64961ce784c368d54fdc773a188d9",
+          "sha256": "ad8354e36d709589a18e5f06f1e8adef8143a7a9d06124b5f1d2fb67dc02d2e0",
           "image": "media/carnival-collision.3d-n64.png",
-          "imageSha256": "81a09500d8e34eff202adefbc2c9629df12b55f7c7d69c0897fb3bec924aaeba",
+          "imageSha256": "e08ca1addf9eef81ad839a41b0aa84e49a2d4bffc6be342ef65d300a328e81f3",
           "rom": "n64/carnival-collision.3d.z64",
-          "romSha256": "fccd0e2d3f7e9546d3d1d5f8c60c55f690c64961ce784c368d54fdc773a188d9"
+          "romSha256": "ad8354e36d709589a18e5f06f1e8adef8143a7a9d06124b5f1d2fb67dc02d2e0"
         }
       },
       "sfc": {
@@ -1321,11 +1453,11 @@
         "three": {
           "path": "ps1/carnival-collision.3d.psx.zip",
           "size": 133268,
-          "sha256": "f0263d63279c7dfbf7b7f3f08bc6746b5103a4ec3fd89872f0aca121f0243041",
+          "sha256": "bce11b0f2c6432ff536cb30f84c978a7eb49dc321dc517b85c25d6c6935eaa20",
           "image": "media/carnival-collision.3d-ps1.png",
-          "imageSha256": "43ce3cf00fd8149b8870953734308237c86a1ffab54012fa4d5cca0bed5c0e72",
+          "imageSha256": "2d2c8b3080cd167e055e1d37169f7a5d68c5bd682d0ffb7003910c31acdee324",
           "rom": "ps1/carnival-collision.3d.exe",
-          "romSha256": "89469e4963879d06aec1488cccfc4870f78671634ee16569e651adbea2218c72"
+          "romSha256": "d3091dae8339049ab55376c37f147e9540ffc3b0e0056632078ca41a167a13b7"
         }
       },
       "gg": {
@@ -1375,8 +1507,20 @@
       }
     },
     "course": {
-      "name": "Midway lights",
-      "help": "Use action next to a prize when its lamp is gold. Watch the timing."
+      "name": "Rift Midway",
+      "levels": [
+        "Ticket Booth",
+        "Star Lane",
+        "Big Top",
+        "Balloon Row",
+        "Magic Hour",
+        "Mirror Hall",
+        "Flash Fair",
+        "Last Ticket"
+      ],
+      "help": "Clear the carnival booths as their windows get shorter. The more time left on the clock when you throw, the higher the prize.",
+      "keys": "Move the ring onto the flashing star. Press A to throw before time runs out. B spends one of three time extensions.",
+      "tip": "MOVE RING   A TOSS   B EXTRA TIME"
     }
   },
   {
@@ -1400,11 +1544,11 @@
         "three": {
           "path": "n64/odonis-orphane-event-horizon.3d.z64",
           "size": 1052672,
-          "sha256": "bdd1577827646ca805c6d5dcfc4f3cda6392e651a43d439878db5ae88ca55fa2",
+          "sha256": "33f454cd200fafc98a86d644a99399590fecc870c1ba93b88a7087de464e94f7",
           "image": "media/odonis-orphane-event-horizon.3d-n64.png",
-          "imageSha256": "9b9256bff7fa8c8574f9b9a1ab85e91e90f0f2b5aabe64e26330173874a2de50",
+          "imageSha256": "76def11f7a62f663e7da7a3efbb00c987e8be7d879e784ffe139486dc7c34006",
           "rom": "n64/odonis-orphane-event-horizon.3d.z64",
-          "romSha256": "bdd1577827646ca805c6d5dcfc4f3cda6392e651a43d439878db5ae88ca55fa2"
+          "romSha256": "33f454cd200fafc98a86d644a99399590fecc870c1ba93b88a7087de464e94f7"
         }
       },
       "sfc": {
@@ -1436,11 +1580,11 @@
         "three": {
           "path": "ps1/odonis-orphane-event-horizon.3d.psx.zip",
           "size": 133288,
-          "sha256": "bef28d79f5322f45f351ade5b43d776cff8c6443857d40ff564756a3d6c3a737",
+          "sha256": "d16a907b712a4948389dfb53a3176401d9a23596fde77bbdc93861a781da18cf",
           "image": "media/odonis-orphane-event-horizon.3d-ps1.png",
-          "imageSha256": "0873c39c82043c5cc7ec79209cc8593637860036d7d8c0ccca15a9cccf224dc3",
+          "imageSha256": "2f638b67108309a3a9e4d265699f0b69563675d48975d71c54338f84323ee84a",
           "rom": "ps1/odonis-orphane-event-horizon.3d.exe",
-          "romSha256": "88b2f8c768cbdfd9678598aab82909db09f89f6b9e3c2796d518d4abd2f3ce89"
+          "romSha256": "d96138cad2ec197ae81c0306e11d29dad4901b03637b2ec886d14a145e5bc15b"
         }
       },
       "gg": {
@@ -1490,8 +1634,20 @@
       }
     },
     "course": {
-      "name": "Mirror field",
-      "help": "Hold action to raise your shield and approach each energy core. Avoid the sentry."
+      "name": "Polar Spire",
+      "levels": [
+        "Boiler Room",
+        "Glass Wastes",
+        "High Voltage",
+        "Furnace",
+        "Mirror Bay",
+        "Spire Wall",
+        "Core Array",
+        "The Heart"
+      ],
+      "help": "Send the energy back to the moving sentry. Watch for alternating high and low orbs. Use L for an emergency shield between reflections.",
+      "keys": "Step into the orb path and tap B as it reaches you. Jump with A to reach high shots. Jump again near a wall to kick off it.",
+      "tip": "A JUMP   B REFLECT   L SHIELD"
     }
   },
   {
@@ -1515,11 +1671,11 @@
         "three": {
           "path": "n64/house-of-wilds.3d.z64",
           "size": 1052672,
-          "sha256": "5aeebe4eff6d455038cd4d0f3aa4078002a56d53c4bf5e43e709e7e8726049a6",
+          "sha256": "e15cda016b437c19f4b2afda22b29b049a21e697f8d9111151ff2b0bd38b1edd",
           "image": "media/house-of-wilds.3d-n64.png",
-          "imageSha256": "5da7e212cb4521f67dd6a0b3e9e5dbcca8bbdb6fae3a6886391ff1a8dafee940",
+          "imageSha256": "b7214afb526c754dba4439e02dc2accd8cf54fdbc97fae9cfb7d567b8db878a2",
           "rom": "n64/house-of-wilds.3d.z64",
-          "romSha256": "5aeebe4eff6d455038cd4d0f3aa4078002a56d53c4bf5e43e709e7e8726049a6"
+          "romSha256": "e15cda016b437c19f4b2afda22b29b049a21e697f8d9111151ff2b0bd38b1edd"
         }
       },
       "sfc": {
@@ -1551,11 +1707,11 @@
         "three": {
           "path": "ps1/house-of-wilds.3d.psx.zip",
           "size": 133260,
-          "sha256": "c09a673a63077566beaabe27846ae5f4242dbe18b528212bcfa0d3183c08866a",
+          "sha256": "a4709c7e25b783bba4fb08ab65a6f451ac2056bc86656e436d4ff0f4879cf4f6",
           "image": "media/house-of-wilds.3d-ps1.png",
-          "imageSha256": "56963db52ccdc762a41eedac4690ffb22a5c7648c5b3224a24480e039fc9c458",
+          "imageSha256": "a13e52e6c5ddb5760c71ff126e84369637a2337ff68d3ded3bac07d3f8899578",
           "rom": "ps1/house-of-wilds.3d.exe",
-          "romSha256": "55262021e1e0a3bd80dbdd917ec6914c7236fae360a334cbfc6f41e8cc7ea032"
+          "romSha256": "22d8e76bb1ecfc04474bef0faced1e6fad4be33fdc1bd433cef228a63a9c5da0"
         }
       },
       "gg": {
@@ -1605,8 +1761,20 @@
       }
     },
     "course": {
-      "name": "Frost vault",
-      "help": "Use action near each lock while the light is gold to freeze it in place."
+      "name": "Frost Lock",
+      "levels": [
+        "First Night",
+        "Lake Lodge",
+        "Silver Room",
+        "Velvet Hall",
+        "Snow Table",
+        "Wild Lounge",
+        "Crown Suite",
+        "Last Call"
+      ],
+      "help": "Chase a three-of-a-kind bonus across eight faster tables. This is a points-only game with no purchases or real rewards.",
+      "keys": "A locks one reel at a time. B nudges the current reel once per spin. Match two symbols or stop on a gold W.",
+      "tip": "A LOCK   B NUDGE ONCE   GOLD IS WILD"
     }
   },
   {
@@ -1630,11 +1798,11 @@
         "three": {
           "path": "n64/schmuck-deluxe.3d.z64",
           "size": 1052672,
-          "sha256": "69db6c0fcbe16cb0b6ba6a161652e1d99daa17fa01d4aa0c19e38ac7214c9661",
+          "sha256": "24f83c2b9cd9908cb7a76d5afedabad040b5af30ae695362aaf1e20e31808014",
           "image": "media/schmuck-deluxe.3d-n64.png",
-          "imageSha256": "6fb5640ccdc1daf66c5d2a8d1d77e7614640c938628f3523f46a62eb84345ab3",
+          "imageSha256": "5d896130ea0c61b4d66fe78e004e17336fafc8ae9f6d31a22a1e35d7e758bd67",
           "rom": "n64/schmuck-deluxe.3d.z64",
-          "romSha256": "69db6c0fcbe16cb0b6ba6a161652e1d99daa17fa01d4aa0c19e38ac7214c9661"
+          "romSha256": "24f83c2b9cd9908cb7a76d5afedabad040b5af30ae695362aaf1e20e31808014"
         }
       },
       "sfc": {
@@ -1666,11 +1834,11 @@
         "three": {
           "path": "ps1/schmuck-deluxe.3d.psx.zip",
           "size": 133260,
-          "sha256": "33cffa88da12e87c408243cdf059a16b0e84d747fac73a1de081dd75d824c4cd",
+          "sha256": "18462cdbcc2036d8baa14655997953b753c91369dafa4957c3009354f22015ef",
           "image": "media/schmuck-deluxe.3d-ps1.png",
-          "imageSha256": "913f37713ef22bd8758c99b7d33677901d6c09e7a0ec962233cb5ff44d2eda7d",
+          "imageSha256": "a1328aea107a33c6a924bee3c7ef84c86e19c456dc9b8e05bc94f4f805f066ff",
           "rom": "ps1/schmuck-deluxe.3d.exe",
-          "romSha256": "d5cc506e2470e41686def625a72f4881128112ace29632e17c61bafb2722e58c"
+          "romSha256": "575fb36a088855e2765f2e316de3b6f932122d3072e8f933691d2ceed14e42cf"
         }
       },
       "gg": {
@@ -1720,8 +1888,20 @@
       }
     },
     "course": {
-      "name": "Royal ascent",
-      "help": "Play the numbered cards from lowest to highest. Jump onto the higher terraces."
+      "name": "High Hand",
+      "levels": [
+        "Opening Deal",
+        "Short Stack",
+        "Rose Room",
+        "Six High",
+        "Cold Deck",
+        "Cobalt Hall",
+        "Seven Seats",
+        "Royal Table"
+      ],
+      "help": "Empty a five, six or seven-card hand in ascending order. Save your passes for the low cards that would otherwise strand you.",
+      "keys": "Choose a card and press A to beat the pile. B resets the pile at the cost of a heart. L highlights playable cards.",
+      "tip": "LEFT RIGHT   A PLAY   B PASS   L TIP"
     }
   },
   {
@@ -1745,11 +1925,11 @@
         "three": {
           "path": "n64/hexfold.3d.z64",
           "size": 1052672,
-          "sha256": "2a15c3a9a7eb3bbcf4e4e4e8e7daf0cf31d99a0909982e2f6721afe398bcffb6",
+          "sha256": "97719566b374a1b1ece8645572f7cfe027280a47d1ac54b54e74d15011a60674",
           "image": "media/hexfold.3d-n64.png",
-          "imageSha256": "b30a2512d6632a15b129cb154b50502e555bf46b1d94857afe4fae0eaf3fecc7",
+          "imageSha256": "94e414a9bc2e43855870f2fdca87d42cc3f700af526568d2901b48040ff97de2",
           "rom": "n64/hexfold.3d.z64",
-          "romSha256": "2a15c3a9a7eb3bbcf4e4e4e8e7daf0cf31d99a0909982e2f6721afe398bcffb6"
+          "romSha256": "97719566b374a1b1ece8645572f7cfe027280a47d1ac54b54e74d15011a60674"
         }
       },
       "sfc": {
@@ -1781,11 +1961,11 @@
         "three": {
           "path": "ps1/hexfold.3d.psx.zip",
           "size": 133246,
-          "sha256": "66c46905cf4c04080d94c3b0c5fd67c2b4963e58f85a716675538ba880e793ea",
+          "sha256": "6ad79bb749248a1bd27982f6e8a90454c89f73b07b41df9b071406a4f2c9ad55",
           "image": "media/hexfold.3d-ps1.png",
-          "imageSha256": "6107908520395842ee251aef38f01b8e62c5885b684e8d606f1361569c0210a2",
+          "imageSha256": "af259155711a11015a9da1436661b1dfb41b84a5b4f09c1d3c57533eb2eaf54f",
           "rom": "ps1/hexfold.3d.exe",
-          "romSha256": "22f857ef90967cd7310afa453c2c84c43860d36d1725da6aa2b476c6d4fee45f"
+          "romSha256": "77dfb4d2768aaa57011f8d56b0f4a422ecac29e21a6e63112119ccb8729b7df3"
         }
       },
       "gg": {
@@ -1835,8 +2015,20 @@
       }
     },
     "course": {
-      "name": "Twin glyphs",
-      "help": "Touch two matching numbers in succession to bank a pair. A mismatch resets your pick."
+      "name": "Six Suits",
+      "levels": [
+        "First Pair",
+        "Sea Lounge",
+        "Copper Table",
+        "Six Stars",
+        "Glass Club",
+        "Emerald Room",
+        "Royal Pair",
+        "Hex Final"
+      ],
+      "help": "Play a six-suit, 78-card deck on eight themed tables. Match the symbols across different ranks and chain pairs for a multiplier.",
+      "keys": "Choose two cards of the same suit with A. Select the first card again to cancel. B redraws for one heart. L reveals the matching suits.",
+      "tip": "LEFT RIGHT   A PICK   B REDRAW   L TIP"
     }
   }
 ]
