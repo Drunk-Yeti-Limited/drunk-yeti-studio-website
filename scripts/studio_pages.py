@@ -38,6 +38,11 @@ JOYSTUMBLE_GAMES = (
     ('Winter Gift Run', 'p4vxiqem'),
     ('The Missing Last Call', 'ngdjdn6s'),
     ('Moly, Bart & Skid: The Lost Spring (Demo)', 'jr7cqvgu'),
+    ('Snowball Showdown', 'i6xknk3w'),
+    ('AR3NA: Foosball Circuit', '5z7w9pf6'),
+    ('Midnight Festival (Demo)', '7whgm383'),
+    ('Lantern Run', 's4gd6the'),
+    ('Witching Hour', 'f8p7ipny'),
 )
 
 def storefront_section():
@@ -139,7 +144,9 @@ def build(page, write, cards, products, posts):
         release_label = p.get('releaseLabel', 'Official release & downloads ↗')
         actions = store_link(c['url'], release_label, 'button ink')
         if microsoft_url := p.get('microsoftUrl'):
-            actions = store_link(microsoft_url, 'Get it from Microsoft', 'button ink') + store_link(c['url'], release_label, 'button')
+            actions = store_link(microsoft_url, 'Get it from Microsoft', 'button ink')
+            if c['url'] != microsoft_url:
+                actions += store_link(c['url'], release_label, 'button')
         if app_store_url := p.get('appStoreUrl'):
             actions += store_link(app_store_url, 'Download on the App Store ↗', 'button')
         if browser_edition := p.get('browserEdition'):

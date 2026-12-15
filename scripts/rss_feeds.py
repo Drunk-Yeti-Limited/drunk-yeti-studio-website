@@ -26,7 +26,7 @@ class Entry:
     date: str = ''
 
 
-def build(root, page, write, origin, cards, products, posts, product_titles, destination, categories):
+def build(root, page, write, origin, cards, products, posts, product_titles, destination, categories, category_cards):
     groups = defaultdict(list)
     ET.register_namespace('atom', ATOM)
     ET.register_namespace('media', MEDIA)
@@ -107,8 +107,7 @@ def build(root, page, write, origin, cards, products, posts, product_titles, des
 
     for slug, category, title, description in categories:
         register('Studio catalog', title, slug, f'/{slug}/', description,
-                 [catalog_entry(card) for card in cards if card['category'] == category
-                  and card.get('storefront') != 'Microsoft Store'])
+                 [catalog_entry(card) for card in category_cards if card['category'] == category])
     register('Studio catalog', 'Browser games', 'browser-games', '/play/', 'Games with a browser-playable version.',
              [catalog_entry(card) for card in cards if card['category'] == 'Games' and card.get('browser')])
     register('Studio catalog', 'Yeti Frostpass catalog', 'frostpass', '/#work',

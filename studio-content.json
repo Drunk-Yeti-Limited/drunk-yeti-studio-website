@@ -598,6 +598,90 @@
         "klay-karts",
         "ar3na"
       ]
+    },
+    {
+      "slug": "allsport-anarchy",
+      "catalogSlug": "allsport-anarchy",
+      "section": "games",
+      "name": "Allsport Anarchy",
+      "tagline": "Read the court as the sport changes.",
+      "description": "Find an opening and line up a shot in quick rounds across a series of sports arenas.",
+      "intro": "Each round puts you on a different court. Watch for open space as play moves across the arena.",
+      "image": "./assets/covers/allsport-anarchy-windows.webp",
+      "releaseUrl": "https://drunkyeti.itch.io/allsport-anarchy",
+      "releaseLabel": "View on itch.io ↗",
+      "microsoftUrl": "https://apps.microsoft.com/detail/9p02dckdswgw?hl=en-US&gl=US",
+      "features": [
+        [
+          "Find a lane",
+          "Follow the play and move into open space to set up your shot."
+        ],
+        [
+          "Learn each arena",
+          "A new court layout changes the angles and the space you have to move."
+        ]
+      ],
+      "edition": "Get the Windows PC edition from the Microsoft Store. The browser edition is available on itch.io.",
+      "related": [
+        "ar3na",
+        "klay-karts"
+      ]
+    },
+    {
+      "slug": "carnival-collision",
+      "catalogSlug": "chainfall-cubed",
+      "section": "games",
+      "name": "Carnival Collision",
+      "tagline": "Pick a minigame or take a turn on the Rift Circuit.",
+      "description": "Choose a slot in the carnival lobby, jump into a minigame, or set out on an Expedition.",
+      "intro": "Start in the lobby and choose what to play next. The Windows edition includes quick minigames, the Rift Circuit board, and Expedition.",
+      "image": "./assets/covers/carnival-collision-windows.webp",
+      "releaseUrl": "https://drunkyeti.itch.io/chainfall-cubed",
+      "releaseLabel": "View on itch.io ↗",
+      "microsoftUrl": "https://apps.microsoft.com/detail/9p4wsklz7rbn?hl=en-US&gl=US",
+      "features": [
+        [
+          "Rift Circuit",
+          "Head to the board when you want a break from the quick minigames."
+        ],
+        [
+          "Controller settings",
+          "Remap buttons and adjust the controller deadzone from the Windows edition."
+        ]
+      ],
+      "edition": "Get the Windows PC edition from the Microsoft Store. The browser edition is available on itch.io.",
+      "related": [
+        "klay-karts",
+        "allsport-anarchy"
+      ]
+    },
+    {
+      "slug": "odonis-orphane-event-horizon",
+      "catalogSlug": "odonis-orphane-event-horizon",
+      "section": "games",
+      "name": "Odonis Orphane: Event Horizon",
+      "tagline": "Journey to the planet's core with Odonis and Spraycan.",
+      "description": "Wall-jump through industrial ruins and turn enemy fire against sentries in this third-person action adventure.",
+      "intro": "Odonis and Spraycan set out from industrial platforms on a journey through the Glass Wastes and down to the planet's core.",
+      "image": "./assets/covers/odonis-orphane-event-horizon-windows.webp",
+      "releaseUrl": "https://apps.microsoft.com/detail/9ntvncgr6s2x?hl=en-US&gl=US",
+      "releaseLabel": "Get it from Microsoft",
+      "microsoftUrl": "https://apps.microsoft.com/detail/9ntvncgr6s2x?hl=en-US&gl=US",
+      "features": [
+        [
+          "Fight the sentries",
+          "Chain blade strikes with energy attacks, or reflect incoming fire at the sentry that fired it."
+        ],
+        [
+          "Climb the Polar Spire",
+          "Cross the Glass Wastes and use wall jumps to find a route through the spire on the way to the Heart."
+        ]
+      ],
+      "edition": "Get the Windows PC edition from the Microsoft Store. The listing includes system requirements and supported devices.",
+      "related": [
+        "penpals",
+        "yeti-brawl"
+      ]
     }
   ]
 }
