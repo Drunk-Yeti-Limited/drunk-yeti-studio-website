@@ -28,7 +28,7 @@ def build(page, write, pages, products, posts, catalog):
     for game in retro_games.GAMES:
         add(retro_games.PATH + '#' + game['slug'], game['name'] + ' · ' + game['platform'],
             game['description'], 'product', 'Game',
-            'arena ar3na retro rom emulator gameplay video screenshots download ' +
+            'arena ar3na retro rom emulator gameplay video youtube screenshots download ' +
             ('gameboy gb studio html5 browser' if game['media'] == 'gb' else 'nesmaker nintendo'))
     for url, (title, description) in pages.items():
         if edition := card_games.BY_URL.get(url):

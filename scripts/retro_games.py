@@ -6,7 +6,7 @@ TITLE = 'ROMs & emulation'
 INTRO = 'Play Arena Circuit in your browser or download a Game Boy or NES ROM for your emulator.'
 DATE = '2026-12-15'
 GAMES = (
-    dict(slug='game-boy', name='Arena Circuit', platform='Game Boy', media='gb',
+    dict(slug='game-boy', name='Arena Circuit', platform='Game Boy', media='gb', youtube='pyYPECueySo',
          file='play/rom/arena-circuit.gb', size='256 KB', stats='15 arenas · 8 tours',
          description='Survive 120 rounds. Shoot through walls, save a burst for tight corners and earn 50 extra points for a flawless round.',
          controls=[('D-pad', 'Move and aim'), ('A', 'Fire forward'), ('B', 'Fire in four directions'), ('Start', 'Begin or check your stats')],
@@ -14,13 +14,13 @@ GAMES = (
          video='A black-and-white run through the first tour, from the open floor of First Light to the narrow passages of The Crown.',
          shots=['A burst between the pillars of The Crown', 'A shot across the walls of Overlook',
                 'A close encounter in Needles', 'Two guards closing in at The Crown']),
-    dict(slug='nes', name='AR3NA Circuit', platform='NES', media='nes',
+    dict(slug='nes', name='AR3NA Circuit', platform='NES', media='nes', youtube='OR6W_J-M6iI',
          file='ar3na-circuit.nes', size='24 KB', stats='16 rings · 4 wardens',
          description='Face a warden every fourth ring. Weave between sparks, hold your firing line and trigger a pulse to clear incoming shots.',
          controls=[('D-pad', 'Move and aim'), ('Hold A', 'Keep firing'), ('B', 'Use a pulse'), ('Start', 'Begin, pause or retry')],
          tip='Press Select on the title screen to switch between Normal and Expert. Lose your last heart and you can retry the same ring.',
          video='A run through the four colour zones, with moving guards, enemy sparks and warden encounters ending at The Crown.',
-         shots=['A purple warden encounter in Spillway', 'Two enemies at The Gate',
+         shots=['A warden encounter in the purple Spillway arena', 'Two enemies at The Gate',
                 'Dodging sparks in Breakwater', 'Four guards at The Crown']),
 )
 
@@ -34,6 +34,8 @@ def video(game, origin):
     base = origin + PATH + 'media/' + game['media']
     return {'@type': 'VideoObject', 'name': f"{game['name']} · {game['platform']} gameplay",
             'description': game['video'], 'thumbnailUrl': base + '-1.png',
+            'embedUrl': 'https://www.youtube.com/embed/' + game['youtube'],
+            'sameAs': 'https://youtu.be/' + game['youtube'],
             'contentUrl': base + '.mp4', 'uploadDate': DATE, 'duration': 'PT30S'}
 
 
@@ -43,7 +45,7 @@ def video_sitemap_entry(origin):
         clip = video(game, origin)
         fields = dict(thumbnail_loc=clip['thumbnailUrl'], title=clip['name'],
                       description=clip['description'], content_loc=clip['contentUrl'],
-                      duration=30, publication_date=DATE)
+                      player_loc=clip['embedUrl'], duration=30, publication_date=DATE)
         out.append('<video:video>' + ''.join(
             f'<video:{key}>{escape(str(value))}</video:{key}>' for key, value in fields.items()
         ) + '</video:video>')
@@ -77,6 +79,7 @@ def entry(game):
         </video>
         <figcaption id="{slug}-clip"><span>Gameplay · 0:30</span>
           <span class="sr-only">{game['video']} Game sounds only.</span>
+          <a href="https://youtu.be/{game['youtube']}" aria-label="Watch {name} on YouTube">Watch on YouTube ↗</a>
           <a href="{base}.mp4" download>Save video ↓</a></figcaption>
         <div class="rom-shots">{gallery}</div>
       </figure>

@@ -34,6 +34,13 @@ class RetroGames(unittest.TestCase):
         self.assertEqual(len(entries), 1)
         videos = {v.text.split('/')[-1] for v in entries[0].findall('.//{*}content_loc')}
         self.assertEqual(videos, {'gb.mp4', 'nes.mp4'})
+        players = {v.text.split('/')[-1] for v in entries[0].findall('.//{*}player_loc')}
+        page = (ROMS / 'index.html').read_text(encoding='utf-8')
+        self.assertEqual(len(players), 2)
+        for slug, clip in [('game-boy', 'pyYPECueySo'), ('nes', 'OR6W_J-M6iI')]:
+            self.assertIn(clip, players)
+            article = page.split(f'<article id="{slug}"', 1)[1].split('</article>', 1)[0]
+            self.assertIn('https://youtu.be/' + clip, article)
         for video in videos:
             self.assertEqual((ROMS / 'media' / video).read_bytes()[4:8], b'ftyp')
             for i in range(1, 5):
