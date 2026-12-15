@@ -1,88 +1,87 @@
-DRUNK YETI STUDIO   /   RETRO COLLECTION   /   VOL. 01
+DRUNK YETI STUDIO  /  NINE-CONSOLE ARCADE
 
-Sixteen original studio games reimagined as short 2D challenges.
-Clear three rounds in each game. Scores and retries last for the session.
+16 titles, 144 console editions. Each has the original three-round arcade game.
+N64 and PlayStation also include a separate three-course 3D game for each title.
+3D files have .3d. in their name. Each campaign awards the win after course 3.
+Play online at https://www.drunkyetistudio.com/roms/retro/
 
-EXTRACT AND PLAY
-Extract the archive first. Open a single ROM in the corresponding emulator.
-N64       .z64    ParaLLEl N64 with the Angrylion video plugin
-SNES      .sfc    Snes9x
-Genesis   .md     Genesis Plus GX
+Open the extracted file in a suitable emulator. PS-X EXE files are PlayStation
+programs. Load them inside a PS1 emulator. They cannot run as desktop apps.
+Tests used ParaLLEl N64 with Angrylion, Snes9x, Genesis Plus GX, mGBA and
+PCSX-ReARMed. We have not tested on physical consoles. No emulator or BIOS is
+included. Studio titles, games and art remain the property of Drunk Yeti Studio.
 
-Use controller port 1. Move with the D-pad. Start begins a game, pauses,
-resumes, advances to the next round or retries a lost round.
-On N64 and Genesis the actions use A and B. On SNES use A for the
-first action and X for the second. SNES B duplicates A and Y duplicates X.
-Tests used emulators. Compatibility on physical consoles is unverified.
+Use the directional pad. Start begins, pauses, continues or retries a round.
+Master System uses the console Pause button for Start. Game Gear and Master
+System use 1 and 2 for actions. On SNES use A and X. Rotate with L or R and
+toggle zoom with Select. On Genesis use A or C for the first action, B for
+the second. Watch for the line scroll effect in the center of the screen.
+On PS1 use Cross and Circle. On the other systems use A and B.
 
-PLAY GUIDE
+In 3D use A or Cross to jump, B or Circle to rotate the camera, Z or Triangle
+to change distance, and L or Square for the special action. Collect all the
+objectives, then enter the gold gate. Spikes and falls cost a life.
 
-01   AR3NA: All-Stars   /   ORBITAL ARENA
-Survive the arena and clear each wave of hunters.
+AR3NA: All-Stars
 Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
+3D / Orbit patrol - Pulse each drone from a nearby tile. Evade the red patrol.
 
-02   Avalanca: Downhill Riot   /   TUNDRA RUN
-Steer downhill between the pines, jump obstacles and collect route flags.
+Avalanca: Downhill Riot
 Steer through flags and press A to jump over trees.
+3D / Glacier slalom - Descend the ridge through the numbered flags in order. Jump the drifts.
 
-03   A Rocket’s Intensity   /   INTENSITY
-Pilot a rocket, line up shots and destroy drones before they pass.
+A Rocket’s Intensity
 Steer left or right. Hold A to fire. Save B for a group of drones. You get two pulses.
+3D / Star ignition - Leap through the floating stars. Tap jump again in flight for a boost.
 
-04   Snowlight   /   NEON TRICKS
-Launch off neon ramps and land a midair trick before touching down.
+Snowlight
 Press A to jump or ride over a ramp. Tap B in the air and land the trick.
+3D / Afterglow - Jump and tap action in the air for a flip. Land on each glowing marker.
 
-05   Mosswake   /   WOODLAND ATLAS
-Explore a grove, collect all the trail marks and return to the gate.
+Mosswake
 Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+3D / Fern trail - Gather the leaves, dodge the wisp and use action to sprint through the grove.
 
-06   Xero · Endless City   /   ENDLESS CITY
-Collect energy cells between towers and reach the lift before the patrol.
+Xero · Endless City
 Use the D-pad to collect cells, then head for the lift. Press A to dash.
+3D / Neon rooftops - Dash between rooftops to charge all the cells. Dodge the red patrol.
 
-07   Klay Karts   /   CLAY CUP
-Gather clay on the track. Spend it to build a ramp and vault the barriers.
+Klay Karts
 Steer into clay. Press A just before a barrier and line up with it to score.
+3D / Clay rush - Hit the clay checkpoints in order. Use action to launch over the banks.
 
-08   PenPals: Battle for the Blank   /   INK BRIDGES
-Sketch a path across the ink channels and reach the far side with every pencil.
+PenPals: Battle for the Blank
 Hold A while crossing ink. Collect every pencil and head for the gate.
+3D / Inkway - Hold action as you cross the void to draw a permanent bridge. Find every pen.
 
-09   Yeti Brawl   /   ICE RING
-Jump onto ledges and smash the rival off the edge of the ice.
+Yeti Brawl
 Move left or right. Press A to jump and B to knock a nearby rival toward the edge.
+3D / Icebreaker - Strike the ice rivals with action from an adjacent tile. Avoid the roaming rival.
 
-10   Dillingham: Salmon Run   /   SALMON RUN
-Catch the salmon in a crate and sort out the boots before the next delivery.
+Dillingham: Salmon Run
 Move the crate under salmon. Hold A to sort out boots.
+3D / River rescue - Catch one salmon at a time. Bring each fish to the marked crate at the start.
 
-11   Allsport Anarchy   /   RICOCHET CUP
-Protect the goal, angle serves and bounce a ball past the moving blocker.
+Allsport Anarchy
 Move left or right to block. Press A to serve left or B to serve right.
+3D / Volley park - Bounce on every ball and spring toward the next one. Avoid the moving blocker.
 
-12   Carnival Collision   /   RIFT TOSS
-Move your ring across the booths and land it on flashing prizes before they vanish.
+Carnival Collision
 Use the D-pad to find the star. Press A before the countdown runs out.
+3D / Midway lights - Use action next to a prize when its lamp is gold. Watch the timing.
 
-13   Odonis Orphane: Event Horizon   /   EVENT HORIZON
-Dodge the sentry and reflect its energy to climb through the industrial chambers.
+Odonis Orphane: Event Horizon
 Jump with A. Tap B as an orb approaches to send it back to the sentry.
+3D / Mirror field - Hold action to raise your shield and approach each energy core. Avoid the sentry.
 
-14   Drunk Yeti’s House of Wilds   /   FROST LOCK
-Freeze three reels to match symbols. One nudge per spin. Play for points only.
+Drunk Yeti’s House of Wilds
 Press A to lock each reel. B nudges the current reel once per spin. Match any two symbols.
+3D / Frost vault - Use action near each lock while the light is gold to freeze it in place.
 
-15   Schmuck Deluxe   /   DELUXE
-Climb the pile by playing higher cards. Choose the right time to pass and clear the hand.
+Schmuck Deluxe
 Select with left or right. Press A to play a higher card or B to reset the pile at the cost of a heart.
+3D / Royal ascent - Play the numbered cards from lowest to highest. Jump onto the higher terraces.
 
-16   Hexfold   /   SIX SUITS
-Match suits from a six-suit deck. Pick a pair and redraw the board for practice points.
+Hexfold
 Move left or right and press A to pick each card in a pair. Press B to redraw at the cost of a heart.
-
-More games and browser editions of Arena Circuit and AR3NA Circuit
-https://www.drunkyetistudio.com/roms/
-
-N64 boot code uses the public domain libdragon compatibility IPL3.
-https://github.com/DragonMinded/libdragon/tree/e356bf3f56f7afbf7e5246329562f145965cfdfc/boot
+3D / Twin glyphs - Touch two matching numbers in succession to bank a pair. A mismatch resets your pick.

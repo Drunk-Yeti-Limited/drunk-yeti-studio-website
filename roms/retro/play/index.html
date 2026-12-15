@@ -2,15 +2,15 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Retro player · Drunk Yeti Studio</title>
-<meta name="description" content="Play 16 compact Drunk Yeti Studio games for Nintendo 64, Super Nintendo and Sega Genesis in your browser.">
-<link rel="stylesheet" href="player.css">
-<script defer src="cartridge.js"></script><script defer src="player.js"></script>
+<meta name="description" content="Play 16 compact Drunk Yeti Studio games for nine consoles with optional 3D campaigns in your browser.">
+<link rel="stylesheet" href="player.css?v=9">
+<script defer src="cartridge.js"></script><script defer src="arcade.js?v=9"></script><script defer src="player.js?v=9"></script>
 </head><body>
 <header><a id="back" href="../">← Retro collection</a><a href="/">DRUNK YETI <small>STUDIO</small></a></header>
 <main>
 <section id="unit" aria-label="Game console">
 <div class="top"><h1 id="title">Retro player</h1><select id="system" aria-label="Switch console"></select></div>
-<div class="panel">
+<a id="variant" hidden></a><div class="panel">
 <div class="glass"><canvas width="256" height="224" tabindex="0" aria-label="Game display"></canvas></div>
 <div id="pad">
 <div class="dpad" aria-label="Move">
@@ -20,7 +20,7 @@
 <div class="fire"><button data-key="16384" aria-label="Secondary action">B</button><button data-key="32768" aria-label="Primary action">A</button></div>
 </div>
 </div>
-<div class="toolbar">
+<div id="extras" hidden><button data-key="32" id="special">Action</button><button data-key="16" id="right">Rotate right</button><button data-key="8192" id="view">View</button></div><div class="toolbar">
 <button id="start" disabled>Start</button><button id="mute" aria-pressed="false">Sound on</button>
 <button id="reset">Reset</button><button id="full">Full screen</button>
 </div>
@@ -29,7 +29,7 @@
 <aside>
 <div class="stripe"><span id="genre">Play guide</span><a download id="download">Get ROM ↓</a></div>
 <p id="instructions"></p><p class="hint">Use the arrow keys or WASD to move. Z is the first action and X is the second. Press Enter to start, pause or retry. You can also use the buttons on screen.</p>
-<label for="chooser">Change game</label> <select id="chooser"></select>
-<p class="hint">Switching the game or console starts a new run. Progress lasts while this page stays open.</p>
+<p class="feature" id="feature"></p><a id="capture" target="_blank" rel="noopener">See emulator screenshot ↗</a><label for="chooser">Change game</label> <select id="chooser"></select>
+<p class="hint">Switching the game or console starts a new run. Progress lasts while this page stays open. This web player uses the studio game logic and data from the selected ROM. Sound and timing can differ from a console. The player supports standard gamepads.</p>
 </aside>
 </main></body></html>

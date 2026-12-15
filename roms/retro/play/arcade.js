@@ -1,0 +1,156 @@
+// Public game player. It reads the shipped graphics, tables and course data from
+// verified studio ROMs. Other than classic N64, this is a native web adaptation,
+// using the same game program, not a general-purpose CPU or system emulator.
+(function(root){
+'use strict'
+function unpack(bytes,ext){
+ if(ext!=='exe')return bytes
+ const z=new DataView(bytes)
+ if(z.getUint32(0,true)!==0x04034b50||z.getUint16(8,true)!==0||z.getUint32(22,true)!==0x20800)throw Error('Invalid PS1 package')
+ const start=30+z.getUint16(26,true)+z.getUint16(28,true)
+ const rom=bytes.slice(start,start+0x20800)
+ if(new TextDecoder().decode(rom.slice(0,8))!=='PS-X EXE')throw Error('Missing PS1 program')
+ return rom
+}
+function course(ext,bytes,w){
+ const mem=new Uint16Array(128),pixels=new Uint16Array(w.memory.buffer,w.video(),320*240)
+ new Uint8Array(w.memory.buffer,w.config(),16384).set(new Uint8Array(bytes,ext==='exe'?0x10800:0x60000,16384))
+ function reset(){w.init(0);mem.fill(0)}
+ function run(keys){
+  mem[2]=w.step(keys);mem[1]=mem[2]?6:0
+  const s=w.status();mem[7]=s&15;mem[9]=(s>>12)+1
+ }
+ function draw(image){
+  const dest=image.data
+  for(let i=0;i<76800;i++){
+   const v=pixels[i],j=i*4
+   dest[j]=(v>>>11)*255/31;dest[j+1]=(v>>6&31)*255/31;dest[j+2]=(v>>1&31)*255/31;dest[j+3]=255
+  }
+ }
+ return {run,draw,reset,mem,width:320,height:240}
+}
+function arcade(ext,bytes,meta){
+ const rom=new Uint8Array(bytes),d=new DataView(bytes)
+ const gb=ext==='gb'||ext==='gbc',small=gb||ext==='gg',sms=ext==='sms',gba=ext==='gba',snes=ext==='sfc',md=ext==='md'
+ const portable=gba||ext==='exe',base=gba?0x8000:0x8800
+ const width=small?160:gba?240:256,height=small?144:gba?160:sms?192:224
+ const table=portable?base+0x6000:gb?0xc000:md?0x10000:0x8000
+ const source=new Uint16Array(bytes,table,5376)
+ const maps=md?source.map(v=>v>>8|(v&255)<<8):source
+ const code=portable?new Uint16Array(bytes,base,0x3000):new Uint16Array(Uint8Array.from(atob(meta.code),c=>c.charCodeAt(0)).buffer)
+ const mem=new Uint16Array(128),screen=new Uint16Array(896),lcd=new Uint16Array(360)
+ const {colors,vars,lcd:ui}=meta
+ let angle=0,zoom=0,prev=0
+ function reset(){angle=zoom=prev=0;mem.fill(0);screen.fill(0)}
+ function run(keys){
+  if(snes){
+   angle=(angle+((keys&16)?1:0)-((keys&32)?1:0))&255
+   if(keys&~prev&8192)zoom^=1
+   prev=keys
+  }
+  mem[0]=keys
+  let a=0,x=0,cmp=0,pc=0
+  for(let guard=0;guard<80000;guard++){
+   let op=code[pc++],v=code[pc++]
+   if(op&128){op&=127;v=mem[v]}
+   switch(op){
+    case 0:a=v;break
+    case 1:mem[v]=a;break
+    case 2:a+=v;break
+    case 3:a-=v;break
+    case 4:a<<=v;break
+    case 5:a>>>=v;break
+    case 6:a&=v;break
+    case 7:a|=v;break
+    case 8:a^=v;break
+    case 9:cmp=a-v;break
+    case 10:if(!cmp)pc=v;break
+    case 11:if(cmp)pc=v;break
+    case 12:if(cmp<0)pc=v;break
+    case 13:if(cmp>=0)pc=v;break
+    case 14:pc=v;break
+    case 15:screen.set(maps.subarray(v,v+896));break
+    case 16:x=a;break
+    case 17:screen[x+v]=a;break
+    case 18:a=screen[x+v];break
+    case 19:return screen
+    default:throw Error('Invalid program')
+   }
+   a&=65535
+  }
+  throw Error('Game frame timeout')
+ }
+ function compact(){
+  lcd.fill(0)
+  const put=(x,y,v)=>lcd[x+20*y]=v
+  const glyph=(c,p)=>ui.glyphs[p][Math.max(0,ui.chars.indexOf(c))]
+  const print=(s,x,y,p=0)=>{for(let j=0;j<s.length;j++)put(x+j,y,glyph(s[j],p))}
+  const lines=(s,y,p=0)=>{
+   if(!gb)s=s.trim().replace(/ +/g,' ')
+   for(let j=0;j<2&&s;j++){
+    let n=s.length<=20?s.length:s.lastIndexOf(' ',20);if(n<=0)n=20
+    print(s.slice(0,n),(20-n)>>1,y+j,p);s=s.slice(n).trim()
+   }
+  }
+  const num=(key,x,y)=>put(x,y,glyph('0',2)+mem[vars[key]])
+  const row=(x,y)=>screen[x+y*32]
+  lines(ui.title,0,1);lines(ui.line1,14,1);lines(ui.line2,16)
+  if(mem[7]===0){
+   lines(ui.sub,3,2);lines('PRESS START',10,2)
+   ui.icons.forEach((v,i)=>put(6+4*i,7,v))
+  }else if(mem[7]!==1){
+   lines(['STAGE CLEAR','CIRCUIT WON','TRY AGAIN','PAUSED'][mem[7]-2],5,2);lines('SCORE',8,1);lines('PRESS START',11,2)
+   for(let j=0;j<3;j++)put(8+j,9,row(17+j,14))
+  }else{
+   print('HP',0,2);num('hp',2,2);print('LV',4,2);num('stage',6,2);num('count',8,2);print('/',9,2);num('goal',10,2)
+   for(let j=0;j<3;j++)put(16+j,2,row(27+j,3))
+   for(let y=0;y<9;y++)for(let x=0;x<14;x++)put(x+3,y+4,row(2+x*2,5+y*2))
+   const climb=ui.rule==='CLIMB'
+   if(climb){num('pile',11,5);for(let j=0;j<5;j++)put(5+j*2,9,row(7+j*4,16))}
+   if(climb||ui.rule==='SUITS')for(let j=0;j<6;j++)put((climb?5:4)+j*2,10,row((climb?6:4)+j*4,18))
+  }
+ }
+ const pack=(r,g,b)=>(255<<24)|(Math.round(b)<<16)|(Math.round(g)<<8)|Math.round(r)
+ const bgr=v=>pack((v&31)*255/31,(v>>5&31)*255/31,(v>>10&31)*255/31)
+ const pal=colors.map(([r,g,b],i)=>{
+  if(snes)return bgr(d.getUint16(0xaa00+2*i,true))
+  if(md){const v=d.getUint16(0x33c+i*8);return pack((v>>1&7)*255/7,(v>>5&7)*255/7,(v>>9&7)*255/7)}
+  return pack(...[r,g,b].map(c=>sms?(c>>6)*85:(c>>4)*17))
+ })
+ const mono=[pack(8,20,23),pack(80,111,86),pack(154,185,110),pack(220,239,169)]
+ const gbcPal=meta.gbcPal.map(row=>pack(...row.map(c=>(c>>3)*255/31)))
+ const atlas=new Uint32Array(512*64)
+ for(let id=0;id<meta.n;id++)for(let j=0;j<64;j++){
+  const at=id*64+j
+  if(portable)atlas[at]=bgr(d.getUint16(base+0xb000+2*at,true))
+  else if(snes)atlas[at]=pal[rom[0x10001+rom[0x7800+id]*128+j*2]]
+  else if(md)atlas[at]=pal[rom[0x12a00+(at>>1)]>>(j&1?0:4)&15]
+  else{
+   const count=gb?2:4,idx=gb?rom[0x9000+2*id]:id,off=(gb?0x8000:0xc000)+count*(idx*8+(j>>3))
+   let v=0
+   for(let k=0;k<count;k++)v|=((rom[off+k]>>(7-j%8))&1)<<k
+   atlas[at]=gb?(ext==='gb'?mono[v]:gbcPal[4*rom[0x9001+2*id]+v]):pal[v]
+  }
+ }
+ function draw(image){
+  if(small)compact()
+  const data=new Uint32Array(image.data.buffer),src=small?lcd:screen,stride=small?20:32
+  const ab=angle+zoom*256,co=snes?d.getInt16(0x6000+ab*2,true):256,si=snes?d.getInt16(0x6400+ab*2,true):0
+  let j=0
+  for(let y=0;y<height;y++){
+   const shift=md&&y>=48&&y<184?d.getInt16(0x18000+2*((mem[5]+254)%255+y-48)):0
+   const row=gba?(y<28?y+4:y<136?40+Math.floor((y-28)*4/3):y+56):sms?(y<176?y+8:y<184?y+16:y+24):y
+   for(let x=0;x<width;x++){
+    let sx=x+(gba?8:0)-shift,sy=row
+    if(snes&&(angle||zoom)){
+     sx=128+((co*(x-128)+si*(y-112))>>8)
+     sy=112+((co*(y-112)-si*(x-128))>>8)
+    }
+    data[j++]=sx<0||sx>=stride*8||sy<0||sy>=224?pal[0]:atlas[64*src[(sy>>3)*stride+(sx>>3)]+(sy&7)*8+(sx&7)]
+   }
+  }
+ }
+ return {mem,screen,run,draw,reset,width,height}
+}
+root.yetiArcade={unpack,course,arcade}
+})(globalThis)

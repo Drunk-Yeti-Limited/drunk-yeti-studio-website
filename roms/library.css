@@ -95,3 +95,7 @@
   .rom-library { gap: 32px; }
 }
 @media (max-width: 470px) { .rom-actions a { width: 100%; } }
+
+.port-call .arc-links{display:flex;flex-wrap:wrap;gap:6px 12px;max-width:760px}
+.port-call .arc-links a{display:inline-flex;align-items:center;min-height:34px;padding:4px 8px;font-size:14px;border-radius:5px;color:#102431;background:#c2ecfb;white-space:normal}
+.port-call .arc-links a:hover{background:#caff61}

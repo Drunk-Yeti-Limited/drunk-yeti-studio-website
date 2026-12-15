@@ -8,7 +8,7 @@ ASSETS = '<link rel="stylesheet" href="/wayfinding.css?v=21"><script defer src="
 MAKER = '/tools/retro-maker/'
 GUIDE = MAKER + 'guide/'
 GROUPS = [
-    ('Play', [('Browser games','/play/'), ('All games','/games/'), ('ROMs & emulation','/roms/'), ('48 retro games','/roms/retro/'), ('Mods','/mods/')]),
+    ('Play', [('Browser games','/play/'), ('All games','/games/'), ('ROMs & emulation','/roms/'), ('Retro arcade','/roms/retro/'), ('Mods','/mods/')]),
     ('Create', [('Retro Maker 2.1',MAKER), ('Maker guide',GUIDE), ('Creative tools','/create/'), ('All software','/tools/'), ('Asset packs','/assets/'), ('Linux projects','/os/')]),
     ('Tabletop & stories', [('Tabletop & toys','/tabletop/'), ('Board games','/tabletop/board-games/'), ('Cards','/tabletop/card-games/'), ('Toys','/tabletop/toys/'), ('Comics','/comics/'), ('Worlds & media','/worlds/')]),
     ('Studio', [('News','/news/'), ('About us','/about/'), ('Press & contact','/press/'), ('Support','/help/'), ('Desktop Buddy','/desktop-buddy/'), ('Your account','/account/')])

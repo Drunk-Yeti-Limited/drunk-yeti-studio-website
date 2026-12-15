@@ -69,3 +69,30 @@ label{display:block;font-weight:bold;margin:28px 0 8px}
  .toolbar{display:flex}
  .toolbar button{padding-inline:12px}
 }
+
+#variant{display:inline-block;font:600 14px/1.4 system-ui;color:var(--blue);margin-top:12px}
+#extras{display:flex;justify-content:center;gap:10px;margin:8px auto}
+#extras button{font-size:14px;touch-action:none;-webkit-touch-callout:none}
+#extras button.pressed{background:var(--hi)}
+#variant[hidden],#extras[hidden],#extras button[hidden]{display:none}
+.feature{border-left:4px solid #4aaac8;padding-left:12px;font-size:15px}
+#capture{font-size:14px;display:block;margin:18px 0}
+#unit:fullscreen:has(#extras:not([hidden])) canvas{max-height:calc(100dvh - 250px);object-fit:contain}
+@media(max-width:480px){
+ .top{flex-wrap:wrap;gap:6px}
+ .top h1{font-size:17px;flex:1 1 130px}
+ #system{max-width:150px;min-height:38px;font-size:14px}
+ .fire button{max-width:14vw;max-height:14vw}
+ #variant{font-size:13px}
+ #extras button{font-size:13px;padding-inline:10px}
+}
+@media(max-width:820px) and (orientation:portrait){
+ #unit:fullscreen:has(#extras:not([hidden])) canvas{max-height:calc(100dvh - 435px)}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #unit:fullscreen #variant{display:none}
+ #extras{margin:3px auto}
+ #extras button{min-height:30px;padding:6px}
+ #unit:fullscreen:has(#extras:not([hidden])) canvas{max-height:calc(100dvh - 155px)}
+ #pad{z-index:1}
+}

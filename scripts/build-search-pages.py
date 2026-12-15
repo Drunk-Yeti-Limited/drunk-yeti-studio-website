@@ -190,7 +190,7 @@ def main():
     urls.append(rss_feeds.build(R, page, write, ORIGIN, cards, products, posts, product_titles,
                                catalog_destination, CATEGORIES, category_cards))
     urls.append(retro_games.build(recorded_page, write, ORIGIN))
-    urls.append(retro_collection.build(recorded_page, write, ORIGIN))
+    urls.extend(retro_collection.build(recorded_page, write, ORIGIN))
     urls.append(retro_maker.build(recorded_page, write, ORIGIN))
     urls.append(retro_maker.guide(recorded_page,write,ORIGIN))
     urls.append(navigation.directory(recorded_page,write,search_pages,ORIGIN))

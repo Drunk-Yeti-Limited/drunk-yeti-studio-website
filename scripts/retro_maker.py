@@ -47,7 +47,7 @@ def build(page, write, origin):
       <section class="rm-hero"><div>
        <strong>OFFLINE GAME EDITORS &nbsp; / &nbsp; 2D + 3D</strong><h1>{TITLE}</h1>
        <p>Build 2D games for nine classic consoles or make a 3D island adventure for Nintendo 64. Start with 20 editable projects, write game events and import your own OBJ models.</p>
-       <div class="rm-actions"><a href="{escape(STORE)}">{button} ↗</a><a href="/roms/retro/">Play 48 examples</a></div>
+       <div class="rm-actions"><a href="{escape(STORE)}">{button} ↗</a><a href="/roms/retro/">Play the retro games</a></div>
        <p class="rm-fine">{pricing}. Includes both editors and a license to sell your own original games.</p>
       </div><img src="{PATH}cover.png" alt="Retro Maker with a floating 3D island and pixel characters" width="1260" height="1000"></section>
       <div class="dy-jumps"><a href="#features">New features</a><a href="#gallery">Screenshots</a><a href="#systems">Nine consoles</a><a href="#mode7">Mode 7</a><a href="{PATH}guide/">Getting started</a><a href="#faq">FAQ</a></div>

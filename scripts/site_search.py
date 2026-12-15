@@ -31,8 +31,15 @@ def build(page, write, pages, products, posts, catalog):
     for game in retro_collection.GAMES:
         add(retro_collection.PATH + '#' + game['slug'], game['name'] + ' · Retro edition',
             game['description'], 'product', 'Game',
-            'N64 Nintendo 64 SNES Super Nintendo Sega Genesis Mega Drive z64 sfc md ROM retro emulator play online browser playable download '
+            'N64 Nintendo 64 SNES Super Nintendo Sega Genesis Mega Drive PS1 PSX Game Gear GBA Game Boy Color Master System 3D z64 sfc md ROM retro emulator play online browser playable download '
             + game['genre'] + ' ' + game['sub'])
+        for ext, name, folder, feature in retro_collection.SYSTEMS:
+            aliases = retro_collection.ALIASES[ext]
+            for key, label, _, _, note, _ in retro_collection.versions(game, [(ext, name, folder, feature)]):
+                add(retro_collection.PATH + folder + '/?edition=' + key + '#' + game['slug'],
+                    game['name'] + ' · ' + label, note + ' ' + feature, 'product', 'Retro game',
+                    'play download ROM emulation ' + aliases + ' ' + game['genre'] + ' ' + game['sub']
+                    + (' ' + game['course']['name'] if key.endswith('-3d') else ''))
     for game in retro_games.GAMES:
         add(retro_games.PATH + '#' + game['slug'], game['name'] + ' · ' + game['platform'],
             game['description'], 'product', 'Game',

@@ -1,6 +1,12 @@
-genesis/*.md binary
-n64/*.z64 binary
-snes/*.sfc binary
+*.md binary
+*.z64 binary
+*.sfc binary
+*.sms binary
+*.gb binary
+*.gbc binary
+*.gg binary
+*.gba binary
+*.wasm binary
 *.zip binary
 play-guide.txt text eol=lf
 catalog.json text eol=lf
