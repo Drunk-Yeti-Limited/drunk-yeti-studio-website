@@ -2,19 +2,20 @@
   {
     "slug": "klay-karts-live-on-crazygames",
     "date": "2026-12-05",
-    "title": "Klay Karts is live on CrazyGames",
-    "summary": "Race on sculpted clay tracks and shape your own shortcuts in the browser.",
+    "updated": "2026-12-14",
+    "title": "Klay Karts CrazyGames Basic Launch recap",
+    "summary": "The CrazyGames trial has ended. You can still race and shape your own shortcuts in the desktop browser build on itch.io.",
     "product": "/games/klay-karts/",
     "image": "/assets/covers/klay-karts.webp",
     "imageAlt": "Klay Karts cover art.",
     "body": [
-      "Klay Karts is now playable on CrazyGames. It has entered Basic Launch, where the CrazyGames team introduces the game to a selection of players.",
+      "Klay Karts completed its CrazyGames Basic Launch trial. The game fell short of the benchmarks for Full Launch. Thanks to everyone who gave it a spin.",
       "Race around sculpted clay circuits, drift through corners, and spend clay to build ramps or carve out shortcuts. The route you leave behind can become an opportunity for the next racer."
     ],
     "links": [
       {
-        "label": "Play Klay Karts on CrazyGames",
-        "url": "https://www.crazygames.com/game/klay-karts"
+        "label": "Play Klay Karts on itch.io",
+        "url": "https://drunkyeti.itch.io/klay-karts"
       }
     ]
   },
@@ -410,15 +411,21 @@
   {
     "slug": "december-2026-studio-release-roundup",
     "date": "2026-12-10",
+    "updated": "2026-12-14",
     "category": "Announcement",
-    "title": "December releases: Space Pinball, Nexus Wars, and Yeti Brawl",
-    "summary": "Play Space Pinball on Apple devices, get Nexus Wars on Android, or try the public Yeti Brawl pre-release in your browser.",
+    "title": "December studio roundup for browser, Windows, and mobile games",
+    "summary": "Play Allsport Anarchy on CrazyGames, find five releases on Joystumble, get Carnival Collision for Windows, and read bilingual Avalanca coverage.",
     "image": "/assets/google-play/games.drunkyeti.spacepinball.png",
     "imageAlt": "Drunk Yeti Space Pinball cover art.",
     "body": [
       "Drunk Yeti Space Pinball is free on the App Store for iPhone, iPad, and Mac. Flip your UFO through an endless orbital pinball table and see how high you can climb before you run out of balls.",
       "Nexus Wars is available on Google Play. Rotate pieces, claim energy crystals, and take over tiles on a 3D hex board. Our Android catalog has seven public releases, including Sixfold Klondike and Hexfold Hold’em.",
-      "Yeti Brawl has a public pre-release on CrazyGames. Try Stock Brawl or HP Battle in your browser and knock your rivals off the arena."
+      "Yeti Brawl has a public pre-release on CrazyGames. Try Stock Brawl or HP Battle in your browser and knock your rivals off the arena.",
+      "Allsport Anarchy is playable on CrazyGames during Basic Launch. The trial is scheduled to run through January 4, 2027. Cross World Overdrive is awaiting a Full Launch decision, and Klay Karts has completed its Basic Launch trial.",
+      "Five games are available on Joystumble. Play Witching Hour, AR3NA: Foosball Circuit, Lantern Run, the Midnight Festival demo, and Snowball Showdown directly in your browser.",
+      "Carnival Collision is available on Windows through the Microsoft Store. Windows updates for Xero, Avalanca, Splinter & Fuse, Super Nexus War, Clock Out, Ghost In, and MANA still have certification steps to complete. On Steam, Xero is back in review after controller work focused on Riding & Tricks, Local Arena, and entering buildings in Neo City.",
+      "IGNI Creator Hub featured Avalanca in English and Japanese. We’ve shared Klay Karts gameplay footage with Indie Signal and opened a conversation with GameDistribution about review requirements.",
+      "Our card game catalog links to available print editions. We’re checking additional marketplace listings and preparing revised files for decks that need print adjustments."
     ],
     "links": [
       {
@@ -440,6 +447,34 @@
       {
         "label": "Try Yeti Brawl on CrazyGames",
         "url": "https://www.crazygames.com/game/yeti-brawl"
+      },
+      {
+        "label": "Play Allsport Anarchy on CrazyGames",
+        "url": "https://www.crazygames.com/game/allsport-anarchy"
+      },
+      {
+        "label": "Read the Klay Karts Basic Launch recap",
+        "url": "https://www.drunkyetistudio.com/news/klay-karts-live-on-crazygames/"
+      },
+      {
+        "label": "Browse the Joystumble games",
+        "url": "https://www.drunkyetistudio.com/play/#joystumble"
+      },
+      {
+        "label": "Get Carnival Collision on the Microsoft Store",
+        "url": "https://apps.microsoft.com/detail/9p4wsklz7rbn?hl=en-US&gl=US"
+      },
+      {
+        "label": "Read the Avalanca feature in English",
+        "url": "https://igni-creators-hub.yumihiro.chatgpt.site/works/en/avalanca"
+      },
+      {
+        "label": "Read the Avalanca feature in Japanese",
+        "url": "https://igni-creators-hub.yumihiro.chatgpt.site/works/ja/avalanca"
+      },
+      {
+        "label": "Browse the card game catalog",
+        "url": "https://www.drunkyetistudio.com/tabletop/card-games/"
       }
     ]
   }

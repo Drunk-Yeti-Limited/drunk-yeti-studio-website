@@ -177,7 +177,7 @@ def main():
                                catalog_destination, CATEGORIES, category_cards))
     urls = list(dict.fromkeys(urls))
     site_search.build(page, write, search_pages, products, posts, cards)
-    article_dates = {news_pages.article_path(post): post['date'] for post in posts}
+    article_dates = {news_pages.article_path(post): post.get('updated', post['date']) for post in posts}
     entries = [
         '<url><loc>' + ORIGIN + url + '</loc>'
         + (f'<lastmod>{article_dates[url]}</lastmod>' if url in article_dates else '')

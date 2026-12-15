@@ -20,6 +20,8 @@ def article_path(post):
 def validate(post, products):
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',post['slug']):raise ValueError('Invalid news slug')
     date.fromisoformat(post['date'])
+    if 'updated' in post and date.fromisoformat(post['updated']) < date.fromisoformat(post['date']):
+        raise ValueError(f'Update date precedes publication for {post["slug"]}')
     for field in ('title','summary'):assert isinstance(post[field],str) and post[field].strip()
     assert isinstance(post['body'],list) and all(isinstance(x,str) for x in post['body'])
     if post.get('image'):
@@ -89,6 +91,8 @@ def build(page, write, posts, products, discord_invite):
         read_label = 'Read the devlog' if category == 'Devlog' else 'Read the release update'
         detail = f' · {label}' if category == 'Devlog' else ''
         body=f'<p class="eyebrow"><time datetime="{p["date"]}">{p["date"]}</time> · Drunk Yeti Studio{detail}</p>'
+        if updated := p.get('updated'):
+            body += f'<p>Updated <time datetime="{updated}">{updated}</time></p>'
         if p.get('image'):
             alt = p.get('imageAlt', p['title'] + ' artwork')
             body += f'<img class="news-image" src="{E(p["image"],quote=True)}" alt="{E(alt,quote=True)}">'
@@ -105,6 +109,7 @@ def build(page, write, posts, products, discord_invite):
         )
         schema={'@context':'https://schema.org','@type':'BlogPosting','headline':p['title'],'description':p['summary'],'datePublished':p['date'],'url':ORIGIN+path,'author':{'@type':'Organization','name':'Drunk Yeti Studio'},'publisher':{'@type':'Organization','name':'Drunk Yeti Studio'}}
         if p.get('image'):schema['image']=ORIGIN+p['image']
+        if updated:schema['dateModified']=updated
         write(path.strip('/')+'/index.html',page(path,p['title'],p['summary'],body,schema,image=p.get('image')))
         items.append(f'<article class="callout"><time datetime="{p["date"]}">{p["date"]}</time>{detail}<h2><a href="{path}">{E(p["title"])}</a></h2><p>{E(p["summary"])}</p><a href="{path}">{read_label} →</a></article>')
         item=ET.SubElement(channel,'item')

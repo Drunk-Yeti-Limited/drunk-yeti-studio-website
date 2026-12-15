@@ -168,7 +168,8 @@
       "intro": "Carve downhill from a bird’s-eye view, drift around trouble, and turn a good line into a better run. Avalanca mixes cel-shaded courses with tricks, side punches, and rides that go beyond a snowboard.",
       "featuredLinks": [
         {"label": "Journiarc showcase ↗", "url": "https://journiarc.com/project/130cbd5d-9850-4b5a-b91c-7e4450e00cbd/overview"},
-        {"label": "IGNI Creator Hub feature ↗", "url": "https://igni-creators-hub.yumihiro.chatgpt.site/works/en/avalanca"},
+        {"label": "IGNI Creator Hub feature (English) ↗", "url": "https://igni-creators-hub.yumihiro.chatgpt.site/works/en/avalanca"},
+        {"label": "IGNI Creator Hub feature (Japanese) ↗", "url": "https://igni-creators-hub.yumihiro.chatgpt.site/works/ja/avalanca"},
         {"label": "Play the demo on NimbleFox", "url": "https://nimblefox.ai/g/BC8zaRQCpn"}
       ],
       "features": [
@@ -497,7 +498,6 @@
       "description": "Race clay karts through sculpted circuits, build ramps and turn wet tire tracks into boosts.",
       "intro": "Race clay karts through sculpted circuits, build ramps and turn wet tire tracks into boosts.",
       "image": "./assets/covers/klay-karts.webp",
-      "crazyGamesUrl": "https://www.crazygames.com/game/klay-karts",
       "releaseUrl": "https://drunkyeti.itch.io/klay-karts",
       "releaseLabel": "Play or download on itch.io ↗",
       "microsoftUrl": "https://apps.microsoft.com/detail/9p02nb5kkxvd?hl=en-US&gl=US",
@@ -608,6 +608,7 @@
       "description": "Find an opening and line up a shot in quick rounds across a series of sports arenas.",
       "intro": "Each round puts you on a different court. Watch for open space as play moves across the arena.",
       "image": "./assets/covers/allsport-anarchy-windows.webp",
+      "crazyGamesUrl": "https://www.crazygames.com/game/allsport-anarchy",
       "releaseUrl": "https://drunkyeti.itch.io/allsport-anarchy",
       "releaseLabel": "View on itch.io ↗",
       "microsoftUrl": "https://apps.microsoft.com/detail/9p02dckdswgw?hl=en-US&gl=US",
