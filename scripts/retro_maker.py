@@ -2,8 +2,8 @@
 from html import escape
 PATH = '/tools/retro-maker/'
 TITLE = 'Retro Maker'
-STORE = 'https://drunkyeti.itch.io/'
-LIVE = False
+STORE = 'https://drunkyeti.itch.io/drunk-yeti-retro-maker'
+LIVE = True
 INTRO = ('Build a 2D adventure for six classic consoles or design a 3D island game for Nintendo 64. '
          'Both editors run offline in a desktop browser.')
 CALLOUT = ('<section class="callout"><h2>Build your own retro game</h2>'
