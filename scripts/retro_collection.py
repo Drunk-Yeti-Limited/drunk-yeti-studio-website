@@ -1,5 +1,6 @@
 """Render the studio's compact console games from the verified release manifest."""
 import json
+import retro_maker
 from html import escape as E
 from pathlib import Path
 
@@ -92,6 +93,7 @@ def build(page, write, origin):
       </div>
       <div class="port-grid">{games}</div>
     </section>
+    {retro_maker.CALLOUT}
     <dialog class="port-zoom" aria-label="Emulator screenshot"><form method="dialog">
       <button>Close ×</button></form><img alt=""><p></p></dialog>
     <script src="{PATH}library.js" defer></script>"""

@@ -6,6 +6,7 @@ import toys
 import board_games
 import retro_games
 import retro_collection
+import retro_maker
 
 from game_coverage import PATH as GAME_COVERAGE_PATH
 from news_pages import latest_updates
@@ -219,6 +220,7 @@ def build(page, write, cards, products, posts):
         return '<ul class="tool-links">'+''.join(f'<li><a href="{catalog[s]["url"]}">{E(catalog[s]["title"])} ↗</a></li>' for s in slugs)+'</ul>'
     makers = [c for c in cards if c['category']=='Tools' and 'Maker' in c['title'] and c['title'] not in ('eBook Maker','Pattern Maker','BrushMakerPro')]
     create = '<section><h2>Make the thing you want to see in the world.</h2><p>Our software spans game creation, visual art, music, motion, and the everyday work around a project. Start with the job you want to do, then choose a tool. Some releases are full desktop apps; others are previews or source editions. Their release pages explain what is ready today.</p></section><div class="feature-columns"><section><span class="eyebrow">01 / BUILD</span><h2>Create a game</h2><p>Explore genre-focused makers for platformers, top-down adventures, fighters, racers, strategy, and more.</p>'+links(['platform-maker','top-down-maker','fighter-maker','racing-maker'])+'<a href="#makers">See the maker collection ↓</a></section><section><span class="eyebrow">02 / EXPRESS</span><h2>Art, sound & motion</h2><p>Draw and shape visual work, develop musical ideas, or explore video and animation tools.</p>'+links(['the-adventures-of-moly-bart-skid-crystal-run','yheti-studio','yflux','soloist-forge'])+'</section><section><span class="eyebrow">03 / FINISH</span><h2>Prepare & organize</h2><p>Prepare game assets, organize your creative reserve, and keep a home for projects and tools.</p>'+links(['yeti-forge','yault','y-hub','yeti-browser'])+'</section></div><section class="wide"><h2>A closer look at the tools</h2><div class="spotlight-grid">'+''.join(card(p,catalog) for p in products if p['section']=='tools')+'</div></section><section class="wide" id="makers"><h2>The maker collection</h2><p>Choose a genre and explore the current editor, demo, export options, and requirements on its official release page.</p><div class="maker-links">'+''.join(f'<a href="{c["url"]}">{E(c["title"])} ↗</a>' for c in makers)+'</div></section><section class="callout"><h2>Build out your workspace</h2><p><a href="/assets/">Game assets</a> · <a href="/os/">PlaySpace & Prismatic Linux</a> · <a href="/desktop-buddy/">Desktop Buddy</a> · <a href="/tools/">Every tool & app</a></p><p>A Drunk Yeti account connects supported apps and services. Product pages explain which account, cosmetic, and Frostpass features each build currently supports.</p></section>'
+    create = retro_maker.CALLOUT + create
     publish('create','Tools for your next idea','Explore Drunk Yeti game makers, art and animation apps, music tools, asset preparation software, and creative workspaces.',create)
 
     comic=lookup['moly-bart-skid']

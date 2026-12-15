@@ -1,0 +1,103 @@
+DRUNK YETI STUDIO    /    RETRO MAKER    /    2.0
+
+Extract this whole ZIP into a folder. Open Retro Maker.html in a recent
+desktop Chrome or Edge browser. Choose 3D workshop in the top bar for
+the N64 terrain editor. Both tools work locally without an account,
+server, external SDK or network connection. Keep the two HTML files together.
+
+QUICK START  /  FIRST 2D GAME
+
+1. Choose New game to start with one room. Give it a title and replace
+   the creator credit in Game. Choose your console in the top bar.
+2. Click Map. Paint walls around the start and exit. Select Pickup and
+   paint a collectible. Choose Power the exit, enter a message and click
+   an empty square. Add a room or duplicate this one to extend the game.
+3. Use the Sprites tab to paint or import your own player and object
+   art. PNGs are scaled to 8 × 8 and matched to the 16-color palette.
+   Use Player frame 2 for two-frame animation where the player is drawn
+   by the character movement rules. Static removes the second frame.
+4. In Sound, click a step to move between five pitches and a rest. Right
+   click to clear. Listen auditions one pass. The exported melody loops
+   during play and yields to action cues. Silence clears the melody.
+5. Click Start. Move with the arrows. Use Z and X for actions and Enter
+   to pause, resume or advance. Collect everything, activate the switch
+   and reach the gate. A talk event triggers when you press Z on it.
+6. Save project downloads a JSON file. Build ROM creates the console file.
+   Open project reads a JSON file, not a completed ROM. Use that file to
+   return to a project or move between machines. Keep separate backups.
+   Recover attempts to retrieve the last valid edit in this browser.
+   Browser settings can disable local storage. Save before switching tools.
+
+ROOM AND TEMPLATE LIMITS
+
+Adventure builder supports up to five 14 × 9 rooms, one switch and nine
+pickups per room, and up to six events per room or 18 in the adventure.
+The exit advances to the next room in order. Choose an event and message
+before painting it. Paint a replacement to change an event. Use right
+click to erase. Use Undo map to reverse a stroke or room change.
+A roaming enemy, switches, healing, hazards, hints, talk and points are
+available. Test every room. Reachability checks cannot guarantee a win.
+
+The 16 studio examples show additional game rules. Some have a fixed
+map and some generate their own playfields. Use the hints and the
+included Play guide for controls. The studio examples are for learning.
+Replace studio names, art, game content and branding for your release.
+See LICENSE.txt. The target runtime, common font, generic building
+blocks and necessary system graphics may remain in exported games.
+
+CONSOLES
+
+N64     .z64    ParaLLEl N64 with Angrylion and cxd4
+                320 × 240 RGBA5551. The 2D version uses a centered
+                playfield. The 3D workshop builds polygon island games.
+SNES    .sfc    Snes9x
+                256 × 224 LoROM. Mode 1 uses 4bpp tiles. For a rotating
+                playfield choose Mode 7 in Game. L and R rotate the view
+                and Select changes the zoom. The 8bpp layer includes the
+                HUD. Zoom can crop text. Mode 7 has 256 unique tile slots.
+Genesis .md     Genesis Plus GX
+                256 × 224. 9-bit console colors, 4bpp tiles, PSG cues.
+                Choose Ripple for a fixed horizontal line-scroll effect.
+PS1     .exe    PCSX-ReARMed with direct PS-X EXE loading
+                256 × 240 with a 224-line playfield and RGB555 output.
+                This is PlayStation software. Load it inside your emulator.
+                Do not run it as a Windows executable. No CD image included.
+GG      .gg     Genesis Plus GX
+                160 × 144. 4bpp tiles with 12-bit palette colors.
+                The display uses a compact HUD, smaller sprites and
+                reflowed text. Check your layout on the handheld target.
+GBA     .gba    mGBA
+                240 × 160, Mode 3 RGB555. The game fits the taller 2D
+                preview onto the handheld display.
+
+Use controller one, D-pad and Start. In the 2D games the two actions
+are A and B on N64, GBA and Genesis, A and X on SNES, Cross and Circle
+on PS1, and 1 and 2 on Game Gear. The visual editor previews the rules.
+Colors, crop, sound and timing vary by console. Test your exported game.
+The base game loop targets NTSC. An effect, complex map or slow emulator
+can reduce the frame rate. This release was tested in emulators only.
+
+3D WORKSHOP  /  N64 ONLY
+
+Open N64 3D.html. Sky Garden is an editable example. New starts with
+a flat island. Set elevation and drag the Terrain brush. Paint a spawn,
+exit, gems, trees, spikes, springs, solid blocks or pits. Right-click
+removes a prop. Higher numbers make taller platforms. Duplicate an
+island to build a sequence of up to eight maps. The game moves to the
+next island after you collect all gems and enter the gate. Test jumps,
+hazard placement and the path to every gem before sharing a build.
+
+Use arrows to walk, Z to jump, X to rotate the camera by a quarter turn,
+C for the wide view and Enter to pause. The N64 build uses the D-pad or
+stick, A, B, Z and Start. The 3D preview and cartridge share a fixed-point
+renderer and game rules. The editor places built-in 3D objects on a
+12 × 12 height grid. It has no external mesh importer. Its project files
+are separate from the 2D editor's JSON projects.
+
+HELP
+
+If a build fails, read the editor message. Shorten event text or remove
+a room if a cartridge fills up. An invalid edit can stop a preview until
+you correct the problem. Start with a copy of a working project.
+Play the studio examples at https://www.drunkyetistudio.com/roms/retro/
+For help use https://www.drunkyetistudio.com/help/
