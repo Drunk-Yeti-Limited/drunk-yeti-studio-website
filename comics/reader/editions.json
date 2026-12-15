@@ -1,9 +1,49 @@
 [
   {
+    "id": "moly-bart-skid",
+    "title": "Moly, Bart & Skid: The Heart Under the Mountain",
+    "pages": 94,
+    "game": "https://drunkyeti.itch.io/moly-bart-skid-the-lost-spring"
+  },
+  {
+    "id": "drunk-yeti",
+    "title": "Drunk Yeti · Book 1",
+    "pages": 54,
+    "game": "/games/yeti-brawl/"
+  },
+  {
+    "id": "xero",
+    "title": "XERO · Temple comics",
+    "pages": 2,
+    "game": "/games/xero/",
+    "direct": true
+  },
+  {
+    "id": "klay-karts",
+    "title": "Klay Karts: The Unfinished Circuit",
+    "pages": 54,
+    "game": "/games/klay-karts/",
+    "direct": true
+  },
+  {
+    "id": "kingdom-kitty",
+    "title": "Kingdom Kitty: The Unwritten Door",
+    "pages": 40,
+    "game": "https://drunkyeti.itch.io/pocket-patch-soundtrack",
+    "direct": true
+  },
+  {
+    "id": "snowlight",
+    "title": "Snowlight · Book 1",
+    "pages": 50,
+    "game": "/games/snowlight/",
+    "direct": true
+  },
+  {
     "id": "dillingham",
     "title": "Dillingham · Issue 1",
     "pages": 32,
-    "game": "https://dillingham-salmon-run.bluefox6.chatgpt.site"
+    "game": "/games/dillingham-salmon-run/"
   },
   {
     "id": "riggins",
@@ -12,27 +52,57 @@
     "game": "https://drunkyeti.itch.io/riggins"
   },
   {
-    "id": "moly-bart-skid",
-    "title": "Moly, Bart & Skid: The Heart Under the Mountain",
-    "pages": 94,
-    "game": "https://moly-bart-skid-lost-spring.bluefox6.chatgpt.site"
-  },
-  {
-    "id": "drunk-yeti",
-    "title": "Drunk Yeti · Book 1",
-    "pages": 54,
-    "game": "https://drunkyeti.itch.io/yeti-brawl"
-  },
-  {
     "id": "penpals",
     "title": "PenPals · Book 1",
     "pages": 30,
-    "game": "https://drunkyeti.itch.io/penpals-battle"
+    "game": "/games/penpals/"
   },
   {
     "id": "penpals-midnight",
     "title": "PenPals: The Midnight Makeover",
     "pages": 26,
-    "game": "https://drunkyeti.itch.io/penpals-battle"
+    "game": "/games/penpals/"
+  },
+  {
+    "id": "figure",
+    "title": "FIGURE: Every Figure Has a Story",
+    "pages": 70,
+    "game": "https://drunkyeti.itch.io/figure",
+    "direct": true
+  },
+  {
+    "id": "mikeyland",
+    "title": "Mikeyland: An Inked Odyssey",
+    "pages": 74,
+    "game": "https://drunkyeti.itch.io/mikeylan-inked-odyssey",
+    "direct": true
+  },
+  {
+    "id": "collision-course",
+    "title": "Collision Course: The Space Between",
+    "pages": 106,
+    "game": null,
+    "direct": true
+  },
+  {
+    "id": "ex-can-spray",
+    "title": "Ex, Can & Spray: The Great Lid-Off",
+    "pages": 114,
+    "game": "https://drunkyeti.itch.io/ex-can-spray-great-lid-off",
+    "direct": true
+  },
+  {
+    "id": "deathwish",
+    "title": "DeathWish: Therapy",
+    "pages": 73,
+    "game": "https://drunkyeti.itch.io/deathwish-everafter-garden",
+    "direct": true
+  },
+  {
+    "id": "hope-and-despair",
+    "title": "Hope and Despair: The Cruet",
+    "pages": 102,
+    "game": "https://drunkyeti.itch.io/hope-and-deapir-the-cruet",
+    "direct": true
   }
 ]

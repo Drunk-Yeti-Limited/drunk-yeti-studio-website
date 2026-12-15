@@ -1,6 +1,7 @@
 """Index public studio pages, release posts, support topics and catalog releases."""
 import json
 import board_games
+import bookshelf
 import toys
 import card_games
 import retro_games
@@ -96,6 +97,7 @@ def build(page, write, pages, products, posts, catalog):
             terms.append('Yeti Frostpass')
         add(release['url'], release['title'], release.get('description') or '', 'release',
             f'Release · {storefront}', ' '.join(terms))
+    index.extend(bookshelf.entry(book) for book in bookshelf.editions())
     write('assets/site-search.json', json.dumps(index, ensure_ascii=False, separators=(',', ':')) + '\n')
 
     description = 'Find games, action figures, tools, studio news and support.'

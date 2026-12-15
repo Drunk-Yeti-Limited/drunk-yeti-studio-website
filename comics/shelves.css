@@ -1,0 +1,16 @@
+.comic-menu,.resume,.issue>div{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;justify-content:space-between}
+.comic-menu{padding:1rem 0;border-block:2px solid currentColor}
+.comic-menu label{display:flex;flex:1 1 20rem;align-items:center;gap:1rem;font-weight:750}
+.comic-menu input,.comic-menu button,.resume a,.issue .read{background:#122339;color:#f4fbff;font:inherit;font-weight:700;border-radius:1rem;padding:.72rem 1rem;text-decoration:none;min-height:46px;border:2px solid #122339}
+.comic-menu input{background:white;color:#14203a;min-width:0;flex:1;font-weight:500}.comic-menu button{cursor:pointer;background:#72eddb;color:#122339}
+.resume{margin:1rem 0;padding:1rem;background:#ffdf85;color:#10192b;border:2px solid;border-radius:1rem}.resume[hidden],.issue[hidden]{display:none!important}
+.shelves{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:clamp(1rem,2vw,2.2rem);padding-bottom:3rem}
+.shelves .issue{display:flex;flex-direction:column;justify-content:space-between;gap:.8rem;padding:.85rem;background:#fcfbf2;color:#101d34;border:2px solid #101d34;border-radius:1rem;box-shadow:4px 5px #101d34;min-width:0}
+.issue .cover{display:block;text-decoration:none;color:inherit;perspective:900px}
+.issue .cover img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:radial-gradient(ellipse,#465375,#0d172c);border-radius:.54rem;padding:.55rem;transform-origin:left;transition:transform .25s,box-shadow .25s}
+.issue h2{margin:.85rem 0 0;font-size:1.19rem;line-height:1.24;color:inherit}
+.issue>div{gap:.4rem}.issue .read{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex:1;padding:.65rem .8rem;border-radius:.7rem}.read span{font-size:.875rem;color:#96fced}
+.issue .tie{font-size:.9rem;color:#122339;display:inline-block;padding:.8rem .2rem}
+.more-stories{margin-top:1rem}.issue a:focus-visible,.comic-menu :focus-visible{outline:3px solid #da5837;outline-offset:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.issue .cover:is(:hover,:focus) img{transform:rotateY(-10deg) rotateZ(-1deg);box-shadow:7px 8px 0 #70e4d1}}
+@media(max-width:520px){.shelves{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.shelves .issue{padding:.52rem;box-shadow:2px 3px #101d34}.issue h2{font-size:1rem}.issue .read{flex-wrap:wrap;gap:.15rem;font-size:.94rem;padding:.5rem}.issue .read span{font-size:.81rem}.issue .tie{padding:.45rem}.comic-menu label{gap:.5rem}.issue .cover img{padding:.2rem}}

@@ -14,6 +14,7 @@ import rss_feeds
 import site_search
 import navigation
 import web_comics
+import bookshelf
 import tabletop_site
 from android_lineup import development_section
 from storefronts import MICROSOFT_PUBLISHER, store_link
@@ -131,7 +132,9 @@ def main():
                 '<p><a href="/games/">Browse all games</a> · <a href="/news/">Read the latest release news</a></p></aside>'
             )
         if slug == 'comics':
-            intro = web_comics.PROMO + intro
+            write('comics/index.html', bookshelf.build(recorded_page, ORIGIN))
+            urls.append('/comics/')
+            continue
         android_development = development_section(items) if is_android else ""
         if android_development:
             intro = '<p class="studio-links"><a href="#android-in-development">Android games in development ↓</a></p>' + intro

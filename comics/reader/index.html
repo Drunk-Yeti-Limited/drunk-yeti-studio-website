@@ -1,5 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comic Reader | Drunk Yeti Studio</title><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="reader.css"><script src="reader.js" defer></script></head>
-<body><main><header><a id="library" href="../">← Library</a><h1 id="title">Reader</h1><a id="game" hidden>Play the game ↗</a></header>
-<nav aria-label="Page controls"><button id="previous" type="button">← Previous</button><label>Page <select id="page"></select></label><span id="total"></span><button id="next" type="button">Next →</button></nav>
-<p id="status" role="status"></p><div id="surface"><img id="sheet" hidden></div><p class="hint">Swipe left or right, use the buttons, or press the arrow keys. Tap the page to enlarge it.</p><noscript>Enable JavaScript to turn pages.</noscript></main></body></html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Comic Reader | Drunk Yeti Studio</title><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="reader.css?v=3"><script src="reader.js?v=3" defer></script>
+</head><body><main>
+<header><a id="library" href="../">Library</a><h1 id="title">Opening book…</h1>
+<a id="game" hidden>Play game</a><button id="spread" aria-pressed="false" hidden>Two pages</button>
+<button id="zoom" aria-pressed="false" hidden>Zoom</button>
+<button id="full" hidden>Full screen</button></header>
+<section id="surface" aria-label="Reading area" tabindex="0"><div id="paper"></div></section>
+<div class="notice"><span id="status" role="status"></span> <button type="button" id="retry" hidden>Retry</button></div>
+<nav aria-label="Page controls" hidden>
+<button id="previous" aria-label="Previous page">Prev</button>
+<div class="rail"><input id="progress" type="range" min="1" value="1" aria-label="Go to page">
+<label>Page <select id="page"></select></label><span id="total"></span></div>
+<button id="next" aria-label="Next page">Next</button>
+</nav><p class="hint">Swipe or use the arrow keys to turn pages. Tap the page to zoom. Your place saves on this device.</p>
+<noscript>Enable JavaScript to read the book.</noscript>
+</main></body></html>
