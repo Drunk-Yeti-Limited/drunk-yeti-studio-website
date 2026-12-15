@@ -56,11 +56,11 @@
         "three": {
           "path": "ps1/ar3na.3d.psx.zip",
           "size": 133242,
-          "sha256": "1a068b3e27e21625f67e3be9d23289c26baf4852a029c50c85baaf28aa4119ba",
+          "sha256": "950c33d21ed75cdd13387419147934c47e1ca8389e75579d03d38283a0978b18",
           "image": "media/ar3na.3d-ps1.png",
-          "imageSha256": "ed5c08dfdd6fa327d959ec5f432dad95bcc2552c8b44b5fd1eea5e0ea70c8c7a",
+          "imageSha256": "fd3f5e569711f1f52aac30cc75bb3628582784bdbc0fa3c06e7f573da16d0bed",
           "rom": "ps1/ar3na.3d.exe",
-          "romSha256": "89d455228a7f6ae960c1b798f54356c0cb4dcb602559106d17d4f79588bc430c"
+          "romSha256": "313516faa38c17599c160bc972ffc8e7fd3e33ee60d1d76729c6fe574b214d47"
         }
       },
       "gg": {
@@ -183,11 +183,11 @@
         "three": {
           "path": "ps1/avalanca.3d.psx.zip",
           "size": 133248,
-          "sha256": "02e4a04662ca855381a77748c639537e0e43484110d36f1ec8c38f48e203db14",
+          "sha256": "a385efc18a028eff35c447a672dd64e3fb970ce5adbba504ebf09fd80e9e142c",
           "image": "media/avalanca.3d-ps1.png",
-          "imageSha256": "f35c2eb85bdc7b841ab0d7b3504d64bb626910f76aa6f14ae1f2c37d666ff82f",
+          "imageSha256": "4e11d87cd51b40f24c0482159376eb0f3ba49bd2e6be62ed4b09702a57c3bde6",
           "rom": "ps1/avalanca.3d.exe",
-          "romSha256": "227779f6d66acc4ea5273f0796d3b5fe8f185def89cc564d3779c23a34b3f6cc"
+          "romSha256": "8f81c7264a569c3a939f839b59e6a9e23d6f6888a32ea32f5fc8d7f17d32ed2f"
         }
       },
       "gg": {
@@ -310,11 +310,11 @@
         "three": {
           "path": "ps1/rockets-intensity.3d.psx.zip",
           "size": 133266,
-          "sha256": "48e79fbb5b53cf3bb2e13aa7c1a0b04d04aa14d0c9d83a23d206454dd6cebc45",
+          "sha256": "c5299db8b0624daf4dd66a980130f28593c4cb2abe77900f7ee99d189edeca74",
           "image": "media/rockets-intensity.3d-ps1.png",
-          "imageSha256": "3542837b08986a070c57287d31d4f73505f63de78b125c70848be392f11067cf",
+          "imageSha256": "5d7f6b49dcd6b596b364cf1c2dd3310fcf4797017bd3623a67152806a8918ffb",
           "rom": "ps1/rockets-intensity.3d.exe",
-          "romSha256": "3b5d8616c4bd08671a3e858978b03d2139a0dada386639e345c7a0a4709c0e0d"
+          "romSha256": "d59c2c3ce6520bab0ee2ea37677d2c7a623bb47752f2ea2183ceed458a56cc6b"
         }
       },
       "gg": {
@@ -437,11 +437,11 @@
         "three": {
           "path": "ps1/snowlight.3d.psx.zip",
           "size": 133250,
-          "sha256": "03ea62db326cbd872ffa0aab8bdf35a54d6f72e1a4d2c0c47669dac377feb23f",
+          "sha256": "16472018c1b3f00307ddb611b274e3d3f2dd5433e201ffd84046f5a4b212e5f8",
           "image": "media/snowlight.3d-ps1.png",
-          "imageSha256": "f1a5a05d8f8b459c91ae90d4027fb682c21131b5fcdc72b91427c950b685b959",
+          "imageSha256": "53a412cf45a268860582f7b848574488a2640e29dfe87d83e172c3db0db110db",
           "rom": "ps1/snowlight.3d.exe",
-          "romSha256": "a2147383a6557393141d1f68c948e8ab44708d27e5843fb396fc5e13a6cbbc87"
+          "romSha256": "25537537b63797ab573e2a20d794b20f878b57d4f24282f6c25e6bf8053d47a7"
         }
       },
       "gg": {
@@ -564,11 +564,11 @@
         "three": {
           "path": "ps1/mosswake.3d.psx.zip",
           "size": 133248,
-          "sha256": "e066a2ac61de941854ccf89b72b94963ba7ebc9f56f3e636964b6be9613396ee",
+          "sha256": "df5f6d9dcf6b4d4c4594e4f0e9900425464e70d2bae9ce8f74e2b15c149c7b06",
           "image": "media/mosswake.3d-ps1.png",
-          "imageSha256": "13142445ce64b1a99f54e0daa8f36429ffe2ad6f49261f5d7d1c6fcc140c7602",
+          "imageSha256": "a1b0c8ec1ba62d49e75a0cbc61971f4d55c826253d3113f0a803115f4a563bc6",
           "rom": "ps1/mosswake.3d.exe",
-          "romSha256": "c80c074175ac8a7db231ca0b7779cdaa7b3f9adc4bf6ecd78973189ffa90cb6c"
+          "romSha256": "247ac6cee9fbdd3ccb58c4b408e6d96b492a50f41eaed79700e5fd35077afe86"
         }
       },
       "gg": {
@@ -691,11 +691,11 @@
         "three": {
           "path": "ps1/xero.3d.psx.zip",
           "size": 133240,
-          "sha256": "62755d7bbb76facc31778f4a0d748a69b6ff817c0222f647fd20b5c69ff24cba",
+          "sha256": "7e8283d28dd326bea53124febec903adc83872c319456183ddec17892cb3ddd3",
           "image": "media/xero.3d-ps1.png",
-          "imageSha256": "6cf2fd480a791f95512a18ba799c9f07676591f4f148852d51ffa2a9f5c15b59",
+          "imageSha256": "d051dfc8a20523a45e94b138dfd4c4a2b688676f7e0d483f37e4e355e5fbdaff",
           "rom": "ps1/xero.3d.exe",
-          "romSha256": "30e10d7a4c8b8bbbed9ea981d0ad7b4464763aeee2dd17f04a038d8735f541cf"
+          "romSha256": "ad49a468e97f6a81d899da7c8485ca6711f14217fcdf1d7111936b57efcfcb2d"
         }
       },
       "gg": {
@@ -818,11 +818,11 @@
         "three": {
           "path": "ps1/klay-karts.3d.psx.zip",
           "size": 133252,
-          "sha256": "f903e81f46f4b217ca825799bedadd373dc9bb5a537d6ecd6008628e02114ae6",
+          "sha256": "a65d48c800065b65338de58fe65a6fd49c1ffbaa4a034e24119ea928a65c2f55",
           "image": "media/klay-karts.3d-ps1.png",
-          "imageSha256": "5cc4de58b04802e926b509329415364ae424fc3050692891be3de552164ffc5c",
+          "imageSha256": "748c8dc0c52584bfd0ab9d0d32af774d7a0163783094b7800a17055b1cb9327b",
           "rom": "ps1/klay-karts.3d.exe",
-          "romSha256": "408b9bdbdb998122820c7694008099ebc117f2caedec9be6f252e8dff4e50dc5"
+          "romSha256": "ad3e15e8e55799c589ff51930f68a8aee0a9bbec13faa805e64ab05bb341170e"
         }
       },
       "gg": {
@@ -945,11 +945,11 @@
         "three": {
           "path": "ps1/penpals.3d.psx.zip",
           "size": 133246,
-          "sha256": "0dc2523cac61650f68a9dccc20fbac50b08395d7c0ffa796f1d903a3010e2685",
+          "sha256": "9b0840dcc2df771dabf89abb3118f5c6cd58163b1b916db1bc465b72b0c7bef4",
           "image": "media/penpals.3d-ps1.png",
-          "imageSha256": "0832415bdc5e8601fc35bfd23e56f9c332065a7f81684469c7195ae8eb88e625",
+          "imageSha256": "41f1bfa8739ad6860d9b7f9d886ba6bb7609ee9be2560913a8e3928f05ed7a1a",
           "rom": "ps1/penpals.3d.exe",
-          "romSha256": "23d27ee09c4108556df9d3d7ca6b46a456a6a6b43e842bac2769e694f3ba9b8a"
+          "romSha256": "cef4a6b4edfe0e0d97b9b7cfd4724034e668a25aef8cc36944b76c88b41dcae8"
         }
       },
       "gg": {
@@ -1072,11 +1072,11 @@
         "three": {
           "path": "ps1/yeti-brawl.3d.psx.zip",
           "size": 133252,
-          "sha256": "312d031b7d3c55adc0245f8aed81c4f1bff40b9eb000bf39d659ae0ba8ba075a",
+          "sha256": "d48d4aa792834bab4200322436588889f89f853c8f0ecd80620fde4524a9fc0e",
           "image": "media/yeti-brawl.3d-ps1.png",
-          "imageSha256": "b13607a7c536fc394477187d297d1f187ebee532e5b2d205df4a0546a14e4870",
+          "imageSha256": "5ff02154f08981257422516939b097fcb17f40cb561e7c5839cdda23aceb2c8e",
           "rom": "ps1/yeti-brawl.3d.exe",
-          "romSha256": "061fa1a2b1b711d50ca5bab31ae7756fb4550bbabb7d51c50bfd75e4f582ef49"
+          "romSha256": "6825a05cdc7a0593a8e2bc5ad2984834507b7ca12e1f376724202bd45efb4b50"
         }
       },
       "gg": {
@@ -1199,11 +1199,11 @@
         "three": {
           "path": "ps1/dillingham-salmon-run.3d.psx.zip",
           "size": 133274,
-          "sha256": "ccd250af5478ff02e9356a79ce7a9be3f17b24821402813ed1270f7b7931e64b",
+          "sha256": "aa430a4022af44e8c78b8c43eda2089c17766bba83bf7bd495125cb7d500b63c",
           "image": "media/dillingham-salmon-run.3d-ps1.png",
-          "imageSha256": "830118d762fbef9bbe85b29fe389aeb179ffec370b1e7011aea89f873ca48db8",
+          "imageSha256": "10d24d8db92b1c0b1444b6a0c5f2c1bba7d50713e6f9113bba1eee0653566bf4",
           "rom": "ps1/dillingham-salmon-run.3d.exe",
-          "romSha256": "d4876464589b0758e50bd48c0f4bed93313a04eaf4f93678bc89d181936a2d62"
+          "romSha256": "217773de2114ea74351b7ce27dd0a994f9169b7066ccaae15aae4e7881078a4b"
         }
       },
       "gg": {
@@ -1326,11 +1326,11 @@
         "three": {
           "path": "ps1/allsport-anarchy.3d.psx.zip",
           "size": 133264,
-          "sha256": "c8f0287dad25fa3753b4a943378f251490717e12bd6db3c69ce0eda73bc070cb",
+          "sha256": "d39d7831a4a9f91d82796b526de3a65eb9089262c04b6333d2de29699a7fe39a",
           "image": "media/allsport-anarchy.3d-ps1.png",
-          "imageSha256": "7967b9325e15e4a2b01d94aac191c7053635a45c7694903ca5ca92599aac1a61",
+          "imageSha256": "0b5eb9918170370fd87ff3d76d7985505b8c0549e4577dfb6f41ae32044a7a11",
           "rom": "ps1/allsport-anarchy.3d.exe",
-          "romSha256": "17516dedc5d8761d3107634863e547855374ac6d265a84ea10d00e0c1f6f1144"
+          "romSha256": "ea4ba28f32dbeb74a766957558ba6e6417e78a3e0420f3250260fbb20f8b4dea"
         }
       },
       "gg": {
@@ -1453,11 +1453,11 @@
         "three": {
           "path": "ps1/carnival-collision.3d.psx.zip",
           "size": 133268,
-          "sha256": "bce11b0f2c6432ff536cb30f84c978a7eb49dc321dc517b85c25d6c6935eaa20",
+          "sha256": "63303fb8c3d396a4193b27be22c3f93d4a8fc33fde8bb5a255739f3e0d465d20",
           "image": "media/carnival-collision.3d-ps1.png",
-          "imageSha256": "2d2c8b3080cd167e055e1d37169f7a5d68c5bd682d0ffb7003910c31acdee324",
+          "imageSha256": "f42190635bdd319e8f22e55c65ecf03c7fed66ee0724ddf4e8097af674381a8f",
           "rom": "ps1/carnival-collision.3d.exe",
-          "romSha256": "d3091dae8339049ab55376c37f147e9540ffc3b0e0056632078ca41a167a13b7"
+          "romSha256": "f41d1c90f7f8056b433d028a06a138262f03f1ad2ce75368a9ad44908d64f314"
         }
       },
       "gg": {
@@ -1580,11 +1580,11 @@
         "three": {
           "path": "ps1/odonis-orphane-event-horizon.3d.psx.zip",
           "size": 133288,
-          "sha256": "d16a907b712a4948389dfb53a3176401d9a23596fde77bbdc93861a781da18cf",
+          "sha256": "d0f537d5c1ac9d03bcdc6d234161814e28d09890043904dca4836b5dd1d856fd",
           "image": "media/odonis-orphane-event-horizon.3d-ps1.png",
-          "imageSha256": "2f638b67108309a3a9e4d265699f0b69563675d48975d71c54338f84323ee84a",
+          "imageSha256": "f5595dc975fbd11aa4fcffecd9148fc6c07df4c6a3b4a8ae36ec7be4edc3ded7",
           "rom": "ps1/odonis-orphane-event-horizon.3d.exe",
-          "romSha256": "d96138cad2ec197ae81c0306e11d29dad4901b03637b2ec886d14a145e5bc15b"
+          "romSha256": "b3c7e5d51858a2ea332fe7fa83010d90a0823700e62ea8b370166e72d7ecb601"
         }
       },
       "gg": {
@@ -1707,11 +1707,11 @@
         "three": {
           "path": "ps1/house-of-wilds.3d.psx.zip",
           "size": 133260,
-          "sha256": "a4709c7e25b783bba4fb08ab65a6f451ac2056bc86656e436d4ff0f4879cf4f6",
+          "sha256": "5fe4115f6d646274d92e3262075b145e694e9c4c48c95b4aac8f86b740edea83",
           "image": "media/house-of-wilds.3d-ps1.png",
-          "imageSha256": "a13e52e6c5ddb5760c71ff126e84369637a2337ff68d3ded3bac07d3f8899578",
+          "imageSha256": "9e8bfcfb114466ac217823581111075e33daad8d252ddd7039301e9b6988131f",
           "rom": "ps1/house-of-wilds.3d.exe",
-          "romSha256": "22d8e76bb1ecfc04474bef0faced1e6fad4be33fdc1bd433cef228a63a9c5da0"
+          "romSha256": "26b1c1d00c93696a509b9ae53d7932fe202e47e2cd7096f1f57bd8a7d8079f77"
         }
       },
       "gg": {
@@ -1834,11 +1834,11 @@
         "three": {
           "path": "ps1/schmuck-deluxe.3d.psx.zip",
           "size": 133260,
-          "sha256": "18462cdbcc2036d8baa14655997953b753c91369dafa4957c3009354f22015ef",
+          "sha256": "9b8b756fe568d4e3c5bac6692ab5512e8545a722e43815a75091840f18680f80",
           "image": "media/schmuck-deluxe.3d-ps1.png",
-          "imageSha256": "a1328aea107a33c6a924bee3c7ef84c86e19c456dc9b8e05bc94f4f805f066ff",
+          "imageSha256": "e23a6ab587cb244f40d479e0da4da33fb47ba76003fa2e3864f379187ce409b9",
           "rom": "ps1/schmuck-deluxe.3d.exe",
-          "romSha256": "575fb36a088855e2765f2e316de3b6f932122d3072e8f933691d2ceed14e42cf"
+          "romSha256": "e8de33c49e724e81f5e9d365b350abbae0d7a2083ea59cd8aa508f17e888163c"
         }
       },
       "gg": {
@@ -1961,11 +1961,11 @@
         "three": {
           "path": "ps1/hexfold.3d.psx.zip",
           "size": 133246,
-          "sha256": "6ad79bb749248a1bd27982f6e8a90454c89f73b07b41df9b071406a4f2c9ad55",
+          "sha256": "e28f35c5f62369a425263a0cd0f13879ca9a3fd093521a373dd02b9edc436679",
           "image": "media/hexfold.3d-ps1.png",
-          "imageSha256": "af259155711a11015a9da1436661b1dfb41b84a5b4f09c1d3c57533eb2eaf54f",
+          "imageSha256": "4f8fecec2d49e76851665400ecb8e746bc47ffabd4cf385af654fb7a65a70a2a",
           "rom": "ps1/hexfold.3d.exe",
-          "romSha256": "77dfb4d2768aaa57011f8d56b0f4a422ecac29e21a6e63112119ccb8729b7df3"
+          "romSha256": "0f1d4414a8350ab15639ac761f9b73fa3c5ced9d1638a2f8c0a8bf65d23846fa"
         }
       },
       "gg": {

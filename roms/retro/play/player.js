@@ -107,7 +107,7 @@ function frame(now){
  }catch(e){fail(e)}
 }
 async function init(){
- const catalog=await (await fetch('../catalog.json?v=3d2')).json()
+ const catalog=await (await fetch('../catalog.json?v=3d3')).json()
  game=catalog.find(g=>g.slug===query.get('game'))||catalog[0]
  ext=Object.hasOwn(systems,query.get('system'))?query.get('system'):'sfc'
  const edition=game.files[ext]
@@ -163,7 +163,7 @@ async function init(){
   $('special').textContent='L · Q'
   $('right').textContent='R · E';$('view').textContent=three?'View · C':'Zoom · C'
  }
- const response=await fetch('../'+file.path+(three?'?v=3d2':''))
+ const response=await fetch('../'+file.path+(three?'?v=3d3':''))
  if(!response.ok)throw Error('Missing ROM')
  const bytes=await response.arrayBuffer()
  if(bytes.byteLength!==file.size)throw Error('Invalid size')
@@ -173,7 +173,7 @@ async function init(){
  }
  const rom=yetiArcade.unpack(bytes,ext)
  if(three){
-  const mod=await WebAssembly.instantiate(await (await fetch('courses.wasm?v=3d2')).arrayBuffer())
+  const mod=await WebAssembly.instantiate(await (await fetch('courses.wasm?v=3d3')).arrayBuffer())
   cpu=yetiArcade.course(ext,rom,mod.instance.exports)
  }else if(ext==='z64')cpu=studioCartridge(ext,rom)
  else cpu=yetiArcade.arcade(ext,rom,await (await fetch('data/'+game.slug+'.json?v=9')).json())
