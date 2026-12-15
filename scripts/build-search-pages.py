@@ -64,6 +64,10 @@ def main():
         return (studio_links.get(card['url']) or studio_links.get(card.get('packageId') or studio_pages.catalog_slug(card['url']))
                 or card['url'])
 
+    other_editions = {catalog_destination(c) for c in cards if c.get('storefront') != 'Microsoft Store'}
+    category_cards = [c for c in cards if c.get('storefront') != 'Microsoft Store'
+                      or catalog_destination(c) not in other_editions]
+
     search_pages = {}
 
     def recorded_page(path, title, description, body, schema=None, intro=None, **options):
@@ -86,7 +90,7 @@ def main():
         if storefront := storefronts.get(slug):
             items = [c for c in cards if c.get('storefront') == storefront]
         else:
-            items = [c for c in cards if c['category'] == category and c.get('storefront') != 'Microsoft Store']
+            items = [c for c in category_cards if c['category'] == category]
         markup = []
         listing_links = []
         for c in items:
@@ -170,7 +174,7 @@ def main():
     urls.extend(web_comics.build(recorded_page, write, ORIGIN))
     urls.extend(news_pages.build(recorded_page, write, posts, product_titles, studio_pages.DISCORD_INVITE))
     urls.append(rss_feeds.build(R, page, write, ORIGIN, cards, products, posts, product_titles,
-                               catalog_destination, CATEGORIES))
+                               catalog_destination, CATEGORIES, category_cards))
     urls = list(dict.fromkeys(urls))
     site_search.build(page, write, search_pages, products, posts, cards)
     article_dates = {news_pages.article_path(post): post['date'] for post in posts}

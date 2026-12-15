@@ -2137,6 +2137,45 @@
     ]
   },
   {
+    "title": "Allsport Anarchy",
+    "url": "https://apps.microsoft.com/detail/9p02dckdswgw?hl=en-US&gl=US",
+    "image": "./assets/covers/allsport-anarchy-windows.webp",
+    "description": "Find an opening and line up a shot in quick rounds across a series of sports arenas.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ],
+    "coverSource": "https://store-images.s-microsoft.com/image/apps.8720.14469121056164396.9225755c-5f66-42a4-b8c2-0ac3b186759f.55afd549-5782-4633-b118-328cf3770449"
+  },
+  {
+    "title": "Carnival Collision",
+    "url": "https://apps.microsoft.com/detail/9p4wsklz7rbn?hl=en-US&gl=US",
+    "image": "./assets/covers/carnival-collision-windows.webp",
+    "description": "Choose a slot in the carnival lobby, jump into a minigame, or set out on an Expedition.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ],
+    "coverSource": "https://store-images.s-microsoft.com/image/apps.24681.14580463181907539.1a533e24-e255-411b-b9d2-6d059cd11bdf.57d93f52-5c07-4ecb-817a-0d433e19424a"
+  },
+  {
+    "title": "Odonis Orphane: Event Horizon",
+    "url": "https://apps.microsoft.com/detail/9ntvncgr6s2x?hl=en-US&gl=US",
+    "image": "./assets/covers/odonis-orphane-event-horizon-windows.webp",
+    "description": "Wall-jump through industrial ruins and turn enemy fire against sentries in this third-person action adventure.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ],
+    "coverSource": "https://store-images.s-microsoft.com/image/apps.50044.14411220874307743.e04db392-1716-4a7f-a325-10a8964c54ac.e368e694-ca98-47e1-b852-3f1b1356ac0a"
+  },
+  {
     "title": "Drunk Yeti's House of Wilds — Android",
     "url": "https://play.google.com/store/apps/details?id=com.drunkyeti.houseofwilds",
     "image": "./assets/covers/chainfall-pi.webp",
