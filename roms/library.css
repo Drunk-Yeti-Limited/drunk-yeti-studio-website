@@ -47,7 +47,7 @@
   cursor: pointer;
 }
 .rom-actions small { margin-left: 10px; }
-.rom-actions .rom-play, #nes .rom-actions a { background: var(--ink); color: white; }
+.rom-actions .rom-play { background: var(--ink); color: white; }
 .rom-actions a:hover { box-shadow: 3px 3px var(--ink); transform: translate(-1px,-1px); }
 .rom-card figure { margin: 0; padding: var(--gutter); color: white; background: var(--ink); }
 .rom-card video {

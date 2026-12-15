@@ -23,6 +23,22 @@ class RetroGames(unittest.TestCase):
         self.assertEqual(nes[:4], b'NES\x1a')
         self.assertEqual(len(nes), 16 + nes[4] * 16384 + nes[5] * 8192)
 
+    def test_browser_players(self):
+        page = (ROMS / 'index.html').read_text(encoding='utf-8')
+        for slug, folder in [('game-boy', 'play'), ('nes', 'play-nes')]:
+            player_url = f'/roms/{folder}/'
+            article = page.split(f'<article id="{slug}"', 1)[1].split('</article>', 1)[0]
+            self.assertIn(f'class="rom-play" href="{player_url}"', article)
+            self.assertTrue((ROMS / folder / 'index.html').is_file())
+            for section in ('play', 'games/ar3na'):
+                self.assertIn(player_url, (ROOT / section / 'index.html').read_text(encoding='utf-8'))
+        nes = ROMS / 'play-nes'
+        self.assertIn('/roms/ar3na-circuit.nes', (nes / 'player.js').read_text(encoding='utf-8'))
+        for asset in ('player.js', 'player.css', 'vendor/jsnes.min.js'):
+            self.assertIn(asset, (nes / 'index.html').read_text(encoding='utf-8'))
+            self.assertTrue((nes / asset).is_file())
+        self.assertTrue((nes / 'vendor/jsnes-LICENSE.txt').is_file())
+
     def test_library_links(self):
         for path in ('', 'games', 'games/ar3na', 'play'):
             self.assertIn('href="/roms/"', (ROOT / path / 'index.html').read_text(encoding='utf-8'))

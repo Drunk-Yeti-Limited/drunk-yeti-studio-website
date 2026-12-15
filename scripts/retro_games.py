@@ -3,10 +3,10 @@ from html import escape
 
 PATH = '/roms/'
 TITLE = 'ROMs & emulation'
-INTRO = 'Play Arena Circuit in your browser or download a Game Boy or NES ROM for your emulator.'
+INTRO = 'Play Arena Circuit for Game Boy and AR3NA Circuit for NES in your browser, or download the ROMs for your emulator.'
 DATE = '2026-12-15'
 GAMES = (
-    dict(slug='game-boy', name='Arena Circuit', platform='Game Boy', media='gb', youtube='pyYPECueySo',
+    dict(slug='game-boy', name='Arena Circuit', platform='Game Boy', player='/roms/play/', media='gb', youtube='pyYPECueySo',
          file='play/rom/arena-circuit.gb', size='256 KB', stats='15 arenas · 8 tours',
          description='Survive 120 rounds. Shoot through walls, save a burst for tight corners and earn 50 extra points for a flawless round.',
          controls=[('D-pad', 'Move and aim'), ('A', 'Fire forward'), ('B', 'Fire in four directions'), ('Start', 'Begin or check your stats')],
@@ -14,7 +14,7 @@ GAMES = (
          video='A black-and-white run through the first tour, from the open floor of First Light to the narrow passages of The Crown.',
          shots=['A burst between the pillars of The Crown', 'A shot across the walls of Overlook',
                 'A close encounter in Needles', 'Two guards closing in at The Crown']),
-    dict(slug='nes', name='AR3NA Circuit', platform='NES', media='nes', youtube='OR6W_J-M6iI',
+    dict(slug='nes', name='AR3NA Circuit', platform='NES', player='/roms/play-nes/', media='nes', youtube='OR6W_J-M6iI',
          file='ar3na-circuit.nes', size='24 KB', stats='16 rings · 4 wardens',
          description='Face a warden every fourth ring. Weave between sparks, hold your firing line and trigger a pulse to clear incoming shots.',
          controls=[('D-pad', 'Move and aim'), ('Hold A', 'Keep firing'), ('B', 'Use a pulse'), ('Start', 'Begin, pause or retry')],
@@ -26,7 +26,8 @@ GAMES = (
 
 PROMO = ('<section class="callout"><h2>ROMs &amp; emulation</h2>'
          '<p>Try the 120-round Game Boy circuit or take on four wardens in the NES edition.</p>'
-         '<p><a href="/roms/play/">Play Arena Circuit in your browser</a> · '
+         '<p><a href="/roms/play/">Play Arena Circuit (Game Boy)</a> · '
+         '<a href="/roms/play-nes/">Play AR3NA Circuit (NES)</a> · '
          '<a href="/roms/">Watch gameplay and download both ROMs</a></p></section>')
 
 
@@ -56,8 +57,8 @@ def entry(game):
     slug = game['slug']
     name = game['name']
     base = PATH + 'media/' + game['media']
-    browser = ('<a class="rom-play" href="/roms/play/">▶ Play in browser</a>'
-               if slug == 'game-boy' else '')
+    browser = (f'<a class="rom-play" href="{game["player"]}" '
+               f'aria-label="Play {name} for {game["platform"]} in browser">▶ Play in browser</a>')
     actions = ''.join(f'<dt>{key}</dt><dd>{action}</dd>' for key, action in game['controls'])
     gallery = ''.join(
         f'<a href="{base}-{i}.png"><img src="{base}-{i}.png" alt="{escape(alt)}" loading="lazy"></a>'
@@ -97,6 +98,7 @@ def build(page, write, origin):
          'url': url + '#' + g['slug'], 'description': g['description'],
          'author': {'@type': 'Organization', 'name': 'Drunk Yeti Studio'},
          'downloadUrl': url + g['file'], 'video': video(g, origin),
+         'potentialAction': {'@type': 'PlayAction', 'target': origin + g['player']},
          'screenshot': [f"{url}media/{g['media']}-{i}.png" for i in range(1, 5)]}
         for g in GAMES]
     schema = {'@context': 'https://schema.org', '@type': 'CollectionPage',
@@ -104,9 +106,11 @@ def build(page, write, origin):
     body = '<section class="wide rom-library" aria-label="Games">' + ''.join(map(entry, GAMES)) + '''
     </section>
     <section class="wide rom-help"><h2>How to play</h2>
-    <div><h3>In your browser</h3><p>Open <a href="/roms/play/">Arena Circuit</a>.
-    Press Enter to start, use the arrow keys to move, Z to fire and X for a burst.
-    On a phone, use the on-screen controls. Clearing site data removes your save.</p></div>
+    <div><h3>In your browser</h3><p>Choose <a href="/roms/play/">Game Boy</a> or
+    <a href="/roms/play-nes/">NES</a>. Press Enter to start, use the arrow keys to move, Z to fire,
+    X for a burst or pulse and Space to pause. On a phone, use the on-screen controls.</p>
+    <p>Game Boy progress saves in this browser. On NES, press Shift at the title to choose a difficulty.
+    Keep the tab open to keep your run.</p></div>
     <div><h3>In an emulator</h3><p>Download the file for your system. Use your emulator’s Open or Load ROM command
     to select the .gb or .nes file, then map the D-pad, A, B, Start and Select. Enable battery saves for Game Boy.</p></div>
     </section>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Play AR3NA Circuit for NES · Drunk Yeti Studio</title>
+  <meta name="description" content="Play AR3NA Circuit for NES in your browser. Dodge sparks and take on four wardens in 16 rings on Normal or Expert.">
+  <link rel="canonical" href="https://www.drunkyetistudio.com/roms/play-nes/">
+  <meta property="og:image" content="https://www.drunkyetistudio.com/roms/media/nes-1.png">
+  <meta name="theme-color" content="#14242b">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="player.css">
+  <script defer src="vendor/jsnes.min.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <header>
+    <a href="/roms/#nes" aria-label="Back to ROMs and emulation">← ROMs</a>
+    <h1>AR3NA Circuit <span>NES</span></h1>
+    <div class="tools">
+      <button id="sound" aria-label="Mute sound" title="Mute sound" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg>
+      </button>
+      <button id="pause" disabled>Pause</button>
+      <button id="full" aria-label="Full screen" title="Full screen" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="screen" aria-label="Game screen">
+      <canvas width="256" height="240" aria-label="AR3NA Circuit for NES" aria-describedby="tips"></canvas>
+      <div id="notice" role="status">
+        <p>Loading AR3NA Circuit…</p>
+        <noscript>Enable JavaScript or <a href="/roms/ar3na-circuit.nes" download>download the NES ROM</a>.</noscript>
+      </div>
+      <div id="break" hidden>
+        <strong>Paused</strong>
+        <button id="resume">Resume game</button>
+        <small>Keep this tab open to keep your run.</small>
+      </div>
+    </section>
+    <div id="pad" aria-label="Move and aim" role="group">
+      <span data-dir="UP">▲</span><span data-dir="LEFT">◀</span>
+      <span data-dir="DOWN">▼</span><span data-dir="RIGHT">▶</span>
+    </div>
+    <div class="menu">
+      <button data-key="SELECT"><kbd>Shift</kbd> Select</button>
+      <button data-key="START"><kbd>Enter</kbd> Start</button>
+    </div>
+    <div class="actions">
+      <button data-key="B" aria-label="B · Pulse"><kbd>X</kbd><b>B</b> Pulse</button>
+      <button data-key="A" aria-label="A · Fire"><kbd>Z</kbd><b>A</b> Fire</button>
+    </div>
+    <p id="tips"><kbd>↑ ↓ ← →</kbd> Move &amp; aim</p>
+    <p class="hint">Select changes difficulty on the title screen</p>
+  </main>
+</body>
+</html>
