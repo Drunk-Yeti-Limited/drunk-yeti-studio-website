@@ -7,7 +7,7 @@ import retro_maker
 ROOT = Path(__file__).resolve().parents[1] / 'roms' / 'retro'
 PATH = '/roms/retro/'
 TITLE = 'Retro arcade'
-INTRO = 'Explore 16 featured games on nine consoles. Open 3D campaigns for local multiplayer, or try 60 more games in Arcade Shorts.'
+INTRO = 'Explore 16 featured games on nine consoles. Open 3D campaigns for local multiplayer, or try 60 more games in Studio ports.'
 GAMES = json.loads((ROOT / 'catalog.json').read_bytes())
 SHORTS = json.loads((ROOT / 'brands/catalog.json').read_bytes())
 BY_PAGE = {'/games/' + game['slug'] + '/': game for game in GAMES}
@@ -24,9 +24,9 @@ SYSTEMS = [
 ]
 ALIASES = dict(z64='N64', sfc='SNES Mode 7', md='Mega Drive Genesis', exe='PSX PS1', gg='GG', gba='GBA', sms='SMS', gb='GB DMG', gbc='GBC')
 CAMPAIGNS = ('both', '3D campaigns', '3d', 'Play a quick match or an eight-stage solo campaign. Twelve games support local multiplayer. Each PlayStation game features an instrumental by A Rocket’s Intensity.')
-LINKS = f'<a href="{PATH}brands/">Arcade Shorts</a><a href="{PATH}3d/">3D campaigns</a>' + ''.join(f'<a href="{PATH}{folder}/">{name}</a>' for _,name,folder,_ in SYSTEMS)
+LINKS = f'<a href="{PATH}brands/">Studio ports</a><a href="{PATH}3d/">3D campaigns</a>' + ''.join(f'<a href="{PATH}{folder}/">{name}</a>' for _,name,folder,_ in SYSTEMS)
 BANNER = f"""<section class="wide port-call"><div><strong>16 games · 144 console editions</strong>
-<p>Play in the browser or download a ROM. Try local multiplayer and 3D campaigns on N64 and PlayStation, plus 60 more titles in Arcade Shorts.</p>
+<p>Play in the browser or download a ROM. Try local multiplayer and 3D campaigns on N64 and PlayStation, plus 60 more titles in Studio ports.</p>
 <p class="arc-links">{LINKS}</p></div><a href="{PATH}">Open retro arcade →</a></section>"""
 
 
@@ -73,7 +73,7 @@ def card(i, g, platforms):
         image = PATH + f['image']
         suffix = 'PS1 ZIP' if key.startswith('exe') else '.' + key.split('-')[0]
         alt = E(f'{g["name"]} on {label}')
-        controls = g['controls']
+        controls = g.get('guide',g['controls'])
         stages = ''
         if key.endswith('-3d'):
             controls = g['course']['keys']
@@ -127,7 +127,7 @@ def build(page, write, origin):
             <p>Tested in ParaLLEl N64, Snes9x, Genesis Plus GX, mGBA and PCSX-ReARMed. Physical consoles are untested. Browser versions use the same game logic with web graphics and audio. Timing can differ.</p>
             <p><a href="{PATH}play-guide.txt">Read the controls</a> · <a href="{PATH}drunk-yeti-3d-original.zip" download>Original three-course games (archive)</a> · <a href="{PATH}catalog.json">File checksums</a> · <a href="/roms/">Original NES and Game Boy games</a></p>
           </details>
-          <p><a href="{PATH}brands/">Arcade Shorts · 60 additional games on all nine consoles →</a></p>
+          <p><a href="{PATH}brands/">Studio ports · 60 additional games on all nine consoles →</a></p>
           <div class="arc-tools" hidden>
             <label>Find a game<input type="search" id="arc-filter" placeholder="Title, mode or genre"></label>
             <label>Show edition<select id="arc-choose">{options}</select></label>
@@ -167,22 +167,27 @@ def big_intro():
 
 def build_shorts(page,write,origin):
     path=PATH+'brands/'
-    title='Arcade Shorts'
-    intro='60 studio spin-offs, nine consoles and 540 playable editions. Pick a game, try a three-round challenge or download a console pack.'
-    buttons=''.join(f'<a href="{path}shorts-{key}.zip" download>{name}<small>ZIP ↓</small></a>' for key,name in [('all','All 540 games')]+[(folder,name) for _,name,folder,_ in SYSTEMS])
-    options=''.join(f'<option value="{ext}">{name}</option>' for ext,name,_,_ in SYSTEMS)
+    title='Studio ports'
+    ordered=sorted(SYSTEMS,key=lambda row:row[0]!='md')
+    intro='Play 60 games in your browser or download their ROMs. Start with Sega Genesis and explore all nine consoles.'
+    buttons=''.join(f'<a href="{path}shorts-{key}.zip" download>{name}<small>ZIP ↓</small></a>' for key,name in [('all','All 540 editions')]+[(folder,name) for _,name,folder,_ in ordered])
+    options=''.join(f'<option value="{ext}">{name}</option>' for ext,name,_,_ in ordered)
     cards=[]
     for i,g in enumerate(SHORTS,1):
-        c=card(i,{**g,'course':{'name':'','levels':[]}},SYSTEMS)
+        c=card(i,{**g,'course':{'name':'','levels':[]}},ordered)
         c=c.replace('play/?game=', 'play/?collection=arcade&amp;game=')
         c=c.replace('Enlarge ','Open browser capture of ')
         c=c.replace(f'<a href="/games/{g["slug"]}/">{E(g["name"])}</a>',E(g['name']))
+        c=c.replace('</h2>',f'</h2><p>{g["stages"]} stages · {E(g["guide"])}</p>' if g['stages']>1 else f'</h2><p>78-card deal · {E(g["guide"])}</p>')
+        if g['slug']=='orbitbreak':
+            c=c.replace('data-text="','data-text="Orbitbreak ',1)
         cards.append(c)
     body=f"""
     <div class="wide arcade">
-      <nav aria-label="Arcade library" class="arc-systems"><a href="/roms/">ROMs and emulation</a><a href="{PATH}">Featured games</a><a href="{PATH}3d/">3D campaigns</a><a href="{path}" aria-current="page">Arcade Shorts</a></nav>
-      <p>These short games share a set of arcade rules. Each card describes the challenge you’ll play here. The screenshots show the browser players. For larger adventures and multiplayer, visit <a href="{PATH}3d/">3D campaigns</a>.</p>
-      <details class="arc-packs"><summary>Download all 540 games or choose a console</summary><div class="arc-pack-grid">{buttons}</div>
+      <nav aria-label="Arcade library" class="arc-systems"><a href="/roms/">ROMs and emulation</a><a href="{PATH}">Featured games</a><a href="{PATH}3d/">3D campaigns</a><a href="{path}" aria-current="page">Studio ports</a></nav>
+      <p>Build the fish processing line in Dillingham, cast a spell by tracing a loop in MANA or bank a marble through the bells in Pocket Bellworks. Each 2D port focuses on selected mechanics from the original game. Maps, physics, campaigns and player counts differ from the full releases.</p>
+      <p><a href="{path}shorts-genesis.zip" download>Download all 60 Genesis ROMs ↓</a> · <a href="{path}play-guide.txt">Read the controls</a> · <a href="{PATH}3d/">Featured 3D games</a></p>
+      <details class="arc-packs"><summary>Download all 540 editions or choose a console</summary><div class="arc-pack-grid">{buttons}</div>
       <p>Extract each ZIP. PS-X EXE files open inside a PlayStation emulator. <a href="{path}play-guide.txt">Controls</a> · <a href="{path}catalog.json">Checksums</a></p></details>
       <div class="arc-tools" hidden><label>Find a game<input id="arc-filter" type="search" placeholder="Title or genre"></label>
       <label>Show console<select id="arc-choose">{options}</select></label><output aria-live="polite">60 games</output><button type="button">Reset</button></div>

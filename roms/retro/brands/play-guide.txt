@@ -1,7 +1,9 @@
-DRUNK YETI STUDIO  /  ARCADE SHORTS
+DRUNK YETI STUDIO  /  STUDIO PORTS
 
-60 small score challenges on nine consoles. These are original arcade spin-offs.
-They use a shared set of rules, with their own maps or tuning, palettes and sprites.
+60 games on nine consoles. Each port focuses on specific mechanics in a 2D format.
+The campaigns, physics, controls and player counts differ from the full releases.
+Most games are solo. Pass the controller in Block Battler and Rubberband Frenzy.
+Controller instructions use A and B for the primary and secondary actions.
 Play and compare all versions at https://www.drunkyetistudio.com/roms/retro/brands/
 
 Press Start to begin, pause, continue or retry. Use the directional pad.
@@ -11,182 +13,182 @@ Genesis uses A or C and B. On PlayStation use Cross and Circle. For other
 systems use A and B. Extract PS-X EXE files and load them in a PS1 emulator.
 No BIOS or emulator is included. The studio retains game and artwork rights.
 
-Raiders: Sunday Lines / AURORA SLALOM
-Steer through flags and press A to jump over trees.
+Raiders: Sunday Lines / SKATE AND PADDLE / 6 stages
+A PUMP OR PADDLE / B TRICK OR BRAKE. On odd routes pump A on the halfpipe and land a B trick at either lip. On the creek steer left and right, paddle A through buoy pairs and brake with B to line up.
 
-Dillingham: Outbound / DOCK DISPATCH
-Move the crate under salmon. Hold A to sort out boots.
+Dillingham: Outbound / BRISTOL BAY FREIGHT / 6 stages
+A LOAD OR UNLOAD / B CHANGE VEHICLE. Collect salmon at the fish dock by forklift. A lifts and unloads at the truck, crane and boat. B changes equipment. Slow down on rough ground to keep a pallet balanced.
 
-Wilderfront / ELEMENTAL SIEGE
-Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
+Wilderfront / TIDE EMBER GROVE / 6 stages
+B FACTION / A CAST / WATER FIRE OR REGROW. Cycle factions with B. Target the opposing terrain and cast A. Tide puts out fire, Ember burns trees and Grove reclaims water. Your elemental army advances as you convert ground. Stop the rival at the left bank.
 
-Voxel Royale / JUNGLE RING OUT
-Move left or right. Press A to jump and B to knock a nearby rival toward the edge.
+Voxel Royale / ISLAND SUMO / 5 stages
+MOVE / A SHOVE / B DASH INTO RIVAL. Knock the monkey off the island with A at close range. B rushes a tile in your facing direction. Break crates on impact. Each knockout shrinks the arena.
 
-Desktop Daydream / CLOUD POCKETS
-Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+Desktop Daydream / PIP ON THE TASKBAR / 6 stages
+A JUMP / B GRAPPLE / FIND MAIL THEN EXIT. Jump onto the open windows with A. B catches the roaming pointer when it passes overhead. Gather the two lost messages before climbing to the top window.
 
-Pocket Bellworks / CHIME BANK
-Move left or right to block. Press A to serve left or B to serve right.
+Pocket Bellworks / CLOCKWORK BELLS / 8 stages
+MOVE AIM / A SHOOT / B RESET THE MARBLE. Aim the marble in eight directions. Strike with A and bank it off the brass rails. Hit both bells to open the pocket, then sink the marble. B returns it to the tee without silencing bells.
 
-Tidebreak / TIDAL BRIDGES
-Hold A while crossing ink. Collect every pencil and head for the gate.
+Tidebreak / DRAIN FOLD DELIVER / 8 stages
+B SWAP / A USE / SKID MOLY THEN BART. B changes lead. Use A at the spring as Skid to drain it, fold the window edge as Moly, then carry the sun crystal to its socket as Bart. The door opens on the right.
 
-DeathWish: Everafter Garden / SPIRIT LANTERNS
-Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+DeathWish: Everafter Garden / WISHLING HOUSEHOLD / 6 stages
+B CHOOSE / A CARE / MATCH BOTH THEN WEAVE. Move between the two spirits and offer food, sleep, a game or company with A. B cycles care. Fulfil both requests before the Zodiac clock runs down, then weave them at the central lantern.
 
-Raiders: Margin Play / FIND THE DOORS
-Use the D-pad to collect cells, then head for the lift. Press A to dash.
+Raiders: Margin Play / THE FINAL SHOW / 6 stages
+MOVE TO SCENE / A / B CHOICE / A CONFIRM. Walk to the glowing scene and press A to read the decision. B changes the answer and A commits it. Your decisions change the next encounter, the score and the final scene. Prepare the last show, from rehearsals to the summer farewell.
 
-MANA / MANA STORM
-Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
+MANA / DRAW TO CAST / 6 stages
+HOLD A TRACE A LOOP / B CHANGE SPELL. Hold A and trace a closed shape on the arena. Return to the starting tile and release A to cast. B chooses a damage spell or a healing shield. Longer loops do more damage. Avoid the rival while mana recharges.
 
-Mannequin Fighter / AFTER HOURS
-Move left or right. Press A to jump and B to knock a nearby rival toward the edge.
+Mannequin Fighter / AFTER HOURS / 6 stages
+A STRIKE / B SPECIAL / MOVE TO EVADE. Close in and tap A to chain three strikes for a launch. The ring signals a guard. Press B close to throw and break guard, or at distance to sidestep. Beat six opponents.
 
-Kingdom Kitty / PAPER FOLDS
-Hold A while crossing ink. Collect every pencil and head for the gate.
+Kingdom Kitty / RESTORE THE FOLDS / 6 stages
+B SWAP / A CAST / MATCH THREE SYMBOLS. Touch each fold with the matching cat selected. Cycle with B and cast with A. Once the folds are fixed, meet the guardian and open the northern gate.
 
-Kingdom Kitty II / THE SILENT BELL
-Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+Kingdom Kitty II / THE SILENT BELL / 8 stages
+A STRIKE / B SPECIAL / MOVE TO EVADE. Cross eight districts. Step within reach and chain three A strikes to stagger the soldier. B dashes toward it with brief protection. Finish each duel to wake the district bell.
 
-Riggins / PAPER CITY
-Use the D-pad to collect cells, then head for the lift. Press A to dash.
+Riggins / THE IMPOSSIBLE LESSON / 5 stages
+PUSH SHAPE TO RING / A PENCIL / B CLIMB. Approach the clay sphere from the left and push it into its socket. A turns the pencil into a crossing. Climb the far cliff with B to reach Meepmop.
 
-The Paper Arcade / INK GALLERY
-Use the D-pad to find the star. Press A before the countdown runs out.
+The Paper Arcade / THE PAPER ARCADE / 6 stages
+A SERVE OR TURN / B FLIP / REVERSE. Alternate between two paper cabinets. Odd stages play paddle rally with Left and Right. Even stages steer the ink snake to stars without crossing your trail. In the rally use A to serve and B to reverse.
 
-Mikeyland / AN INKED ODYSSEY
-Hold A while crossing ink. Collect every pencil and head for the gate.
+Mikeyland / HOLD THE INK LINE / 5 stages
+A SET ENDS / B LEVEL / JOIN BANKS WITH INK. Mark two level anchor points with A. Walk the ink line with the fishbowl and press B before the balance meter fills. Carry it across, then board the saucer.
 
-Ex, Can & Spray / THE GREAT LID OFF
-Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
+Ex, Can & Spray / THE GREAT LID OFF / 6 stages
+B EX / CAN / SPRAY / PUSH RESCUE FLY. As Ex push the cart right to the striped dock. Switch with B. Can delivers the passenger from the lower left to the shelter. Spray uses A from the cliff edge to hop one gap. Reach the flag.
 
-Riggins and the Borrowed Sun / MEEPMOP MEADOW
-Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+Riggins and the Borrowed Sun / BORROWED SUN / 6 stages
+B CHANGE LEAD / A HINGE BELLS OR OAR. Switch between Meepmop and Riggins. Use A to repair the small hinge as Meepmop, echo the wren on three bells, then change to Riggins for the ferry oar. Bring the lamp home.
 
-Brassroot Hallow / MOON HARVEST
-Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+Brassroot Hallow / MAIL FERRY FARM / 5 stages
+B SELECT / A TEND / PLANT WATER AND CROSS. Tend the two beds. Choose Emberturn or Moonpea with B and plant with A, then choose water. Water both plants, then visit the center hive with Cross to breed a Stargourd. Repeat on the next moon.
 
-FIGURE / GALLERY LIGHTS
-Use the D-pad to find the star. Press A before the countdown runs out.
+FIGURE / THE OPENING / 8 stages
+MOVE TO SCENE / A / B CHOICE / A CONFIRM. Walk to the glowing scene and press A to read the decision. B changes the answer and A commits it. Your decisions change the next encounter, the score and the final scene. Ask before sketching and plan the opening during the blackout.
 
-Hope & Despair: The Cruet / ESCAPE THE SHADOW
-Use the D-pad to collect cells, then head for the lift. Press A to dash.
+Hope & Despair: The Cruet / PANGEA MEMORIES / 6 stages
+B HOPE OR DESPAIR / A CARRY OR LISTEN. Hope restores a torn memory and carries it to the well. Despair plays the speaker at each of three voices in order. Follow the stars, then return to the bending boat.
 
-Punk Skeleton / THE LAST NERVE
-Move left or right. Press A to jump and B to knock a nearby rival toward the edge.
+Punk Skeleton / THE LAST NERVE / 7 stages
+MATCH A OR B AT RING / UP DOWN CHANGE LANE. Bring eight speakers online. Switch lanes with Up and Down. Hit A or B as the matching note enters the ring. Keep a streak through seven sets with progressively shorter beat intervals.
 
-DeathWish: The Hour That Would Never End / THE ENDLESS HOUR
-Use the D-pad to collect cells, then head for the lift. Press A to dash.
+DeathWish: The Hour That Would Never End / THE LATE CLOCK / 4 stages
+B HOPE OR DESPAIR / A INSPECT OR REPAIR. Follow Hope to the broken clockwork. Memorize the three bells and repeat them as Despair. Each new district changes the sequence. Align the couplers and free the Keeper at the final dial.
 
-PenPals: Postcards After Dark / NIGHT INK
-Hold A while crossing ink. Collect every pencil and head for the gate.
+PenPals: Postcards After Dark / THE NIGHT OFFICE / 7 stages
+HOLD A DRAW / B POST / TRACE THE GOLD DOTS. Draw a continuous path through four guide marks by holding A as you move. Release at the envelope and use B to post it. Seven postcards change the guide and destination.
 
-Splinter & Fuse / BREAK THE PLAN
-Use the D-pad to collect cells, then head for the lift. Press A to dash.
+Splinter & Fuse / BREAK THE PLAN / 5 stages
+A BREAK / B MAGNET / TIME THE TRUCK DROP. Break the chock at the ramp with A. B engages the magnet above a loose engine block. Release it with B over the truck. Load both blocks without missing the moving bed.
 
-Cross World Overdive / TURBO CIRCUIT
-Steer into clay. Press A just before a barrier and line up with it to score.
+Cross World Overdive / LAND WATER SKY / 7 stages
+A DRIFT / B BOOST / LEFT RIGHT TO STEER. Keep the racer on course as land turns to water and then sky. Hold A while steering into the bend to build boost. B spends it to pass the rival. Win the race before the rival reaches the line.
 
-Sixfold / SIX SUIT PAIRS
-Move left or right and press A to pick each card in a pair. Press B to redraw at the cost of a heart.
+Sixfold / SIX SUIT KLONDIKE / 1 stages
+A MOVE / B FOUNDATION / 6 SUITS ACE TO KING. A six-suit open deal with 78 cards. Left and Right select a stack. B sends its top card to its suit pile, from ace through king. Move a card with A to an opposite-color card one higher, or to the spare column. The top row shows each foundation. Clear all six.
 
-Comet Kettle / ORBIT BANK
-Move left or right to block. Press A to serve left or B to serve right.
+Comet Kettle / COSMIC TEA / 6 stages
+A LAUNCH / B RECALL / AIM THEN USE GRAVITY. Aim by moving the launch marker. A sends the comet toward it. The planet bends the path nearby. Collect all three mint leaves across attempts and land in the kettle. B recalls your comet.
 
-Moonlight Commons / ROOFTOP HARVEST
-Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+Moonlight Commons / ROOFTOP HABITAT / 6 stages
+B PIECE / A BUILD / LIGHT FLOWERS FOR MOTHS. Lay a lantern, flowers, pond and roost in that order. Place each next to the previous one, horizontally or vertically. An occupied square cannot be reused. Moths arrive when the roost is ready.
 
-MOLY, BART & SKID / THE LOST SPRING
-Steer through flags and press A to jump over trees.
+MOLY, BART & SKID / THE LOST SPRING / 5 stages
+B SWAPS / A ACTION / ROLL FLY AND DIVE. Moly rolls the rock aside with A, Bart flies to the star and carries it to the shrine, then Skid dives through the water seal. Walk into the Heartwell to restore the spring.
 
-Bottle Tuesdays / WEATHER JARS
-Move the crate under salmon. Hold A to sort out boots.
+Bottle Tuesdays / FORECAST ORDERS / 6 stages
+B INGREDIENT / A POUR / FILL THE TWO JARS. The customer wants two matching ingredients in order. Select sun, rain or wind with B and pour with A. Each correct recipe sells a bottled forecast. Wrong mixtures empty both jars.
 
-Orbitbreak / ALIEN FRONTIER
-Steer left or right. Hold A to fire. Save B for a group of drones. You get two pulses.
+Clock Out, Ghost In / CLOCK OUT GHOST IN / 8 stages
+WALK THEN A CLOCK OUT / B RESET YOUR RECORD. Walk from the door onto the red pad in eight moves or fewer and clock out with A. Replay your route as a ghost while walking a second route. Hold both pads at once. B clears the recording.
 
-Desktop Impact / TASKBAR RUMBLE
-Move left or right. Press A to jump and B to knock a nearby rival toward the edge.
+Desktop Impact / DESKTOP IMPACT / 6 stages
+A STRIKE / B SPECIAL / MOVE TO EVADE. Fight across the desktop. Chain A strikes, or use B to fling an icon from range and break the window. Sidestep the rival by changing rows.
 
-Lastlight Battery / LIGHTHOUSE WATCH
-Steer left or right. Hold A to fire. Save B for a group of drones. You get two pulses.
+Lastlight Battery / EIGHT TIDES / 8 stages
+A FIRE / B PULSE / AIM WITH THE D PAD. Defend the central lighthouse for eight tides. Face an incoming boat and fire with A. Shooting too fast locks the cannon until it cools. B spends a charged pulse to drive the tide back.
 
-Quadrift: Gravity Riot / GRAVITY RIOT
-Move the crate under salmon. Hold A to sort out boots.
+Quadrift: Gravity Riot / FOUR WALLS / 7 stages
+D PAD GRAVITY / B TURN / A DROP / MATCH 4. Choose the gravity wall and rotate with B. A sends the center cluster to that wall. Complete a four-cell strip to blast it away. The timer drops the cluster if you wait too long.
 
-Parcel Junction / SORT THE FREIGHT
-Move the crate under salmon. Hold A to sort out boots.
+Parcel Junction / RAIL DISPATCH / 8 stages
+A TURN / B DISPATCH / ALIGN ALL SWITCHES. Move along the switchboard and rotate the junctions with A. Match each incoming line to its depot, then press B to dispatch. The second cart waits one beat at the crossing. A wrong switch stops the run.
 
-Flipper Riot / DRAIN DEFENSE
-Move left or right to block. Press A to serve left or B to serve right.
+Flipper Riot / BATTLE PINBALL / 6 stages
+LEFT A / RIGHT B / DEFEND YOUR DRAIN. Time A and B to flip the ball into the rival drain. Hit a moving star while you own the ball to steal a point. The top paddle chases your shots.
 
-Pocket Pandemonium / GUMMY BANK SHOTS
-Move left or right to block. Press A to serve left or B to serve right.
+Pocket Pandemonium / GUMMY POOL / 5 stages
+A STRIKE / B RESPOT / AIM WITH THE D PAD. Aim the white ball with the pad. A strikes. Transfer momentum by hitting the gummy ball, then send it to either end pocket. B repositions the cue behind the gummy. Bank off the rails for a better angle.
 
-Blackout Salvage / RECOVER THE CARGO
-Use the D-pad to collect cells, then head for the lift. Press A to dash.
+Blackout Salvage / FLOODED STATION / 6 stages
+A USE / B LAMP / RESTORE 2 AND EXTRACT. Switch on your lamp with B to cross the flooded wiring. A restores each relay and picks up two crates. Return to the top-left hatch with all four before the flood overtakes the room.
 
-Bubble Buddies / MATCH THE CHARMS
-Move left or right and press A to pick each card in a pair. Press B to redraw at the cost of a heart.
+Bubble Buddies / MOON MARKET / 6 stages
+A DROP / B CHARM / MERGE PAIRS THEN SHIP. Left and Right choose a jar. Use B to change the inner charm and A to drop a bubble. Two matching shells merge. Two matching charms seal the gift. Press Up to launch a finished pair.
 
-Oddly Stacked / CRATE THE SCULPTURES
-Move the crate under salmon. Hold A to sort out boots.
+Oddly Stacked / TRAVELING FAIR / 6 stages
+A DROP / B ROTATE / NEST A RING IN A CUP. Slide between three workbenches. Rotate a cup upright with B, drop it with A, then nest the smaller ring inside. Balance the star on top and press Up to ship the sculpture. A bad fit costs a heart.
 
-Midnight Loot / GHOST MARKET
-Use the D-pad to collect cells, then head for the lift. Press A to dash.
+Midnight Loot / THE HAUNTED MARKET / 7 stages
+A TAKE / B BANK / CURSE GROWS EACH TAKE. Choose a curio with Left or Right and take it with A. Pair the same kind for a bonus. Every take increases the curse risk. Bank with B before you lose the satchel. Meet the quota to reach the next stall.
 
-Cornerfall / CHAOS CIRCUIT
-Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
+Cornerfall / CORNER CHAOS / 7 stages
+A PLACE / B ROTATE / UP+A BLAST NEIGHBORS. Start in the corner. Rotate your domino with B, place beside friendly land with A and take enemy territory. Hold Up and press A to blast a path. Each turn the rival grows from the opposite side.
 
-Chainfall / CHAIN BRIDGES
-Hold A while crossing ink. Collect every pencil and head for the gate.
+Chainfall / CHAIN JUMPS / 7 stages
+D PAD SELECT STONE / A PICK / A LAND. Choose a blue stone with A. Land two spaces away across an adjacent red stone to capture it. Keep jumping along the same row or column. B cancels a selection. Clear the red stones.
 
-Nexus Wars / CRYSTAL GUARD
-Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
+Nexus Wars / ENERGY NODES / 7 stages
+A PLACE / B ROTATE / CLAIM CYAN FOR CASCADE. Rotate a two-hex piece with B. Place with A next to your blue territory. Overwrite rival tiles, including energy nodes, to cascade into nearby hexes. Race the opposing red front.
 
-Snowball Showdown / SNOW FORT SIEGE
-Move to aim. Hold A to fire or press B near a hunter for a pulse. You get three pulses per round.
+Snowball Showdown / WINTER CUP / 6 stages
+A THROW / B DASH / CHARGE 3 FOR A STORM. Face a rival in the same row or column and tap A to throw. B dashes out of danger. Land three hits to unleash an avalanche with B. Dodge incoming snowballs as the rival closes in.
 
-AR3NA: Foosball Circuit / SPRING CUP
-Move left or right to block. Press A to serve left or B to serve right.
+AR3NA: Foosball Circuit / SPRING FLICK / 5 stages
+UP DOWN SLIDE RODS / A KICK / B SPRING. Slide two rods with Up and Down. A times the kick, B springs your front player forward. Aim with Up or Down on contact, bank off a side rail and beat the moving keeper.
 
-Yeti Below / MINE THE CAVERN
-Hold A while crossing ink. Collect every pencil and head for the gate.
+Yeti Below / UNDER THE CABIN / 7 stages
+A DIG / B GO HOME / SELL ORE FOR TOOLS. Move across the dig face. A excavates a tile, with richer ore deeper down. B returns to the cabin to sell what you carry and upgrade shovel strength. Clear the sales target.
 
-Odd Fixes / QUICK REPAIRS
-Use the D-pad to find the star. Press A before the countdown runs out.
+Odd Fixes / THE WORKBENCH / 7 stages
+A TEST / B TOOL / A FIX MATCHING FAULT. Probe each component with A. A leaf needs cleaning, a bolt needs wiring and a cross needs sealing. Choose the matching tool with B and use A again. Finish three customer repairs a day for seven days.
 
-Pocket Patch / TINY HARVEST
-Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+Pocket Patch / A PATCH OF GREEN / 5 stages
+B DECOR / A SET / BUILD FOR 3 VISITORS. B picks a flower, bench or tree. A places it on empty roof space. Give each visitor the pair shown in the upper right by placing the second item next to the first. Leave your earlier gardens in place.
 
-Rubberband Frenzy / BOUNCE CUP
-Move left or right to block. Press A to serve left or B to serve right.
+Rubberband Frenzy / TRIANGLE CHAINS / 5 stages
+A CLAIM / B NEXT EDGE / 3 EDGES KEEP THE TURN. Two players share a controller. Choose a triangle with Left or Right. B selects an edge, A claims it. Complete a triangle for a point and another turn. Win two of three triangles to take the board.
 
-Hover Rancher / LOST HERD
-Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+Hover Rancher / HOVER FRONTIER / 5 stages
+A HARVEST / B DEPLOY / DEFEND AND RETURN. Drive the hovercraft to harvest crystals with A. Spend two crystals with B to place a sentry. Lure the drone into the sentry area and defend the ranch through the next wave.
 
-Squirrel Idle Tycoon / ACORN FACTORY
-Move the crate under salmon. Hold A to sort out boots.
+Squirrel Idle Tycoon / PRODUCTION BAY / 6 stages
+A WORK / B HIRE / ICE WATER ACORNS. Select a station with Left or Right. A gathers ice, melts ice to water or sells water for acorns. B hires a squirrel at the selected station for two acorns. Automated lines keep working as you expand.
 
-Emu Empire / NEST PATROL
-Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+Emu Empire / THE EMU KING / 6 stages
+A WORK / B HIRE / TAX LUMBER OIL SIEGE. Move through tax, lumber, oil and siege. A collects the selected resource. B spends two gold to hire an automatic worker there. Siege costs one of each resource and earns reputation. Win enough sieges to ascend.
 
-Block Battler / QUICK BLOCKS
-Use the D-pad to find the star. Press A before the countdown runs out.
+Block Battler / BLOCK BATTLER / 5 stages
+MOVE / B TURN / A DROP / PASS AFTER EACH DROP. Two players share a controller and a compact well. Move with Left and Right and rotate with B. The seven pieces cycle in I, O, T, Z, S, J, L order. The top bar previews width. A locks it. Complete a line to claim a point and clear it. Fill the well and the round ends.
 
-Dillingham / NIGHT SHIFT
-Move the crate under salmon. Hold A to sort out boots.
+Dillingham / THE SALMON LINE / 6 stages
+A UNLOAD / B PROCESS / SORT AND SHIP THE CATCH. Start at the dock with A. Follow the conveyor, using B at the fillet station for fish or at the bin for boots. Collect the crate at packing with A and dispatch at the truck with B.
 
-Goat Nuclear Clicker / MELTDOWN
-Use the D-pad to find the star. Press A before the countdown runs out.
+Goat Nuclear Clicker / OPERATION MELTDOWN / 6 stages
+A CLICK / B UPGRADE / FULL BAR + UP ASCENDS. Tap A to increase goat energy. Spend four with B to automate a reactor. At nine energy press Up to detonate and ascend. Each new galaxy keeps your reactors and increases the target.
 
-Space Pinball / COSMIC RETURN
-Move left or right to block. Press A to serve left or B to serve right.
+Space Pinball / ASTEROID TABLE / 6 stages
+LEFT A / RIGHT B / DEFEND YOUR DRAIN. Use the two flippers to keep a UFO in play. Collide with asteroids and collect the roaming star. A launches toward the right and B sends the UFO left.
 
-Ortega Sauce: Alexandria / RUNWAY LIGHTS
-Use the D-pad to find the star. Press A before the countdown runs out.
+Ortega Sauce: Alexandria / ALEXANDRIA TOUR / 6 stages
+MATCH A OR B AT RING / UP DOWN CHANGE LANE. Choose a runway outfit with Left or Right and step out with A. Run the DJ decks with Up and Down and match A or B to the beat. Build a streak to advance the world tour.
 
-Rillward / RIVER PATH
-Use the D-pad to collect leaves and reach the gate. Press A to dash past the wisp.
+Rillward / THE SALTGLASS COMPACT / 8 stages
+B CREW / A ACT / MOVE ONE STEP PER TURN. Command three crew members with B. Move the active unit between the two sluices and the ark socket. Use A on each marker with its matching crew number. An adjacent A strikes the pursuer. Each move gives the enemy a turn.

@@ -29,7 +29,7 @@ def build(page, write, pages, products, posts, catalog):
     add('/desktop-buddy/', 'Drunk Yeti Desktop Buddy', 'Download our desktop pet and connect it to the studio website.',
         'product', 'Tool', 'virtual companion desktop Windows Mac macOS Linux mascot')
     for game in retro_collection.SHORTS:
-        add(retro_collection.PATH+'brands/#'+game['slug'], game['name']+' · Arcade Shorts',
+        add(retro_collection.PATH+'brands/#'+game['slug'], game['name']+' · Studio ports',
             game['description'], 'product', 'Retro game',
             'nine consoles retro ROM game download play browser Nintendo N64 Sega Genesis SNES PS1 Game Boy GBA Game Gear Master System '+game['genre']+' '+game['sub'])
     for game in retro_collection.GAMES:
