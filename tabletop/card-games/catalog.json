@@ -305,6 +305,60 @@
     ]
   },
   {
+    "slug": "the-lost-spring",
+    "series": "Moly, Bart & Skid",
+    "title": "The Lost Spring",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/moly-bart-skid-the-lost-spring.html",
+    "style": "Cooperative river puzzle",
+    "pitch": "Carry the current home through five reaches. Match ranks with Moly, Bart and Skid, and conserve Flow to restore the Heartwell.",
+    "play": "Clear two gates in three team turns at each reach. Clubs roll at or above the gate rank, diamonds carry at or below it, and spades match parity. Hearts echo the last hero.",
+    "players": "1–4",
+    "minutes": "15 min",
+    "count": 54,
+    "extra": "three small objects or a pencil",
+    "mode": "Cooperative",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "harbor-manifest",
+    "series": "Dillingham",
+    "title": "Harbor Manifest",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/dillingham-harbor-manifest.html",
+    "style": "Freight dispatch",
+    "pitch": "Work together at the Dillingham waterfront to fill contracts, connect departures and move at least 18 freight before the shift ends.",
+    "play": "Match a contract’s suit for two freight or serve it with a different suit at equal or higher rank for one. Match the previous departure’s suit for a bonus. Stop after ten dispatches or fourteen turns.",
+    "players": "1–4",
+    "minutes": "15 min",
+    "count": 54,
+    "extra": "pencil or small counters",
+    "mode": "Cooperative",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
+    "slug": "after-the-bell",
+    "series": "Raiders",
+    "title": "After the Bell",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/raiders-after-the-bell.html",
+    "style": "Route drafting",
+    "pitch": "Build three-card afternoon routes through Aurora, choosing cards from a shared street. Score matching sequences and diverse suits.",
+    "play": "Play one card onto your route, then draft from the street or stock. Score every three-card line for distinct suits, rising ranks and consecutive runs. The best score after three lines wins.",
+    "players": "2–4",
+    "minutes": "15 min",
+    "count": 54,
+    "extra": "paper and pencil or another way to record points",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ]
+  },
+  {
     "slug": "fivefold-blush-yeti",
     "series": "Fivefold",
     "title": "Fivefold Blush Yeti",
