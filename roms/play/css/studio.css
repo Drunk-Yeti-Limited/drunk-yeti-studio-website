@@ -1,0 +1,36 @@
+body { --bar: 52px; background: #0c1c22; font-family: 'Trebuchet MS', Arial, sans-serif; }
+header {
+  height: var(--bar);
+  box-sizing: border-box;
+  padding: 6px clamp(8px, 2vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #14242b;
+  font-size: 14px;
+}
+header h1 { margin: 0; font-size: 18px; }
+header a { color: #82dcf5; text-decoration: none; font-weight: bold; }
+header button { background: #caff61; padding: 7px 12px; border-radius: 5px; font: bold 14px Arial; border: 0; color: #14242b; cursor: pointer; }
+#game { inset: var(--bar) 0 0; height: auto; justify-content: center; align-items: center; }
+body #game canvas { width: 100% !important; height: 100% !important; max-width: none; min-height: 0; }
+#notice { position: absolute; z-index: 2; top: var(--bar); left: 0; right: 0; background: #faf6e9; color: #14242b; padding: 8px; margin: 0; text-align: center; }
+#notice:empty { display: none; }
+#controller { opacity: 1; }
+.capsuleBtn, .roundBtn { color: white; }
+.roundBtn { background: #ad2057; }
+.capsuleBtn { background: #425962; font-size: 12px; }
+#controller .btnPressed { background: #caff61; color: #14242b; }
+@media (max-width: 880px) { header span { display: none; } }
+@media (max-width: 359px) { header h1 { font-size: 15px; } }
+@media (orientation: portrait) { .touch #game { bottom: 210px; } }
+@media (orientation: landscape) {
+  body { --bar: 44px; }
+  .touch #game { left: 18%; right: 18%; width: auto; }
+  .touch #controller { bottom: calc(50% - 22px); }
+}
+@media (orientation: landscape) and (max-width: 860px) {
+  .touch #game { left: 22%; right: 22%; }
+  .touch #controller { width: 125%; transform-origin: bottom left; transform: scale(.8) translateY(50%); }
+}

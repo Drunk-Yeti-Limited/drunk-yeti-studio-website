@@ -1,0 +1,87 @@
+.rom-library, .rom-help {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 42px);
+  margin-top: 36px;
+}
+.rom-card {
+  --accent: #caff61;
+  --ink: #14242b;
+  --gutter: clamp(16px, 2.1vw, 30px);
+  padding: 0;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  gap: 0;
+  border-radius: 14px;
+  scroll-margin-top: 22px;
+}
+.rom-card#nes { --accent: #82dcf5; }
+.rom-heading, .rom-controls { padding: var(--gutter); }
+.rom-heading { background: var(--accent); display: flex; flex-direction: column; }
+.rom-strip, .rom-card figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font: bold 13px/1.45 Consolas, monospace;
+}
+.rom-strip { text-transform: uppercase; letter-spacing: .03em; }
+.rom-strip strong { background: var(--ink); padding: 4px 12px; color: var(--accent); }
+.rom-card h2 { font-size: clamp(30px, 3.6vw, 50px); letter-spacing: -.05em; margin: 18px 0 8px; }
+.rom-card p { margin: 0; font-size: 16px; line-height: 1.5; }
+.rom-heading p { flex: 1; margin-bottom: 22px; }
+.rom-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.rom-actions a, #rom-viewer button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #14242b;
+  border-radius: 6px;
+  padding: 12px 16px;
+  background: #fff;
+  color: #14242b;
+  text-decoration: none;
+  font: bold 15px/1.25 'Trebuchet MS', Arial, sans-serif;
+  cursor: pointer;
+}
+.rom-actions small { margin-left: 10px; }
+.rom-actions .rom-play, #nes .rom-actions a { background: var(--ink); color: white; }
+.rom-actions a:hover { box-shadow: 3px 3px var(--ink); transform: translate(-1px,-1px); }
+.rom-card figure { margin: 0; padding: var(--gutter); color: white; background: var(--ink); }
+.rom-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 10 / 9;
+  object-fit: contain;
+  background: #000;
+  border-radius: 5px;
+}
+.rom-card figcaption { margin: 13px 0 18px; }
+.rom-card figcaption a { color: var(--accent); }
+.rom-shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.rom-shots a { display: block; cursor: zoom-in; }
+.rom-shots img { display: block; width: 100%; height: auto; border-radius: 3px; image-rendering: pixelated; }
+.rom-shots a:hover, .rom-card figure a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.rom-controls h3, .rom-help h3 { margin: 0; font-size: 24px; }
+.rom-controls dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-size: 16px; }
+.rom-controls dt { font-weight: bold; }
+.rom-controls dd { margin: 0; }
+.rom-controls p { border-top: 1px solid #ced4cd; padding-top: 16px; color: #384e55; }
+.rom-help { margin-top: 60px; row-gap: 18px; }
+.rom-help h2 { grid-column: 1/-1; margin: 0; font-size: 36px; letter-spacing: -.04em; }
+.rom-help h3 { font-size: 19px; }
+.rom-help p { margin: 5px 0; font-size: 16px; }
+#rom-viewer { color: white; background: #14242b; border: 0; border-radius: 12px; padding: 16px; }
+#rom-viewer::backdrop { background: #061721e6; }
+#rom-viewer form { text-align: right; }
+#rom-viewer img { display: block; max-width: 78vw; max-height: 68vh; margin: 14px auto 0; image-rendering: pixelated; }
+#rom-viewer p { margin: 12px 0 0; font-size: 15px; }
+@media (max-width: 800px) {
+  .rom-library, .rom-help { grid-template-columns: minmax(0, 1fr); }
+  .rom-card { display: block; grid-row: auto; }
+  .rom-strip { font-size: 12px; }
+  .rom-library { gap: 32px; }
+}
+@media (max-width: 470px) { .rom-actions a { width: 100%; } }

@@ -1,0 +1,41 @@
+"""Ensure the public ROMs remain playable, discoverable and correctly paired."""
+from pathlib import Path
+import json
+import unittest
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[2]
+ROMS = ROOT / 'roms'
+
+
+class RetroGames(unittest.TestCase):
+    def test_release_files(self):
+        page = (ROMS / 'index.html').read_text(encoding='utf-8')
+        player = ROMS / 'play'
+        export = json.loads((player / 'gbstudio.json').read_bytes())
+        self.assertIn('/roms/play/' + export['rom'], page)
+        gb = (player / export['rom']).read_bytes()
+        self.assertEqual(len(gb), 32768 << gb[0x148])
+        self.assertEqual((-sum(gb[0x134:0x14d]) - 25) & 255, gb[0x14d])
+        self.assertEqual((player / 'js/binjgb.wasm').read_bytes()[:4], b'\0asm')
+        self.assertIn('/roms/ar3na-circuit.nes', page)
+        nes = (ROMS / 'ar3na-circuit.nes').read_bytes()
+        self.assertEqual(nes[:4], b'NES\x1a')
+        self.assertEqual(len(nes), 16 + nes[4] * 16384 + nes[5] * 8192)
+
+    def test_library_links(self):
+        for path in ('', 'games', 'games/ar3na', 'play'):
+            self.assertIn('href="/roms/"', (ROOT / path / 'index.html').read_text(encoding='utf-8'))
+        records = json.loads((ROOT / 'assets/site-search.json').read_bytes())
+        urls = {row['url'] for row in records}
+        self.assertTrue({'/roms/', '/roms/#game-boy', '/roms/#nes'} <= urls)
+        entries = [u for u in ET.parse(ROOT / 'sitemap.xml').getroot()
+                   if u.findtext('{*}loc').endswith('/roms/')]
+        self.assertEqual(len(entries), 1)
+        videos = {v.text.split('/')[-1] for v in entries[0].findall('.//{*}content_loc')}
+        self.assertEqual(videos, {'gb.mp4', 'nes.mp4'})
+        for video in videos:
+            self.assertEqual((ROMS / 'media' / video).read_bytes()[4:8], b'ftyp')
+            for i in range(1, 5):
+                shot = ROMS / 'media' / f'{Path(video).stem}-{i}.png'
+                self.assertEqual(shot.read_bytes()[:4], b'\x89PNG')

@@ -5,6 +5,7 @@ import json, html
 from urllib.parse import urlparse
 import game_coverage
 import short_films
+import retro_games
 import studio_pages
 import news_pages
 import rss_feeds
@@ -111,7 +112,7 @@ def main():
         hub={'windows':'play','steam':'play','android':'play','games':'play','tools':'create','assets':'create','mods':'play','soundtracks':'worlds','os':'create','comics':'worlds'}[slug]
         intro=f'<aside class="collection-intro"><p>Looking for a place to start? <a href="/{hub}/">Explore our {"games" if hub=="play" else "creative software" if hub=="create" else "worlds and media"} guide →</a></p></aside>'
         if slug == 'games':
-            intro = ('<aside class="collection-intro"><p><a href="/windows/">Browse Microsoft Store releases</a> · <a href="/android/">Browse Android releases</a> · <a href="/steam/">Browse Steam releases</a> · <a href="/apple/">Browse App Store releases</a> · <a href="/play/">Find browser games</a> · <a href="/tabletop/board-games/">Browse board games</a></p><p>'
+            intro = ('<aside class="collection-intro"><p><a href="/windows/">Browse Microsoft Store releases</a> · <a href="/android/">Browse Android releases</a> · <a href="/steam/">Browse Steam releases</a> · <a href="/apple/">Browse App Store releases</a> · <a href="/play/">Find browser games</a> · <a href="/roms/">ROMs &amp; emulation</a> · <a href="/tabletop/board-games/">Browse board games</a></p><p>'
                      + store_link('https://drunkyeti.itch.io/', 'Browse our itch.io catalog ↗', 'release') + '</p></aside>')
         if is_android:
             intro = (
@@ -175,6 +176,7 @@ def main():
     urls.extend(news_pages.build(recorded_page, write, posts, product_titles, studio_pages.DISCORD_INVITE))
     urls.append(rss_feeds.build(R, page, write, ORIGIN, cards, products, posts, product_titles,
                                catalog_destination, CATEGORIES, category_cards))
+    urls.append(retro_games.build(recorded_page, write, ORIGIN))
     urls = list(dict.fromkeys(urls))
     site_search.build(page, write, search_pages, products, posts, cards)
     article_dates = {news_pages.article_path(post): post.get('updated', post['date']) for post in posts}
@@ -182,6 +184,7 @@ def main():
         '<url><loc>' + ORIGIN + url + '</loc>'
         + (f'<lastmod>{article_dates[url]}</lastmod>' if url in article_dates else '')
         + (short_films.video_sitemap_entry() if url == short_films.PATH else '')
+        + (retro_games.video_sitemap_entry(ORIGIN) if url == retro_games.PATH else '')
         + '</url>'
         for url in urls
     ]

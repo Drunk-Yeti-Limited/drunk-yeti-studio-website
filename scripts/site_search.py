@@ -3,6 +3,7 @@ import json
 import board_games
 import toys
 import card_games
+import retro_games
 
 from news_pages import article_path
 from studio_pages import path as product_path
@@ -24,6 +25,11 @@ def build(page, write, pages, products, posts, catalog):
     add('/', 'Drunk Yeti Studio', 'Independent games, creative software, comics and music.', 'page', 'Studio')
     add('/desktop-buddy/', 'Drunk Yeti Desktop Buddy', 'Download our desktop pet and connect it to the studio website.',
         'product', 'Tool', 'virtual companion desktop Windows Mac macOS Linux mascot')
+    for game in retro_games.GAMES:
+        add(retro_games.PATH + '#' + game['slug'], game['name'] + ' · ' + game['platform'],
+            game['description'], 'product', 'Game',
+            'arena ar3na retro rom emulator gameplay video screenshots download ' +
+            ('gameboy gb studio html5 browser' if game['media'] == 'gb' else 'nesmaker nintendo'))
     for url, (title, description) in pages.items():
         if edition := card_games.BY_URL.get(url):
             label = 'Playing deck' if 'suits' in edition else 'Card game'
