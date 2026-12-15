@@ -1329,81 +1329,81 @@
         "image": "brands/media/the-paper-arcade-n64.png",
         "rom": "n64/the-paper-arcade.z64",
         "size": 1052672,
-        "sha256": "34e1b7fd658209b3b4468700e0413b24eab151803b0b630f089e5bb19425d6f0",
+        "sha256": "0edd82ad6e07987e8a4ae4b1d7957399bad573e598095b2dcdfec9c4c0babcaa",
         "imageSha256": "fb130efca7b03a01c28a0529a496f3bafa0cbcef86e033b588e2373bff61ad1d",
-        "romSha256": "34e1b7fd658209b3b4468700e0413b24eab151803b0b630f089e5bb19425d6f0"
+        "romSha256": "0edd82ad6e07987e8a4ae4b1d7957399bad573e598095b2dcdfec9c4c0babcaa"
       },
       "sfc": {
         "path": "brands/snes/the-paper-arcade.sfc",
         "image": "brands/media/the-paper-arcade-snes.png",
         "rom": "snes/the-paper-arcade.sfc",
         "size": 131072,
-        "sha256": "d647ebf19a24616991b7b5c7f711bc21ff78fc2dfa0cbca2a2da8b4f2ba9bb83",
+        "sha256": "da90f1f1bc940cc1dac4b68b57fe57aa408389654051ec738251d001b9de3ee7",
         "imageSha256": "fb130efca7b03a01c28a0529a496f3bafa0cbcef86e033b588e2373bff61ad1d",
-        "romSha256": "d647ebf19a24616991b7b5c7f711bc21ff78fc2dfa0cbca2a2da8b4f2ba9bb83"
+        "romSha256": "da90f1f1bc940cc1dac4b68b57fe57aa408389654051ec738251d001b9de3ee7"
       },
       "md": {
         "path": "brands/genesis/the-paper-arcade.md",
         "image": "brands/media/the-paper-arcade-genesis.png",
         "rom": "genesis/the-paper-arcade.md",
         "size": 131072,
-        "sha256": "c431cfd158ad1aa5d942bd30710feadc28f61c7ab606734a3f097c4f17e8763a",
+        "sha256": "117df11490d91f95f8e732df72b453f34fead986919e35c01333137564801a68",
         "imageSha256": "bab465f035f32ca28a656f60f3658055eb17bc1445c86ceaf4057326b2f33c60",
-        "romSha256": "c431cfd158ad1aa5d942bd30710feadc28f61c7ab606734a3f097c4f17e8763a"
+        "romSha256": "117df11490d91f95f8e732df72b453f34fead986919e35c01333137564801a68"
       },
       "exe": {
         "path": "brands/ps1/the-paper-arcade.psx.zip",
         "image": "brands/media/the-paper-arcade-ps1.png",
         "rom": "ps1/the-paper-arcade.exe",
         "size": 133258,
-        "sha256": "ea307ef3d30800217b3be0318ec1053b908030ce41dc2706a86cba4adac64015",
+        "sha256": "1353666b642acf8e3cf8ef06b1b2d876e4c3833d3be71766922e4b6535ec3d04",
         "imageSha256": "fb130efca7b03a01c28a0529a496f3bafa0cbcef86e033b588e2373bff61ad1d",
-        "romSha256": "cd3eaa21acef7f63c7f5ca6c901cf5fee3b4f062d6c419d8850c7b01b660b08e"
+        "romSha256": "f314c4bce3e42963912aee6a2c23e451295f18a3dbc3fc84580a75ef2cc8683c"
       },
       "gg": {
         "path": "brands/game-gear/the-paper-arcade.gg",
         "image": "brands/media/the-paper-arcade-game-gear.png",
         "rom": "game-gear/the-paper-arcade.gg",
         "size": 65536,
-        "sha256": "1957595ce8fe3ffa4b2f5904d115be38db06c27d53eb0eae82ff92fd40433a66",
+        "sha256": "41902cdd03b00e47cb811037349153069572195dc7e18537ac3b0d83507e6352",
         "imageSha256": "6bff16cc5cd84f8fad2ca12246b63f57a26e1a209515abca7eb0a108417f9442",
-        "romSha256": "1957595ce8fe3ffa4b2f5904d115be38db06c27d53eb0eae82ff92fd40433a66"
+        "romSha256": "41902cdd03b00e47cb811037349153069572195dc7e18537ac3b0d83507e6352"
       },
       "gba": {
         "path": "brands/gba/the-paper-arcade.gba",
         "image": "brands/media/the-paper-arcade-gba.png",
         "rom": "gba/the-paper-arcade.gba",
         "size": 131072,
-        "sha256": "9b6c30c7504ff864258180f109a5e452eeb479aab5ca601b01d6cd272f19f49c",
+        "sha256": "ef58a1801f8bacc3faeba044ebfaf5c9550736d2fa44bdc5c579ab795d15782c",
         "imageSha256": "4d78ba0dc302ca2799cd4350f4239d8df93822fd9810f1a2d97d34065aa36d56",
-        "romSha256": "9b6c30c7504ff864258180f109a5e452eeb479aab5ca601b01d6cd272f19f49c"
+        "romSha256": "ef58a1801f8bacc3faeba044ebfaf5c9550736d2fa44bdc5c579ab795d15782c"
       },
       "sms": {
         "path": "brands/master-system/the-paper-arcade.sms",
         "image": "brands/media/the-paper-arcade-master-system.png",
         "rom": "master-system/the-paper-arcade.sms",
         "size": 65536,
-        "sha256": "3d5bc1ae08e26ca462245836548a058a29fba0abb8dfe02a5bfce53f38818be7",
+        "sha256": "d3cd2cf4406e0f8211e3c92a63459c424d74ae3e32f162a74ced0f7d179a7acf",
         "imageSha256": "6cbe476fb337cbf065a6708284ca874eee369eca4a55e61cf6ee78239cc3442f",
-        "romSha256": "3d5bc1ae08e26ca462245836548a058a29fba0abb8dfe02a5bfce53f38818be7"
+        "romSha256": "d3cd2cf4406e0f8211e3c92a63459c424d74ae3e32f162a74ced0f7d179a7acf"
       },
       "gb": {
         "path": "brands/game-boy/the-paper-arcade.gb",
         "image": "brands/media/the-paper-arcade-game-boy.png",
         "rom": "game-boy/the-paper-arcade.gb",
         "size": 131072,
-        "sha256": "6154680f89922fc8a7edc30f25b6396748056f83ba45d01828d5b38c6ee57273",
+        "sha256": "55e7abba153a4eaa310e1609412be9741883bfaf1f3e2e5c726a28a85aa37803",
         "imageSha256": "01c01e11f27656c593a845b7646c74b4fb5fb21c64579932071903cb5b858add",
-        "romSha256": "6154680f89922fc8a7edc30f25b6396748056f83ba45d01828d5b38c6ee57273"
+        "romSha256": "55e7abba153a4eaa310e1609412be9741883bfaf1f3e2e5c726a28a85aa37803"
       },
       "gbc": {
         "path": "brands/game-boy-color/the-paper-arcade.gbc",
         "image": "brands/media/the-paper-arcade-game-boy-color.png",
         "rom": "game-boy-color/the-paper-arcade.gbc",
         "size": 131072,
-        "sha256": "9403134df890b5e404158ff8742fd802e82965cfa7b9c762aa3314970d12a9bd",
+        "sha256": "a35248b4efe17167dc7b9623a379edafc7961f6fa41ab2c0b430dff135d72801",
         "imageSha256": "dbcc05002c8227f082a62a84377f077d94d084e0b0490151f963e1fa15a66716",
-        "romSha256": "9403134df890b5e404158ff8742fd802e82965cfa7b9c762aa3314970d12a9bd"
+        "romSha256": "a35248b4efe17167dc7b9623a379edafc7961f6fa41ab2c0b430dff135d72801"
       }
     },
     "stages": 6,
@@ -3397,81 +3397,81 @@
         "image": "brands/media/flipper-riot-n64.png",
         "rom": "n64/flipper-riot.z64",
         "size": 1052672,
-        "sha256": "1621f5cecbc65ab88c590501647b4e472404b54bb7971e875c3b2b4b1e3fe811",
+        "sha256": "87ae7c38fce70efebbdd15e0fafaa712f358ff4ce81aedfebc0dac71b737cf00",
         "imageSha256": "5002445af33f1bb716641ed104d18d54cc125f8607c275245193d7a5e70739c9",
-        "romSha256": "1621f5cecbc65ab88c590501647b4e472404b54bb7971e875c3b2b4b1e3fe811"
+        "romSha256": "87ae7c38fce70efebbdd15e0fafaa712f358ff4ce81aedfebc0dac71b737cf00"
       },
       "sfc": {
         "path": "brands/snes/flipper-riot.sfc",
         "image": "brands/media/flipper-riot-snes.png",
         "rom": "snes/flipper-riot.sfc",
         "size": 131072,
-        "sha256": "c6f78d430846fb3287919ce92cdb09539839b538c52e1b044b1c7ffc5f215e86",
+        "sha256": "35a250109266645daebff918974a2f1a07e5764476236b08cca5c94bdb627acb",
         "imageSha256": "5002445af33f1bb716641ed104d18d54cc125f8607c275245193d7a5e70739c9",
-        "romSha256": "c6f78d430846fb3287919ce92cdb09539839b538c52e1b044b1c7ffc5f215e86"
+        "romSha256": "35a250109266645daebff918974a2f1a07e5764476236b08cca5c94bdb627acb"
       },
       "md": {
         "path": "brands/genesis/flipper-riot.md",
         "image": "brands/media/flipper-riot-genesis.png",
         "rom": "genesis/flipper-riot.md",
         "size": 131072,
-        "sha256": "da619bff25a0a07f30520c4e12cbe61c31692b554a94dd34021beeacb67c6f66",
+        "sha256": "4d50588e1e827ab09e2da81b5a5685f72f7efb97006f64952bf0fce5919280c6",
         "imageSha256": "8e8bbdb612831ac13de446e74ff1a751b4785a1aac01da461816644b5088f523",
-        "romSha256": "da619bff25a0a07f30520c4e12cbe61c31692b554a94dd34021beeacb67c6f66"
+        "romSha256": "4d50588e1e827ab09e2da81b5a5685f72f7efb97006f64952bf0fce5919280c6"
       },
       "exe": {
         "path": "brands/ps1/flipper-riot.psx.zip",
         "image": "brands/media/flipper-riot-ps1.png",
         "rom": "ps1/flipper-riot.exe",
         "size": 133250,
-        "sha256": "5c598483e750d517041446c776067e39fe5a3dfae0d70436b363ab23f41a86ee",
+        "sha256": "5438664d1f6a5e9aa6daac94512f1c662f56fd4223e379787a1074712febff41",
         "imageSha256": "5002445af33f1bb716641ed104d18d54cc125f8607c275245193d7a5e70739c9",
-        "romSha256": "43b4561f5faa1c5135247ebaddd2ff1d68af84f9207ba074b4191f782c013151"
+        "romSha256": "e389f6d11772c2b9ae117b2fae27c4656c2a9fd3609a1984143910261d9c1099"
       },
       "gg": {
         "path": "brands/game-gear/flipper-riot.gg",
         "image": "brands/media/flipper-riot-game-gear.png",
         "rom": "game-gear/flipper-riot.gg",
         "size": 65536,
-        "sha256": "e1190cb8f56201421dae5144401fa2765e3720716637c4510189c2edcae49f8c",
+        "sha256": "490fc31aa2bb1925af0cc814d92e1f976ad17cd1007867bafaf8a3af3b55a416",
         "imageSha256": "3932f5c56babec43b300c42672cabb524c8c767ec2b5b96d7c1165fa13221b4f",
-        "romSha256": "e1190cb8f56201421dae5144401fa2765e3720716637c4510189c2edcae49f8c"
+        "romSha256": "490fc31aa2bb1925af0cc814d92e1f976ad17cd1007867bafaf8a3af3b55a416"
       },
       "gba": {
         "path": "brands/gba/flipper-riot.gba",
         "image": "brands/media/flipper-riot-gba.png",
         "rom": "gba/flipper-riot.gba",
         "size": 131072,
-        "sha256": "de9973c79c2a16580cf8e475abb96b6063b31210e952c5d394e6169a0709a72a",
+        "sha256": "f1f677295fd2305b77865d74c94734acabb4239e8b6d6c533885dfdbe957b39f",
         "imageSha256": "b847ba6c0e45f0fb55495e628d6fd11936de3f58302fbd289f6d23e6aaed77c6",
-        "romSha256": "de9973c79c2a16580cf8e475abb96b6063b31210e952c5d394e6169a0709a72a"
+        "romSha256": "f1f677295fd2305b77865d74c94734acabb4239e8b6d6c533885dfdbe957b39f"
       },
       "sms": {
         "path": "brands/master-system/flipper-riot.sms",
         "image": "brands/media/flipper-riot-master-system.png",
         "rom": "master-system/flipper-riot.sms",
         "size": 65536,
-        "sha256": "da1e50122f66e81689e4c3eba42c3bc4694c8e3c6c5802ddbae1cb5925945b41",
+        "sha256": "38f5466a395388b7b0ca1d02d4ac7a70549a2fb014114dd50ea6f06cc66352c5",
         "imageSha256": "573cc9945e84b1dcdd58425d59f1703b5855ca4a843c5a9c1bf08f7d5ef76d15",
-        "romSha256": "da1e50122f66e81689e4c3eba42c3bc4694c8e3c6c5802ddbae1cb5925945b41"
+        "romSha256": "38f5466a395388b7b0ca1d02d4ac7a70549a2fb014114dd50ea6f06cc66352c5"
       },
       "gb": {
         "path": "brands/game-boy/flipper-riot.gb",
         "image": "brands/media/flipper-riot-game-boy.png",
         "rom": "game-boy/flipper-riot.gb",
         "size": 131072,
-        "sha256": "fecaf1f67de61d8c2f3ed0345729dc80cae7dc4ccfd451cb994d69930f199e4d",
+        "sha256": "037168b914cd6b8f7f3f4e5e4fd7c983abc5f254ee988141e9fa4b4a2a00241c",
         "imageSha256": "25f2a7630d802b2175ea035a02e73281621b2a2dae8020c70411f41e529bc374",
-        "romSha256": "fecaf1f67de61d8c2f3ed0345729dc80cae7dc4ccfd451cb994d69930f199e4d"
+        "romSha256": "037168b914cd6b8f7f3f4e5e4fd7c983abc5f254ee988141e9fa4b4a2a00241c"
       },
       "gbc": {
         "path": "brands/game-boy-color/flipper-riot.gbc",
         "image": "brands/media/flipper-riot-game-boy-color.png",
         "rom": "game-boy-color/flipper-riot.gbc",
         "size": 131072,
-        "sha256": "ab6ab26b2b503ad963e0ff7a3eea429e307d646ca51410373b35614ca648d01f",
+        "sha256": "b126cf6eca682987400665ca5f3e6df24f577bb6228cd1dd665d4a93bc3684b0",
         "imageSha256": "d88bc0e465b1be10cf2572d76255055c7dcf2b41f0c5bb9dc14a6e3399d49c53",
-        "romSha256": "ab6ab26b2b503ad963e0ff7a3eea429e307d646ca51410373b35614ca648d01f"
+        "romSha256": "b126cf6eca682987400665ca5f3e6df24f577bb6228cd1dd665d4a93bc3684b0"
       }
     },
     "stages": 6,
@@ -5089,81 +5089,81 @@
         "image": "brands/media/block-battler-n64.png",
         "rom": "n64/block-battler.z64",
         "size": 1052672,
-        "sha256": "67182720230c01e623833126c275a24f536d3ead1b926313713493f0adb8335e",
+        "sha256": "74d977896e7dd496d2f81f589f0bbad8f6395c34ea30bbb488ce5c8dbda91024",
         "imageSha256": "8cdc8806372685e24dc3d83cd76a2a2b6e03473f655f7f6036c90b7daadebd58",
-        "romSha256": "67182720230c01e623833126c275a24f536d3ead1b926313713493f0adb8335e"
+        "romSha256": "74d977896e7dd496d2f81f589f0bbad8f6395c34ea30bbb488ce5c8dbda91024"
       },
       "sfc": {
         "path": "brands/snes/block-battler.sfc",
         "image": "brands/media/block-battler-snes.png",
         "rom": "snes/block-battler.sfc",
         "size": 131072,
-        "sha256": "328d524db11d25e396881fe9f1bf2c76aa4963468281c967a49d6e66845131c5",
+        "sha256": "b1dfd8f934a2a02d0e5818fa3dc6ecd0e83d726119bf1cc3dc105103468a687d",
         "imageSha256": "8cdc8806372685e24dc3d83cd76a2a2b6e03473f655f7f6036c90b7daadebd58",
-        "romSha256": "328d524db11d25e396881fe9f1bf2c76aa4963468281c967a49d6e66845131c5"
+        "romSha256": "b1dfd8f934a2a02d0e5818fa3dc6ecd0e83d726119bf1cc3dc105103468a687d"
       },
       "md": {
         "path": "brands/genesis/block-battler.md",
         "image": "brands/media/block-battler-genesis.png",
         "rom": "genesis/block-battler.md",
         "size": 131072,
-        "sha256": "434571933c4ed073b47478a7651119c84f07b960ecd8b985481b8dbd0f239c00",
+        "sha256": "1f629363c00dedfa4e03474d88dd78cd43525e95872d9e4087bd524656a127f4",
         "imageSha256": "c1df8ea4ef012007ace15466c625ecf00e9aa0c9972d7642f7ff3a4c5dce0223",
-        "romSha256": "434571933c4ed073b47478a7651119c84f07b960ecd8b985481b8dbd0f239c00"
+        "romSha256": "1f629363c00dedfa4e03474d88dd78cd43525e95872d9e4087bd524656a127f4"
       },
       "exe": {
         "path": "brands/ps1/block-battler.psx.zip",
         "image": "brands/media/block-battler-ps1.png",
         "rom": "ps1/block-battler.exe",
         "size": 133252,
-        "sha256": "c3406b5b1f30aec644fb7fe5da5c69ae17d7b4a1e167d2e4ad12de7fe39d2a02",
+        "sha256": "705de866366ae2ef2f870bc36d8ecce8ef1d192127a524ead96a5965a7c1533d",
         "imageSha256": "8cdc8806372685e24dc3d83cd76a2a2b6e03473f655f7f6036c90b7daadebd58",
-        "romSha256": "4f217a39385f00c0c560d5449b5f2e5e1333972b6d6a8cf5a6dcbb03b40359b0"
+        "romSha256": "249f227b8211e81dcae567b80e34dbfa341f6e4559c32b1156465cad60eb610b"
       },
       "gg": {
         "path": "brands/game-gear/block-battler.gg",
         "image": "brands/media/block-battler-game-gear.png",
         "rom": "game-gear/block-battler.gg",
         "size": 65536,
-        "sha256": "1b1018a0e75ae61d52348fa3583d0c961c02dd314c1963084ae0e59eb72dfd6e",
+        "sha256": "832df6ea84a202046c7f61a890992ec77b09c8d579a6d2631fa02aa84ede54dd",
         "imageSha256": "e1c107a02217e4e9b21bf054fb71415650df569822e4cc4b30ef46d9fe5a6472",
-        "romSha256": "1b1018a0e75ae61d52348fa3583d0c961c02dd314c1963084ae0e59eb72dfd6e"
+        "romSha256": "832df6ea84a202046c7f61a890992ec77b09c8d579a6d2631fa02aa84ede54dd"
       },
       "gba": {
         "path": "brands/gba/block-battler.gba",
         "image": "brands/media/block-battler-gba.png",
         "rom": "gba/block-battler.gba",
         "size": 131072,
-        "sha256": "e79282d7dcfaeb5f306925227f9240263b70993e5806fc1e3645779a8dc71b23",
+        "sha256": "10dcc3eecefc9f7f9e4933798564a79bd9fcc928e5a82f0445c54b0ba6cf6ae1",
         "imageSha256": "c7b60d3e7172a3a3f7b836844ce1605d58d9a3f29f03c7f9131049c61835bdd2",
-        "romSha256": "e79282d7dcfaeb5f306925227f9240263b70993e5806fc1e3645779a8dc71b23"
+        "romSha256": "10dcc3eecefc9f7f9e4933798564a79bd9fcc928e5a82f0445c54b0ba6cf6ae1"
       },
       "sms": {
         "path": "brands/master-system/block-battler.sms",
         "image": "brands/media/block-battler-master-system.png",
         "rom": "master-system/block-battler.sms",
         "size": 65536,
-        "sha256": "1a7d84d83600514856b10c1759273020ae576f4cc2fc3aa62b4ad393c019f9fe",
+        "sha256": "04ba016d631c7127b1c067a54b8fc3d10e81368bf8baa2b92fab99ed3b2894f6",
         "imageSha256": "ef35ca45a0ef8e2a375d15c6c19cb187a77bc5f064f60fe9426f7039af098f9e",
-        "romSha256": "1a7d84d83600514856b10c1759273020ae576f4cc2fc3aa62b4ad393c019f9fe"
+        "romSha256": "04ba016d631c7127b1c067a54b8fc3d10e81368bf8baa2b92fab99ed3b2894f6"
       },
       "gb": {
         "path": "brands/game-boy/block-battler.gb",
         "image": "brands/media/block-battler-game-boy.png",
         "rom": "game-boy/block-battler.gb",
         "size": 131072,
-        "sha256": "2d981b2e13df987902742e40ecc417e8f25f5bf562ef3c4e0fb8f25d3e653937",
+        "sha256": "09dfd550a51700b1576ec8c7dabb3d310ce080af5373e910ee600b09396b09ed",
         "imageSha256": "a35b4b30e10b7b06e940436a274d40c963a01104eee207d4ff38df1768c6c6b0",
-        "romSha256": "2d981b2e13df987902742e40ecc417e8f25f5bf562ef3c4e0fb8f25d3e653937"
+        "romSha256": "09dfd550a51700b1576ec8c7dabb3d310ce080af5373e910ee600b09396b09ed"
       },
       "gbc": {
         "path": "brands/game-boy-color/block-battler.gbc",
         "image": "brands/media/block-battler-game-boy-color.png",
         "rom": "game-boy-color/block-battler.gbc",
         "size": 131072,
-        "sha256": "c066ab244140637fe6ee0e123ef7e0b6083f0f074f8f11e8308d2e0e78d13c4a",
+        "sha256": "c6536fe0fea38324611b6e77c12f1b51c9926aa4308093cff5b75dcc656e2648",
         "imageSha256": "7ad61e6a6b8cc198336747dc9615484f9c9a121e1c3543a5719db2d0e2299ea4",
-        "romSha256": "c066ab244140637fe6ee0e123ef7e0b6083f0f074f8f11e8308d2e0e78d13c4a"
+        "romSha256": "c6536fe0fea38324611b6e77c12f1b51c9926aa4308093cff5b75dcc656e2648"
       }
     },
     "stages": 5,
