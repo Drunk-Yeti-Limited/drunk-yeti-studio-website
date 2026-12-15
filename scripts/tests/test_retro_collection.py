@@ -37,6 +37,15 @@ class RetroCollection(unittest.TestCase):
                     self.assertEqual(rom[0x7ffc:0x7ffe], b'\0\x80')
         self.assertEqual(len(hashes), 48)
 
+    def test_play_links(self):
+        self.assertEqual(PAGE.count('class="port-plays"'), 16)
+        for game in GAMES:
+            for ext in game['files']:
+                url = f'/roms/retro/play/?game={game["slug"]}&amp;system={ext}'
+                self.assertEqual(PAGE.count(f'href="{url}"'), 1)
+        for name in ('index.html', 'player.css', 'player.js', 'cartridge.js'):
+            self.assertTrue((FOLDER / 'play' / name).is_file())
+
     def test_archives(self):
         for system in ('retro-collection', 'n64', 'snes', 'genesis'):
             archive = FOLDER / f'drunk-yeti-{system}.zip'

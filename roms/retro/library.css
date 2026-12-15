@@ -57,7 +57,12 @@
 .port-text h2 a:hover { text-decoration: underline; }
 .port-text > p { font-size: 16px; line-height: 1.5; margin: 12px 0 16px; }
 .port-text details { margin: auto 0 20px; color: #295967; }
-.port-downloads { display: grid; gap: 6px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.play-label { font: bold 12px/1.5 Consolas,monospace; text-transform: uppercase; letter-spacing:.05em; margin: 0 0 6px; }
+.port-plays { margin-bottom: 14px; }
+.port-plays a { display: grid; place-items: center; background: var(--ink); color: var(--label); border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: bold; min-height: 46px; }
+.port-plays a:hover,.port-plays a:focus-visible { background: var(--label); color: var(--ink); }
+@media(max-width:400px){ .port-plays a {font-size:13px} }
+.port-plays,.port-downloads { display: grid; gap: 6px; grid-template-columns: repeat(3,minmax(0,1fr)); }
 .port-downloads a { padding: 10px 0; text-align: center; font-size: 15px; border: 2px solid var(--ink); background: #fff; }
 .port-downloads a:hover, .pack-links a:hover, .port-tools button:hover { background: var(--ice); }
 .port-zoom { width: fit-content; color: #fff; background: #14242b; border: 0; border-radius: 12px; padding: 16px; }

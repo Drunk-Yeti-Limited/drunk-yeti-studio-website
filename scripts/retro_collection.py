@@ -6,12 +6,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1] / 'roms' / 'retro'
 PATH = '/roms/retro/'
 TITLE = 'Retro collection'
-INTRO = 'Sixteen Drunk Yeti games, each reimagined as a three-round 2D challenge for Nintendo 64, Super Nintendo and Sega Genesis.'
+INTRO = 'Play all 16 three-round challenges in your browser. Choose an N64, SNES or Genesis version below, or download the original ROMs.'
 GAMES = json.loads((ROOT / 'catalog.json').read_bytes())
 BY_PAGE = {'/games/' + item['slug'] + '/': item for item in GAMES}
 SYSTEMS = [('z64', 'N64', 'n64'), ('sfc', 'SNES', 'snes'), ('md', 'Genesis', 'genesis')]
 BANNER = (f'<aside class="wide port-call"><div><strong>Retro collection · 48 ROMs</strong>'
-          '<p>Explore 16 studio games on N64, SNES and Genesis.</p></div>'
+          '<p>Play all 48 N64, SNES and Genesis editions in your browser.</p></div>'
           f'<a href="{PATH}">Browse all 16 games →</a></aside>')
 
 
@@ -36,6 +36,9 @@ def card(idx, item):
     buttons = ''.join(
         f'<a href="{PATH}{files[ext]["path"]}" aria-label="Download {name} for {system}" '
         f'download>{system}<small>.{ext}</small></a>' for ext, system, folder in SYSTEMS)
+    plays = ''.join(
+        f'<a href="{PATH}play/?game={slug}&amp;system={ext}" aria-label="Play {name} for {system} in browser">'
+        f'▶ {system}</a>' for ext, system, folder in SYSTEMS)
     views = ''.join(
         f'<a href="{PATH}{files[ext]["image"]}" data-system="{system}" '
         f'aria-label="View {system} screenshot of {name}"'
@@ -54,7 +57,8 @@ def card(idx, item):
         <p>{E(item['description'])}</p>
         <details><summary>How to play</summary><p>{E(item['controls'])}</p>
           <p>On SNES use A and X for the two actions.</p></details>
-        <div class="port-downloads">{buttons}</div>
+        <div class="play-label">Play in browser</div><div class="port-plays">{plays}</div>
+        <div class="play-label">Download ROM</div><div class="port-downloads">{buttons}</div>
       </div>
     </article>"""
 
@@ -68,6 +72,8 @@ def build(page, write, origin):
         <a href="/roms/">Play Game Boy &amp; NES in your browser →</a></div>
       <div class="pack-links">{bundles}</div>
       <details><summary>Emulators, controls and play guide</summary>
+       <p>Choose a Play button to run a game in your browser. Use the arrow keys, Z, X and Enter or the on-screen controls.
+       The player runs these studio cartridges only. Sound cues are recreated in the browser.</p>
        <p>Extract the ZIP and load a ROM in an emulator for that console. We tested the full collection
        in ParaLLEl N64 with Angrylion (.z64), Snes9x (.sfc) and Genesis Plus GX (.md).
        We haven’t tested on physical consoles.</p>
@@ -94,6 +100,7 @@ def build(page, write, origin):
                   {'@type': 'VideoGame', 'name': g['name'] + ' · Retro edition',
                    'description': g['description'], 'url': origin + PATH + '#' + g['slug'],
                    'gamePlatform': ['Nintendo 64', 'Super Nintendo', 'Sega Genesis'],
+                   'potentialAction': [{'@type': 'PlayAction', 'target': origin + PATH + 'play/?game=' + g['slug'] + '&system=' + ext} for ext in g['files']],
                    'downloadUrl': [origin + PATH + f['path'] for f in g['files'].values()],
                    'screenshot': [origin + PATH + f['image'] for f in g['files'].values()]}
                   for g in GAMES]}

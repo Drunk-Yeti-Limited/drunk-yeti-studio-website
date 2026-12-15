@@ -4,7 +4,7 @@ import retro_collection
 
 PATH = '/roms/'
 TITLE = 'ROMs & emulation'
-INTRO = 'Play Arena Circuit for Game Boy and AR3NA Circuit for NES in your browser, or download 48 retro adaptations for N64, SNES and Genesis.'
+INTRO = 'Play Arena Circuit for Game Boy and AR3NA Circuit for NES in your browser, or play and download 48 retro adaptations for N64, SNES and Genesis.'
 DATE = '2026-12-15'
 GAMES = (
     dict(slug='game-boy', name='Arena Circuit', platform='Game Boy', player='/roms/play/', media='gb', youtube='pyYPECueySo',
@@ -30,7 +30,7 @@ PROMO = ('<section class="callout"><h2>ROMs &amp; emulation</h2>'
          '<p><a href="/roms/play/">Play Arena Circuit (Game Boy)</a> · '
          '<a href="/roms/play-nes/">Play AR3NA Circuit (NES)</a> · '
          '<a href="/roms/">Watch gameplay and download both ROMs</a> · '
-         '<a href="/roms/retro/">Browse 16 games on N64, SNES and Genesis</a></p></section>')
+         '<a href="/roms/retro/">Play 16 games on N64, SNES and Genesis</a></p></section>')
 
 
 def video(game, origin):

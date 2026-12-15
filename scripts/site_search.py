@@ -29,7 +29,7 @@ def build(page, write, pages, products, posts, catalog):
     for game in retro_collection.GAMES:
         add(retro_collection.PATH + '#' + game['slug'], game['name'] + ' · Retro edition',
             game['description'], 'product', 'Game',
-            'N64 Nintendo 64 SNES Super Nintendo Sega Genesis Mega Drive z64 sfc md ROM retro emulator download '
+            'N64 Nintendo 64 SNES Super Nintendo Sega Genesis Mega Drive z64 sfc md ROM retro emulator play online browser playable download '
             + game['genre'] + ' ' + game['sub'])
     for game in retro_games.GAMES:
         add(retro_games.PATH + '#' + game['slug'], game['name'] + ' · ' + game['platform'],
