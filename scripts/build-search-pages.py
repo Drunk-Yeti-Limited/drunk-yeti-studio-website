@@ -122,6 +122,10 @@ def main():
         intro=f'<aside class="collection-intro"><p>Looking for a place to start? <a href="/{hub}/">Explore our {"games" if hub=="play" else "creative software" if hub=="create" else "worlds and media"} guide →</a></p></aside>'
         if slug == 'tools':
             intro = navigation.PROMO
+        if slug == 'soundtracks':
+            intro += ('<p>Listen to individual tracks from <a href="https://3ichael7ambert.com/music/releases/the-paper-arcade-2023/">The Paper Arcade</a> '
+                      'or explore the catalogs of <a href="https://3ichael7ambert.com/music/">3ichael 7ambert</a> and '
+                      '<a href="https://3ichael7ambert.com/music/a-rockets-intensity/">A Rocket’s Intensity</a>.</p>')
         if slug == 'games':
             intro = ('<aside class="collection-intro"><p><a href="/windows/">Browse Microsoft Store releases</a> · <a href="/android/">Browse Android releases</a> · <a href="/steam/">Browse Steam releases</a> · <a href="/apple/">Browse App Store releases</a> · <a href="/play/">Find browser games</a> · <a href="/roms/">ROMs &amp; emulation</a> · <a href="/tabletop/board-games/">Browse board games</a></p><p>'
                      + store_link('https://drunkyeti.itch.io/', 'Browse our itch.io catalog ↗', 'release') + '</p></aside>')

@@ -64,17 +64,44 @@ def book_page(b, origin):
     return body, graph
 
 
+READING_PATHS = (
+    ('Races on the road and on the mountain', ('klay-karts', 'snowlight', 'xero')),
+    ('Adventures on the drawing table', ('penpals', 'penpals-midnight', 'riggins', 'mikeyland')),
+    ('When the page becomes a world', ('kingdom-kitty', 'hope-and-despair', 'collision-course')),
+    ('A day in someone else’s shoes', ('figure', 'dillingham', 'drunk-yeti')),
+    ('Unexpected traveling companions', ('ex-can-spray', 'moly-bart-skid', 'hope-and-despair')),
+    ('Stories in line and gesture', ('deathwish', 'figure', 'mikeyland')),
+    ('Up in the mountains', ('snowlight', 'drunk-yeti', 'riggins')),
+)
+
+
+def more_stories(b, books):
+    by_id = {book['id']: book for book in books}
+    sections = []
+    for theme, group in READING_PATHS:
+        if b['id'] not in group:
+            continue
+        links = []
+        for key in group:
+            if key != b['id']:
+                other = by_id[key]
+                links.append(f'<li><a href="{entry(other)["url"]}">{escape(other["title"])}</a>'
+                             f' · {other["pages"]} pages</li>')
+        sections.append(f'<h3>{escape(theme)}</h3><ul>{"".join(links)}</ul>')
+    if not sections:
+        return ''
+    return '<section class="callout"><h2>Read next</h2>' + ''.join(sections) + '</section>'
+
+
 def build_stories(page, write, origin):
     books = editions()
     paths = []
-    for i,b in enumerate(books):
+    for b in books:
         path = entry(b)['url']
         if b['id'] == 'moly-bart-skid':
             continue  # This title also has a storefront page in studio_pages.
         body, graph = book_page(b, origin)
-        neighbors = (books[i - 1], books[(i + 1) % len(books)])
-        links = ''.join(f'<li><a href="{entry(other)["url"]}">{escape(other["title"])}</a></li>' for other in neighbors)
-        body += f'<section class="callout"><h2>More from the shelf</h2><ul>{links}</ul></section>'
+        body += more_stories(b, books)
         write(path.strip('/')+'/index.html',page(path,b['title'],b['summary'],body,graph,image=cover(b)))
         paths.append(path)
     return paths
@@ -116,6 +143,9 @@ def build(page,origin):
             '<div class="resume" hidden></div>'
             f'<p id="count" role="status">{len(books)} online editions</p><div class="shelves">{"".join(cards)}</div>'
             '<section class="more-stories"><h2>Beyond the bookshelf</h2><p><a href="/comics/web/">Drunk Yeti Webcomic</a> · Alpine misadventures with Yeti and his raccoon hiking buddy.</p>'
+            '<p>Follow the letter in <a href="/comics/penpals/">PenPals</a>, then return to the drawing table for <a href="/comics/penpals-midnight/">The Midnight Makeover</a>.</p>'
+            '<p>Race with Odonis in <a href="/comics/snowlight/">Snowlight</a> or take a lap with Skip in <a href="/comics/klay-karts/">Klay Karts</a>. '
+            'For music from the studio, browse the <a href="/soundtracks/">game soundtracks</a>.</p>'
             '<p><a href="/comics/moly-bart-skid/">Moly, Bart &amp; Skid</a> · Find the original release and more editions.</p>'
             '<p><a href="https://3ichael7ambert.com/books/odonis-orphane-the-unwritten-line/">Odonis Orphane: The Unwritten Line</a> · Find a print edition or '
             '<a href="/games/odonis-orphane-event-horizon/">explore Event Horizon</a>.</p>'
