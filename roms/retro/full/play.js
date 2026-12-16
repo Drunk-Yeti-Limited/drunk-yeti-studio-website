@@ -116,7 +116,7 @@
    const s=atob(localStorage.getItem(key)||'');
    if(s.length===1024)ram.set(Array.from(s,c=>c.charCodeAt(0)));
   }catch{preserve=false}
-  const day=new Date();e.init((title==='mine'||title==='fix')?Math.floor(Date.now()/1000):(title==='parcel'||title==='dark')?day.getUTCFullYear()*10000+(day.getUTCMonth()+1)*100+day.getUTCDate():day.getFullYear()*10000+(day.getMonth()+1)*100+day.getDate());
+  const day=new Date();e.init((title==='mine'||title==='fix')?Math.floor(Date.now()/1000):(title==='parcel'||title==='dark'||title==='light')?day.getUTCFullYear()*10000+(day.getUTCMonth()+1)*100+day.getUTCDate():day.getFullYear()*10000+(day.getMonth()+1)*100+day.getDate());
   picture=context.createImageData(320,224);view=new Uint32Array(picture.data.buffer);
   screen=new Uint16Array(e.memory.buffer,e.board(),1120);pix=new Uint8Array(e.memory.buffer,e.pixels());
   colors=Uint32Array.from(new Uint16Array(e.memory.buffer,e.colors(),64),c=>{

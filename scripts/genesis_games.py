@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('light','lastlight-battery','Lastlight Battery','1 player · Coastal defense',
+ 'Hold the lighthouse until dawn. Rotate the coastal battery, manage heat and choose a refit after each wave. Dreadnoughts arrive on waves four and eight.',
+ 'Select Night Patrol for the original eight waves, Daily Watch for a date-seeded run or Endless Tide to keep going. Lead fast boats with short bursts. A full heat gauge locks the cannon until it cools to 22 percent.',
+ [('Turn','Left / Right'),('Fire','Hold Z · A'),('Pulse','X · B'),('Pause','Enter · Start'),('Select','Arrows'),('Confirm','Z · A')],
+ 'Pulse hits every boat, pushes the fleet back and vents 30 heat. It takes 16 seconds to recharge before upgrades. Assist slows boats and reduces damage but disables daily records. Set the date manually on cartridge. The browser starts with UTC. In the pause menu B opens the manual and C returns to harbor.',
+ [('watch','Defending the light against approaching boats'),('pulse','A pulse expanding from the coastal battery'),('dock','Selecting a refit between waves')]),
  ('dark','blackout-salvage','Blackout Salvage','1 player · Exploration and survival',
  'Salvage a flooded power station over five contracts. Bring cargo back, restore the relays and find the extraction hatch before the tide reaches the switchgear.',
  'Walk to a gold crate, relay or supply and press A. Return to the teal cross at home and press A to bank your cargo. Each relay costs 12 battery. The light keeps shades away. A pulse spends 18 battery to stun them for three seconds.',
