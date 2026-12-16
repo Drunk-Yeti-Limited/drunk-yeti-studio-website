@@ -27,12 +27,12 @@
  }
  const photo=q('.photo');
  if(photo)photo.onclick=()=>{
-  if(!e||![7,8].includes(e.peek(0)))return;
-  const a=document.createElement('a');a.download='pocket-patch-'+(e.peek(13)+1)+'.png';
+  if(!e||(title==='patch'&&![7,8].includes(e.peek(0))))return;
+  const a=document.createElement('a');a.download=(title==='patch'?'pocket-patch-'+(e.peek(13)+1):title==='mine'?'yeti-below':'odd-fixes')+'.png';
   a.href=canvas.toDataURL('image/png');a.click();canvas.focus({preventScroll:true});
  };
  function show(){
-  if(photo)photo.hidden=![7,8].includes(e.peek(0));
+  if(photo)photo.hidden=title==='patch'&&![7,8].includes(e.peek(0));
   for(let a=0;a<1120;a++){
    const t=screen[a],bank=(t>>>13&3)*16;
    let k=(t&2047)*32,d=(a%40)*8+((a/40)|0)*2560;
@@ -108,7 +108,7 @@
    const s=atob(localStorage.getItem(key)||'');
    if(s.length===1024)ram.set(Array.from(s,c=>c.charCodeAt(0)));
   }catch{preserve=false}
-  const day=new Date();e.init(title==='parcel'?day.getUTCFullYear()*10000+(day.getUTCMonth()+1)*100+day.getUTCDate():day.getFullYear()*10000+(day.getMonth()+1)*100+day.getDate());
+  const day=new Date();e.init((title==='mine'||title==='fix')?Math.floor(Date.now()/1000):title==='parcel'?day.getUTCFullYear()*10000+(day.getUTCMonth()+1)*100+day.getUTCDate():day.getFullYear()*10000+(day.getMonth()+1)*100+day.getDate());
   picture=context.createImageData(320,224);view=new Uint32Array(picture.data.buffer);
   screen=new Uint16Array(e.memory.buffer,e.board(),1120);pix=new Uint8Array(e.memory.buffer,e.pixels());
   colors=Uint32Array.from(new Uint16Array(e.memory.buffer,e.colors(),64),c=>{

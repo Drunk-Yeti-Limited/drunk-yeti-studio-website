@@ -5,6 +5,18 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('mine','yeti-below','Yeti Below','1 player · Mining and exploration',
+ 'Take a shovel and a cart into a 64-row cave. Recover four lost relics, build a collection and hire moles, beetles and robots to help on the next descent.',
+ 'Walk through open tiles or turn toward a block. Hold A to dig. Press C to move a cursor anywhere in the cave and dig next to an open tunnel. Look in column nine for the relic at the marked row. Bank finds before your cart fills. Send the cart with B without ending your expedition.',
+ [('Walk or aim','Arrows'),('Dig','Z · A'),('Bank finds','X · B'),('Toggle cursor','C'),('Pause','Enter · Start')],
+ 'Press Start twice to save and visit the cabin. Start then A ends the expedition, banks your haul and awards a bonus for the requested relic. Each run rotates through loose earth, lucky veins and sturdy stone. The mine saves every five seconds. Use Save PNG for a browser photo.',
+ [('shaft','Following the central shaft toward the ancient sandwich'),('minerals','A dig through sturdy stone and crystal deposits'),('museum','All four relics in the treasure collection')]),
+ ('fix','odd-fixes','Odd Fixes','1 player · Repair shop',
+ 'Open a neighborhood workshop for seven days. Meet four regulars, diagnose twelve faults in six kinds of appliances and bring all 21 jobs to the repair fair. Continue in endless mode.',
+ 'Remove four screws, then choose a component to test. Inspect the unstable one with B. Replace a part, reconnect the leads in order, clean five spots or time the soldering iron. A wrong repair or replacement costs three coins in tips. Soldering misses are free. Test the finished item before handing it back.',
+ [('Choose','Arrows'),('Test or confirm','Z · A'),('Inspect or back','X · B'),('Shop','C'),('Menu','Enter · Start')],
+ 'Visit the shop for a scanner, a wider soldering window or plants that earn five more coins per job. Work in progress saves on this device. New Story replaces the current shop after confirmation. Save PNG captures the workbench in the browser.',
+ [('scan','Juniper’s kettle and the signal board test'),('seal','Timing a solder joint for Mallow'),('upgrades','The scanner, solder tool and friendly plants')]),
  ('nexus','nexus-wars','Nexus Wars','1, 2 or 4 players · Strategy',
  'Take turns on 217 hexes. Capture a rival’s territory, set off energy crystals and race to connect three golden Nexuses. Choose Classic, Dominion or Nexus Rush.',
  'Start in your edge sector. Later pieces must touch land you own. A white anchor marks a legal move. Cover rival hexes to claim them. Complete a surround on four sides or all available sides at an edge to take another hex. Cyan bars show the reach of a crystal cascade.',
@@ -72,7 +84,7 @@ def render(page,write,origin):
         cards+=f'<article><a href="{path}"><img src="{pics[0][0]}" width="320" height="224" alt="{pics[0][1]}"></a><div><small>{mode}</small><h2><a href="{path}">{name}</a></h2><p>{intro}</p><a class="go" href="{path}">Play now →</a> {links}</div></article>'
         body=f"""{nav}<div class="cab"><section aria-label="Web game" class="desk" data-game="{key}">
         <canvas width="320" height="224" tabindex="0" aria-label="{name} game. Choose Start to begin."></canvas>
-        <div class="tools"><button class="pause">Pause</button><button class="sound" aria-pressed="true">Sound on</button><button class="expand">Fullscreen</button>{'<button class="photo" hidden>Save PNG</button>' if key=='patch' else ''}
+        <div class="tools"><button class="pause">Pause</button><button class="sound" aria-pressed="true">Sound on</button><button class="expand">Fullscreen</button>{'<button class="photo" hidden>Save PNG</button>' if key in ('patch','fix','mine') else ''}
         <select aria-label="Touch controller" {'' if key in ('block','corner','nexus') else 'hidden'}><option value="0">Pad 1</option><option value="1">Pad 2</option></select></div>
         <div class="touch">{touch}</div><div role="status">Starting game…</div></section>
         <aside><small>{mode}</small><h2>How to play</h2><dl>{keys}</dl>
@@ -82,7 +94,7 @@ def render(page,write,origin):
         <div class="story"><p>{details}</p><p>{note}</p></div>
         <h2>Genesis screenshots</h2><div class="captures">{gallery}</div>
         <p>Captured in Genesis Plus GX. Physical hardware is untested. The browser runs the game code compiled for the web. Browser saves stay on this device.</p>
-        <script defer src="{URL}play.js"></script>"""
+        <script defer src="{URL}play.js?v=2"></script>"""
         emit(path,name+' · Genesis',intro,body,{'@context':'https://schema.org',**info},pics[0][0])
     title='Genesis games from the originals'
     intro='Play in your browser or download a Genesis cartridge image. These editions use the original game rules and level data where applicable.'
