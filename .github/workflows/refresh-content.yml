@@ -56,6 +56,11 @@ jobs:
         run: |
           git add -- google-play-releases.json assets/itch-releases.json news.json news-drafts.json news
           git add -- index.html desktop-buddy/index.html games android steam windows tools assets/index.html mods soundtracks os comics about help play create worlds press search sitemap.xml robots.txt
+          # The generator also updates these public collections. Stage only known output paths.
+          for path in apple explore roms tabletop privacy; do
+            if [ -d "$path" ]; then git add -- "$path"; fi
+          done
+          git status --short
           git add -- assets/catalog.json assets/catalog-meta.json assets/merch.json assets/merch-meta.json assets/covers assets/site-search.json
           if [ -d assets/merch ]; then git add -- assets/merch; fi
           if [ -d assets/google-play ]; then git add -- assets/google-play; fi
@@ -66,7 +71,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Refresh website content from Google Play, itch.io and Redbubble'
-          git pull --rebase origin main
+          git pull --rebase --autostash origin main
           git push origin HEAD:main
           echo 'changed=true' >> "$GITHUB_OUTPUT"
       - name: Publish changed content through branch-based Pages
