@@ -514,5 +514,17 @@
     "platforms": [
       "browser"
     ]
+  },
+  {
+    "title": "Ortega Sauce: Alexandria",
+    "url": "https://apps.microsoft.com/detail/9p4m9zlhknst?hl=en-US&gl=US",
+    "image": "./assets/google-play/com.drunkyeti.ortegasauce.png",
+    "description": "Style the runway, master the DJ decks and build your world-tour career.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ]
   }
 ]
