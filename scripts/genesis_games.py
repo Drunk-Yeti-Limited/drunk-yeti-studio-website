@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('bands','rubberband-frenzy','Rubberband Frenzy','1–4 players · Local strategy',
+ 'Stretch bands across a board of 121 pegs. Close a triangle to claim it and keep your turn. Play solo, take on friends or mix human and computer seats.',
+ 'Choose one to four seats and how many are human. Pick three or four edges and straight or zigzag paths. Select one peg, then move to another. A gold route is legal. Close a triangle using a rival’s edges to score. A single band cannot form an entire triangle.',
+ [('Move','Arrows'),('Select peg','Z · A'),('Cancel or hint','X · B'),('Power cards','C'),('Pause','Enter · Start')],
+ 'Each capture gives a 45% chance at an extra band, a steal or an edge removal. Cards can backfire. High score wins when no band fits. Pass one pad or share two between odd and even seats. Pad two uses WASD and F, G, H. Press B on the title screen to resume a saved match.',
+ [('match','Four players capturing colored triangles on the original board'),('preview','A gold band previews the path between two pegs'),('score','Final standings when no more bands fit')]),
  ('mine','yeti-below','Yeti Below','1 player · Mining and exploration',
  'Take a shovel and a cart into a 64-row cave. Recover four lost relics, build a collection and hire moles, beetles and robots to help on the next descent.',
  'Walk through open tiles or turn toward a block. Hold A to dig. Press C to move a cursor anywhere in the cave and dig next to an open tunnel. Look in column nine for the relic at the marked row. Bank finds before your cart fills. Send the cart with B without ending your expedition.',
@@ -85,7 +91,7 @@ def render(page,write,origin):
         body=f"""{nav}<div class="cab"><section aria-label="Web game" class="desk" data-game="{key}">
         <canvas width="320" height="224" tabindex="0" aria-label="{name} game. Choose Start to begin."></canvas>
         <div class="tools"><button class="pause">Pause</button><button class="sound" aria-pressed="true">Sound on</button><button class="expand">Fullscreen</button>{'<button class="photo" hidden>Save PNG</button>' if key in ('patch','fix','mine') else ''}
-        <select aria-label="Touch controller" {'' if key in ('block','corner','nexus') else 'hidden'}><option value="0">Pad 1</option><option value="1">Pad 2</option></select></div>
+        <select aria-label="Touch controller" {'' if key in ('block','corner','nexus','bands') else 'hidden'}><option value="0">Pad 1</option><option value="1">Pad 2</option></select></div>
         <div class="touch">{touch}</div><div role="status">Starting game…</div></section>
         <aside><small>{mode}</small><h2>How to play</h2><dl>{keys}</dl>
         <p>Use a keyboard, gamepad or touch controls. Press P to pause the browser player.</p>{links}
