@@ -3,6 +3,7 @@ from html import escape as E
 import json
 from pathlib import Path
 import retro_maker
+import genesis_games
 
 ROOT = Path(__file__).resolve().parents[1] / 'roms' / 'retro'
 PATH = '/roms/retro/'
@@ -24,7 +25,7 @@ SYSTEMS = [
 ]
 ALIASES = dict(z64='N64', sfc='SNES Mode 7', md='Mega Drive Genesis', exe='PSX PS1', gg='GG', gba='GBA', sms='SMS', gb='GB DMG', gbc='GBC')
 CAMPAIGNS = ('both', '3D campaigns', '3d', 'Play a quick match or an eight-stage solo campaign. Twelve games support local multiplayer. Each PlayStation game features an instrumental by A Rocket’s Intensity.')
-LINKS = f'<a href="{PATH}brands/">Studio ports</a><a href="{PATH}3d/">3D campaigns</a>' + ''.join(f'<a href="{PATH}{folder}/">{name}</a>' for _,name,folder,_ in SYSTEMS)
+LINKS = f'<a href="{PATH}full/">Genesis originals</a><a href="{PATH}brands/">Studio ports</a><a href="{PATH}3d/">3D campaigns</a>' + ''.join(f'<a href="{PATH}{folder}/">{name}</a>' for _,name,folder,_ in SYSTEMS)
 BANNER = f"""<section class="wide port-call"><div><strong>16 games · 144 console editions</strong>
 <p>Play in the browser or download a ROM. Try local multiplayer and 3D campaigns on N64 and PlayStation, plus 60 more titles in Studio ports.</p>
 <p class="arc-links">{LINKS}</p></div><a href="{PATH}">Open retro arcade →</a></section>"""
@@ -127,7 +128,7 @@ def build(page, write, origin):
             <p>Tested in ParaLLEl N64, Snes9x, Genesis Plus GX, mGBA and PCSX-ReARMed. Physical consoles are untested. Browser versions use the same game logic with web graphics and audio. Timing can differ.</p>
             <p><a href="{PATH}play-guide.txt">Read the controls</a> · <a href="{PATH}drunk-yeti-3d-original.zip" download>Original three-course games (archive)</a> · <a href="{PATH}catalog.json">File checksums</a> · <a href="/roms/">Original NES and Game Boy games</a></p>
           </details>
-          <p><a href="{PATH}brands/">Studio ports · 60 additional games on all nine consoles →</a></p>
+          <p><a href="{PATH}brands/">Studio ports · 60 arcade adaptations on all nine consoles →</a></p>
           <div class="arc-tools" hidden>
             <label>Find a game<input type="search" id="arc-filter" placeholder="Title, mode or genre"></label>
             <label>Show edition<select id="arc-choose">{options}</select></label>
@@ -155,6 +156,7 @@ def build(page, write, origin):
         html=html.replace('</head>', f'<link rel="stylesheet" href="{PATH}library.css?v=9"></head>')
         write(path.strip('/')+'/index.html', html)
         urls.append(path)
+    urls.extend(genesis_games.render(page,write,origin))
     urls.append(build_shorts(page,write,origin))
     return urls
 
@@ -169,7 +171,7 @@ def build_shorts(page,write,origin):
     path=PATH+'brands/'
     title='Studio ports'
     ordered=sorted(SYSTEMS,key=lambda row:row[0]!='md')
-    intro='Play 60 games in your browser or download their ROMs. Start with Sega Genesis and explore all nine consoles.'
+    intro='Play 60 compact arcade adaptations across nine consoles. The Genesis games based on the original projects have their own collection.'
     buttons=''.join(f'<a href="{path}shorts-{key}.zip" download>{name}<small>ZIP ↓</small></a>' for key,name in [('all','All 540 editions')]+[(folder,name) for _,name,folder,_ in ordered])
     options=''.join(f'<option value="{ext}">{name}</option>' for ext,name,_,_ in ordered)
     cards=[]
@@ -181,10 +183,14 @@ def build_shorts(page,write,origin):
         c=c.replace('</h2>',f'</h2><p>{g["stages"]} stages · {E(g["guide"])}</p>' if g['stages']>1 else f'</h2><p>78-card deal · {E(g["guide"])}</p>')
         if g['slug']=='orbitbreak':
             c=c.replace('data-text="','data-text="Orbitbreak ',1)
+        for _,slug,name,*_ in genesis_games.GAMES:
+            if name==g['name']:
+                c=c.replace('<select hidden',f'<p><a href="{PATH}full/{slug}/">Play the Genesis edition based on the original game →</a></p><select hidden',1)
         cards.append(c)
     body=f"""
     <div class="wide arcade">
       <nav aria-label="Arcade library" class="arc-systems"><a href="/roms/">ROMs and emulation</a><a href="{PATH}">Featured games</a><a href="{PATH}3d/">3D campaigns</a><a href="{path}" aria-current="page">Studio ports</a></nav>
+      <p><a href="{PATH}full/">Play the original 18 contracts in Clock Out, Ghost In or a local match of Block Battler on Genesis →</a></p>
       <p>Build the fish processing line in Dillingham, cast a spell by tracing a loop in MANA or bank a marble through the bells in Pocket Bellworks. Each 2D port focuses on selected mechanics from the original game. Maps, physics, campaigns and player counts differ from the full releases.</p>
       <p><a href="{path}shorts-genesis.zip" download>Download all 60 Genesis ROMs ↓</a> · <a href="{path}play-guide.txt">Read the controls</a> · <a href="{PATH}3d/">Featured 3D games</a></p>
       <details class="arc-packs"><summary>Download all 540 editions or choose a console</summary><div class="arc-pack-grid">{buttons}</div>

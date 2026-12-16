@@ -1,0 +1,60 @@
+"""Publish source-based Genesis builds independently of the arcade collection."""
+from html import escape
+from pathlib import Path
+import hashlib
+ROOT=Path(__file__).resolve().parents[1]
+URL='/roms/retro/full/'
+GAMES=[
+ ('office','clock-out-ghost-in','Clock Out, Ghost In','1 player · Puzzle',
+ 'Record your route to a letter pad, clock out and work alongside your past self. Clear all 18 original office contracts, then try the daily desk.',
+ 'Every ghost replays your moves from the start of the shift. Park one on each pad so your final worker can pass the matching doors. Collect all the stamps on that last trip. Cross an audit tile on an even turn or undo the move.',
+ [('Move','Arrows'),('Clock out / select','Z · A'),('Wait / back','X · B'),('Undo','C'),('Menu','Enter · Start')],
+ 'The browser uses your local date. On the cartridge, select Daily Desk and set the date manually. Contract scores, options and up to 150 daily results are saved. Undo stores up to 8,192 actions.',
+ [('floor','Three coworkers in the final office'),('first','The first letter pad and its matching door'),('report','Contract performance report')]),
+ ('block','block-battler','Block Battler','2–4 players · Local',
+ 'Take turns dropping one piece at a time. Clear two or more lines to send junk to every opponent. The last player with room to build wins.',
+ 'Pick 2, 3 or 4 players and pass one controller, or select Two Pads. Players 1 and 3 share the first pad. Players 2 and 4 share the second. Each cleared row earns 100 points. A double sends one junk row, a triple sends two and a four-line clear sends three. Occupy the top row after locking and you’re out.',
+ [('Slide / select','← →'),('Rotate','Up / Z · A'),('Lower','Down'),('Hard drop','X · B'),('Start / pause','Enter')],
+ 'The second keyboard uses WASD, F, G and R for directions, rotate, drop and Start. On touchscreens, switch the pad below the game. This is a local match on one screen.',
+ [('four','Four players with separate boards'),('sent','A multi-line attack in a three-player game'),('win','A two-player match at the winning turn')])
+]
+def render(page,write,origin):
+    pages=[]
+    def emit(p,title,intro,body,schema,image):
+        doc=page(p,title,intro,'<div class="wide cart">'+body+'</div>',schema,image=image)
+        write(p.strip('/')+'/index.html',doc.replace('</head>',f'<link rel="stylesheet" href="{URL}play.css"></head>'))
+        pages.append(p)
+    nav='<nav aria-label="More games"><a href="/roms/">ROMs &amp; emulation</a><a href="'+URL+'">Genesis games</a><a href="/roms/retro/brands/">Arcade editions</a></nav>'
+    items=[];cards=''
+    for key,slug,name,mode,intro,details,controls,note,images in GAMES:
+        path=URL+slug+'/'
+        rom=path+key+'.md'
+        digest=hashlib.sha256((ROOT/rom[1:]).read_bytes()).hexdigest()
+        pics=[(path+k+'.png',alt) for k,alt in images]
+        info={'@type':'VideoGame','name':name,'description':intro,'gamePlatform':'Sega Genesis','url':origin+path,
+             'downloadUrl':origin+rom,'screenshot':[origin+x for x,_ in pics],'potentialAction':{'@type':'PlayAction','target':origin+path}}
+        items.append(info)
+        def buttons(label,m):return f'<button data-pad="{m}" type="button">{label}</button>'
+        keys=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in controls)
+        touch=''.join(buttons(a,m) for a,m in [('↑',1),('←',4),('↓',2),('→',8),('A',16),('B',32),('C',64),('Start',128)])
+        gallery=''.join(f'<figure><a href="{pic}"><img src="{pic}" width="320" height="224" alt="{alt}"></a><figcaption>{alt}</figcaption></figure>' for pic,alt in pics)
+        links=f'<a class="get" href="{rom}" download>Download Genesis ROM ↓</a>'
+        cards+=f'<article><a href="{path}"><img src="{pics[0][0]}" width="320" height="224" alt="{pics[0][1]}"></a><div><small>{mode}</small><h2><a href="{path}">{name}</a></h2><p>{intro}</p><a class="go" href="{path}">Play now →</a> {links}</div></article>'
+        body=f"""{nav}<div class="cab"><section aria-label="Web game" class="desk" data-game="{key}">
+        <canvas width="320" height="224" tabindex="0" aria-label="{name} game. Choose Start to begin."></canvas>
+        <div class="tools"><button class="pause">Pause</button><button class="sound" aria-pressed="true">Sound on</button><button class="expand">Fullscreen</button>
+        <select aria-label="Touch controller" {'' if key=='block' else 'hidden'}><option value="0">Pad 1</option><option value="1">Pad 2</option></select></div>
+        <div class="touch">{touch}</div><div role="status">Starting game…</div></section>
+        <aside><small>{mode}</small><h2>How to play</h2><dl>{keys}</dl>
+        <p>Use a keyboard, gamepad or touch controls. Press P to pause the browser player.</p>{links}
+        <details><summary>Cartridge details</summary><p>128 KiB · .md · Sega Genesis / Mega Drive · SRAM</p>
+        <p>SHA-256 <code>{digest}</code></p></details></aside></div>
+        <div class="story"><p>{details}</p><p>{note}</p></div>
+        <h2>Genesis screenshots</h2><div class="captures">{gallery}</div>
+        <p>Captured in Genesis Plus GX. Physical hardware is untested. The browser runs the game code compiled for the web. Browser saves stay on this device.</p>
+        <script defer src="{URL}play.js"></script>"""
+        emit(path,name+' · Genesis',intro,body,{'@context':'https://schema.org',**info},pics[0][0])
+    title='Genesis games from the originals'
+    intro='Play in your browser or download a Genesis cartridge image. These editions use the original game rules and level data where applicable.'
+    emit(URL,title,intro,nav+cards+'<p>Looking for the shorter versions? <a href="/roms/retro/brands/">Browse the 60 arcade editions on nine consoles.</a></p>',{'@context':'https://schema.org','@type':'CollectionPage','url':origin+URL,'name':title,'hasPart':items},URL+GAMES[0][1]+'/floor.png')
+    return pages
