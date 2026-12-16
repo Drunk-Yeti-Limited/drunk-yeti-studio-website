@@ -50,8 +50,11 @@ def build(page, write, pages, products, posts, catalog):
             game['description'], 'product', 'Game',
             'arena ar3na retro rom emulator gameplay video youtube screenshots download ' +
             ('gameboy gb studio html5 browser' if game['media'] == 'gb' else 'nesmaker nintendo html5 browser playable'))
+    comics = {bookshelf.entry(b)['url']: b for b in bookshelf.editions()}
     for url, (title, description) in pages.items():
-        if url == retro_maker.PATH:
+        if url in comics:
+            index.append(bookshelf.entry(comics[url]))
+        elif url == retro_maker.PATH:
             add(url,title,description,'product','Game development tool',retro_maker.KEYWORDS)
         elif url == navigation.GUIDE:
             add(url,title,description,'support','Maker guide','install setup tutorial instructions getting started scripting code commands 3D OBJ model import')
@@ -97,7 +100,6 @@ def build(page, write, pages, products, posts, catalog):
             terms.append('Yeti Frostpass')
         add(release['url'], release['title'], release.get('description') or '', 'release',
             f'Release · {storefront}', ' '.join(terms))
-    index.extend(bookshelf.entry(book) for book in bookshelf.editions())
     write('assets/site-search.json', json.dumps(index, ensure_ascii=False, separators=(',', ':')) + '\n')
 
     description = 'Find games, action figures, tools, studio news and support.'

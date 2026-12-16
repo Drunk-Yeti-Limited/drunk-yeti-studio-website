@@ -188,6 +188,7 @@ def main():
     urls.append(game_coverage.build(page, write, cards))
     urls.extend(studio_pages.build(recorded_page, write, cards, products, posts))
     urls.extend(tabletop_site.build(recorded_page, write))
+    urls.extend(bookshelf.build_stories(recorded_page, write, ORIGIN))
     urls.extend(web_comics.build(recorded_page, write, ORIGIN))
     urls.extend(news_pages.build(recorded_page, write, posts, product_titles, studio_pages.DISCORD_INVITE))
     urls.append(rss_feeds.build(R, page, write, ORIGIN, cards, products, posts, product_titles,
@@ -202,16 +203,18 @@ def main():
     site_search.build(page, write, search_pages, products, posts, cards)
     article_dates = {news_pages.article_path(post): post.get('updated', post['date']) for post in posts}
     article_dates.update({u:'2026-12-15' for u in [retro_maker.PATH,navigation.GUIDE,'/explore/']})
+    comic_images = bookshelf.sitemap_images(ORIGIN)
     entries = [
         '<url><loc>' + ORIGIN + url + '</loc>'
         + (f'<lastmod>{article_dates[url]}</lastmod>' if url in article_dates else '')
+        + comic_images.get(url, '')
         + (short_films.video_sitemap_entry() if url == short_films.PATH else '')
         + (retro_games.video_sitemap_entry(ORIGIN) if url == retro_games.PATH else '')
         + '</url>'
         for url in urls
     ]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">'
+          '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">'
           + ''.join(entries) + '</urlset>\n')
     write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+ORIGIN+'/sitemap.xml\n')
     print(f'Built {len(urls)} sitemap URLs and {len(CATEGORIES) + len(storefronts)} crawlable collections.')

@@ -2,6 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit
 import json, html, re
+import bookshelf
 import toys
 import board_games
 import retro_games
@@ -193,7 +194,14 @@ def build(page, write, cards, products, posts):
             {'@type':'WebPage','name':p['name'],'description':p['description'],'url':'https://www.drunkyetistudio.com'+url,'about':{'@type':'CreativeWork','name':p['name'],'url':c['url'],'creator':{'@type':'Organization','name':'Drunk Yeti Studio'}}},
             {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':'https://www.drunkyetistudio.com/'},{'@type':'ListItem','position':2,'name':p['section'].title(),'item':'https://www.drunkyetistudio.com/'+p['section']+'/'},{'@type':'ListItem','position':3,'name':p['name'],'item':'https://www.drunkyetistudio.com'+url}]}]}
         image = screenshots[0]['image'] if screenshots else None
-        write(url.strip('/')+'/index.html', page(url,p['name'],p['description'],body,schema,image=image));urls.append(url)
+        title = p['name']
+        if url == '/comics/moly-bart-skid/':
+            book = next(b for b in bookshelf.editions() if b['id'] == 'moly-bart-skid')
+            opening, schema = bookshelf.book_page(book, 'https://www.drunkyetistudio.com')
+            title, image, body = book['title'], bookshelf.cover(book), opening + body
+        elif url.startswith('/games/'):
+            body += bookshelf.game_links(url)
+        write(url.strip('/')+'/index.html', page(url,title,p['description'],body,schema,image=image));urls.append(url)
 
     def publish(slug,title,description,body,intro=None):
         write(slug+'/index.html',page('/'+slug+'/',title,description,body,intro=intro));urls.append('/'+slug+'/')

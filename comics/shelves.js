@@ -16,7 +16,7 @@
   input.oninput = filter;
   shuffle.onclick = () => {
     const visible = books.filter(b => !b.hidden);
-    visible[Math.floor(Math.random()*visible.length)].querySelector('a').click();
+    visible[Math.floor(Math.random()*visible.length)].querySelector('.read').click();
   };
   function resume() {
     const last = get('last-edition');
@@ -26,7 +26,7 @@
     if (p < 2) return;
     const box = document.querySelector('.resume');
     const link = document.createElement('a');
-    link.href = card.querySelector('a').href;
+    link.href = card.querySelector('.read').href;
     link.textContent = 'Continue on page ' + p;
     box.replaceChildren(card.querySelector('h2').textContent, link);
     box.hidden = false;
