@@ -71,7 +71,14 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Refresh website content from Google Play, itch.io and Redbubble'
-          git pull --rebase --autostash origin main
+          # A concurrent source edit must never be overwritten by generated output.
+          # If the source branch advanced during generation, fail safely and regenerate
+          # from the latest main on the next scheduled or manually dispatched run.
+          git fetch origin main
+          if [ "$(git rev-parse HEAD^)" != "$(git rev-parse origin/main)" ]; then
+            echo '::warning::Main advanced during refresh; regenerate against the latest commit before publishing.'
+            exit 1
+          fi
           git push origin HEAD:main
           echo 'changed=true' >> "$GITHUB_OUTPUT"
       - name: Publish changed content through branch-based Pages
