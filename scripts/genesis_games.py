@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('corner','cornerfall','Cornerfall','1–4 players · Strategy',
+ 'Claim territory with 21 shapes. Play a 12-round Blitz, a 30-round Circuit or Classic without powers. Pass a controller among friends or fill open seats with computer rivals.',
+ 'Cover your own corner on the first move. Connect later pieces diagonally without touching your own edges. Placing a piece earns two energy. You can use one power per turn in Circuit and Blitz. The most occupied squares win after the round limit, four passes or the final piece.',
+ [('Move cursor','Arrows'),('Place','Z · A'),('Next shape','X · B'),('Rotate','C'),('Turn menu','Enter · Start')],
+ 'In the Turn menu you can flip pieces, ask for a suggestion, use a power or pass. Select two pads for alternating seats. Players 1 and 3 use the first pad. Players 2 and 4 use WASD, F, G, H and R or a second gamepad. A match saves automatically after each turn. Choose Continue on the title screen to load it.',
+ [('table','A four-way contest for territory'),('shapes','The 21 shapes in a fresh hand'),('powers','The six powers and their energy costs')]),
  ('parcel','parcel-junction','Parcel Junction','1 player · Rail puzzle',
  'Route parcels through 24 contracts in three chapters. Rotate rails, stagger departures and hold carts at signals. Try the daily dispatch or build and save a custom yard.',
  'A dark tile with a bright symbol is an outbound depot. Find the matching symbol on a light tile. Use the directional pad to select a tile. Turn track or change an outbound delay with A and B. Press Start and select Dispatch to run the yard. Two carts cannot share a square or swap places on the same beat. Clear at par without hints to earn three stars.',
@@ -49,7 +55,7 @@ def render(page,write,origin):
         body=f"""{nav}<div class="cab"><section aria-label="Web game" class="desk" data-game="{key}">
         <canvas width="320" height="224" tabindex="0" aria-label="{name} game. Choose Start to begin."></canvas>
         <div class="tools"><button class="pause">Pause</button><button class="sound" aria-pressed="true">Sound on</button><button class="expand">Fullscreen</button>
-        <select aria-label="Touch controller" {'' if key=='block' else 'hidden'}><option value="0">Pad 1</option><option value="1">Pad 2</option></select></div>
+        <select aria-label="Touch controller" {'' if key in ('block','corner') else 'hidden'}><option value="0">Pad 1</option><option value="1">Pad 2</option></select></div>
         <div class="touch">{touch}</div><div role="status">Starting game…</div></section>
         <aside><small>{mode}</small><h2>How to play</h2><dl>{keys}</dl>
         <p>Use a keyboard, gamepad or touch controls. Press P to pause the browser player.</p>{links}
