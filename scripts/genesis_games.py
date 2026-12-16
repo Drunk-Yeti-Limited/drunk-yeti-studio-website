@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('snow','snowball-showdown','Snowball Showdown','1 player · Winter arena shooter',
+  'Clear the original twelve-wave Winter Cup across Hearthlight Village, Glacier Gardens and Midnight Market. Face the Snow King, Frostbite Captain and Winter Warden.',
+  'Choose Adventurer, Santa or Elf and stack nine upgrades. Endless keeps the arenas cycling. Daily Challenge seeds a new fight from the date without replacing your saved campaign wave.',
+  [('Move and aim','Arrows'),('Throw','Hold Z · A'),('Dash','X · B'),('Avalanche','C'),('Pause','Enter · Start')],
+  'The browser uses the UTC date. Set it manually on cartridge. Choose Continue Wave to restore the saved fighter, score and spawn seed. Settings includes aim lock while throwing.',
+  [('menu','Fighter, campaign and difficulty selection'),('fight','The first wave in Hearthlight Village'),('avalanche','Avalanche projectiles around the Adventurer')]),
  ('lid','ex-can-spray','Ex, Can & Spray: The Great Lid-Off','1 player · Comic puzzle adventure',
   'Reunite Can with his original lid across twelve story routes and four after-hours jobs. Push carts with Ex, carry passengers with Can and cross single gaps with Spray.',
   'Dock each cart, bring every passenger to the blue shelter and reach the flag. Three routes end in timed beam relays. The final story route ends with the market lid catch. The optional washer and move target earn a gold badge.',
