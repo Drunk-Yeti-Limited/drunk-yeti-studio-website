@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('tea','comet-kettle','Comet Kettle','1 player · Gravity puzzles',
+ 'Pour a tiny comet around two planets into a waiting cup. Try all 18 recipes, a daily brew or endless layouts. Each orbit holds three mint leaves.',
+ 'Left and right rotate the launch by one degree. Up and down change speed by five. Follow the dotted preview, then press A to pour. Press A once in flight to slow the comet by 35%. The last flight leaves a ghost to guide your next try.',
+ [('Rotate','Left / Right'),('Speed','Up / Down'),('Pour or slow','Z · A'),('Retry','X · B'),('Recipe hint','C'),('Menu','Enter · Start')],
+ 'C shows a tested launch. A first-pour win earns gold, two or three pours earn silver and later wins earn bronze. The recipe book saves your campaign medals and leaves. Set the date on a cartridge or use the current browser date for the daily puzzle.',
+ [('orbit','A recipe arc bends around two planets toward the cup'),('pour','A comet midway through a pour in Gravity Garden'),('book','All eighteen gold medals and fifty-four mint leaves in the recipe book')]),
  ('bands','rubberband-frenzy','Rubberband Frenzy','1–4 players · Local strategy',
  'Stretch bands across a board of 121 pegs. Close a triangle to claim it and keep your turn. Play solo, take on friends or mix human and computer seats.',
  'Choose one to four seats and how many are human. Pick three or four edges and straight or zigzag paths. Select one peg, then move to another. A gold route is legal. Close a triangle using a rival’s edges to score. A single band cannot form an entire triangle.',
