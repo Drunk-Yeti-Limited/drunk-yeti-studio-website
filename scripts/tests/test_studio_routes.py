@@ -21,7 +21,7 @@ class Links(HTMLParser):
 
 class StudioRoutes(unittest.TestCase):
     def test_public_routes_have_no_broken_local_targets(self):
-        for node in ET.parse(ROOT/'sitemap.xml').findall('.//{*}loc'):
+        for node in ET.parse(ROOT/'sitemap.xml').findall('./{*}url/{*}loc'):
             path=urlsplit(node.text).path
             source=ROOT/path.strip('/')/'index.html'
             page=Links(source.read_text())

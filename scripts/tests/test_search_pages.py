@@ -13,7 +13,15 @@ class Page(HTMLParser):
   if t=='link' and a.get('rel')=='canonical':self.canonicals.append(a['href'])
 class SearchPages(unittest.TestCase):
  def test_sitemap(self):
-  urls=[e.text for e in ET.parse(ROOT/'sitemap.xml').findall('.//{*}loc')];self.assertEqual(len(urls),len(set(urls)))
+  tree=ET.parse(ROOT/'sitemap.xml')
+  ns={'sm':'http://www.sitemaps.org/schemas/sitemap/0.9','img':'http://www.google.com/schemas/sitemap-image/1.1'}
+  urls=[e.text for e in tree.findall('./sm:url/sm:loc',ns)]
+  self.assertTrue(urls)
+  self.assertEqual(len(urls),len(set(urls)))
+  self.assertEqual(len(urls),len(tree.findall('./sm:url',ns)))
+  for image in tree.findall('./sm:url/img:image/img:loc',ns):
+   self.assertTrue(image.text.startswith('https://www.drunkyetistudio.com/'),image.text)
+   self.assertTrue((ROOT/image.text.removeprefix('https://www.drunkyetistudio.com/')).is_file(),image.text)
   for url in urls:
    path=url.removeprefix('https://www.drunkyetistudio.com');p=ROOT/path.strip('/')/'index.html';self.assertTrue(p.exists(),path)
    self.assertNotIn(path,['/account/','/admin/','/unsubscribe/','/delete-account/'])
@@ -21,8 +29,14 @@ class SearchPages(unittest.TestCase):
   cards=json.loads((ROOT/'assets/catalog.json').read_text());mapping={'Games':'games','Tools':'tools','Assets':'assets','Mods':'mods','OS':'os','Soundtracks':'soundtracks','Comics':'comics'}
   for cat,slug in mapping.items():
    p=Page((ROOT/slug/'index.html').read_text());self.assertEqual(p.h1,1);self.assertEqual(len(p.descriptions),1);self.assertEqual(p.canonicals,['https://www.drunkyetistudio.com/'+slug+'/'])
+   if cat=='Comics':
+    # The bookshelf links to each edition. The edition page carries its store URL.
+    editions=[url for url in p.links if url.startswith('/comics/') and url.count('/')==3 and url.endswith('/')]
+    self.assertTrue(editions)
+    targets={link for url in editions for link in Page((ROOT/url.strip('/')/'index.html').read_text(encoding='utf-8')).links}
+   else:targets=p.links
    for c in cards:
-    if c['category']==cat:self.assertIn(c['url'],p.links)
+    if c['category']==cat:self.assertIn(c['url'],targets)
  def test_no_early_access(self):
   self.assertNotIn('early access',(ROOT/'account/index.html').read_text().lower())
 if __name__=='__main__':unittest.main()
