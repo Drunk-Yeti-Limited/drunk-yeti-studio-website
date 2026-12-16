@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('dark','blackout-salvage','Blackout Salvage','1 player · Exploration and survival',
+ 'Salvage a flooded power station over five contracts. Bring cargo back, restore the relays and find the extraction hatch before the tide reaches the switchgear.',
+ 'Walk to a gold crate, relay or supply and press A. Return to the teal cross at home and press A to bank your cargo. Each relay costs 12 battery. The light keeps shades away. A pulse spends 18 battery to stun them for three seconds.',
+ [('Move','Arrows'),('Take or use','Z · A'),('Lamp at rest','X · B'),('Sprint','Move and hold B'),('Stun pulse','C'),('Map','Enter · Start')],
+ 'On the map, press C to drop your last crate or A to toggle the lamp. Bank credits to improve your battery, cargo rack, boots and lining. Daily shifts use the UTC date. Assist mode halves incoming damage and extends a shift from four to six minutes. Campaign progress saves at the end of a shift.',
+ [('cargo','Collecting a second crate while shades gather in a flooded corridor'),('relay','A relay room with cargo, a charging station and medical supplies'),('upgrades','Battery, cargo, boot and lining upgrades at the dock')]),
  ('quad','quadrift-gravity-riot','Quadrift: Gravity Riot','1 player · Four-way puzzle',
  'Launch seven shapes toward any of four walls. Leave room for the next block in the center and complete rows or columns to clear them.',
  'Choose a direction and watch the landing outline. B rotates clockwise. Tap C and then Left or Right to shift a lane, or C then Down to turn counterclockwise. Launch with A. Reactor and Overdrive launch automatically when the timer expires. Freeflow gives you unlimited thinking time.',
