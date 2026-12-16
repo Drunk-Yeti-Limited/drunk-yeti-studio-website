@@ -184,7 +184,7 @@ def build_shorts(page,write,origin):
         if g['slug']=='orbitbreak':
             c=c.replace('data-text="','data-text="Orbitbreak ',1)
         for _,slug,name,*_ in genesis_games.GAMES:
-            if name==g['name'] or (slug=='bottled-tuesdays' and g['slug']=='bottle-tuesdays'):
+            if name==g['name'] or slug==g['slug'] or (slug=='bottled-tuesdays' and g['slug']=='bottle-tuesdays'):
                 c=c.replace('<select hidden',f'<p><a href="{PATH}full/{slug}/">Play the Genesis edition based on the original game →</a></p><select hidden',1)
         cards.append(c)
     body=f"""

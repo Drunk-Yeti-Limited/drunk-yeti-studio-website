@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('chain','chainfall','Chainfall Deluxe','1–16 local seats · Strategy',
+  'Play Classic Square, Trinity Triangle, Hive Hexagon, Prism Cube, Nova Sphere, Summit Pyramid, Halo Cylinder, Atlas Volume Cube and Orbit Original Sphere. Each board preserves its original links, jumps and starting positions.',
+  'Play the six original presets, all 24 solo challenges, the tutorial, or eight Quick Tables. Set each local seat to Human or CPU and customize teams, clocks, capture, placement, reserves and scoring.',
+  [('Move','Arrows'),('Select / place','Z · A'),('Cancel / pass / end chain','X · B'),('Board view and hints','C'),('Pause, save, undo','Enter · Start'),('Second controller','WASD · F/G/H · R')],
+  'Pass controller one to the active player. Seat two also accepts controller two. Use the view menu to rotate, zoom or inspect X, Y and Z slices. Use a slice on Atlas to reach interior cells. Save the table from Pause and choose Continue Table after a reset. Start a jump with a highlighted landing and continue along the gold markers.',
+  [('atlas','Interior layer of the Atlas Volume Cube'),('multiplayer','Local players placing stones on the original square board'),('challenge','Solo challenge one with its original capture chain')]),
  ('foos','ar3na-foosball-circuit','AR3NA: Foosball Circuit','1–2 players · Spring football',
   'Flick an anchored striker or work a classic rod table. Play all five original arenas, including the closed angles of Neon Octagon and the momentum portals of Orbit Relay.',
   'Choose Arcade, Couch Versus, five-match Circuit Cup, Practice, Score Rush, Survival, Golden Goal or Bankshot. Bankshot awards two points after a wall or bumper rebound. In Survival, scoring adds time and conceding costs a life.',
