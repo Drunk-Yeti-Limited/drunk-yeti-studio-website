@@ -2304,5 +2304,89 @@
     "platforms": [
       "windows"
     ]
+  },
+  {
+    "title": "Parcel Junction",
+    "url": "https://apps.microsoft.com/detail/9n6kvbwbk1fn?hl=en-US&gl=US",
+    "image": "./assets/covers/parcel-junction.webp",
+    "description": "Rotate rails, time cart departures, and deliver every parcel to its depot.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "title": "Comet Kettle",
+    "url": "https://apps.microsoft.com/detail/9p5bx53cvlkg?hl=en-US&gl=US",
+    "image": "./assets/covers/comet-kettle.webp",
+    "description": "Brew cosmic tea by slinging a comet around planets and into a waiting cup.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "title": "Quadrift: Gravity Riot",
+    "url": "https://apps.microsoft.com/detail/9nwn1lz8434w?hl=en-US&gl=US",
+    "image": "./assets/covers/quadrift-gravity-riot.webp",
+    "description": "Launch clusters toward four walls, clear lines, and keep the core open.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "title": "Pocket Patch",
+    "url": "https://apps.microsoft.com/detail/9pkkcxt63lv5?hl=en-US&gl=US",
+    "image": "./assets/covers/pocket-patch.webp",
+    "description": "Plant flowers, welcome visitors, and decorate a garden of your own.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "title": "Chainfall",
+    "url": "https://apps.microsoft.com/detail/9nsscxgffkx3?hl=en-US&gl=US",
+    "image": "./assets/covers/chainfall.webp",
+    "description": "Build chains on a flat board, a cube, or a sphere.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "title": "Sixfold Klondike",
+    "url": "https://apps.microsoft.com/detail/9n8m89p17vqg?hl=en-US&gl=US",
+    "image": "./assets/google-play/com.drunkyeti.sixfold.png",
+    "description": "Play Klondike solitaire with six suits.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "title": "Squirrel Idle Tycoon",
+    "url": "https://apps.microsoft.com/detail/9ncvj9w6w9z2?hl=en-US&gl=US",
+    "image": "./assets/covers/squirrel-idle-tycoon.webp",
+    "description": "Build an acorn business beneath the Great Oak.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ]
   }
 ]
