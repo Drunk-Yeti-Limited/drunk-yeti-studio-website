@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('brew','bottled-tuesdays','Bottled Tuesdays','1 player · Shop simulation',
+ 'Run a weather shop for 12 days. Bottle six kinds of weather and use the sky outside to speed up production. Try a three-day daily market or an endless workshop.',
+ 'Switch pages with Left and Right. On Stock, add two ingredients. On Mix, prepare a recipe in one step. Press C to brew, then deliver an entire order for bonus stars or sell a single jar on the Shelf page. Every sale changes the weather for 18 seconds.',
+ [('Change page','← →'),('Choose row','↑ ↓'),('Add / prepare / sell','Z · A'),('Clear bottle','X · B'),('Brew','C'),('Pause / upgrades','Enter · Start')],
+ 'Pause or finish a day to improve your three collectors and storage. Orders have no deadline. Only the campaign saves, so you can try a daily market without replacing it. The daily market uses the local date in your browser. Set it manually on Genesis.',
+ [('orders','Three weather orders on day eleven'),('mix','The six recipes during a thunderstorm'),('stock','Sun, rain and wind collectors')]),
  ('corner','cornerfall','Cornerfall','1–4 players · Strategy',
  'Claim territory with 21 shapes. Play a 12-round Blitz, a 30-round Circuit or Classic without powers. Pass a controller among friends or fill open seats with computer rivals.',
  'Cover your own corner on the first move. Connect later pieces diagonally without touching your own edges. Placing a piece earns two energy. You can use one power per turn in Circuit and Blitz. The most occupied squares win after the round limit, four passes or the final piece.',
