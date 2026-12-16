@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('parcel','parcel-junction','Parcel Junction','1 player · Rail puzzle',
+ 'Route parcels through 24 contracts in three chapters. Rotate rails, stagger departures and hold carts at signals. Try the daily dispatch or build and save a custom yard.',
+ 'A dark tile with a bright symbol is an outbound depot. Find the matching symbol on a light tile. Use the directional pad to select a tile. Turn track or change an outbound delay with A and B. Press Start and select Dispatch to run the yard. Two carts cannot share a square or swap places on the same beat. Clear at par without hints to earn three stars.',
+ [('Move cursor','Arrows'),('Turn / increase','Z · A'),('Reverse / decrease','X · B'),('Undo / step','C'),('Dispatch menu','Enter · Start')],
+ 'Pick Step One Beat to inspect the crossing. During dispatch A pauses, B stops and C advances a beat. In the workshop use Start to change tools, batch size or signal holds and to save or load your yard. Daily Dispatch uses UTC. Set the date manually on Genesis. Stores one yard and 160 daily results.',
+ [('traffic','Three delivery routes in the final chapter'),('plan','A route ready for dispatch'),('yard','The yard editor tool palette')]),
  ('office','clock-out-ghost-in','Clock Out, Ghost In','1 player · Puzzle',
  'Record your route to a letter pad, clock out and work alongside your past self. Clear all 18 original office contracts, then try the daily desk.',
  'Every ghost replays your moves from the start of the shift. Park one on each pad so your final worker can pass the matching doors. Collect all the stamps on that last trip. Cross an audit tile on an even turn or undo the move.',
