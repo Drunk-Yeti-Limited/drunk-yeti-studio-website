@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('bell','pocket-bellworks','Pocket Bellworks','1 player · Billiards puzzle',
+  'Ring every bell and dock the ball across 20 tables. Plan caroms around brass rails, bumpers and relay gates.',
+  'Continue the five-chapter tour, pick any table from the Table Book, or play a date-seeded three-table daily set. Match or beat par for a gold seal.',
+  [('Aim','Left / Right'),('Power','Up / Down'),('Strike','Z · A'),('Undo in tour','X · B'),('Shot guide','C'),('Pause','Enter · Start')],
+  'The tour saves after each stroke. Rewatch your best route from the Table Book. Daily sets disable undo. The browser uses UTC, and the cartridge lets you set the date. Genesis controls use a directional pad.',
+  [('workshop','Workshop and table tour menu'),('first-light','The first table and shot guide'),('roll','A shot in motion on the brass table')]),
  ('light','lastlight-battery','Lastlight Battery','1 player · Coastal defense',
  'Hold the lighthouse until dawn. Rotate the coastal battery, manage heat and choose a refit after each wave. Dreadnoughts arrive on waves four and eight.',
  'Select Night Patrol for the original eight waves, Daily Watch for a date-seeded run or Endless Tide to keep going. Lead fast boats with short bursts. A full heat gauge locks the cannon until it cools to 22 percent.',
