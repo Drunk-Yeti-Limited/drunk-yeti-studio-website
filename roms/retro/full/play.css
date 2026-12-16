@@ -19,7 +19,7 @@
 .cart .desk.maximized{position:fixed;inset:0;z-index:10000}
 .cart .tools,.cart .touch{justify-content:center;margin:.85rem 0 0}
 .cart button,.cart select,.cart .get,.cart .go{border:none;border-radius:.5rem;display:inline-flex;padding:.7rem 1rem;font:inherit;font-weight:700;font-size:.97rem;line-height:1.35;cursor:pointer;text-decoration:none}
-.cart select[hidden]{display:none}
+.cart .photo[hidden],.cart select[hidden]{display:none}
 .cart .get,.cart .go{background:var(--deep);color:var(--paper);margin:.5rem .4rem .5rem 0}
 .cart .go,.cart .touch button{background:var(--sun);color:var(--deep)}
 .cart button,.cart select{background:var(--slate);color:var(--sea)}

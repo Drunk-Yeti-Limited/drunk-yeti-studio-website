@@ -190,7 +190,7 @@ def build_shorts(page,write,origin):
     body=f"""
     <div class="wide arcade">
       <nav aria-label="Arcade library" class="arc-systems"><a href="/roms/">ROMs and emulation</a><a href="{PATH}">Featured games</a><a href="{PATH}3d/">3D campaigns</a><a href="{path}" aria-current="page">Studio ports</a></nav>
-      <p><a href="{PATH}full/">Play five Genesis games built from the original projects →</a></p>
+      <p><a href="{PATH}full/">Play seven Genesis games built from the original projects →</a></p>
       <p>Build the fish processing line in Dillingham, cast a spell by tracing a loop in MANA or bank a marble through the bells in Pocket Bellworks. Each 2D port focuses on selected mechanics from the original game. Maps, physics, campaigns and player counts differ from the full releases.</p>
       <p><a href="{path}shorts-genesis.zip" download>Download all 60 Genesis ROMs ↓</a> · <a href="{path}play-guide.txt">Read the controls</a> · <a href="{PATH}3d/">Featured 3D games</a></p>
       <details class="arc-packs"><summary>Download all 540 editions or choose a console</summary><div class="arc-pack-grid">{buttons}</div>

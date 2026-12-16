@@ -25,7 +25,14 @@
    amp.gain.setTargetAtTime(paused||muted||!p||v>=15?0:0.055*Math.pow(10,-v/10),actx.currentTime,.006);
   });
  }
+ const photo=q('.photo');
+ if(photo)photo.onclick=()=>{
+  if(!e||![7,8].includes(e.peek(0)))return;
+  const a=document.createElement('a');a.download='pocket-patch-'+(e.peek(13)+1)+'.png';
+  a.href=canvas.toDataURL('image/png');a.click();canvas.focus({preventScroll:true});
+ };
  function show(){
+  if(photo)photo.hidden=![7,8].includes(e.peek(0));
   for(let a=0;a<1120;a++){
    const t=screen[a],bank=(t>>>13&3)*16;
    let k=(t&2047)*32,d=(a%40)*8+((a/40)|0)*2560;

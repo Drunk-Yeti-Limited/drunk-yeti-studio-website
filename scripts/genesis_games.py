@@ -5,6 +5,18 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('nexus','nexus-wars','Nexus Wars','1, 2 or 4 players · Strategy',
+ 'Take turns on 217 hexes. Capture a rival’s territory, set off energy crystals and race to connect three golden Nexuses. Choose Classic, Dominion or Nexus Rush.',
+ 'Start in your edge sector. Later pieces must touch land you own. A white anchor marks a legal move. Cover rival hexes to claim them. Complete a surround on four sides or all available sides at an edge to take another hex. Cyan bars show the reach of a crystal cascade.',
+ [('Move','Arrows'),('Place / confirm','Z · A'),('Next shape','X · B'),('Rotate','C'),('Battle menu','Enter · Start')],
+ 'Choose solo, two or four local players, or watch a computer match. Pass one pad or enable Two Pads. The second keyboard uses WASD, F, G, H and R. Seats one and three share Pad 1. Open Start to pass, zoom or turn the board. Dominion requires 87 hexes, Nexus Rush requires three links, and either win works in Classic. Four passes end the match on territory.',
+ [('dominion','Jade leads a Dominion game after 34 turns'),('couch','The opening turn for each of four local players'),('close','A close view of the board after rotating it')]),
+ ('patch','pocket-patch','Pocket Patch','1 player · Garden design',
+ 'Grow a garden for three visitors. Meet their requests for flowers, variety and a lily pond, or switch to free decorating. Keep an album of your favorite layouts.',
+ 'Open the catalog and choose from 12 decorations. Place an item on an empty square. Removing it returns the full seed cost. To complete a pond pair, put a flower beside the pond in the same row or column. Open the garden menu and welcome your visitor when all requests are met.',
+ [('Move','Arrows'),('Place / confirm','Z · A'),('Remove / back','X · B'),('Catalog','C'),('Garden menu','Enter · Start')],
+ 'The garden saves after each change. Use Start for undo, sandbox or Take Photo. The cartridge album stores the last 20 layouts. In the browser, choose Save PNG while viewing a photo to download it.',
+ [('garden','The third visitor and a garden ready for the visit'),('catalog','Twelve decorations from the original sprite set'),('photo','A saved garden in photo mode')]),
  ('brew','bottled-tuesdays','Bottled Tuesdays','1 player · Shop simulation',
  'Run a weather shop for 12 days. Bottle six kinds of weather and use the sky outside to speed up production. Try a three-day daily market or an endless workshop.',
  'Switch pages with Left and Right. On Stock, add two ingredients. On Mix, prepare a recipe in one step. Press C to brew, then deliver an entire order for bonus stars or sell a single jar on the Shelf page. Every sale changes the weather for 18 seconds.',
@@ -60,8 +72,8 @@ def render(page,write,origin):
         cards+=f'<article><a href="{path}"><img src="{pics[0][0]}" width="320" height="224" alt="{pics[0][1]}"></a><div><small>{mode}</small><h2><a href="{path}">{name}</a></h2><p>{intro}</p><a class="go" href="{path}">Play now →</a> {links}</div></article>'
         body=f"""{nav}<div class="cab"><section aria-label="Web game" class="desk" data-game="{key}">
         <canvas width="320" height="224" tabindex="0" aria-label="{name} game. Choose Start to begin."></canvas>
-        <div class="tools"><button class="pause">Pause</button><button class="sound" aria-pressed="true">Sound on</button><button class="expand">Fullscreen</button>
-        <select aria-label="Touch controller" {'' if key in ('block','corner') else 'hidden'}><option value="0">Pad 1</option><option value="1">Pad 2</option></select></div>
+        <div class="tools"><button class="pause">Pause</button><button class="sound" aria-pressed="true">Sound on</button><button class="expand">Fullscreen</button>{'<button class="photo" hidden>Save PNG</button>' if key=='patch' else ''}
+        <select aria-label="Touch controller" {'' if key in ('block','corner','nexus') else 'hidden'}><option value="0">Pad 1</option><option value="1">Pad 2</option></select></div>
         <div class="touch">{touch}</div><div role="status">Starting game…</div></section>
         <aside><small>{mode}</small><h2>How to play</h2><dl>{keys}</dl>
         <p>Use a keyboard, gamepad or touch controls. Press P to pause the browser player.</p>{links}
@@ -74,5 +86,5 @@ def render(page,write,origin):
         emit(path,name+' · Genesis',intro,body,{'@context':'https://schema.org',**info},pics[0][0])
     title='Genesis games from the originals'
     intro='Play in your browser or download a Genesis cartridge image. These editions use the original game rules and level data where applicable.'
-    emit(URL,title,intro,nav+cards+'<p>Looking for the shorter versions? <a href="/roms/retro/brands/">Browse the 60 arcade editions on nine consoles.</a></p>',{'@context':'https://schema.org','@type':'CollectionPage','url':origin+URL,'name':title,'hasPart':items},URL+GAMES[0][1]+'/floor.png')
+    emit(URL,title,intro,nav+cards+'<p>Looking for the shorter versions? <a href="/roms/retro/brands/">Browse the 60 arcade editions on nine consoles.</a></p>',{'@context':'https://schema.org','@type':'CollectionPage','url':origin+URL,'name':title,'hasPart':items},URL+GAMES[0][1]+'/'+GAMES[0][-1][0][0]+'.png')
     return pages
