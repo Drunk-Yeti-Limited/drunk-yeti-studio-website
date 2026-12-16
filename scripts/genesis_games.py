@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('quad','quadrift-gravity-riot','Quadrift: Gravity Riot','1 player · Four-way puzzle',
+ 'Launch seven shapes toward any of four walls. Leave room for the next block in the center and complete rows or columns to clear them.',
+ 'Choose a direction and watch the landing outline. B rotates clockwise. Tap C and then Left or Right to shift a lane, or C then Down to turn counterclockwise. Launch with A. Reactor and Overdrive launch automatically when the timer expires. Freeflow gives you unlimited thinking time.',
+ [('Aim','Arrows'),('Launch','Z · A'),('Rotate','X · B'),('Actions','C'),('Pause','Enter · Start')],
+ 'C then A uses Nova to clear the densest 5 by 5 region for 35 energy. C then B spends 50 on a Surge toward the selected wall. C then Up adds three seconds for 20 energy. Each placement restores 5 energy and each line restores 15. Your best score is shared across modes.',
+ [('landing','Freeflow with an orange cluster and its landing preview'),('powers','The action controls for lanes, rotation and powers'),('surge','The field after a northward Gravity Surge')]),
  ('tea','comet-kettle','Comet Kettle','1 player · Gravity puzzles',
  'Pour a tiny comet around two planets into a waiting cup. Try all 18 recipes, a daily brew or endless layouts. Each orbit holds three mint leaves.',
  'Left and right rotate the launch by one degree. Up and down change speed by five. Follow the dotted preview, then press A to pour. Press A once in flight to slow the comet by 35%. The last flight leaves a ghost to guide your next try.',
