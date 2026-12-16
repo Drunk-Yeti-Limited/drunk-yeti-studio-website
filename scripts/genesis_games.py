@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('foos','ar3na-foosball-circuit','AR3NA: Foosball Circuit','1–2 players · Spring football',
+  'Flick an anchored striker or work a classic rod table. Play all five original arenas, including the closed angles of Neon Octagon and the momentum portals of Orbit Relay.',
+  'Choose Arcade, Couch Versus, five-match Circuit Cup, Practice, Score Rush, Survival, Golden Goal or Bankshot. Bankshot awards two points after a wall or bumper rebound. In Survival, scoring adds time and conceding costs a life.',
+  [('Select player or rod','Left / Right'),('Aim or slide','Up / Down'),('Flick','Z · A'),('Power flick','X · B'),('Aim on rods','Hold C and press Up / Down'),('Pause','Enter · Start'),('Player two','WASD · F/G/H · R')],
+  'Use Couch Versus for two local players. The pause menu plays the last goal replay with C. In Practice, C re-serves and holding B enables CPU sparring. The Genesis pad replaces desktop mouse aiming.',
+  [('lobby','Mode, arena and captain selection'),('versus','Local Spring Flick match on Sunset Circuit'),('rods','Local Classic Rod match on Neon Octagon')]),
  ('bell','pocket-bellworks','Pocket Bellworks','1 player · Billiards puzzle',
   'Ring every bell and dock the ball across 20 tables. Plan caroms around brass rails, bumpers and relay gates.',
   'Continue the five-chapter tour, pick any table from the Table Book, or play a date-seeded three-table daily set. Match or beat par for a gold seal.',
