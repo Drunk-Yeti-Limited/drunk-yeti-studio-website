@@ -113,12 +113,12 @@ def render(page,write,origin):
         <div class="touch">{touch}</div><div role="status">Starting game…</div></section>
         <aside><small>{mode}</small><h2>How to play</h2><dl>{keys}</dl>
         <p>Use a keyboard, gamepad or touch controls. Press P to pause the browser player.</p>{links}
-        <details><summary>Cartridge details</summary><p>128 KiB · .md · Sega Genesis / Mega Drive · SRAM</p>
+        <details><summary>Cartridge details</summary><p>{(ROOT/rom[1:]).stat().st_size//1024} KiB · .md · Sega Genesis / Mega Drive · SRAM</p>
         <p>SHA-256 <code>{digest}</code></p></details></aside></div>
         <div class="story"><p>{details}</p><p>{note}</p></div>
         <h2>Genesis screenshots</h2><div class="captures">{gallery}</div>
         <p>Captured in Genesis Plus GX. Physical hardware is untested. The browser runs the game code compiled for the web. Browser saves stay on this device.</p>
-        <script defer src="{URL}play.js?v=2"></script>"""
+        <script defer src="{URL}play.js?v=3"></script>"""
         emit(path,name+' · Genesis',intro,body,{'@context':'https://schema.org',**info},pics[0][0])
     title='Genesis games from the originals'
     intro='Play in your browser or download a Genesis cartridge image. These editions use the original game rules and level data where applicable.'

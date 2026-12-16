@@ -100,7 +100,15 @@
   catch{ui.classList.toggle('maximized')}
  };
  try{
-  const result=await fetch(title+'.wasm');
+  const logo=new Image();
+  logo.src='/roms/retro/full/play.boot.png';
+  const load=fetch(title+'.wasm');
+  try{
+   await logo.decode();context.drawImage(logo,0,0);
+   canvas.dataset.boot='Drunk Yeti Studio';
+   await new Promise(done=>setTimeout(done,1050));
+  }catch{info.textContent='Drunk Yeti Studio'}
+  const result=await load;
   if(!result.ok)throw Error(result.status);
   const web=await WebAssembly.instantiate(await result.arrayBuffer(),{});e=web.instance.exports;
   ram=new Uint8Array(e.memory.buffer,e.storage(),1024);
