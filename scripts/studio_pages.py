@@ -48,6 +48,9 @@ JOYSTUMBLE_GAMES = (
     ('Midnight Festival (Demo)', '7whgm383'),
     ('Lantern Run', 's4gd6the'),
     ('Witching Hour', 'f8p7ipny'),
+    ('Heartpost: Cupid’s Crossing (Demo)', '9yx4uvr9'),
+    ('Combined Arms: Tactics Showcase', 'htcvwprh'),
+    ('Harvest Home', 'nx2pugji'),
 )
 
 def storefront_section():
@@ -179,6 +182,8 @@ def build(page, write, cards, products, posts):
             f'{release}{latest_updates(posts, url)}'
             f'<section class="related"><h2>Keep exploring</h2><div class="spotlight-grid">{related}</div></section>'
         )
+        if url == '/games/klay-karts/':
+            body = body.replace('<section class="callout product-updates">', '<section class="callout"><h2>Indie Spotlight</h2><p>Klay Karts is listed in <a href="https://playfox.org/indie/">PlayFox’s Indie Spotlight ↗</a>. Discover more independent games on PlayFox.</p></section><section class="callout product-updates">', 1)
         body += retro_collection.product_link(url)
         if url == '/games/ar3na/':
             body += retro_games.PROMO
@@ -218,6 +223,9 @@ def build(page, write, cards, products, posts):
     crazygames = (
         '<section class="wide" id="crazygames"><h2>Play on CrazyGames</h2><ul class="tool-links">'
         '<li><a href="https://www.crazygames.com/game/carnival-collision">Carnival Collision ↗</a></li>'
+        '<li><a href="https://www.crazygames.com/game/xero-from-xero-to-xero">Xero: From Xéro to Xēro ↗</a></li>'
+        '<li><a href="https://www.crazygames.com/game/snowlight">Snowlight ↗</a></li>'
+        '<li><a href="https://www.crazygames.com/game/cross-world-overdrive">Cross World Overdrive ↗</a></li>'
         + ''.join(f'<li><a href="{E(p["crazyGamesUrl"], quote=True)}">{E(p["name"])} ↗</a></li>'
                   for p in products if p.get('crazyGamesUrl'))
         + '</ul></section>'
