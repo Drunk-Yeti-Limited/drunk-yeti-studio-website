@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('lid','ex-can-spray','Ex, Can & Spray: The Great Lid-Off','1 player · Comic puzzle adventure',
+  'Reunite Can with his original lid across twelve story routes and four after-hours jobs. Push carts with Ex, carry passengers with Can and cross single gaps with Spray.',
+  'Dock each cart, bring every passenger to the blue shelter and reach the flag. Three routes end in timed beam relays. The final story route ends with the market lid catch. The optional washer and move target earn a gold badge.',
+  [('Move','Arrows'),('Switch character','Z · A or C'),('Undo','X · B'),('Pause','Enter · Start'),('Engage relay','Z · A')],
+  'The route book records the best move count and gold badges. Continue Story restores the active board and undo history. Use Options for assisted relay timing and the lid catch. This original is a single-player game.',
+  [('shelter','Can on the passenger delivery route'),('relay','The original beam timing challenge'),('landing','Catching Can’s lid at the market')]),
  ('chain','chainfall','Chainfall Deluxe','1–16 local seats · Strategy',
   'Play Classic Square, Trinity Triangle, Hive Hexagon, Prism Cube, Nova Sphere, Summit Pyramid, Halo Cylinder, Atlas Volume Cube and Orbit Original Sphere. Each board preserves its original links, jumps and starting positions.',
   'Play the six original presets, all 24 solo challenges, the tutorial, or eight Quick Tables. Set each local seat to Human or CPU and customize teams, clocks, capture, placement, reserves and scoring.',
