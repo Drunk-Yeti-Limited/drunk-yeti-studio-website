@@ -124,7 +124,13 @@ GAMES=[
  'Pick 2, 3 or 4 players and pass one controller, or select Two Pads. Players 1 and 3 share the first pad. Players 2 and 4 share the second. Each cleared row earns 100 points. A double sends one junk row, a triple sends two and a four-line clear sends three. Occupy the top row after locking and you’re out.',
  [('Slide / select','← →'),('Rotate','Up / Z · A'),('Lower','Down'),('Hard drop','X · B'),('Start / pause','Enter')],
  'The second keyboard uses WASD, F, G and R for directions, rotate, drop and Start. On touchscreens, switch the pad below the game. This is a local match on one screen.',
- [('four','Four players with separate boards'),('sent','A multi-line attack in a three-player game'),('win','A two-player match at the winning turn')])
+ [('four','Four players with separate boards'),('sent','A multi-line attack in a three-player game'),('win','A two-player match at the winning turn')]),
+ ('brass','brassroot-hallow','Brassroot Hollow','Farming and campaign',
+ 'Grow and cross seven cultivars, raise livestock, and light the beacon to bring the mail ferry home.',
+ 'Work the original farm across four seasons. Grow crops, tend hens and sheep, cook, trade, and build farm improvements. Gather the materials for four Landing repairs in the First Crossing campaign. Keep farming after the ferry returns.',
+ [('Walk and face','Arrow keys'),('Use the current tool','Z · A'),('Aim and use without moving','Direction + Z · Direction + A'),('Cycle tools','C'),('Open or leave a menu','X or Enter · B or Start')],
+ 'The Genesis edition presents the farm as a top-down tile map and saves your progress after each farm action. The browser and cartridge use separate local saves.',
+ [('farm','The farm on the first morning'),('repair','A milestone in the Landing repairs'),('ending','The completed Crossing after loading the cartridge save')])
 ]
 def render(page,write,origin):
     pages=[]
@@ -160,7 +166,7 @@ def render(page,write,origin):
         <div class="story"><p>{details}</p><p>{note}</p></div>
         <h2>Genesis screenshots</h2><div class="captures">{gallery}</div>
         <p>Captured in Genesis Plus GX. Physical hardware is untested. The browser runs the game code compiled for the web. Browser saves stay on this device.</p>
-        <script defer src="{URL}play.js?v=3"></script>"""
+        <script defer src="{URL}play.js?v={4 if key=='brass' else 3}"></script>"""
         emit(path,name+' · Genesis',intro,body,{'@context':'https://schema.org',**info},pics[0][0])
     title='Genesis games from the originals'
     intro='Play in your browser or download a Genesis cartridge image. These editions use the original game rules and level data where applicable.'

@@ -111,7 +111,7 @@
   const result=await load;
   if(!result.ok)throw Error(result.status);
   const web=await WebAssembly.instantiate(await result.arrayBuffer(),{});e=web.instance.exports;
-  ram=new Uint8Array(e.memory.buffer,e.storage(),title==='bell'||title==='six'?8192:title==='chain'?2048:title==='lid'?4096:1024);
+  ram=new Uint8Array(e.memory.buffer,e.storage(),['bell','six','brass'].includes(title)?8192:title==='chain'?2048:title==='lid'?4096:1024);
   try{
    const s=atob(localStorage.getItem(key)||'');
    if(s.length===ram.length)ram.set(Array.from(s,c=>c.charCodeAt(0)));
