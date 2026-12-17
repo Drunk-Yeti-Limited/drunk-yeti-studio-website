@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('six','sixfold','Sixfold','1 player · Six-suit Klondike',
+ 'Play the original 78-card solitaire game with six matching foundations, alternate-color runs and Draw One or Draw Three.',
+ 'Build each foundation from Ace to King in the matching suit. Move alternating runs between the seven columns. Only a King-led run can fill an empty column. Recycle the stock as often as needed.',
+ [('Browse piles','← →'),('Choose an exposed card','↑ ↓'),('Select or place','Z · A'),('Cancel','X · B'),('Draw or recycle','C'),('Pause and options','Enter · Start')],
+ 'Use the pause menu for Undo, Redo, Hint, To Foundation and Auto-Finish. Continue restores the current deal from the cartridge save or this browser. U denotes Cups and X denotes Shields.',
+ [('deal','Opening tableau for the original seed-0 deal'),('midgame','A game in progress with foundations and stock'),('win','Victory after all six foundations reach King')]),
  ('snow','snowball-showdown','Snowball Showdown','1 player · Winter arena shooter',
   'Clear the original twelve-wave Winter Cup across Hearthlight Village, Glacier Gardens and Midnight Market. Face the Snow King, Frostbite Captain and Winter Warden.',
   'Choose Adventurer, Santa or Elf and stack nine upgrades. Endless keeps the arenas cycling. Daily Challenge seeds a new fight from the date without replacing your saved campaign wave.',
