@@ -477,5 +477,25 @@
         "url": "https://www.drunkyetistudio.com/tabletop/card-games/"
       }
     ]
+  },
+  {
+    "slug": "com-forageahead-arpg-android-launch",
+    "date": "2026-12-19",
+    "title": "Forage Ahead is now on Google Play",
+    "summary": "Forage Ahead is available for Android from Drunk Yeti Studio.",
+    "body": [
+      "Gather, craft and fight across 25 islands in a pixel-art action RPG.",
+      "Check the Google Play listing for device compatibility, availability, and current release details."
+    ],
+    "links": [
+      {
+        "label": "Get it on Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.forageahead.arpg"
+      },
+      {
+        "label": "More Drunk Yeti apps on Google Play",
+        "url": "https://play.google.com/store/apps/developer?id=Drunk+Yeti+Studio"
+      }
+    ]
   }
 ]
