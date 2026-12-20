@@ -1,11 +1,40 @@
-DRUNK YETI STUDIO    /    RETRO MAKER    /    2.1
+DRUNK YETI STUDIO    /    RETRO MAKER    /    2.2
 
 Extract this whole ZIP into a folder. Open Retro Maker.html in a recent
 desktop Chrome or Edge browser. Choose 3D workshop in the top bar for
-the N64 terrain editor. Both tools work locally without an account,
+the N64 and PlayStation editor. Both tools work locally without an account,
 server, external SDK or network connection. Keep the two HTML files together.
 
-NEW IN 2.1
+NEW IN 2.2
+
+Open examples/color-trail.json and choose Sprites. Paint a 16 × 16
+player, rotate it and try Undo. Select Separate palette for this sprite
+to edit its colors without recoloring the room. The two player frames
+share one palette. The enemy and pickup can each use their own as well.
+SNES, Genesis, GBA, PlayStation and 2D N64 support these four banks of
+16 colors with a shared background. The Game Boy family except Advance,
+Game Gear and Master System use the main palette with reduced colors.
+
+In Sound, try Soft lead or Bright lead. Export and listen in an emulator.
+SNES changes the BRR sample, Genesis changes the PSG accompaniment and
+2D Nintendo 64 changes the PCM voice. Other systems keep a fixed voice.
+Genesis uses VDP DMA for tilemap transfers. SNES supports both Mode 1
+and Mode 7 with the extra sprite colors.
+
+In N64 3D.html, open examples/lighthouse.json. Choose Nintendo 64 or
+PlayStation at the top of the window. Both can export the same island
+project, including its scripts and models. In the model library,
+select the first slot and expand Build a model from a profile. Choose
+Load slot profile. Try changing the six radii from base to tip, the
+number of sides or the five band colors. Build in slot replaces the
+model everywhere it appears. Undo reverses the change. Paint model
+places another copy. Presets include Beacon, Fir, Column and Crystal.
+The limit is 144 triangles per slot. Imported OBJ files have no profile.
+
+Save a new JSON file for 2.2. Older 8 × 8 sprites expand on opening.
+Keep your originals if you need to open them in earlier versions.
+
+EVENTS AND MODEL IMPORT
 
 Open examples/gate-run.json in the 2D editor. Click Script, then Start.
 Move one tile right to trigger a 25-point bonus. Change the amount in
@@ -15,7 +44,6 @@ Open examples/beacons.json in the N64 workshop. Move right to visit
 the first beacon. To use your own model, select a slot, choose the up
 axis, click Import OBJ and paint on the grid. Try examples/beacon.obj.
 See SCRIPT AND MODEL GUIDE.txt for commands, limits and an OBJ tutorial.
-Your version 2.0 projects still open. Save a separate 2.1 JSON copy.
 
 QUICK START  /  FIRST 2D GAME
 
@@ -25,7 +53,7 @@ QUICK START  /  FIRST 2D GAME
    paint a collectible. Choose Power the exit, enter a message and click
    an empty square. Add a room or duplicate this one to extend the game.
 3. Use the Sprites tab to paint or import your own player and object
-   art. PNGs are scaled to 8 × 8 and matched to the 16-color palette.
+   art. PNGs are scaled to 16 × 16 and matched to the selected palette.
    Use Player frame 2 for two-frame animation where the player is drawn
    by the character movement rules. Static removes the second frame.
 4. In Sound, click a step to move between five pitches and a rest. Right
@@ -99,7 +127,7 @@ Colors, crop, sound and timing vary by console. Test your exported game.
 The base game loop targets NTSC. An effect, complex map or slow emulator
 can reduce the frame rate. This release was tested in emulators only.
 
-3D WORKSHOP  /  N64 ONLY
+3D WORKSHOP  /  NINTENDO 64 AND PLAYSTATION
 
 Open N64 3D.html. Sky Garden is an editable example. New starts with
 a flat island. Set elevation and drag the Terrain brush. Paint a spawn,
@@ -111,7 +139,10 @@ hazard placement and the path to every gem before sharing a build.
 
 Use arrows to walk, Z to jump, X to rotate the camera by a quarter turn,
 C for the wide view and Enter to pause. The N64 build uses the D-pad or
-stick, A, B, Z and Start. The 3D preview and cartridge share a fixed-point
+stick, A, B, Z and Start. On PS1 use the D-pad, Cross to jump, Circle
+to turn, Triangle to change the view and Start to pause. The 320 × 240
+PS-X EXE loads directly in a PlayStation emulator. It is not a disc
+image or a Windows program. The 3D builds and preview share a fixed-point
 renderer and game rules. The editor places built-in 3D objects on a
 12 × 12 height grid. It also imports static OBJ models. Its project files
 are separate from the 2D editor's JSON projects.

@@ -21,11 +21,13 @@ class RetroMakerTests(unittest.TestCase):
     def test_store_and_gallery(self):
         html = read(MAKER)
         schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)[1])
-        self.assertEqual(schema['softwareVersion'], '2.1')
+        self.assertEqual(schema['softwareVersion'], '2.2')
+        for phrase in ('16 × 16', 'Nintendo 64 and PlayStation', 'profile editor', 'VDP tilemap DMA', 'Versions 2.0 and 2.1'):
+            self.assertIn(phrase, html)
         self.assertEqual(schema['offers'], {'@type': 'Offer', 'price': '24.99', 'priceCurrency': 'USD', 'url': STORE})
         self.assertIn('href="' + STORE + '"', html)
         self.assertIn('$24.99 USD', html)
-        self.assertEqual(len(set(schema['screenshot'])), 8)
+        self.assertEqual(len(set(schema['screenshot'])), 9)
         for image in schema['screenshot']:
             path = urlsplit(image).path
             self.assertIn('src="' + path + '"', html)
