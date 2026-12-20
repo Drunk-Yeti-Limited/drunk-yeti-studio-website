@@ -1,0 +1,7 @@
+AR3NA Circuit for NES
+Drunk Kitty Studio
+
+Free, unmodified downloads of this ROM are permitted with credit to Drunk Kitty Studio. Copyright is retained. No resale. This permission does not extend to separate assets or source code.
+
+SHA-256  4ac0b606012288d7e255c25c03f324bae8cea3e348cb48e8008bea9ab3ea8ef8
+https://www.drunkyetistudio.com/roms/ar3na-circuit.nes
