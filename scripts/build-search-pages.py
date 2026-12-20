@@ -12,6 +12,7 @@ import studio_pages
 import news_pages
 import rss_feeds
 import site_search
+import roblox_games
 import navigation
 import web_comics
 import bookshelf
@@ -84,6 +85,8 @@ def main():
         search_pages[path] = (title, intro if intro is not None else description)
         return page(path, title, description, body, schema, intro, **options)
 
+    write('roblox/index.html', roblox_games.build(recorded_page))
+    urls.append(roblox_games.PATH)
     guides = {
         'os': '<section><h2>Choose your Linux project</h2><p>PlaySpace focuses on gaming, while Prismatic is presented as a creative operating system. Open the project that fits your interests to read its current release notes and installation guidance.</p><h2>Before you install</h2><p>Check the listed hardware requirements, download format and supported installation method. Back up your files before changing an operating system. A project’s release page is the best place to check what is included in the current build.</p><p>Looking for an individual app instead of an operating system? Browse our <a href="/tools/">creative tools and game makers</a>. For account questions, visit <a href="/help/">Help & support</a>.</p></section>',
         'comics': '<section><h2>Meet Moly, Bart & Skid</h2><p>The Heart Under The Mountain is a comic based on Moly, Bart & Skid. Open its publication page to explore the story and check the available editions and reading formats.</p><h2>Explore the studio’s original worlds</h2><p>Our illustrated stories sit alongside a wider collection of <a href="/games/">independent games</a> and <a href="/soundtracks/">music releases</a>. Browse those collections to discover more work from the studio, or visit <a href="/about/">About Drunk Yeti</a> for official channels and contact information.</p><p>Check each publication’s release page before downloading or purchasing. It contains the current description, previews and file information for that edition.</p></section>'
@@ -129,6 +132,8 @@ def main():
         if slug == 'games':
             intro = ('<aside class="collection-intro"><p><a href="/windows/">Browse Microsoft Store releases</a> · <a href="/android/">Browse Android releases</a> · <a href="/steam/">Browse Steam releases</a> · <a href="/apple/">Browse App Store releases</a> · <a href="/play/">Find browser games</a> · <a href="/roms/">ROMs &amp; emulation</a> · <a href="/tabletop/board-games/">Browse board games</a></p><p>'
                      + store_link('https://drunkyeti.itch.io/', 'Browse our itch.io catalog ↗', 'release') + '</p></aside>')
+        if slug == 'games':
+            intro = '<p class="studio-links"><a href="/roblox/">Play Yeti Crossroads and five games on Roblox ↗</a></p>' + intro
         if is_android:
             intro = (
                 '<aside class="collection-intro"><p>Each app’s Google Play listing shows whether you can install it on your device. '

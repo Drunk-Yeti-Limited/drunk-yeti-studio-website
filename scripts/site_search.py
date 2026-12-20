@@ -8,6 +8,7 @@ import retro_games
 import retro_collection
 import retro_maker
 import navigation
+import roblox_games
 
 from news_pages import article_path
 from studio_pages import path as product_path
@@ -29,6 +30,9 @@ def build(page, write, pages, products, posts, catalog):
     add('/', 'Drunk Yeti Studio', 'Independent games, creative software, comics and music.', 'page', 'Studio')
     add('/desktop-buddy/', 'Drunk Yeti Desktop Buddy', 'Download our desktop pet and connect it to the studio website.',
         'product', 'Tool', 'virtual companion desktop Windows Mac macOS Linux mascot')
+    for name, _, _, description in roblox_games.GAMES:
+        add(roblox_games.PATH + '#' + roblox_games.anchor(name), name + ' on Roblox',
+            description, 'product', 'Game', 'Roblox Yeti Crossroads drinkyetistudio')
     for game in retro_collection.SHORTS:
         add(retro_collection.PATH+'brands/#'+game['slug'], game['name']+' · Studio ports',
             game['description'], 'product', 'Retro game',
