@@ -112,19 +112,24 @@ function arcade(ext,bytes,meta){
  }
  const pack=(r,g,b)=>(255<<24)|(Math.round(b)<<16)|(Math.round(g)<<8)|Math.round(r)
  const bgr=v=>pack((v&31)*255/31,(v>>5&31)*255/31,(v>>10&31)*255/31)
- const pal=colors.map(([r,g,b],i)=>{
+ const enhanced=(snes||md||gba)&&meta.enhanced
+ const pal=(enhanced&&(md||snes)?Array.from({length:64},(_,i)=>colors[i%16]):colors).map(([r,g,b],i)=>{
   if(snes)return bgr(d.getUint16(0xaa00+2*i,true))
-  if(md){const v=d.getUint16(0x33c+i*8);return pack((v>>1&7)*255/7,(v>>5&7)*255/7,(v>>9&7)*255/7)}
+  if(md){const v=d.getUint16((enhanced?.mdPalette||0x33c)+i*8);return pack((v>>1&7)*255/7,(v>>5&7)*255/7,(v>>9&7)*255/7)}
   return pack(...[r,g,b].map(c=>sms?(c>>6)*85:(c>>4)*17))
  })
  const mono=[pack(8,20,23),pack(80,111,86),pack(154,185,110),pack(220,239,169)]
  const gbcPal=meta.gbcPal.map(row=>pack(...row.map(c=>(c>>3)*255/31)))
  const atlas=new Uint32Array(512*64)
- for(let id=0;id<meta.n;id++)for(let j=0;j<64;j++){
+ for(let id=0;id<(enhanced?.count||meta.n);id++)for(let j=0;j<64;j++){
   const at=id*64+j
   if(portable)atlas[at]=bgr(d.getUint16(base+0xb000+2*at,true))
   else if(snes)atlas[at]=pal[rom[0x10001+rom[0x7800+id]*128+j*2]]
-  else if(md)atlas[at]=pal[rom[0x12a00+(at>>1)]>>(j&1?0:4)&15]
+  else if(md){
+   const index=rom[0x12a00+(at>>1)]>>(j&1?0:4)&15
+   const bank=enhanced&&index?(d.getUint16(0x1f000+id*2)>>>13)&3:0
+   atlas[at]=pal[bank*16+index]
+  }
   else{
    const count=gb?2:4,idx=gb?rom[0x9000+2*id]:id,off=(gb?0x8000:0xc000)+count*(idx*8+(j>>3))
    let v=0

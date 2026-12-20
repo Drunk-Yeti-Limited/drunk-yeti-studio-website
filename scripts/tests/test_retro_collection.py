@@ -50,7 +50,16 @@ class RetroCollection(unittest.TestCase):
                 self.assertEqual(rom[256:260], b'SEGA')
                 self.assertEqual(int.from_bytes(rom[398:400], 'big'),
                                  sum(n for n, in struct.iter_unpack('>H', rom[512:])) & 65535)
-                self.assertGreater(len(set(rom[0x18000:0x18200])),1)
+                # The three tabletop games keep the small suit symbols steady.
+                scroll = struct.unpack_from('>392h', rom, 0x18000)
+                if game['slug'] in {'house-of-wilds','schmuck-deluxe','hexfold'}:
+                    self.assertEqual(set(scroll), {0})
+                else:
+                    self.assertLess(min(scroll), 0)
+                    self.assertGreater(max(scroll), 0)
+                    self.assertLessEqual(max(map(abs, scroll)), 3)
+                attrs = struct.unpack_from('>316H', rom, 0x1f000)
+                self.assertEqual({(v >> 13) & 3 for v in attrs}, {0, 1, 2, 3})
             elif ext == 'sfc':
                 self.assertEqual(sum(rom) & 65535, int.from_bytes(rom[0x7fde:0x7fe0], 'little'))
                 self.assertEqual(rom[0x7ffc:0x7ffe], b'\0\x80')

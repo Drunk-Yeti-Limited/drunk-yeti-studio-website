@@ -175,7 +175,7 @@ function frame(now){
  }catch(e){fail(e)}
 }
 async function init(){
- const catalog=await (await fetch(more?'../brands/catalog.json?v=ports1':'../catalog.json?v=scene22')).json()
+ const catalog=await (await fetch(more?'../brands/catalog.json?v=ports1':'../catalog.json?v=color22')).json()
  game=catalog.find(g=>g.slug===query.get('game'))||catalog[0]
  ext=Object.hasOwn(systems,query.get('system'))?query.get('system'):'sfc'
  const edition=game.files[ext]
@@ -216,7 +216,8 @@ async function init(){
  $('capture').href='../'+file.image
  $('feature').textContent=three?game.course.help+' '+(ext==='exe'?'On PS1, Cross is A, Circle is B, Square is L and Triangle changes the view.':'On N64, use A, B and L. Z changes the view.'):{
   sfc:'Mode 7 · Hold Q or E to rotate and press C to zoom. On SNES use A, X, L, R and Select.',
-  md:'Genesis · Animated line scroll and PSG sound. A or C is the first action and B is the second.',
+  md:(!more&&['house-of-wilds','schmuck-deluxe','hexfold'].includes(game.slug)
+   ?'Genesis · Fixed card table and PSG sound. ':'Genesis · Animated line scroll and PSG sound. ')+'A or C is the first action and B is the second.',
   sms:'Master System · Press console Pause to start. Use 1 and 2 for actions.',
   gg:'Game Gear · 160 × 144 display. Use buttons 1 and 2.',
   gba:'Game Boy Advance · 240 × 160 bitmap display.',
@@ -231,7 +232,7 @@ async function init(){
   $('special').textContent='L · Q'
   $('right').textContent='R · E';$('view').textContent=three?'View · C':'Zoom · C'
  }
- const response=await fetch('../'+file.path+(more?'?v='+file.sha256:three?'?v=scene22':''))
+ const response=await fetch('../'+file.path+'?v='+file.sha256)
  if(!response.ok)throw Error('Missing ROM')
  const bytes=await response.arrayBuffer()
  if(bytes.byteLength!==file.size)throw Error('Invalid size')
@@ -241,7 +242,7 @@ async function init(){
  }
  const rom=yetiArcade.unpack(bytes,ext)
  if(three){
-  const mod=await WebAssembly.instantiate(await (await fetch('courses.wasm?v=scene22')).arrayBuffer())
+  const mod=await WebAssembly.instantiate(await (await fetch('courses.wasm?v=color22')).arrayBuffer())
   cpu=yetiArcade.course(ext,rom,mod.instance.exports)
   setupModes()
   if(ext==='exe'){
@@ -253,7 +254,7 @@ async function init(){
    }
   }
  }else if(ext==='z64')cpu=studioCartridge(ext,rom)
- else cpu=yetiArcade.arcade(ext,rom,await (await fetch((more?'../brands/data/':'data/')+game.slug+'.json?v='+(more?file.sha256:'9'))).json())
+ else cpu=yetiArcade.arcade(ext,rom,await (await fetch((more?'../brands/data/':'data/')+game.slug+'.json?v='+file.sha256)).json())
  canvas.width=cpu.width||256;canvas.height=cpu.height||224
  canvas.style.aspectRatio=canvas.width+'/'+canvas.height
  image=context.createImageData(canvas.width,canvas.height)
