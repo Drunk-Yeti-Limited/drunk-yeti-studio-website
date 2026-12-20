@@ -141,7 +141,7 @@ function render(){
  const mode=paused?5:cpu.mem[7],label=['Start','Pause','Next round','Title','Retry','Resume'][mode]
  mirrorMode();journal();mix()
  const stage=cpu.mem[9]
- const msg=three&&variant?(game.course.modes[variant-1]+' · '+['Press Start','Stage '+stage,'Clear',cpu.mem[14]===7?'Draw':'Result on screen','Retry','Paused'][mode]):three?([game.course.levels[stage-1],'Stage '+stage+' of 8 · '+game.course.levels[stage-1],'Stage clear','Campaign won','Try again','Paused'][mode]+' · '+['Standard','Practice','Expert'][cpu.mem[10]]):systems[ext]+'  ·  '+['Press Start','Round '+stage+' of 3','Round clear','Circuit won','Try again','Paused'][mode]
+ const msg=three&&variant?(game.course.modes[variant-1]+' · '+['Press Start','Stage '+stage,'Clear',cpu.mem[14]===7?'Draw':'Result on screen','Retry','Paused'][mode]):three?([game.course.levels[stage-1],'Stage '+stage+' of 8 · '+game.course.levels[stage-1],'Stage clear','Campaign won','Try again','Paused'][mode]+' · '+['Standard','Practice','Expert'][cpu.mem[10]]):systems[ext]+'  ·  '+['Press Start','Round '+stage+' of '+(game.stages||game.rounds||3),'Round clear','Circuit won','Try again','Paused'][mode]
  if(status!==msg){$('start').textContent=three&&mode===2?'Next stage':label;$('status').textContent=status=msg}
 }
 function reset(stage=0){
@@ -175,7 +175,7 @@ function frame(now){
  }catch(e){fail(e)}
 }
 async function init(){
- const catalog=await (await fetch(more?'../brands/catalog.json?v=ports1':'../catalog.json?v=color22')).json()
+ const catalog=await (await fetch(more?'../brands/catalog.json?v=layers3':'../catalog.json?v=layers3')).json()
  game=catalog.find(g=>g.slug===query.get('game'))||catalog[0]
  ext=Object.hasOwn(systems,query.get('system'))?query.get('system'):'sfc'
  const edition=game.files[ext]
@@ -215,12 +215,12 @@ async function init(){
  }
  $('capture').href='../'+file.image
  $('feature').textContent=three?game.course.help+' '+(ext==='exe'?'On PS1, Cross is A, Circle is B, Square is L and Triangle changes the view.':'On N64, use A, B and L. Z changes the view.'):{
-  sfc:'Mode 7 · Hold Q or E to rotate and press C to zoom. On SNES use A, X, L, R and Select.',
-  md:(!more&&['house-of-wilds','schmuck-deluxe','hexfold'].includes(game.slug)
-   ?'Genesis · Fixed card table and PSG sound. ':'Genesis · Animated line scroll and PSG sound. ')+'A or C is the first action and B is the second.',
+  sfc:'SNES · Hold Q or E for Mode 7 rotation and press C to zoom. On SNES use A, X, L, R and Select.',
+  md:(!file.scroll
+   ?'Genesis · Fixed scenery and PSG sound. ':'Genesis · Scrolling background and PSG sound. ')+'A or C is the first action and B is the second.',
   sms:'Master System · Press console Pause to start. Use 1 and 2 for actions.',
   gg:'Game Gear · 160 × 144 display. Use buttons 1 and 2.',
-  gba:'Game Boy Advance · 240 × 160 bitmap display.',
+  gba:'Game Boy Advance · Two tiled layers at 240 × 160.',
   gb:'Game Boy · Four shades with an LCD-style tint.',
   gbc:'Game Boy Color · Eight tile palettes.',
   exe:'PlayStation · Cross and Circle are the two actions.',

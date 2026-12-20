@@ -1,5 +1,10 @@
 DRUNK YETI STUDIO  /  STUDIO PORTS
 
+Layered graphics on Genesis, SNES and GBA
+The arcade games use new sprites and a separate scenery layer. On SNES,
+rotating or zooming the playfield switches to Mode 7. Return to the default
+angle and zoom to restore the scenery. GBA uses a dedicated 240 x 160 layout.
+
 60 games on nine consoles. Each port focuses on specific mechanics in a 2D format.
 The campaigns, physics, controls and player counts differ from the full releases.
 Most games are solo. Pass the controller in Block Battler and Rubberband Frenzy.

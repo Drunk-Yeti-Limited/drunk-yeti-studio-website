@@ -1,5 +1,10 @@
 DRUNK YETI STUDIO  /  NINE-CONSOLE ARCADE
 
+Layered graphics on Genesis, SNES and GBA
+The arcade games use new sprites and a separate scenery layer. On SNES,
+rotating or zooming the playfield switches to Mode 7. Return to the default
+angle and zoom to restore the scenery. GBA uses a dedicated 240 x 160 layout.
+
 16 titles, 144 console editions. Each has the original three-round arcade game.
 Nintendo 64 and PlayStation add local match modes and 16 solo campaigns with
 eight stages per title. Look for .3d. in the filename. Play in your browser
@@ -15,7 +20,7 @@ Use the directional pad. Start begins, pauses, continues or retries a round.
 Master System uses the console Pause button for Start. Game Gear and Master
 System use 1 and 2 for actions. On SNES use A and X. Rotate with L or R and
 toggle zoom with Select. On Genesis use A or C for the first action, B for
-the second. Watch for the line scroll effect in the center of the screen.
+the second. Some games scroll the scenery behind the action.
 On PS1 use Cross and Circle. On the other systems use A and B.
 
 3D CAMPAIGNS

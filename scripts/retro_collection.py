@@ -15,11 +15,11 @@ SHORTS = json.loads((ROOT / 'brands/catalog.json').read_bytes())
 BY_PAGE = {'/games/' + game['slug'] + '/': game for game in GAMES}
 SYSTEMS = [
     ('z64', 'Nintendo 64', 'n64', 'Choose an eight-stage 3D campaign or the classic arcade game. In 3D, Z changes the view.'),
-    ('sfc', 'Super Nintendo', 'snes', 'Hold L or R to rotate the Mode 7 playfield and press Select to zoom. In the browser, use Q, E and C.'),
-    ('md', 'Sega Genesis', 'genesis', 'Thirteen games use line scrolling. The three card games keep the table steady. Use A or C for the first action and B for the second.'),
+    ('sfc', 'Super Nintendo', 'snes', 'Use L or R to switch from two tiled layers to Mode 7 rotation and press Select to zoom. In the browser, use Q, E and C.'),
+    ('md', 'Sega Genesis', 'genesis', 'New sprites sit over a separate backdrop. Some scenes use hardware line scrolling. Use A or C for the first action and B for the second.'),
     ('exe', 'PlayStation', 'ps1', 'In 3D, use Cross for A, Circle for B, Square for L and Triangle to change the view. Open PS-X EXE files in a PS1 emulator.'),
     ('gg', 'Game Gear', 'game-gear', '160 × 144 color display with a compact scoreboard. Use buttons 1 and 2.'),
-    ('gba', 'Game Boy Advance', 'gba', 'Look for the new shaded sprites and 15-bit color at 240 × 160. Use A and B.'),
+    ('gba', 'Game Boy Advance', 'gba', 'Play at 240 × 160 with shaded sprites and a separate tiled background. Use A and B.'),
     ('sms', 'Master System', 'master-system', '256 × 192 display. Use the console Pause button to begin and 1 and 2 for actions.'),
     ('gb', 'Game Boy', 'game-boy', 'Four shades, compact sprites and a 160 × 144 display.'),
     ('gbc', 'Game Boy Color', 'game-boy-color', 'Eight color palettes and a compact 160 × 144 display.'),
@@ -72,7 +72,7 @@ def card(i, g, platforms):
     options, panes = '', ''
     for key,label,f,url,note,feature in choices:
         options += f'<option value="{key}">{label}</option>'
-        image = PATH + f['image']
+        image = PATH + f['image'] + ('?v='+f['imageSha256'][:10] if key in ('md','sfc','gba') else '')
         suffix = 'PS1 ZIP' if key.startswith('exe') else '.' + key.split('-')[0]
         alt = E(f'{g["name"]} on {label}')
         controls = g.get('guide',g['controls'])
@@ -90,7 +90,7 @@ def card(i, g, platforms):
         panes += f"""
           <section class="arc-edition" data-build="{key}">
             <h3>{label}</h3>
-            <a href="{image}" class="arc-shot" aria-label="Enlarge {alt}"><img src="{image}" alt="{alt}" loading="lazy" width="320" height="240"><span>Screenshot ↗</span></a>
+            <a href="{image}" class="arc-shot" aria-label="Enlarge {alt}"><img src="{image}" alt="{alt}" loading="lazy" width="{240 if key=='gba' else 256 if key in ('md','sfc') else 320}" height="{160 if key=='gba' else 224 if key in ('md','sfc') else 240}"><span>Screenshot ↗</span></a>
             <div class="arc-buttons"><a href="{E(url)}" aria-label="Play {alt}">▶ Play</a>
             <a href="{PATH}{f['path']}" download aria-label="Download {alt}">↓ {suffix}</a></div>
             <p>{E(note)}</p><details><summary>Controls and features</summary><p>{E(controls)} {E(feature)}</p></details>{stages}
@@ -117,6 +117,8 @@ def build(page, write, origin):
             featured = f'<p class="arc-systems"><a href="{PATH}drunk-yeti-3d-campaigns.zip" download>Download all 32 builds ↓</a><a href="{PATH}play-guide.txt">Controls and stage guide</a></p>'
         if is3d:
             featured += big_intro()
+        elif not platform:
+            featured += f'<p class="arc-systems"><strong>New arcade art</strong> <a href="{PATH}genesis/">Genesis</a> <a href="{PATH}snes/">Super Nintendo</a> <a href="{PATH}gba/">Game Boy Advance</a> <a href="{PATH}brands/">60 more games</a></p>'
         cover = next(versions(GAMES[0],platforms))[2]['image']
         options = ''.join(f'<option value="{key}">{label}</option>' for key,label,*_ in versions(GAMES[0],platforms))
         cards = ''.join(card(i,g,platforms) for i,g in enumerate(GAMES,1))
@@ -173,9 +175,9 @@ def build_shorts(page,write,origin):
     path=PATH+'brands/'
     title='Studio ports'
     features={
-        'md':'Animated line scrolling bends the playfield while the score stays fixed. Use A or C and B.',
+        'md':'Two hardware planes keep the controls steady when the scenery moves. Use A or C and B.',
         'sfc':'Mode 7 rotation and zoom. Hold L or R to turn the playfield and press Select to zoom.',
-        'gba':'240 × 160 bitmap graphics. Use A and B.',
+        'gba':'Two tiled layers at 240 × 160. Use A and B.',
     }
     ordered=sorted([(ext,name,folder,features.get(ext,feature)) for ext,name,folder,feature in SYSTEMS],key=lambda row:row[0]!='md')
     intro='Play 60 compact arcade adaptations across nine consoles. The Genesis games based on the original projects have their own collection.'
@@ -185,7 +187,7 @@ def build_shorts(page,write,origin):
     for i,g in enumerate(SHORTS,1):
         c=card(i,{**g,'course':{'name':'','levels':[]}},ordered)
         c=c.replace('play/?game=', 'play/?collection=arcade&amp;game=')
-        c=c.replace('Enlarge ','Open browser capture of ')
+        c=c.replace('Enlarge ','Open screenshot of ')
         c=c.replace(f'<a href="/games/{g["slug"]}/">{E(g["name"])}</a>',E(g['name']))
         c=c.replace('</h2>',f'</h2><p>{g["stages"]} stages · {E(g["guide"])}</p>' if g['stages']>1 else f'</h2><p>78-card deal · {E(g["guide"])}</p>')
         if g['slug']=='flipper-riot':
@@ -200,6 +202,7 @@ def build_shorts(page,write,origin):
     <div class="wide arcade">
       <nav aria-label="Arcade library" class="arc-systems"><a href="/roms/">ROMs and emulation</a><a href="{PATH}">Featured games</a><a href="{PATH}3d/">3D campaigns</a><a href="{path}" aria-current="page">Studio ports</a></nav>
       <p><a href="{PATH}full/">Play {len(genesis_games.GAMES)} Genesis games built from the original projects →</a></p>
+      <p>New arcade art for all 60 games on Genesis, SNES and GBA. Choose a console to see its screenshots or download a pack below.</p>
       <p>Build the fish processing line in Dillingham, cast a spell by tracing a loop in MANA or bank a marble through the bells in Pocket Bellworks. Each 2D port focuses on selected mechanics from the original game. Maps, physics, campaigns and player counts differ from the full releases.</p>
       <p><a href="{path}shorts-genesis.zip" download>Download all 60 Genesis ROMs ↓</a> · <a href="{path}play-guide.txt">Read the controls</a> · <a href="{PATH}3d/">Featured 3D games</a></p>
       <details class="arc-packs"><summary>Download all 540 editions or choose a console</summary><div class="arc-pack-grid">{buttons}</div>
@@ -208,7 +211,7 @@ def build_shorts(page,write,origin):
       <label>Show console<select id="arc-choose">{options}</select></label><output aria-live="polite">60 games</output><button type="button">Reset</button></div>
       <div class="arc-grid">{''.join(cards)}</div><p class="arc-empty" hidden>No matching games. Clear the filter to see all games.</p>
       <a class="arc-top" href="#main">Back to the top ↑</a>
-      <dialog class="arc-zoom" aria-label="Browser screenshot"><form method="dialog"><button>Close ×</button></form><img alt=""><p></p></dialog>
+      <dialog class="arc-zoom" aria-label="Game screenshot"><form method="dialog"><button>Close ×</button></form><img alt=""><p></p></dialog>
     </div><script src="{PATH}library.js?v=9" defer></script>"""
     items=[{'@type':'VideoGame','name':g['name'],'description':g['description'],'url':origin+path+'#'+g['slug'],
             'gamePlatform':[n for _,n,_,_ in SYSTEMS],

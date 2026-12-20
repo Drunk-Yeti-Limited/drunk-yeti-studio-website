@@ -112,6 +112,53 @@ function arcade(ext,bytes,meta){
  }
  const pack=(r,g,b)=>(255<<24)|(Math.round(b)<<16)|(Math.round(g)<<8)|Math.round(r)
  const bgr=v=>pack((v&31)*255/31,(v>>5&31)*255/31,(v>>10&31)*255/31)
+// DYS3 cartridges. Decode the hardware tile planes once. Game state stays
+ // in logical coordinates, including tiles that are transparent on screen.
+ if((md||gba||snes)&&rom.length===262144&&d.getUint32(0x30000)===0x44595333){
+  const count=d.getUint16(0x30004,true),moving=md&&rom[0x30006]!==0
+  const ink=Array.from({length:md?64:snes?128:256},(_,i)=>{
+   const rgb=[0,1,2].map(c=>rom[0x30010+i*3+c])
+   return pack(...rgb.map(v=>md?(v>>5)*255/7:(v>>3)*255/31))
+  })
+  function decode(n,tiles,map,stride,back){
+   const buf=new Uint32Array(n*64)
+   for(let t=0;t<n;t++){
+    const a=t+(back&&gba?2*Math.floor(t/30):0)
+    const bank=d.getUint16(map+2*a,!md)>>(md?13:gba?12:10)
+    for(let j=0;j<64;j++){
+     const row=j>>3,col=j&7,off=tiles+32*t
+     let idx
+     if(snes){
+      idx=0
+      for(let p=0;p<4;p++)idx|=((rom[off+2*row+(p&1)+(p>>1)*16]>>(7-col))&1)<<p
+     }else idx=rom[off+(j>>1)]>>(md?(col&1?0:4):(col&1?4:0))&15
+     const addr=back?((t/stride|0)*8+row)*width+t%stride*8+col:t*64+j
+     buf[addr]=idx?ink[bank*16+idx]:0
+    }
+   }
+   return buf
+  }
+  const actors=decode(count,md?0x12a00:gba?0x13000:0xaa00,md?0x1f000:gba?0x21000:0x1f800,32,false)
+  const scene=decode(gba?600:896,md?0x20000:0x18000,md?0x27000:gba?0x20000:0x1f000,width/8,true)
+  function paint(image){
+   const dst=new Uint32Array(image.data.buffer,image.data.byteOffset,width*height)
+   const spin=snes&&(angle||zoom),rot=(angle+zoom*256)*2
+   const co=spin?d.getInt16(0x6000+rot,true):256,si=spin?d.getInt16(0x6400+rot,true):0
+   for(let y=0;y<height;y++){
+    const shift=moving&&y>=40&&y<184?d.getInt16(0x28000+2*((mem[5]&255)+y-40)):0
+    const row=gba?d.getUint16((mem[7]===1?0x23200:0x23000)+y*2,true):y
+    for(let x=0;x<width;x++){
+     const sx=spin?128+((co*(x-128)+si*(y-112))>>8):x+(gba?8:0)
+     const sy=spin?112+((co*(y-112)-si*(x-128))>>8):row
+     const tile=screen[(sy>>3)*32+(sx>>3)]
+     const v=sx<0||sy<0||sx>=256||sy>=224?0:actors[tile*64+(sy&7)*8+(sx&7)]
+     dst[y*width+x]=v||(spin?ink[0]:scene[y*width+(md?(x-shift)&255:x)])
+    }
+   }
+  }
+  return {mem,screen,run,draw:paint,reset,width,height}
+ }
+
  const enhanced=(snes||md||gba)&&meta.enhanced
  const pal=(enhanced&&(md||snes)?Array.from({length:64},(_,i)=>colors[i%16]):colors).map(([r,g,b],i)=>{
   if(snes)return bgr(d.getUint16(0xaa00+2*i,true))
