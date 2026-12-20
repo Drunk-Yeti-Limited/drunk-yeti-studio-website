@@ -118,7 +118,7 @@
  try{
   const logo=new Image();
   logo.src='/roms/retro/full/play.boot.png';
-  const load=fetch(title+'.wasm?v=5');
+  const load=fetch(title+'.wasm?v=art25');
   try{
    await logo.decode();context.drawImage(logo,0,0);
    canvas.dataset.boot='Drunk Yeti Studio';

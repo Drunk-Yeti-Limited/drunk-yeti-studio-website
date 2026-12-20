@@ -64,7 +64,7 @@ GAMES=[
   'Continue the five-chapter tour, pick any table from the Table Book, or play a date-seeded three-table daily set. Match or beat par for a gold seal.',
   [('Aim','Left / Right'),('Power','Up / Down'),('Strike','Z · A'),('Undo in tour','X · B'),('Shot guide','C'),('Pause','Enter · Start')],
   'The tour saves after each stroke. Rewatch your best route from the Table Book. Daily sets disable undo. The browser uses UTC, and the cartridge lets you set the date. Genesis controls use a directional pad.',
-  [('workshop','Workshop and table tour menu'),('first-light','The first table and shot guide'),('roll','A shot in motion on the brass table')]),
+  [('workshop','Pocket Bellworks title menu and table tour'),('first-light','First Light with the shot guide active'),('roll','Opening shot on the first table')]),
  ('light','lastlight-battery','Lastlight Battery','1 player · Coastal defense',
  'Hold the lighthouse until dawn. Rotate the coastal battery, manage heat and choose a refit after each wave. Dreadnoughts arrive on waves four and eight.',
  'Select Night Patrol for the original eight waves, Daily Watch for a date-seeded run or Endless Tide to keep going. Lead fast boats with short bursts. A full heat gauge locks the cannon until it cools to 22 percent.',
@@ -76,25 +76,25 @@ GAMES=[
  'Walk to a gold crate, relay or supply and press A. Return to the teal cross at home and press A to bank your cargo. Each relay costs 12 battery. The light keeps shades away. A pulse spends 18 battery to stun them for three seconds.',
  [('Move','Arrows'),('Take or use','Z · A'),('Lamp at rest','X · B'),('Sprint','Move and hold B'),('Stun pulse','C'),('Map','Enter · Start')],
  'On the map, press C to drop your last crate or A to toggle the lamp. Bank credits to improve your battery, cargo rack, boots and lining. Daily shifts use the UTC date. Assist mode halves incoming damage and extends a shift from four to six minutes. Campaign progress saves at the end of a shift.',
- [('cargo','Collecting a second crate while shades gather in a flooded corridor'),('relay','A relay room with cargo, a charging station and medical supplies'),('upgrades','Battery, cargo, boot and lining upgrades at the dock')]),
+ [('cargo','Collecting cargo in a flooded corridor'),('relay','A relay room with supplies'),('upgrades','The equipment shop')]),
  ('quad','quadrift-gravity-riot','Quadrift: Gravity Riot','1 player · Four-way puzzle',
  'Launch seven shapes toward any of four walls. Leave room for the next block in the center and complete rows or columns to clear them.',
  'Choose a direction and watch the landing outline. B rotates clockwise. Tap C and then Left or Right to shift a lane, or C then Down to turn counterclockwise. Launch with A. Reactor and Overdrive launch automatically when the timer expires. Freeflow gives you unlimited thinking time.',
  [('Aim','Arrows'),('Launch','Z · A'),('Rotate','X · B'),('Actions','C'),('Pause','Enter · Start')],
  'C then A uses Nova to clear the densest 5 by 5 region for 35 energy. C then B spends 50 on a Surge toward the selected wall. C then Up adds three seconds for 20 energy. Each placement restores 5 energy and each line restores 15. Your best score is shared across modes.',
- [('landing','Freeflow with an orange cluster and its landing preview'),('powers','The action controls for lanes, rotation and powers'),('surge','The field after a northward Gravity Surge')]),
+ [('landing','Freeflow with a landing preview'),('powers','Lane and power controls'),('surge','A northward surge in Freeflow')]),
  ('tea','comet-kettle','Comet Kettle','1 player · Gravity puzzles',
  'Pour a tiny comet around two planets into a waiting cup. Try all 18 recipes, a daily brew or endless layouts. Each orbit holds three mint leaves.',
  'Left and right rotate the launch by one degree. Up and down change speed by five. Follow the dotted preview, then press A to pour. Press A once in flight to slow the comet by 35%. The last flight leaves a ghost to guide your next try.',
  [('Rotate','Left / Right'),('Speed','Up / Down'),('Pour or slow','Z · A'),('Retry','X · B'),('Recipe hint','C'),('Menu','Enter · Start')],
  'C shows a tested launch. A first-pour win earns gold, two or three pours earn silver and later wins earn bronze. The recipe book saves your campaign medals and leaves. Set the date on a cartridge or use the current browser date for the daily puzzle.',
- [('orbit','A recipe arc bends around two planets toward the cup'),('pour','A comet midway through a pour in Gravity Garden'),('book','All eighteen gold medals and fifty-four mint leaves in the recipe book')]),
+ [('orbit','Setting a launch angle for a recipe'),('pour','A comet in flight'),('book','The completed recipe book')]),
  ('bands','rubberband-frenzy','Rubberband Frenzy','1–4 players · Local strategy',
  'Stretch bands across a board of 121 pegs. Close a triangle to claim it and keep your turn. Play solo, take on friends or mix human and computer seats.',
  'Choose one to four seats and how many are human. Pick three or four edges and straight or zigzag paths. Select one peg, then move to another. A gold route is legal. Close a triangle using a rival’s edges to score. A single band cannot form an entire triangle.',
  [('Move','Arrows'),('Select peg','Z · A'),('Cancel or hint','X · B'),('Power cards','C'),('Pause','Enter · Start')],
  'Each capture gives a 45% chance at an extra band, a steal or an edge removal. Cards can backfire. High score wins when no band fits. Pass one pad or share two between odd and even seats. Pad two uses WASD and F, G, H. Press B on the title screen to resume a saved match.',
- [('match','Four players capturing colored triangles on the original board'),('preview','A gold band previews the path between two pegs'),('score','Final standings when no more bands fit')]),
+ [('match','Four players claiming triangles'),('preview','The move preview'),('score','Round scores')]),
  ('mine','yeti-below','Yeti Below','1 player · Mining and exploration',
  'Take a shovel and a cart into a 64-row cave. Recover four lost relics, build a collection and hire moles, beetles and robots to help on the next descent.',
  'Walk through open tiles or turn toward a block. Hold A to dig. Press C to move a cursor anywhere in the cave and dig next to an open tunnel. Look in column nine for the relic at the marked row. Bank finds before your cart fills. Send the cart with B without ending your expedition.',
@@ -106,13 +106,13 @@ GAMES=[
  'Remove four screws, then choose a component to test. Inspect the unstable one with B. Replace a part, reconnect the leads in order, clean five spots or time the soldering iron. A wrong repair or replacement costs three coins in tips. Soldering misses are free. Test the finished item before handing it back.',
  [('Choose','Arrows'),('Test or confirm','Z · A'),('Inspect or back','X · B'),('Shop','C'),('Menu','Enter · Start')],
  'Visit the shop for a scanner, a wider soldering window or plants that earn five more coins per job. Work in progress saves on this device. New Story replaces the current shop after confirmation. Save PNG captures the workbench in the browser.',
- [('scan','Juniper’s kettle and the signal board test'),('seal','Timing a solder joint for Mallow'),('upgrades','The scanner, solder tool and friendly plants')]),
+ [('scan','Scanning a device at the workbench'),('seal','Professor Bramble and the repair sequence'),('upgrades','Workshop upgrades')]),
  ('nexus','nexus-wars','Nexus Wars','1, 2 or 4 players · Strategy',
  'Take turns on 217 hexes. Capture a rival’s territory, set off energy crystals and race to connect three golden Nexuses. Choose Classic, Dominion or Nexus Rush.',
  'Start in your edge sector. Later pieces must touch land you own. A white anchor marks a legal move. Cover rival hexes to claim them. Complete a surround on four sides or all available sides at an edge to take another hex. Cyan bars show the reach of a crystal cascade.',
  [('Move','Arrows'),('Place / confirm','Z · A'),('Next shape','X · B'),('Rotate','C'),('Battle menu','Enter · Start')],
  'Choose solo, two or four local players, or watch a computer match. Pass one pad or enable Two Pads. The second keyboard uses WASD, F, G, H and R. Seats one and three share Pad 1. Open Start to pass, zoom or turn the board. Dominion requires 87 hexes, Nexus Rush requires three links, and either win works in Classic. Four passes end the match on territory.',
- [('dominion','Jade leads a Dominion game after 34 turns'),('couch','The opening turn for each of four local players'),('close','A close view of the board after rotating it')]),
+ [('dominion','Four factions in a Dominion match'),('couch','Four local players in couch mode'),('close','Board detail in the close view')]),
  ('patch','pocket-patch','Pocket Patch','1 player · Garden design',
  'Grow a garden for three visitors. Meet their requests for flowers, variety and a lily pond, or switch to free decorating. Keep an album of your favorite layouts.',
  'Open the catalog and choose from 12 decorations. Place an item on an empty square. Removing it returns the full seed cost. To complete a pond pair, put a flower beside the pond in the same row or column. Open the garden menu and welcome your visitor when all requests are met.',
@@ -136,13 +136,13 @@ GAMES=[
  'A dark tile with a bright symbol is an outbound depot. Find the matching symbol on a light tile. Use the directional pad to select a tile. Turn track or change an outbound delay with A and B. Press Start and select Dispatch to run the yard. Two carts cannot share a square or swap places on the same beat. Clear at par without hints to earn three stars.',
  [('Move cursor','Arrows'),('Turn / increase','Z · A'),('Reverse / decrease','X · B'),('Undo / step','C'),('Dispatch menu','Enter · Start')],
  'Pick Step One Beat to inspect the crossing. During dispatch A pauses, B stops and C advances a beat. In the workshop use Start to change tools, batch size or signal holds and to save or load your yard. Daily Dispatch uses UTC. Set the date manually on Genesis. Stores one yard and 160 daily results.',
- [('traffic','Three delivery routes in the final chapter'),('plan','A route ready for dispatch'),('yard','The yard editor tool palette')]),
+ [('traffic','Three routes in Evening Rush'),('plan','Preparing the first route'),('yard','The Yard tools palette')]),
  ('office','clock-out-ghost-in','Clock Out, Ghost In','1 player · Puzzle',
  'Record your route to a letter pad, clock out and work alongside your past self. Clear all 18 original office contracts, then try the daily desk.',
  'Every ghost replays your moves from the start of the shift. Park one on each pad so your final worker can pass the matching doors. Collect all the stamps on that last trip. Cross an audit tile on an even turn or undo the move.',
  [('Move','Arrows'),('Clock out / select','Z · A'),('Wait / back','X · B'),('Undo','C'),('Menu','Enter · Start')],
  'The browser uses your local date. On the cartridge, select Daily Desk and set the date manually. Contract scores, options and up to 150 daily results are saved. Undo stores up to 8,192 actions.',
- [('floor','Three coworkers in the final office'),('first','The first letter pad and its matching door'),('report','Contract performance report')]),
+ [('floor','A late contract with the office staff'),('first','Planning a route in the first office'),('report','The final performance report')]),
  ('block','block-battler','Block Battler','2–4 players · Local',
  'Take turns dropping one piece at a time. Clear two or more lines to send junk to every opponent. The last player with room to build wins.',
  'Pick 2, 3 or 4 players and pass one controller, or select Two Pads. Players 1 and 3 share the first pad. Players 2 and 4 share the second. Each cleared row earns 100 points. A double sends one junk row, a triple sends two and a four-line clear sends three. Occupy the top row after locking and you’re out.',
@@ -154,7 +154,7 @@ GAMES=[
  'Work the original farm across four seasons. Grow crops, tend hens and sheep, cook, trade, and build farm improvements. Gather the materials for four Landing repairs in the First Crossing campaign. Keep farming after the ferry returns.',
  [('Walk and face','Arrow keys'),('Use the current tool','Z · A'),('Aim and use without moving','Direction + Z · Direction + A'),('Cycle tools','C'),('Open or leave a menu','X or Enter · B or Start')],
  'The Genesis edition presents the farm as a top-down tile map and saves your progress after each farm action. The browser and cartridge use separate local saves.',
- [('farm','The farm on the first morning'),('repair','A milestone in the Landing repairs'),('ending','The completed Crossing after loading the cartridge save')])
+ [('farm','The farm on the first morning'),('repair','The Tideglass delivery request'),('ending','The restored Crossing after loading the save')])
 ]
 def render(page,write,origin):
     pages=[]
@@ -175,12 +175,12 @@ def render(page,write,origin):
         def buttons(label,m):return f'<button data-pad="{m}" type="button">{label}</button>'
         keys=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in controls)
         touch=''.join(buttons(a,m) for a,m in [('↑',1),('←',4),('↓',2),('→',8),('A',16),('B',32),('C',64),('Start',128)])
-        gallery=''.join(f'<figure><a href="{pic}"><img src="{pic}" width="320" height="224" alt="{alt}"></a><figcaption>{alt}</figcaption></figure>' for pic,alt in pics)
+        gallery=''.join(f'<figure><a href="{pic}"><img src="{pic}?v=art25" width="320" height="224" alt="{alt}"></a><figcaption>{alt}</figcaption></figure>' for pic,alt in pics)
         links=f'<a class="get" href="{rom}" download>Download Genesis ROM ↓</a>'
         multi=key in ('block','nexus','chain','foos','bands','corner','flipper','fuse')
         preview=1 if key in ('snow','foos','bell','chain','six') else 0
         pic,alt=pics[preview]
-        cards+=f'<article data-local="{int(multi)}"><a href="{path}"><img src="{pic}" width="320" height="224" loading="lazy" alt="{alt}"></a><div><small>{mode}</small><h2><a href="{path}">{name}</a></h2><p>{intro}</p><a class="go" href="{path}">Play now →</a> {links}</div></article>'
+        cards+=f'<article data-local="{int(multi)}"><a href="{path}"><img src="{pic}?v=art25" width="320" height="224" loading="lazy" alt="{alt}"></a><div><small>{mode}</small><h2><a href="{path}">{name}</a></h2><p>{intro}</p><a class="go" href="{path}">Play now →</a> {links}</div></article>'
         body=f"""{nav}<div class="cab"><section aria-label="Web game" class="desk" data-game="{key}">
         <canvas width="320" height="224" tabindex="0" aria-label="{name} game. Choose Start to begin."></canvas>
         <div class="tools"><button class="pause">Pause</button><button class="sound" aria-pressed="true">Sound on</button><button class="expand">Fullscreen</button>{'<button class="photo" hidden>Save PNG</button>' if key in ('patch','fix','mine','moth') else ''}
@@ -191,7 +191,7 @@ def render(page,write,origin):
         <details><summary>Cartridge details</summary><p>{(ROOT/rom[1:]).stat().st_size//1024} KiB · .md · Sega Genesis / Mega Drive · SRAM</p>
         <p>SHA-256 <code>{digest}</code></p></details></aside></div>
         <div class="story"><p>{details}</p><p>{note}</p></div>
-        <h2>Genesis screenshots</h2><div class="captures">{gallery}</div>
+        <h2>Genesis gameplay</h2><p>Captured in Genesis Plus GX with the updated cartridge artwork.</p><div class="captures">{gallery}</div>
         <p>Captured in Genesis Plus GX. Physical hardware is untested. The browser runs the game code compiled for the web. Browser saves stay on this device.</p>
         <script defer src="{URL}play.js?v={6 if key=='moth' else 5}"></script>"""
         if key=='rig':
@@ -204,10 +204,13 @@ def render(page,write,origin):
                               f'<label>Touch controller <select>{options}</select></label>')
             body=body.replace(URL+'play.js?v=5','/roms/retro/flipper-riot/play.js?v=1')
             body=body.replace('Press P to pause the browser player.','Use Pause to stop the browser player.')
+        for version in ('1','5','6'):
+            body=body.replace('play.js?v='+version,'play.js?v=art25')
         emit(path,name+' · Genesis',intro,body,{'@context':'https://schema.org',**info},pics[0][0])
     title='Genesis games from the originals'
     intro=f'Play {len(items)} games in your browser or download their Genesis ROMs. Each edition draws on its original project and includes new 16-bit artwork.'
     cards=f"""<p><a class="go" href="{URL}drunk-yeti-genesis-originals.zip" download>Download all {len(items)} Genesis ROMs ↓</a> ZIP with a play guide and checksums</p>
+    <p>All 25 cartridges now feature updated Genesis artwork. Browse the new screens below or open a game to play it in your browser.</p>
     <div class="finder" hidden><label>Find a game <input type="search" placeholder="Title or genre" autocomplete="off"></label>
     <label><input type="checkbox"> Local multiplayer</label><output aria-live="polite"></output></div>
     <div class="shelf">{cards}</div><script defer src="{URL}play-find.js?v=1"></script>"""
