@@ -175,7 +175,7 @@ function frame(now){
  }catch(e){fail(e)}
 }
 async function init(){
- const catalog=await (await fetch(more?'../brands/catalog.json?v=layers3':'../catalog.json?v=layers3')).json()
+ const catalog=await (await fetch(more?'../brands/catalog.json?v=prism26':'../catalog.json?v=prism26')).json()
  game=catalog.find(g=>g.slug===query.get('game'))||catalog[0]
  ext=Object.hasOwn(systems,query.get('system'))?query.get('system'):'sfc'
  const edition=game.files[ext]
@@ -190,7 +190,7 @@ async function init(){
  for(const g of catalog)$('chooser').add(new Option(g.name,g.slug,false,g===game))
  function change(){location.href='?'+(more?'collection=arcade&':'')+'game='+$('chooser').value+'&system='+$('system').value+(query.get('mode')==='arcade'?'&mode=arcade':'')}
  $('chooser').onchange=$('system').onchange=change
- $('title').textContent=game.name;document.title=game.name+' · '+systems[ext]+' | Drunk Yeti Studio'
+ $('title').textContent=game.name;document.title=game.name+' · '+systems[ext]+' | Drunk Kitty Studio'
  $('back').href=(more?'../brands/#':'../#')+game.slug;$('download').href='../'+file.path
  $('genre').textContent=game.genre
  $('instructions').textContent=three?game.course.keys:game.controls
@@ -215,7 +215,7 @@ async function init(){
  }
  $('capture').href='../'+file.image
  $('feature').textContent=three?game.course.help+' '+(ext==='exe'?'On PS1, Cross is A, Circle is B, Square is L and Triangle changes the view.':'On N64, use A, B and L. Z changes the view.'):{
-  sfc:'SNES · Hold Q or E for Mode 7 rotation and press C to zoom. On SNES use A, X, L, R and Select.',
+  sfc:'SNES · Hold Q or E to rotate in Mode 7. C zooms. Press Q and E together to reset. On a console use L, R and Select.',
   md:(!file.scroll
    ?'Genesis · Fixed scenery and PSG sound. ':'Genesis · Scrolling background and PSG sound. ')+'A or C is the first action and B is the second.',
   sms:'Master System · Press console Pause to start. Use 1 and 2 for actions.',
@@ -242,7 +242,7 @@ async function init(){
  }
  const rom=yetiArcade.unpack(bytes,ext)
  if(three){
-  const mod=await WebAssembly.instantiate(await (await fetch('courses.wasm?v=color22')).arrayBuffer())
+  const mod=await WebAssembly.instantiate(await (await fetch('courses.wasm?v=prism26')).arrayBuffer())
   cpu=yetiArcade.course(ext,rom,mod.instance.exports)
   setupModes()
   if(ext==='exe'){

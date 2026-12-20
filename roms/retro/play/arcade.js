@@ -46,6 +46,7 @@ function arcade(ext,bytes,meta){
   if(snes){
    angle=(angle+((keys&16)?1:0)-((keys&32)?1:0))&255
    if(keys&~prev&8192)zoom^=1
+   if((keys&48)===48){angle=zoom=0}else if(!(keys&48)&&(angle<=3||angle>=253))angle=0
    prev=keys
   }
   mem[0]=keys
@@ -140,6 +141,10 @@ function arcade(ext,bytes,meta){
   }
   const actors=decode(count,md?0x12a00:gba?0x13000:0xaa00,md?0x1f000:gba?0x21000:0x1f800,32,false)
   const scene=decode(gba?600:896,md?0x20000:0x18000,md?0x27000:gba?0x20000:0x1f000,width/8,true)
+  const horizon=snes?Uint32Array.from({length:224},(_,y)=>{
+   const v=[0,1,2].map(i=>Math.min(31,(rom[0x38000+256*i+y+1+(y>=112?1:0)]&31)+(rom[0x30010+i]>>3)))
+   return bgr(v[0]|v[1]<<5|v[2]<<10)
+  }):null
   function paint(image){
    const dst=new Uint32Array(image.data.buffer,image.data.byteOffset,width*height)
    const spin=snes&&(angle||zoom),rot=(angle+zoom*256)*2
@@ -152,7 +157,7 @@ function arcade(ext,bytes,meta){
      const sy=spin?112+((co*(y-112)-si*(x-128))>>8):row
      const tile=screen[(sy>>3)*32+(sx>>3)]
      const v=sx<0||sy<0||sx>=256||sy>=224?0:actors[tile*64+(sy&7)*8+(sx&7)]
-     dst[y*width+x]=v||(spin?ink[0]:scene[y*width+(md?(x-shift)&255:x)])
+     dst[y*width+x]=v||(spin?horizon[y]:scene[y*width+(md?(x-shift)&255:x)])
     }
    }
   }

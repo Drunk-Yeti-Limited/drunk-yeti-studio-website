@@ -22,9 +22,9 @@
         "image": "brands/media/raiders-sunday-lines-snes.png",
         "rom": "snes/raiders-sunday-lines.sfc",
         "size": 262144,
-        "sha256": "f854ae84824ddd0f637f56582837ec8bc750ca0b39b528b6f2d45b518e5333ef",
+        "sha256": "4172786e3240c66ed39c43273e0e489439cc602eead0b0e89b4fe9dc816247f3",
         "imageSha256": "b3a697816d65fb9cd4185f265a0c67bfd09815292ae77941d7c5a91ad9dfdc93",
-        "romSha256": "f854ae84824ddd0f637f56582837ec8bc750ca0b39b528b6f2d45b518e5333ef"
+        "romSha256": "4172786e3240c66ed39c43273e0e489439cc602eead0b0e89b4fe9dc816247f3"
       },
       "md": {
         "path": "brands/genesis/raiders-sunday-lines.md",
@@ -117,9 +117,9 @@
         "image": "brands/media/dillingham-outbound-snes.png",
         "rom": "snes/dillingham-outbound.sfc",
         "size": 262144,
-        "sha256": "e4e9d0cbd4311918ef9495787dc7f2495259e258104179108898e335e1537291",
+        "sha256": "dd5b286743cc6fdbe2f2396a49f37445815566f30ce103c8c930a9a25deb0f96",
         "imageSha256": "bf4605b45dcb4f723b59003ff96e1f2b3b4f96cff961dff7cf9f16720b301bf7",
-        "romSha256": "e4e9d0cbd4311918ef9495787dc7f2495259e258104179108898e335e1537291"
+        "romSha256": "dd5b286743cc6fdbe2f2396a49f37445815566f30ce103c8c930a9a25deb0f96"
       },
       "md": {
         "path": "brands/genesis/dillingham-outbound.md",
@@ -212,9 +212,9 @@
         "image": "brands/media/wilderfront-snes.png",
         "rom": "snes/wilderfront.sfc",
         "size": 262144,
-        "sha256": "5616616844d8ba15d5598caf8ed76baf73f2e528bad8efdfa9d99e8c7ab21c06",
+        "sha256": "63d1e9a68b3a189e75d4560a15a380f9b220b8ae2d943108a29ff1ebc0e7864f",
         "imageSha256": "c55c256d4229f9537a1eb8539be645dcd3fc036d123d42aa2fcd49ded6592977",
-        "romSha256": "5616616844d8ba15d5598caf8ed76baf73f2e528bad8efdfa9d99e8c7ab21c06"
+        "romSha256": "63d1e9a68b3a189e75d4560a15a380f9b220b8ae2d943108a29ff1ebc0e7864f"
       },
       "md": {
         "path": "brands/genesis/wilderfront.md",
@@ -307,9 +307,9 @@
         "image": "brands/media/voxel-royale-snes.png",
         "rom": "snes/voxel-royale.sfc",
         "size": 262144,
-        "sha256": "eeba3e3dd1fddd1d99705e0ab6afedc9d4654d7fbc3b860ea3aa3828127fc51c",
+        "sha256": "a74c0151123321a849d930cfe7c2051b5dabf1e3f96318d7b27778e2248f7092",
         "imageSha256": "d8c9ac95b2c56d7ce3cf2e7804d5e36101ebcf624bf2fcdf9fa596da9f2bbd0c",
-        "romSha256": "eeba3e3dd1fddd1d99705e0ab6afedc9d4654d7fbc3b860ea3aa3828127fc51c"
+        "romSha256": "a74c0151123321a849d930cfe7c2051b5dabf1e3f96318d7b27778e2248f7092"
       },
       "md": {
         "path": "brands/genesis/voxel-royale.md",
@@ -402,9 +402,9 @@
         "image": "brands/media/desktop-daydream-snes.png",
         "rom": "snes/desktop-daydream.sfc",
         "size": 262144,
-        "sha256": "d35c17747815084bc7fb82652ce7ec683f4b109597d221d07ce28714e1b6af89",
+        "sha256": "35b1c153185400a4df669453c0c30f8356c525ac5708e5d5d6fdde50a345414b",
         "imageSha256": "86acd7aacc296e42376f3f37a4338e5ce39b550571e9b88944ee401ff3c6f1c7",
-        "romSha256": "d35c17747815084bc7fb82652ce7ec683f4b109597d221d07ce28714e1b6af89"
+        "romSha256": "35b1c153185400a4df669453c0c30f8356c525ac5708e5d5d6fdde50a345414b"
       },
       "md": {
         "path": "brands/genesis/desktop-daydream.md",
@@ -497,9 +497,9 @@
         "image": "brands/media/pocket-bellworks-snes.png",
         "rom": "snes/pocket-bellworks.sfc",
         "size": 262144,
-        "sha256": "2767ec41c7682c65271178e104ae6368dcec5e298910740326aa5dac93aede4b",
+        "sha256": "d6db1e525ba7d3297630cfaf74800b1e3cb0a15920f14f7ed338fa7e99725793",
         "imageSha256": "14aaf7e710b99283c12404c84e60639b651d58ee131b82487ee2e7122373376a",
-        "romSha256": "2767ec41c7682c65271178e104ae6368dcec5e298910740326aa5dac93aede4b"
+        "romSha256": "d6db1e525ba7d3297630cfaf74800b1e3cb0a15920f14f7ed338fa7e99725793"
       },
       "md": {
         "path": "brands/genesis/pocket-bellworks.md",
@@ -592,9 +592,9 @@
         "image": "brands/media/tidebreak-snes.png",
         "rom": "snes/tidebreak.sfc",
         "size": 262144,
-        "sha256": "785810f6022e1c496896f7b0866d75da3306a4daf04417c1cd6c12c2deefb062",
+        "sha256": "a5036584fbfde32c279aa33356f68f3c2a7460b232162f4f0960f98c62a56fc4",
         "imageSha256": "b9408497a9cdf8609283f0ec143c7b673bee08f245b1564fcafc9043cd1aeb98",
-        "romSha256": "785810f6022e1c496896f7b0866d75da3306a4daf04417c1cd6c12c2deefb062"
+        "romSha256": "a5036584fbfde32c279aa33356f68f3c2a7460b232162f4f0960f98c62a56fc4"
       },
       "md": {
         "path": "brands/genesis/tidebreak.md",
@@ -687,9 +687,9 @@
         "image": "brands/media/deathwish-everafter-garden-snes.png",
         "rom": "snes/deathwish-everafter-garden.sfc",
         "size": 262144,
-        "sha256": "48b42684b0e45b1047409f32476c6e7f1aee05f5b5a54bd2256a69228eea0189",
-        "imageSha256": "da463743c37dcc805d4ff7ede45ee0aedc6f5e13be8f12999c4d42bf31d6540b",
-        "romSha256": "48b42684b0e45b1047409f32476c6e7f1aee05f5b5a54bd2256a69228eea0189"
+        "sha256": "4a7d28198bbf14110ec0f82a555200e04a26aafede300d14db135980ad33e28b",
+        "imageSha256": "bfd38f86d1a9aa2f3380fc773c45f32b2ab8d960be819d634b56adaa4a3e89b7",
+        "romSha256": "4a7d28198bbf14110ec0f82a555200e04a26aafede300d14db135980ad33e28b"
       },
       "md": {
         "path": "brands/genesis/deathwish-everafter-garden.md",
@@ -782,9 +782,9 @@
         "image": "brands/media/raiders-margin-play-snes.png",
         "rom": "snes/raiders-margin-play.sfc",
         "size": 262144,
-        "sha256": "e8acb5ade918263e0404fff6f522f413b7ea2f7fc859f07cf8b96341cf43ac7e",
+        "sha256": "ab41dfd013b413de7378f53e76280c4fba8a673c95bc976facc21eeea49f0e2a",
         "imageSha256": "129e7d0c29150ffa3cd9b22e206ec9518dd53d48d238497ccfcbf771dcc63093",
-        "romSha256": "e8acb5ade918263e0404fff6f522f413b7ea2f7fc859f07cf8b96341cf43ac7e"
+        "romSha256": "ab41dfd013b413de7378f53e76280c4fba8a673c95bc976facc21eeea49f0e2a"
       },
       "md": {
         "path": "brands/genesis/raiders-margin-play.md",
@@ -877,9 +877,9 @@
         "image": "brands/media/mana-snes.png",
         "rom": "snes/mana.sfc",
         "size": 262144,
-        "sha256": "d4c42a8fff5732fe89361af1a2f87d2db0356c86eb36a641fd17815db24f547b",
+        "sha256": "1afa5176a6697c0a9cf209ec10132d6ba431e069df6faf0e02f5da94e3e66b7a",
         "imageSha256": "d615f00f8c896dc700d940a817ba6a9ce34cb100fa55259511d1ec87aa7180be",
-        "romSha256": "d4c42a8fff5732fe89361af1a2f87d2db0356c86eb36a641fd17815db24f547b"
+        "romSha256": "1afa5176a6697c0a9cf209ec10132d6ba431e069df6faf0e02f5da94e3e66b7a"
       },
       "md": {
         "path": "brands/genesis/mana.md",
@@ -972,9 +972,9 @@
         "image": "brands/media/mannequin-fighter-snes.png",
         "rom": "snes/mannequin-fighter.sfc",
         "size": 262144,
-        "sha256": "14d6dc0f572e5be4f7b5eac5039df8e00b4083d55ae6268ed7451e4c52d47739",
+        "sha256": "66113050f034b97f6f1a297890541240545e0e6de6ac8e561daccb7b93552a2e",
         "imageSha256": "8370c57bd8f0f6e578492f89d78b72104c0d4d0ef93992483b827653ed508b07",
-        "romSha256": "14d6dc0f572e5be4f7b5eac5039df8e00b4083d55ae6268ed7451e4c52d47739"
+        "romSha256": "66113050f034b97f6f1a297890541240545e0e6de6ac8e561daccb7b93552a2e"
       },
       "md": {
         "path": "brands/genesis/mannequin-fighter.md",
@@ -1067,9 +1067,9 @@
         "image": "brands/media/kingdom-kitty-snes.png",
         "rom": "snes/kingdom-kitty.sfc",
         "size": 262144,
-        "sha256": "ccddf76e67b2edebd8a9682ed099b47497be32fa9cdc38220b02427ed64b06f6",
+        "sha256": "b76ccd25f6384c188ec3e5fb86964287ee0cc1b572d1ab1306cd46e367af5791",
         "imageSha256": "0c395c9106f85531c6ab179c72c4e1c6ff142ace4d7ab8b661c782371bf17091",
-        "romSha256": "ccddf76e67b2edebd8a9682ed099b47497be32fa9cdc38220b02427ed64b06f6"
+        "romSha256": "b76ccd25f6384c188ec3e5fb86964287ee0cc1b572d1ab1306cd46e367af5791"
       },
       "md": {
         "path": "brands/genesis/kingdom-kitty.md",
@@ -1162,9 +1162,9 @@
         "image": "brands/media/kingdom-kitty-ii-snes.png",
         "rom": "snes/kingdom-kitty-ii.sfc",
         "size": 262144,
-        "sha256": "762199d20fd09e7e8edabdf35afbae14a654497edd1c249cffd02c06317aa39c",
+        "sha256": "f17dbeaa58985265563f783f1c115bc5cdbcc9f3f40b968fee86e6d4e5091a0e",
         "imageSha256": "a745b748eecc73ea7dfe957267b74c83f893666399275394dbdf8795f7a08b52",
-        "romSha256": "762199d20fd09e7e8edabdf35afbae14a654497edd1c249cffd02c06317aa39c"
+        "romSha256": "f17dbeaa58985265563f783f1c115bc5cdbcc9f3f40b968fee86e6d4e5091a0e"
       },
       "md": {
         "path": "brands/genesis/kingdom-kitty-ii.md",
@@ -1257,9 +1257,9 @@
         "image": "brands/media/riggins-snes.png",
         "rom": "snes/riggins.sfc",
         "size": 262144,
-        "sha256": "60524f2204770db0cfe88d66bd5e1e415721204ceb5d4435a51cd4cb493cddb2",
+        "sha256": "e5e6526683811e43a97b409076d2fe3c83924495d0b5f49d6ad4c00e80ca49c3",
         "imageSha256": "252487e3897450a865e8bb20238734f4e0d88966b6824b5c38e8b831faa31220",
-        "romSha256": "60524f2204770db0cfe88d66bd5e1e415721204ceb5d4435a51cd4cb493cddb2"
+        "romSha256": "e5e6526683811e43a97b409076d2fe3c83924495d0b5f49d6ad4c00e80ca49c3"
       },
       "md": {
         "path": "brands/genesis/riggins.md",
@@ -1352,9 +1352,9 @@
         "image": "brands/media/the-paper-arcade-snes.png",
         "rom": "snes/the-paper-arcade.sfc",
         "size": 262144,
-        "sha256": "a6b2808f2cccd677632fa67a63db8dd83068a4a10781d772a293c5270a4ac96d",
+        "sha256": "288d57d91f0388b874d71b38242bb2dd2526693c78d04a0cf6f744e82f9f8f90",
         "imageSha256": "3bffdeb736538d74744d6ff94ad7f38909e73f4483364b0ae8a728fef4c06b4b",
-        "romSha256": "a6b2808f2cccd677632fa67a63db8dd83068a4a10781d772a293c5270a4ac96d"
+        "romSha256": "288d57d91f0388b874d71b38242bb2dd2526693c78d04a0cf6f744e82f9f8f90"
       },
       "md": {
         "path": "brands/genesis/the-paper-arcade.md",
@@ -1447,9 +1447,9 @@
         "image": "brands/media/mikeyland-snes.png",
         "rom": "snes/mikeyland.sfc",
         "size": 262144,
-        "sha256": "8e7d72015ae64acb477c649eeb1b2bf4903f1811692c980b7dd5122855944c73",
+        "sha256": "820addee4f8c0738bdee2bad289495d6a51471ac237bc097449930f93d10e0fa",
         "imageSha256": "d4746f58bd67a585ad8e61e162e1256c677f0e6301735b1bf981580e5e8654da",
-        "romSha256": "8e7d72015ae64acb477c649eeb1b2bf4903f1811692c980b7dd5122855944c73"
+        "romSha256": "820addee4f8c0738bdee2bad289495d6a51471ac237bc097449930f93d10e0fa"
       },
       "md": {
         "path": "brands/genesis/mikeyland.md",
@@ -1542,9 +1542,9 @@
         "image": "brands/media/ex-can-spray-snes.png",
         "rom": "snes/ex-can-spray.sfc",
         "size": 262144,
-        "sha256": "8fb299ae3b315d0abb955debae2b951cca48368dd95e31dc39fe12660789663b",
+        "sha256": "95cc920fea062aea613933f60e30797ed10ef08191ec089543f605694e783921",
         "imageSha256": "945f29976b342ec78eff76ac5ef717354decd177e2d622230918f1d69dde263b",
-        "romSha256": "8fb299ae3b315d0abb955debae2b951cca48368dd95e31dc39fe12660789663b"
+        "romSha256": "95cc920fea062aea613933f60e30797ed10ef08191ec089543f605694e783921"
       },
       "md": {
         "path": "brands/genesis/ex-can-spray.md",
@@ -1637,9 +1637,9 @@
         "image": "brands/media/riggins-and-the-borrowed-sun-snes.png",
         "rom": "snes/riggins-and-the-borrowed-sun.sfc",
         "size": 262144,
-        "sha256": "77a6f53c4cf378c19116ff529ae62bdfd5654b1fe80fdb63a8b92c72236ac2a0",
+        "sha256": "4e2fdd11e6af8d2845716811934bdb4fcdcd3e27e6649ed2120e23e05cdfa2e3",
         "imageSha256": "290e4bd67bde97ba4909b170637821e2613322c14f3dbe845fc7a3400490188f",
-        "romSha256": "77a6f53c4cf378c19116ff529ae62bdfd5654b1fe80fdb63a8b92c72236ac2a0"
+        "romSha256": "4e2fdd11e6af8d2845716811934bdb4fcdcd3e27e6649ed2120e23e05cdfa2e3"
       },
       "md": {
         "path": "brands/genesis/riggins-and-the-borrowed-sun.md",
@@ -1732,9 +1732,9 @@
         "image": "brands/media/brassroot-hallow-snes.png",
         "rom": "snes/brassroot-hallow.sfc",
         "size": 262144,
-        "sha256": "a903af6049102fd451ef6e1b2a0b0faad11f2aadb2f7234fbd1bca6a667e38fb",
+        "sha256": "affaab9ec70c0f87d5d363bf60530c26ccec919c04506cf07d39b0423a020dc1",
         "imageSha256": "f9a82a955d6013af8fe28875ed994b5036bb5479660838f1c27448ad5f2ad498",
-        "romSha256": "a903af6049102fd451ef6e1b2a0b0faad11f2aadb2f7234fbd1bca6a667e38fb"
+        "romSha256": "affaab9ec70c0f87d5d363bf60530c26ccec919c04506cf07d39b0423a020dc1"
       },
       "md": {
         "path": "brands/genesis/brassroot-hallow.md",
@@ -1827,9 +1827,9 @@
         "image": "brands/media/figure-snes.png",
         "rom": "snes/figure.sfc",
         "size": 262144,
-        "sha256": "6351df036e64c500ce8c63da4aa9e5811c0ff29b6b96a24b35f2d17d389e9469",
+        "sha256": "4b1a709bd72eede99ac5952a8b9534394d260ee55f47bbf5092117fa680acc15",
         "imageSha256": "1c48a23249087d24f7364971a31bc5241de34803ead5ef397e0b66884eef14cf",
-        "romSha256": "6351df036e64c500ce8c63da4aa9e5811c0ff29b6b96a24b35f2d17d389e9469"
+        "romSha256": "4b1a709bd72eede99ac5952a8b9534394d260ee55f47bbf5092117fa680acc15"
       },
       "md": {
         "path": "brands/genesis/figure.md",
@@ -1922,9 +1922,9 @@
         "image": "brands/media/hope-despair-the-cruet-snes.png",
         "rom": "snes/hope-despair-the-cruet.sfc",
         "size": 262144,
-        "sha256": "cfb67ab1c08374c5cfe1889958479d6b0eead5813a79180812a54f5be31b5a8c",
+        "sha256": "49180167628f7344dd0ee0632cb3ea285625221e813badad28624f7b2cc77607",
         "imageSha256": "1f255789c53f54741077b3c61eb9a8926125aa9918b39451d9cf0760dbc41f78",
-        "romSha256": "cfb67ab1c08374c5cfe1889958479d6b0eead5813a79180812a54f5be31b5a8c"
+        "romSha256": "49180167628f7344dd0ee0632cb3ea285625221e813badad28624f7b2cc77607"
       },
       "md": {
         "path": "brands/genesis/hope-despair-the-cruet.md",
@@ -2017,9 +2017,9 @@
         "image": "brands/media/punk-skeleton-snes.png",
         "rom": "snes/punk-skeleton.sfc",
         "size": 262144,
-        "sha256": "2a752779442e553a4cf62dc466c8d7578094b7e4c86baa744ceb854491f5d2fa",
+        "sha256": "7d2dd57042f4d58b35edfcec0c11113e8a2fcab6668da6c3e5624bef0a401d1a",
         "imageSha256": "9c071088e5758d5fe7cf7dc9c7cfad4f075cad2d5a09d4bc1efbd847da1f59ed",
-        "romSha256": "2a752779442e553a4cf62dc466c8d7578094b7e4c86baa744ceb854491f5d2fa"
+        "romSha256": "7d2dd57042f4d58b35edfcec0c11113e8a2fcab6668da6c3e5624bef0a401d1a"
       },
       "md": {
         "path": "brands/genesis/punk-skeleton.md",
@@ -2112,9 +2112,9 @@
         "image": "brands/media/deathwish-the-hour-that-would-never-end-snes.png",
         "rom": "snes/deathwish-the-hour-that-would-never-end.sfc",
         "size": 262144,
-        "sha256": "f24fffc16ee7cd9754d1f380e33bacf7976d01a56bd175b7f074e25c212bbf78",
+        "sha256": "83a22a492c5e48237a0fcb07237e1ed3f343be6366c61fb30cd569f8cff43ac0",
         "imageSha256": "526d303cf4c34560b29344c3901ce9edba620637a9af761f9df201f2ba32703e",
-        "romSha256": "f24fffc16ee7cd9754d1f380e33bacf7976d01a56bd175b7f074e25c212bbf78"
+        "romSha256": "83a22a492c5e48237a0fcb07237e1ed3f343be6366c61fb30cd569f8cff43ac0"
       },
       "md": {
         "path": "brands/genesis/deathwish-the-hour-that-would-never-end.md",
@@ -2207,9 +2207,9 @@
         "image": "brands/media/penpals-postcards-after-dark-snes.png",
         "rom": "snes/penpals-postcards-after-dark.sfc",
         "size": 262144,
-        "sha256": "ede6ce9e1af635916589b8e2ecc5f12a9e93d611bfbd6f824457b9b500c8ad1c",
+        "sha256": "d0700c7c6de426ef959f33b219ba6a4781eb2a07c91dd455c72ffe0691f3e5f4",
         "imageSha256": "273132529d5478ff1cc6e9dd81039ea21444bfebf04c796b48108ce217b28f06",
-        "romSha256": "ede6ce9e1af635916589b8e2ecc5f12a9e93d611bfbd6f824457b9b500c8ad1c"
+        "romSha256": "d0700c7c6de426ef959f33b219ba6a4781eb2a07c91dd455c72ffe0691f3e5f4"
       },
       "md": {
         "path": "brands/genesis/penpals-postcards-after-dark.md",
@@ -2302,9 +2302,9 @@
         "image": "brands/media/splinter-fuse-snes.png",
         "rom": "snes/splinter-fuse.sfc",
         "size": 262144,
-        "sha256": "75de7c8b88ec9484ffea83e4a2ad827372bff6766c74aa99dd6108b1f7179357",
+        "sha256": "282dc199b779d6ab35509313441a73a903562ed3642eec5e853bf1d65111cae1",
         "imageSha256": "c3dc19c81e0a3183d5ccb5d9a5f6631af9293e82adcecf89f2070e84963f3941",
-        "romSha256": "75de7c8b88ec9484ffea83e4a2ad827372bff6766c74aa99dd6108b1f7179357"
+        "romSha256": "282dc199b779d6ab35509313441a73a903562ed3642eec5e853bf1d65111cae1"
       },
       "md": {
         "path": "brands/genesis/splinter-fuse.md",
@@ -2397,9 +2397,9 @@
         "image": "brands/media/cross-world-overdive-snes.png",
         "rom": "snes/cross-world-overdive.sfc",
         "size": 262144,
-        "sha256": "a3c16c570fd3f62a1df732be280a167f32670131ee389f9109ef1c024fd0b074",
+        "sha256": "fdd72a8d7d8ae3fbad7249eeb5bc179a853bfb08ad4d8f2c4a25c454a8fb6fa4",
         "imageSha256": "23a31297e7fe21f12824e2e0325d01034a815d60bea22ab06dd55e0e935765f7",
-        "romSha256": "a3c16c570fd3f62a1df732be280a167f32670131ee389f9109ef1c024fd0b074"
+        "romSha256": "fdd72a8d7d8ae3fbad7249eeb5bc179a853bfb08ad4d8f2c4a25c454a8fb6fa4"
       },
       "md": {
         "path": "brands/genesis/cross-world-overdive.md",
@@ -2492,9 +2492,9 @@
         "image": "brands/media/sixfold-snes.png",
         "rom": "snes/sixfold.sfc",
         "size": 262144,
-        "sha256": "00a53b831f2e281fa955973fda837241e9ae9131c78b0cbd26da16a4979a5ccd",
+        "sha256": "544a504edf5974fcf01bab5981ef39b86cb93600242d50462e4f3be834f8a079",
         "imageSha256": "e6927d4bbb4164e032d718199f9015b7fc5794f0fd0fb66bac0296b34f797884",
-        "romSha256": "00a53b831f2e281fa955973fda837241e9ae9131c78b0cbd26da16a4979a5ccd"
+        "romSha256": "544a504edf5974fcf01bab5981ef39b86cb93600242d50462e4f3be834f8a079"
       },
       "md": {
         "path": "brands/genesis/sixfold.md",
@@ -2587,9 +2587,9 @@
         "image": "brands/media/comet-kettle-snes.png",
         "rom": "snes/comet-kettle.sfc",
         "size": 262144,
-        "sha256": "409220e549257cf0e1ba3a81521d68919eb7cf52b3f274312bce6d4b9e587b6c",
+        "sha256": "a5400422b66fdb056d08700f52a7531071119797cb17981dada4e52cf521af82",
         "imageSha256": "d350124844fdac56f91a51870ca58f7f835f30d169ec69f44b7f5dd2e27ea4ff",
-        "romSha256": "409220e549257cf0e1ba3a81521d68919eb7cf52b3f274312bce6d4b9e587b6c"
+        "romSha256": "a5400422b66fdb056d08700f52a7531071119797cb17981dada4e52cf521af82"
       },
       "md": {
         "path": "brands/genesis/comet-kettle.md",
@@ -2682,9 +2682,9 @@
         "image": "brands/media/moonlight-commons-snes.png",
         "rom": "snes/moonlight-commons.sfc",
         "size": 262144,
-        "sha256": "0e73d8491fa96cf8d2641c6d3e2b0244ca7ff5b4b6953a56118daf0f1c17d0c1",
+        "sha256": "fa3e8e8ff2a822371de199b1f5cf491e43bcf79a59d813ad35fb75172ee1416d",
         "imageSha256": "146e54db9386078d2abaf74db30a91bd7f10145e35a2714a69fadb6fa2191288",
-        "romSha256": "0e73d8491fa96cf8d2641c6d3e2b0244ca7ff5b4b6953a56118daf0f1c17d0c1"
+        "romSha256": "fa3e8e8ff2a822371de199b1f5cf491e43bcf79a59d813ad35fb75172ee1416d"
       },
       "md": {
         "path": "brands/genesis/moonlight-commons.md",
@@ -2777,9 +2777,9 @@
         "image": "brands/media/moly-bart-skid-snes.png",
         "rom": "snes/moly-bart-skid.sfc",
         "size": 262144,
-        "sha256": "27fb53af2eeadf83c1666fa9251db31cd159a13aa2505d96961302c8acfc7f92",
+        "sha256": "fd2920345889100538d91b6a9e36ea1bca9cbcda79e650bef369c2035acbf832",
         "imageSha256": "862bb553abd3cca6b199565782e211489b325cdb918902ce0c9ca3bb4211fce8",
-        "romSha256": "27fb53af2eeadf83c1666fa9251db31cd159a13aa2505d96961302c8acfc7f92"
+        "romSha256": "fd2920345889100538d91b6a9e36ea1bca9cbcda79e650bef369c2035acbf832"
       },
       "md": {
         "path": "brands/genesis/moly-bart-skid.md",
@@ -2872,9 +2872,9 @@
         "image": "brands/media/bottle-tuesdays-snes.png",
         "rom": "snes/bottle-tuesdays.sfc",
         "size": 262144,
-        "sha256": "d9b5db6acce37c3118804048bf9a56367c384339e6ce498ffb8108c403c9e2d8",
-        "imageSha256": "6678bb4f3e531f342afd12125754c696eb8a33a76a40094bab09c0161bab993a",
-        "romSha256": "d9b5db6acce37c3118804048bf9a56367c384339e6ce498ffb8108c403c9e2d8"
+        "sha256": "63b154cc21dbe2cf3e83bb958a0e7812d02021308f45449ca4a3a176b3860f65",
+        "imageSha256": "6255d88a7a909445601228818f3e4751325bd47929c79f139ee6d85924334c77",
+        "romSha256": "63b154cc21dbe2cf3e83bb958a0e7812d02021308f45449ca4a3a176b3860f65"
       },
       "md": {
         "path": "brands/genesis/bottle-tuesdays.md",
@@ -2967,9 +2967,9 @@
         "image": "brands/media/orbitbreak-snes.png",
         "rom": "snes/orbitbreak.sfc",
         "size": 262144,
-        "sha256": "ea2cdea7ee3c057a6d459b5effe60d8ad603f400782ce6966768c1c7ba118d1c",
+        "sha256": "4487d90da644b491ba77419ab1cc3d1c82932cb6cd7a7d5e55e325e57d6da3af",
         "imageSha256": "7af9ceb3bb394046ec192fb7cb7e0a2fa0b78e8951c135265b129143fe086a4b",
-        "romSha256": "ea2cdea7ee3c057a6d459b5effe60d8ad603f400782ce6966768c1c7ba118d1c"
+        "romSha256": "4487d90da644b491ba77419ab1cc3d1c82932cb6cd7a7d5e55e325e57d6da3af"
       },
       "md": {
         "path": "brands/genesis/orbitbreak.md",
@@ -3062,9 +3062,9 @@
         "image": "brands/media/desktop-impact-snes.png",
         "rom": "snes/desktop-impact.sfc",
         "size": 262144,
-        "sha256": "599f1d91c65247bae381f653a2e0aee05eadc7d3a06335c8174db89e29603b8f",
+        "sha256": "9ca5f09baad532d76b50f924817f818ffa19e8940558cc79e5362b18f8e1aa37",
         "imageSha256": "0c72de5e2aed10a4380fe9498dff89282a245627b9f080dd344cd4d4f0ca267f",
-        "romSha256": "599f1d91c65247bae381f653a2e0aee05eadc7d3a06335c8174db89e29603b8f"
+        "romSha256": "9ca5f09baad532d76b50f924817f818ffa19e8940558cc79e5362b18f8e1aa37"
       },
       "md": {
         "path": "brands/genesis/desktop-impact.md",
@@ -3157,9 +3157,9 @@
         "image": "brands/media/lastlight-battery-snes.png",
         "rom": "snes/lastlight-battery.sfc",
         "size": 262144,
-        "sha256": "c6a586873014689da67b64a92fe8cde17039cad6747a6fc00d717211761d7b4c",
+        "sha256": "b6633f212234130187b6bbbbc21b58d2fab621121f045d823cff3668249800a8",
         "imageSha256": "dc720bb30d20e1924746871b7eb465331ffaed6ed19715c9895f634b4aa6b78f",
-        "romSha256": "c6a586873014689da67b64a92fe8cde17039cad6747a6fc00d717211761d7b4c"
+        "romSha256": "b6633f212234130187b6bbbbc21b58d2fab621121f045d823cff3668249800a8"
       },
       "md": {
         "path": "brands/genesis/lastlight-battery.md",
@@ -3252,9 +3252,9 @@
         "image": "brands/media/quadrift-gravity-riot-snes.png",
         "rom": "snes/quadrift-gravity-riot.sfc",
         "size": 262144,
-        "sha256": "f209b0ca5fc078adfc6be201d813a563c5776418de46091024deb11125effba8",
+        "sha256": "42464fac9af60513ff28d5481fd99b85dc02ac9cec90ae35b6025a8b1f77760d",
         "imageSha256": "55ae760f7f46bb5c3b7a8a1974106f26bf3b98abf79585718c122306382ac057",
-        "romSha256": "f209b0ca5fc078adfc6be201d813a563c5776418de46091024deb11125effba8"
+        "romSha256": "42464fac9af60513ff28d5481fd99b85dc02ac9cec90ae35b6025a8b1f77760d"
       },
       "md": {
         "path": "brands/genesis/quadrift-gravity-riot.md",
@@ -3347,9 +3347,9 @@
         "image": "brands/media/parcel-junction-snes.png",
         "rom": "snes/parcel-junction.sfc",
         "size": 262144,
-        "sha256": "7c108d4437235960f63fcb934e031aa0ffcfb1a16fa034011ecaa944c78c2231",
+        "sha256": "7839bec839d2a966d061aca3e578f081c1a0db4a91f48d53e550294c2042a354",
         "imageSha256": "ff3cc27d8a31bb1d2c80a23ed352a7f51ec9b54501d6663dbc5ce908f6ef5f7a",
-        "romSha256": "7c108d4437235960f63fcb934e031aa0ffcfb1a16fa034011ecaa944c78c2231"
+        "romSha256": "7839bec839d2a966d061aca3e578f081c1a0db4a91f48d53e550294c2042a354"
       },
       "md": {
         "path": "brands/genesis/parcel-junction.md",
@@ -3442,9 +3442,9 @@
         "image": "brands/media/flipper-riot-snes.png",
         "rom": "snes/flipper-riot.sfc",
         "size": 262144,
-        "sha256": "2bee99fa33a31707b5f0ff09804213af10461119f1168b7fae775cb224b44033",
+        "sha256": "ee083bfe977f38848ed1c1ac73f7055bbcec6046bb9c8c67a589577bb44056c4",
         "imageSha256": "262f6136d1b260d72787e01f8795d3a82976a6be9a722a1188aadca25c9fd335",
-        "romSha256": "2bee99fa33a31707b5f0ff09804213af10461119f1168b7fae775cb224b44033"
+        "romSha256": "ee083bfe977f38848ed1c1ac73f7055bbcec6046bb9c8c67a589577bb44056c4"
       },
       "md": {
         "path": "brands/genesis/flipper-riot.md",
@@ -3537,9 +3537,9 @@
         "image": "brands/media/pocket-pandemonium-snes.png",
         "rom": "snes/pocket-pandemonium.sfc",
         "size": 262144,
-        "sha256": "2c7274046c29f606d8e485f6b648daa271ac56f1a7831d48b58b50e1a4deeb42",
+        "sha256": "1d2b075851fb12629427e65efe16103935912ede1acfcf2c59ec20f2244ae6ad",
         "imageSha256": "3f4d3046af7103530030b8182f39071b9a89bfaaf8b36f11714f279bae2a2f80",
-        "romSha256": "2c7274046c29f606d8e485f6b648daa271ac56f1a7831d48b58b50e1a4deeb42"
+        "romSha256": "1d2b075851fb12629427e65efe16103935912ede1acfcf2c59ec20f2244ae6ad"
       },
       "md": {
         "path": "brands/genesis/pocket-pandemonium.md",
@@ -3632,9 +3632,9 @@
         "image": "brands/media/blackout-salvage-snes.png",
         "rom": "snes/blackout-salvage.sfc",
         "size": 262144,
-        "sha256": "20ceb0fcd8df649cbce7edf45b7415f16d6e841b1617695b3ceea8412f4a4c8b",
+        "sha256": "1aa72b06dbe462cd4d8080204044b9a9217914d7b5dd0f1b0bf3032b6c1a8add",
         "imageSha256": "c81a155f6b0f6d7d4a6a3feaeeba7e9a0579ce5df1f55a25271ac8548c06e98c",
-        "romSha256": "20ceb0fcd8df649cbce7edf45b7415f16d6e841b1617695b3ceea8412f4a4c8b"
+        "romSha256": "1aa72b06dbe462cd4d8080204044b9a9217914d7b5dd0f1b0bf3032b6c1a8add"
       },
       "md": {
         "path": "brands/genesis/blackout-salvage.md",
@@ -3727,9 +3727,9 @@
         "image": "brands/media/bubble-buddies-snes.png",
         "rom": "snes/bubble-buddies.sfc",
         "size": 262144,
-        "sha256": "f552c8d2019199ac14d2f9c276e3c101ca73a76fc27a83d186bbfd32b65d340f",
+        "sha256": "93d940dbd839992ed9a7a8757ea3b3449e7512962fcdb4773983409372f02594",
         "imageSha256": "2abf790ed7586771d1cd0cf6928843b25c922175a8d0a6d01b80b53d4c30ed51",
-        "romSha256": "f552c8d2019199ac14d2f9c276e3c101ca73a76fc27a83d186bbfd32b65d340f"
+        "romSha256": "93d940dbd839992ed9a7a8757ea3b3449e7512962fcdb4773983409372f02594"
       },
       "md": {
         "path": "brands/genesis/bubble-buddies.md",
@@ -3822,9 +3822,9 @@
         "image": "brands/media/oddly-stacked-snes.png",
         "rom": "snes/oddly-stacked.sfc",
         "size": 262144,
-        "sha256": "ef416abb6ff60028ce555ccf17fecd553bdef31b6c9d44267a676ec59cd3706f",
+        "sha256": "75be1b18b36ce5c0c84ba4a2bad6c4ede3a36a8447976edad2dcbb250e2d8fef",
         "imageSha256": "e18d2675955fcde7558e0942d8533a46d25780049e85860ee1444c936f56095f",
-        "romSha256": "ef416abb6ff60028ce555ccf17fecd553bdef31b6c9d44267a676ec59cd3706f"
+        "romSha256": "75be1b18b36ce5c0c84ba4a2bad6c4ede3a36a8447976edad2dcbb250e2d8fef"
       },
       "md": {
         "path": "brands/genesis/oddly-stacked.md",
@@ -3917,9 +3917,9 @@
         "image": "brands/media/midnight-loot-snes.png",
         "rom": "snes/midnight-loot.sfc",
         "size": 262144,
-        "sha256": "0ee12b0f1246bb3cb3990606db2f6d4232c95bbf21a935d11143c02a45bc9415",
+        "sha256": "1a2d48d0935e816258f6979e542e7aaec9df5b828f90b5b1e8511985996dc308",
         "imageSha256": "23ac5b1fcad478eefbb2f4cb08c7d2cd492d1f76f27e7c662d5c7c310bb53e7e",
-        "romSha256": "0ee12b0f1246bb3cb3990606db2f6d4232c95bbf21a935d11143c02a45bc9415"
+        "romSha256": "1a2d48d0935e816258f6979e542e7aaec9df5b828f90b5b1e8511985996dc308"
       },
       "md": {
         "path": "brands/genesis/midnight-loot.md",
@@ -4012,9 +4012,9 @@
         "image": "brands/media/cornerfall-snes.png",
         "rom": "snes/cornerfall.sfc",
         "size": 262144,
-        "sha256": "e690dc4105adb52a9198181e7fc240eae2d72de0665af655678c1a4d9566dc5a",
+        "sha256": "9e01f95d48b92fba9aef4759eef2ab7c3ba07865df109dcf87112f1b6d228aff",
         "imageSha256": "7a83bf40def85cff273e43a749e73e3da6473ca4b49cf5ac8a4a77988492973a",
-        "romSha256": "e690dc4105adb52a9198181e7fc240eae2d72de0665af655678c1a4d9566dc5a"
+        "romSha256": "9e01f95d48b92fba9aef4759eef2ab7c3ba07865df109dcf87112f1b6d228aff"
       },
       "md": {
         "path": "brands/genesis/cornerfall.md",
@@ -4107,9 +4107,9 @@
         "image": "brands/media/chainfall-snes.png",
         "rom": "snes/chainfall.sfc",
         "size": 262144,
-        "sha256": "ad516cb2bd39395b52dc7b4fd6e2656f50cbc77807318319f02606864d502c27",
+        "sha256": "8ff2f03a0bb85db6e99e3b67406fb1746fe3d2a1bbcb31a8b1739bbaed528009",
         "imageSha256": "cc3b0c260599fa86164aa784342e66d8fa9918533088724307975f97de13cf1c",
-        "romSha256": "ad516cb2bd39395b52dc7b4fd6e2656f50cbc77807318319f02606864d502c27"
+        "romSha256": "8ff2f03a0bb85db6e99e3b67406fb1746fe3d2a1bbcb31a8b1739bbaed528009"
       },
       "md": {
         "path": "brands/genesis/chainfall.md",
@@ -4202,9 +4202,9 @@
         "image": "brands/media/nexus-wars-snes.png",
         "rom": "snes/nexus-wars.sfc",
         "size": 262144,
-        "sha256": "16af36f499ae789f67bc66c99ece4d39676c1def49efc1179083ecf8b21b84e5",
+        "sha256": "35ecebf03261b7de00fea103e8d63597f453b03a02f68af093e9488ea9cd18c8",
         "imageSha256": "67922e24bb2171a5762b4c13468268417b47830e39590014986f569a1a9b32a9",
-        "romSha256": "16af36f499ae789f67bc66c99ece4d39676c1def49efc1179083ecf8b21b84e5"
+        "romSha256": "35ecebf03261b7de00fea103e8d63597f453b03a02f68af093e9488ea9cd18c8"
       },
       "md": {
         "path": "brands/genesis/nexus-wars.md",
@@ -4297,9 +4297,9 @@
         "image": "brands/media/snowball-showdown-snes.png",
         "rom": "snes/snowball-showdown.sfc",
         "size": 262144,
-        "sha256": "2cd46ff277cf978c666871904559ae2aa05ccfedfbb78aff7a8897f78f7dc741",
-        "imageSha256": "1119d26a93e326f4ea801750801c351f15da658448a06ab5475e7bdc02868ec1",
-        "romSha256": "2cd46ff277cf978c666871904559ae2aa05ccfedfbb78aff7a8897f78f7dc741"
+        "sha256": "b31c398677def329217f7b98c0e1c7686a7d566bba6950cf090592c26ebb78e2",
+        "imageSha256": "800de4107b5092659a6e17be774ed4c1bd33f007cead635266645004301f3a48",
+        "romSha256": "b31c398677def329217f7b98c0e1c7686a7d566bba6950cf090592c26ebb78e2"
       },
       "md": {
         "path": "brands/genesis/snowball-showdown.md",
@@ -4392,9 +4392,9 @@
         "image": "brands/media/ar3na-foosball-circuit-snes.png",
         "rom": "snes/ar3na-foosball-circuit.sfc",
         "size": 262144,
-        "sha256": "9a45a34fe6975bc32fbfa9c776516c1770bbe5f58d466b353be6d87686380b5b",
+        "sha256": "88d35df704ef67d62bb97d7618a2ce444b19633aa2c242db1cfd02ef955e2209",
         "imageSha256": "612ee1304143d56a62ae46b30c7f9de5ebe8beba9003f4923ae981a3bc22a2e2",
-        "romSha256": "9a45a34fe6975bc32fbfa9c776516c1770bbe5f58d466b353be6d87686380b5b"
+        "romSha256": "88d35df704ef67d62bb97d7618a2ce444b19633aa2c242db1cfd02ef955e2209"
       },
       "md": {
         "path": "brands/genesis/ar3na-foosball-circuit.md",
@@ -4487,9 +4487,9 @@
         "image": "brands/media/yeti-below-snes.png",
         "rom": "snes/yeti-below.sfc",
         "size": 262144,
-        "sha256": "c1b768fca7587712b91d94501099395fa78732feaac0076fc100bd4814023838",
+        "sha256": "7260af74b5194444ea3aa84ccb32e45caf40b54e763e6b71aa67cf2ff280e65a",
         "imageSha256": "28bff0cdbaff03ebe02f096431e0b79aef882d4e516b04e00b3d68b9c7f8e7d4",
-        "romSha256": "c1b768fca7587712b91d94501099395fa78732feaac0076fc100bd4814023838"
+        "romSha256": "7260af74b5194444ea3aa84ccb32e45caf40b54e763e6b71aa67cf2ff280e65a"
       },
       "md": {
         "path": "brands/genesis/yeti-below.md",
@@ -4582,9 +4582,9 @@
         "image": "brands/media/odd-fixes-snes.png",
         "rom": "snes/odd-fixes.sfc",
         "size": 262144,
-        "sha256": "28a8af3cc62a29399e00d3327964e30d9dd817f44315c6e5c9764ef5f92f349a",
+        "sha256": "9c6624a8d30c4ffc740e612e13391b8656e06f4626d9d7c82b019d1f29b28b96",
         "imageSha256": "e6b0d7f2043421de3972d1617cd14f600bb3011f9bb6c811d5f9d6fbd0cd2d27",
-        "romSha256": "28a8af3cc62a29399e00d3327964e30d9dd817f44315c6e5c9764ef5f92f349a"
+        "romSha256": "9c6624a8d30c4ffc740e612e13391b8656e06f4626d9d7c82b019d1f29b28b96"
       },
       "md": {
         "path": "brands/genesis/odd-fixes.md",
@@ -4677,9 +4677,9 @@
         "image": "brands/media/pocket-patch-snes.png",
         "rom": "snes/pocket-patch.sfc",
         "size": 262144,
-        "sha256": "db9a5274049c8202d22bce070d7ee43cfd75b393a7489ae69834679015148882",
+        "sha256": "4092b63065db9f508c6f825883d634ba9bbb0fc72ad7f8d5ebb833464088de72",
         "imageSha256": "33a778d6a19101f39a4c80eacd15b45f964d45d04c7b98fa38820c4c70050e5c",
-        "romSha256": "db9a5274049c8202d22bce070d7ee43cfd75b393a7489ae69834679015148882"
+        "romSha256": "4092b63065db9f508c6f825883d634ba9bbb0fc72ad7f8d5ebb833464088de72"
       },
       "md": {
         "path": "brands/genesis/pocket-patch.md",
@@ -4772,9 +4772,9 @@
         "image": "brands/media/rubberband-frenzy-snes.png",
         "rom": "snes/rubberband-frenzy.sfc",
         "size": 262144,
-        "sha256": "c627a0bbd02224dc53374de6407f6c0651f179811452078c916e6e84837048be",
+        "sha256": "962c0af2e74c76bd3527242e32952f4b2b52654e38cc21c21a24e22bfeeb84ce",
         "imageSha256": "cf070d5f9d90bb74f4d2184c4ab4c6d1b665d35fdc63f54ee1b5332a700e00f9",
-        "romSha256": "c627a0bbd02224dc53374de6407f6c0651f179811452078c916e6e84837048be"
+        "romSha256": "962c0af2e74c76bd3527242e32952f4b2b52654e38cc21c21a24e22bfeeb84ce"
       },
       "md": {
         "path": "brands/genesis/rubberband-frenzy.md",
@@ -4867,9 +4867,9 @@
         "image": "brands/media/hover-rancher-snes.png",
         "rom": "snes/hover-rancher.sfc",
         "size": 262144,
-        "sha256": "ff5d519e41a828ef50525ad276ad63aac35f2860f41085059fcd8dbdb4faed0c",
+        "sha256": "d785d9b29bea3386241c98810fd44322abe6bffe9e2ab8a3e89561b44c354526",
         "imageSha256": "aeecdc30e5fb086e4f19ef2f387b81c023b173720bbf6aafeff6b4920e08aa7c",
-        "romSha256": "ff5d519e41a828ef50525ad276ad63aac35f2860f41085059fcd8dbdb4faed0c"
+        "romSha256": "d785d9b29bea3386241c98810fd44322abe6bffe9e2ab8a3e89561b44c354526"
       },
       "md": {
         "path": "brands/genesis/hover-rancher.md",
@@ -4962,9 +4962,9 @@
         "image": "brands/media/squirrel-idle-tycoon-snes.png",
         "rom": "snes/squirrel-idle-tycoon.sfc",
         "size": 262144,
-        "sha256": "0aa949005e5e980fd0a7d559f7e64bd38b035b1356ab7afdaf76556ea13a3498",
+        "sha256": "1f69f4099c097c45e59bacfcb00c55bfeefa9128111a5127fd1bd1eaa3b3bf2c",
         "imageSha256": "5cf7f97e52ed567c3df31edbdc3363efd735b8420c100c8862f8290c4d11c0f2",
-        "romSha256": "0aa949005e5e980fd0a7d559f7e64bd38b035b1356ab7afdaf76556ea13a3498"
+        "romSha256": "1f69f4099c097c45e59bacfcb00c55bfeefa9128111a5127fd1bd1eaa3b3bf2c"
       },
       "md": {
         "path": "brands/genesis/squirrel-idle-tycoon.md",
@@ -5057,9 +5057,9 @@
         "image": "brands/media/emu-empire-snes.png",
         "rom": "snes/emu-empire.sfc",
         "size": 262144,
-        "sha256": "7accb0caf7d7cf96af5e1d39de50653ad0ba4ad4b3bbfb811d8078c5cd30d5f1",
+        "sha256": "32580cafbb14a91340cc5f4af005bbe6f8618e7e6fc6cd274d439b1047721f0e",
         "imageSha256": "5b8f638cc1525d275731b7fcacd501afa018f4c3fec919dd74a06a3c5ca4a14b",
-        "romSha256": "7accb0caf7d7cf96af5e1d39de50653ad0ba4ad4b3bbfb811d8078c5cd30d5f1"
+        "romSha256": "32580cafbb14a91340cc5f4af005bbe6f8618e7e6fc6cd274d439b1047721f0e"
       },
       "md": {
         "path": "brands/genesis/emu-empire.md",
@@ -5152,9 +5152,9 @@
         "image": "brands/media/block-battler-snes.png",
         "rom": "snes/block-battler.sfc",
         "size": 262144,
-        "sha256": "028f8551a23e6359f6068a9f3c030c8794b2e2fe70242e9e0687f066242022e4",
+        "sha256": "39e98231fba01179b0b3ae39740d14e91da8e0978fe880fbf5b03a8c0b0aceca",
         "imageSha256": "eaa89c4caacf27a0d0af24e05bdd5f551b7250fa493090ac86777dbef0e054a4",
-        "romSha256": "028f8551a23e6359f6068a9f3c030c8794b2e2fe70242e9e0687f066242022e4"
+        "romSha256": "39e98231fba01179b0b3ae39740d14e91da8e0978fe880fbf5b03a8c0b0aceca"
       },
       "md": {
         "path": "brands/genesis/block-battler.md",
@@ -5247,9 +5247,9 @@
         "image": "brands/media/dillingham-snes.png",
         "rom": "snes/dillingham.sfc",
         "size": 262144,
-        "sha256": "e6e3ca2a626a857710e5081f9b8d0f7d5dc023a23fc3898a4d54e5a014988de1",
+        "sha256": "09ba5ad56a503769a0dceceac3cfa44c064a8dd18442c363ff1537afc0c93f0a",
         "imageSha256": "903951c03dec48ad92dff44a3fe15f829a01457456e5d1889b1a6d5acc63769d",
-        "romSha256": "e6e3ca2a626a857710e5081f9b8d0f7d5dc023a23fc3898a4d54e5a014988de1"
+        "romSha256": "09ba5ad56a503769a0dceceac3cfa44c064a8dd18442c363ff1537afc0c93f0a"
       },
       "md": {
         "path": "brands/genesis/dillingham.md",
@@ -5342,9 +5342,9 @@
         "image": "brands/media/goat-nuclear-clicker-snes.png",
         "rom": "snes/goat-nuclear-clicker.sfc",
         "size": 262144,
-        "sha256": "309be42d7c94650a03167884067531823650e0dadf798d2b6eb3d18c8834f463",
-        "imageSha256": "57bdd51977e9326ec54e625a572f4322f54f0cfe095354bc847ae0b1006cfa1e",
-        "romSha256": "309be42d7c94650a03167884067531823650e0dadf798d2b6eb3d18c8834f463"
+        "sha256": "543edea1111a1821b8ab57cdf67aaad50b5d768ce04f145d288f0a2df08b1cec",
+        "imageSha256": "e8bcea05bcd973c7f64db082bd521052dc427b89a1a8242ea6d98fa5452b927b",
+        "romSha256": "543edea1111a1821b8ab57cdf67aaad50b5d768ce04f145d288f0a2df08b1cec"
       },
       "md": {
         "path": "brands/genesis/goat-nuclear-clicker.md",
@@ -5437,9 +5437,9 @@
         "image": "brands/media/space-pinball-snes.png",
         "rom": "snes/space-pinball.sfc",
         "size": 262144,
-        "sha256": "52c8998aa9fa9ee807dc51161cd00e2ba4910d4acf267bc7b1c5ada068284696",
+        "sha256": "37c1b048d200f1801974d06a27c40be9a7188b39bb3905418fc2dd729c49f0dd",
         "imageSha256": "2cf6bcc8ec591fa5e0b053b2a05fb02c315da2f67ab1d7023297b8dd371e9530",
-        "romSha256": "52c8998aa9fa9ee807dc51161cd00e2ba4910d4acf267bc7b1c5ada068284696"
+        "romSha256": "37c1b048d200f1801974d06a27c40be9a7188b39bb3905418fc2dd729c49f0dd"
       },
       "md": {
         "path": "brands/genesis/space-pinball.md",
@@ -5532,9 +5532,9 @@
         "image": "brands/media/ortega-sauce-alexandria-snes.png",
         "rom": "snes/ortega-sauce-alexandria.sfc",
         "size": 262144,
-        "sha256": "35a63bd3356834a50e2c17fe2d78ee5a8bfe31e5381fe9736f33ccccf777b7fb",
+        "sha256": "809f8305cfedae9af91de81c9b2bacdae159ecd3ea93de0e4457a1d577188262",
         "imageSha256": "fa3ba5163c46e52d24d82cb10134bce6c80a964b06ee3e1a0311b96f261dcbcd",
-        "romSha256": "35a63bd3356834a50e2c17fe2d78ee5a8bfe31e5381fe9736f33ccccf777b7fb"
+        "romSha256": "809f8305cfedae9af91de81c9b2bacdae159ecd3ea93de0e4457a1d577188262"
       },
       "md": {
         "path": "brands/genesis/ortega-sauce-alexandria.md",
@@ -5627,9 +5627,9 @@
         "image": "brands/media/rillward-snes.png",
         "rom": "snes/rillward.sfc",
         "size": 262144,
-        "sha256": "e17e87c87749063782da9ef248c8e027d2b2bc40a960a1d051bbd0f3c9a249e3",
+        "sha256": "318d3900612d06d299573f8a5a3c3bb9b300c7a06fb6b6f2ea1c1f87c7f0eeb7",
         "imageSha256": "55cbedf9b05331bfcc8b31d18c1316d617c6f82901c5b223770e4f6d143be7a2",
-        "romSha256": "e17e87c87749063782da9ef248c8e027d2b2bc40a960a1d051bbd0f3c9a249e3"
+        "romSha256": "318d3900612d06d299573f8a5a3c3bb9b300c7a06fb6b6f2ea1c1f87c7f0eeb7"
       },
       "md": {
         "path": "brands/genesis/rillward.md",

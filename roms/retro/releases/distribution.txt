@@ -1,0 +1,5 @@
+Drunk Kitty Studio
+
+Drunk Kitty Studio grants permission for free, unmodified downloads of the ROMs identified in the accompanying release list, with credit to Drunk Kitty Studio. Copyright is retained. No resale. This permission does not cover separate assets, music, source code or editors.
+
+Release list at https://www.drunkyetistudio.com/roms/retro/releases/games.csv

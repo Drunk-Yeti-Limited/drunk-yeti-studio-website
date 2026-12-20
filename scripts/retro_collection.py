@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import retro_maker
 import genesis_games
+import rom_releases
 import flipper_riot
 
 ROOT = Path(__file__).resolve().parents[1] / 'roms' / 'retro'
@@ -15,7 +16,7 @@ SHORTS = json.loads((ROOT / 'brands/catalog.json').read_bytes())
 BY_PAGE = {'/games/' + game['slug'] + '/': game for game in GAMES}
 SYSTEMS = [
     ('z64', 'Nintendo 64', 'n64', 'Choose an eight-stage 3D campaign or the classic arcade game. In 3D, Z changes the view.'),
-    ('sfc', 'Super Nintendo', 'snes', 'Use L or R to switch from two tiled layers to Mode 7 rotation and press Select to zoom. In the browser, use Q, E and C.'),
+    ('sfc', 'Super Nintendo', 'snes', 'Use L or R for Mode 7 rotation and Select to zoom. Hold L and R to reset. In the browser use Q, E and C.'),
     ('md', 'Sega Genesis', 'genesis', 'New sprites sit over a separate backdrop. Some scenes use hardware line scrolling. Use A or C for the first action and B for the second.'),
     ('exe', 'PlayStation', 'ps1', 'In 3D, use Cross for A, Circle for B, Square for L and Triangle to change the view. Open PS-X EXE files in a PS1 emulator.'),
     ('gg', 'Game Gear', 'game-gear', '160 × 144 color display with a compact scoreboard. Use buttons 1 and 2.'),
@@ -72,7 +73,7 @@ def card(i, g, platforms):
     options, panes = '', ''
     for key,label,f,url,note,feature in choices:
         options += f'<option value="{key}">{label}</option>'
-        image = PATH + f['image'] + ('?v='+f['imageSha256'][:10] if key in ('md','sfc','gba') else '')
+        image = PATH + f['image'] + ('?v='+f['imageSha256'][:10] if 'imageSha256' in f else '')
         suffix = 'PS1 ZIP' if key.startswith('exe') else '.' + key.split('-')[0]
         alt = E(f'{g["name"]} on {label}')
         controls = g.get('guide',g['controls'])
@@ -123,7 +124,7 @@ def build(page, write, origin):
         options = ''.join(f'<option value="{key}">{label}</option>' for key,label,*_ in versions(GAMES[0],platforms))
         cards = ''.join(card(i,g,platforms) for i,g in enumerate(GAMES,1))
         body = f"""
-        <div class="wide arcade">
+        <div class="wide arcade"><p><a class="go" href="/roms/retro/releases/">Drunk Kitty Studio · 109 ROM releases →</a></p>
           <nav aria-label="Browse by console" class="arc-systems"><a href="{PATH}">All consoles</a>{LINKS}</nav>{featured}
           <details class="arc-packs"><summary>Download all games or choose a console pack</summary>
             <div class="arc-pack-grid">{packs}</div>
@@ -162,6 +163,7 @@ def build(page, write, origin):
     urls.extend(genesis_games.render(page,write,origin))
     urls.append(flipper_riot.render(page,write,origin))
     urls.append(build_shorts(page,write,origin))
+    urls.append(rom_releases.render(page,write,origin))
     return urls
 
 
@@ -199,7 +201,7 @@ def build_shorts(page,write,origin):
                 c=c.replace('<select hidden',f'<p><a href="{PATH}full/{slug}/">Play the Genesis edition based on the original game →</a></p><select hidden',1)
         cards.append(c)
     body=f"""
-    <div class="wide arcade">
+    <div class="wide arcade"><p><a class="go" href="/roms/retro/releases/">Drunk Kitty Studio · 109 ROM releases →</a></p>
       <nav aria-label="Arcade library" class="arc-systems"><a href="/roms/">ROMs and emulation</a><a href="{PATH}">Featured games</a><a href="{PATH}3d/">3D campaigns</a><a href="{path}" aria-current="page">Studio ports</a></nav>
       <p><a href="{PATH}full/">Play {len(genesis_games.GAMES)} Genesis games built from the original projects →</a></p>
       <p>New arcade art for all 60 games on Genesis, SNES and GBA. Choose a console to see its screenshots or download a pack below.</p>

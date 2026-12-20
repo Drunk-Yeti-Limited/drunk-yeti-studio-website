@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('sun','riggins-and-the-borrowed-sun','Riggins and the Borrowed Sun','1 player · Clay puzzle adventure',
+ 'Riggins has a broken paper sun and a thread too fine for his hands. Bring Meepmop to the worktable and set off through six chapters.',
+ 'Find the bobbin, repair the bridge, align two shadows and play both bell phrases. In The Last Lamp, turn the reflectors from left to right. Your choice of window or bedside changes the blocks you print after the ferry crossing. Sign both editions by revisiting The Last Lamp from the Story Shelf.',
+ [('Walk, slide, tilt, row or move a block','Arrows · D-pad'),('Select, jump or turn the page','Z · A'),('Use, pin, ring, catch or press','X · B'),('Switch hands or rotate a block','C'),('Pause or open the workbook menu','Enter · Start')],
+ 'The Genesis port uses sprites rendered from the original clay models, a fixed camera and chip arrangements of the three original cues. Pause in the garden to hear a phrase again. Open the workbook to review the six illustrated entries. Finishing a chapter saves a checkpoint locally.',
+ [('crossing','Riggins and Meepmop at the paper bridge'),('garden','The three bells in the garden'),('ferry','Collecting the blue middle on the post ferry')]),
  ('punk','punk-skeleton','Punk Skeleton: The Last Nerve','1 player · Rhythm tour',
  'Follow Rattle, Knell and Fuse through Mercy Row. Play seven songs from the club to the bell tower and back for the cleanup benefit.',
  'Choose Garage, Club or Headliner in Soundcheck. Strike each lane as the note crosses its line and hold long notes through the tail. Reach 50% in each section to continue. Miss a section and you can retry from its checkpoint. Switch to Rehearsal on the briefing screen for a no-fail run.',
@@ -166,9 +172,12 @@ def render(page,write,origin):
     pages=[]
     def emit(p,title,intro,body,schema,image):
         doc=page(p,title,intro,'<div class="wide cart">'+body+'</div>',schema,image=image)
+        if p.endswith('/riggins-and-the-borrowed-sun/'):
+            import rom_releases
+            doc=rom_releases.identity(doc)
         write(p.strip('/')+'/index.html',doc.replace('</head>',f'<link rel="stylesheet" href="{URL}play.css?v=5"></head>'))
         pages.append(p)
-    nav='<nav aria-label="More games"><a href="/roms/">ROMs &amp; emulation</a><a href="'+URL+'">Genesis games</a><a href="/roms/retro/brands/">Arcade editions</a></nav>'
+    nav='<nav aria-label="More games"><a href="/roms/retro/releases/">Drunk Kitty Studio releases</a><a href="/roms/">ROMs &amp; emulation</a><a href="'+URL+'">Genesis games</a><a href="/roms/retro/brands/">Arcade editions</a></nav>'
     items=[];cards=''
     for key,slug,name,mode,intro,details,controls,note,images in GAMES:
         path=URL+slug+'/'
@@ -200,7 +209,7 @@ def render(page,write,origin):
         <h2>Genesis gameplay</h2><p>Captured in Genesis Plus GX with the updated cartridge artwork.</p><div class="captures">{gallery}</div>
         <p>Captured in Genesis Plus GX. Physical hardware is untested. The browser runs the game code compiled for the web. Browser saves stay on this device.</p>
         <script defer src="{URL}play.js?v={6 if key=='moth' else 5}"></script>"""
-        if key=='rig':
+        if key in ('rig','sun'):
             body=body.replace(URL+'play.js?v=5',path+'play.js?v=1')
         if key=='fuse':
             body=body.replace(URL+'play.js?v=5',path+'play.js?v=1').replace('aria-label="Touch controller" hidden','aria-label="Touch controller"')
@@ -212,6 +221,8 @@ def render(page,write,origin):
             body=body.replace('Press P to pause the browser player.','Use Pause to stop the browser player.')
         for version in ('1','5','6'):
             body=body.replace('play.js?v='+version,'play.js?v=art25')
+        if key=='sun':
+            body=body.replace('<h2>Genesis gameplay</h2>','<p>Genesis edition by Drunk Kitty Studio</p><h2>Genesis gameplay</h2>')
         emit(path,name+' · Genesis',intro,body,{'@context':'https://schema.org',**info},pics[0][0])
     title='Genesis games from the originals'
     intro=f'Play {len(items)} games in your browser or download their Genesis ROMs. Each edition draws on its original project and includes new 16-bit artwork.'
