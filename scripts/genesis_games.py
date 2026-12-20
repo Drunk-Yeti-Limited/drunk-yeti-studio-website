@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('punk','punk-skeleton','Punk Skeleton: The Last Nerve','1 player · Rhythm tour',
+ 'Follow Rattle, Knell and Fuse through Mercy Row. Play seven songs from the club to the bell tower and back for the cleanup benefit.',
+ 'Choose Garage, Club or Headliner in Soundcheck. Strike each lane as the note crosses its line and hold long notes through the tail. Reach 50% in each section to continue. Miss a section and you can retry from its checkpoint. Switch to Rehearsal on the briefing screen for a no-fail run.',
+ [('Move through menus','Arrow keys · D-pad'),('Left, middle and right lanes','Z, X, C · A, B, C'),('Confirm or go back','Z or X · A or B'),('Pause song','Enter · Start')],
+ 'The Genesis edition pairs the original 21 charts and comic illustrations with new three-channel arrangements for the console sound chip. Use the eight-tap calibration in Soundcheck to adjust for display and audio delay. Tour progress, settings and best scores save locally.',
+ [('bell','Holding a note in Split the Bell'),('sleeve','Rattle on the tour menu'),('rescue','Two on the Rope in the service tunnel')]),
  ('rig','riggins','Riggins','1 player · Clay puzzle adventure',
  'Guide Riggins and Meepmop through ten scenes in two stories. Collect eight field notes and hang both pictures in the bedroom.',
  'In The Impossible Lesson, pick up the crooked house and show it to Meepmop. Roll clay, paint three footprints, aim a pencil bridge and climb the unfinished cliff. In The Rain Garden, choose paper gutters or a sponge, then answer the bells as Meepmop.',
@@ -210,7 +216,7 @@ def render(page,write,origin):
     title='Genesis games from the originals'
     intro=f'Play {len(items)} games in your browser or download their Genesis ROMs. Each edition draws on its original project and includes new 16-bit artwork.'
     cards=f"""<p><a class="go" href="{URL}drunk-yeti-genesis-originals.zip" download>Download all {len(items)} Genesis ROMs ↓</a> ZIP with a play guide and checksums</p>
-    <p>All 25 cartridges now feature updated Genesis artwork. Browse the new screens below or open a game to play it in your browser.</p>
+    <p>See the Genesis Plus GX captures on each game page. You can play here or load the cartridge in a compatible emulator.</p>
     <div class="finder" hidden><label>Find a game <input type="search" placeholder="Title or genre" autocomplete="off"></label>
     <label><input type="checkbox"> Local multiplayer</label><output aria-live="polite"></output></div>
     <div class="shelf">{cards}</div><script defer src="{URL}play-find.js?v=1"></script>"""
