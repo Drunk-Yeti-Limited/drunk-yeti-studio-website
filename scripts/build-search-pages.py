@@ -133,7 +133,7 @@ def main():
             intro = ('<aside class="collection-intro"><p><a href="/windows/">Browse Microsoft Store releases</a> · <a href="/android/">Browse Android releases</a> · <a href="/steam/">Browse Steam releases</a> · <a href="/apple/">Browse App Store releases</a> · <a href="/play/">Find browser games</a> · <a href="/roms/">ROMs &amp; emulation</a> · <a href="/tabletop/board-games/">Browse board games</a></p><p>'
                      + store_link('https://drunkyeti.itch.io/', 'Browse our itch.io catalog ↗', 'release') + '</p></aside>')
         if slug == 'games':
-            intro = '<p class="studio-links"><a href="/roblox/">Play Yeti Crossroads and five games on Roblox ↗</a></p>' + intro
+            intro = '<p class="studio-links"><a href="/roblox/">Play Yeti Crossroads and ten games on Roblox ↗</a></p>' + intro
         if is_android:
             intro = (
                 '<aside class="collection-intro"><p>Each app’s Google Play listing shows whether you can install it on your device. '

@@ -9,6 +9,11 @@ GAMES = (
     ('Squirrel Tycoon', 110273165067230, 'roblox/SquirrelTycoon.webp', 'Hire squirrels to help mine ice. Spend your earnings on a faster drill or ship water now to fill the next order.'),
     ('Klay Karts', 87373883610777, 'roblox/KlayKarts.webp', 'Chase the blue kart around the clay circuit. Dodge cones and time your jumps as the boost pads change each lap.'),
     ('AR3NA', 110286012664947, 'roblox/AR3NA.webp', 'Gather gold orbs, hold the moving crown and line up shots in a neon arena. Each stage tests a different skill.'),
+    ('Hover Rancher', 80517982452596, 'roblox/HoverRancher.webp', 'Pilot a hovercraft through cloud gates and round up calves before the fuel runs out.'),
+    ('Riggins', 116252881651393, 'roblox/Riggins.webp', 'Track down the pink Meepmops hiding in a clay village. New hiding places keep each search different.'),
+    ('PenPals', 131129013449409, 'roblox/PenPals.webp', 'Remember the ink colors, stamp them in order and cross a giant desk to post your letter.'),
+    ('Emu Empire', 83897126569944, 'roblox/EmuEmpire.webp', 'Harvest grain and hatch emus. Trade with the caravan while keeping enough birds for the next harvest.'),
+    ('The Lost Spring', 139730346978008, 'roblox/TheLostSpring.webp', 'Time a flip, flight and dive over the river, then start the pump to bring water back to the valley.'),
 )
 
 
@@ -27,8 +32,8 @@ def build(page):
             f'<a class="release" href="{url}">Play {name} on Roblox ↗</a></article>'
         )
     body = ('<aside class="collection-intro"><p><strong>Ages 16+ on Roblox.</strong> '
-            'Choose a starting place below. In each of the five games, use Lodge to return to Yeti Crossroads.</p></aside>'
+            'Choose a game below or explore the plaza. Use Lodge in any game to return to Yeti Crossroads.</p></aside>'
             '<div class="grid">' + ''.join(cards) + '</div><p><a href="/games/">Browse all studio games</a></p>')
     return page(PATH, 'Drunk Yeti on Roblox',
-                'Start in Yeti Crossroads or go straight to Avalanca, Dillingham, Squirrel Tycoon, Klay Karts or AR3NA. Each game has five stages and three stars to earn per stage.',
+                'Meet the Yeti in the snowy plaza or jump straight into one of ten games. Race a kart, round up cloud calves or track down a hidden Meepmop. Each game has five stages and three stars to earn per stage.',
                 body, image='/assets/roblox/Crossroads.webp')
