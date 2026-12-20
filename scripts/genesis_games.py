@@ -136,7 +136,7 @@ def render(page,write,origin):
     pages=[]
     def emit(p,title,intro,body,schema,image):
         doc=page(p,title,intro,'<div class="wide cart">'+body+'</div>',schema,image=image)
-        write(p.strip('/')+'/index.html',doc.replace('</head>',f'<link rel="stylesheet" href="{URL}play.css"></head>'))
+        write(p.strip('/')+'/index.html',doc.replace('</head>',f'<link rel="stylesheet" href="{URL}play.css?v=5"></head>'))
         pages.append(p)
     nav='<nav aria-label="More games"><a href="/roms/">ROMs &amp; emulation</a><a href="'+URL+'">Genesis games</a><a href="/roms/retro/brands/">Arcade editions</a></nav>'
     items=[];cards=''
@@ -153,7 +153,10 @@ def render(page,write,origin):
         touch=''.join(buttons(a,m) for a,m in [('↑',1),('←',4),('↓',2),('→',8),('A',16),('B',32),('C',64),('Start',128)])
         gallery=''.join(f'<figure><a href="{pic}"><img src="{pic}" width="320" height="224" alt="{alt}"></a><figcaption>{alt}</figcaption></figure>' for pic,alt in pics)
         links=f'<a class="get" href="{rom}" download>Download Genesis ROM ↓</a>'
-        cards+=f'<article><a href="{path}"><img src="{pics[0][0]}" width="320" height="224" alt="{pics[0][1]}"></a><div><small>{mode}</small><h2><a href="{path}">{name}</a></h2><p>{intro}</p><a class="go" href="{path}">Play now →</a> {links}</div></article>'
+        multi=key in ('block','nexus','chain','foos','bands','corner')
+        preview=1 if key in ('snow','foos','bell','chain','six') else 0
+        pic,alt=pics[preview]
+        cards+=f'<article data-local="{int(multi)}"><a href="{path}"><img src="{pic}" width="320" height="224" loading="lazy" alt="{alt}"></a><div><small>{mode}</small><h2><a href="{path}">{name}</a></h2><p>{intro}</p><a class="go" href="{path}">Play now →</a> {links}</div></article>'
         body=f"""{nav}<div class="cab"><section aria-label="Web game" class="desk" data-game="{key}">
         <canvas width="320" height="224" tabindex="0" aria-label="{name} game. Choose Start to begin."></canvas>
         <div class="tools"><button class="pause">Pause</button><button class="sound" aria-pressed="true">Sound on</button><button class="expand">Fullscreen</button>{'<button class="photo" hidden>Save PNG</button>' if key in ('patch','fix','mine') else ''}
@@ -166,9 +169,12 @@ def render(page,write,origin):
         <div class="story"><p>{details}</p><p>{note}</p></div>
         <h2>Genesis screenshots</h2><div class="captures">{gallery}</div>
         <p>Captured in Genesis Plus GX. Physical hardware is untested. The browser runs the game code compiled for the web. Browser saves stay on this device.</p>
-        <script defer src="{URL}play.js?v={4 if key=='brass' else 3}"></script>"""
+        <script defer src="{URL}play.js?v=5"></script>"""
         emit(path,name+' · Genesis',intro,body,{'@context':'https://schema.org',**info},pics[0][0])
     title='Genesis games from the originals'
-    intro='Play in your browser or download a Genesis cartridge image. These editions use the original game rules and level data where applicable.'
+    intro=f'Play {len(items)} games in your browser or download their Genesis ROMs. Each edition draws on its original project and includes new 16-bit artwork.'
+    cards=f"""<div class="finder" hidden><label>Find a game <input type="search" placeholder="Title or genre" autocomplete="off"></label>
+    <label><input type="checkbox"> Local multiplayer</label><output aria-live="polite"></output></div>
+    <div class="shelf">{cards}</div><script defer src="{URL}play-find.js?v=1"></script>"""
     emit(URL,title,intro,nav+cards+'<p>Looking for the shorter versions? <a href="/roms/retro/brands/">Browse the 60 arcade editions on nine consoles.</a></p>',{'@context':'https://schema.org','@type':'CollectionPage','url':origin+URL,'name':title,'hasPart':items},URL+GAMES[0][1]+'/'+GAMES[0][-1][0][0]+'.png')
     return pages

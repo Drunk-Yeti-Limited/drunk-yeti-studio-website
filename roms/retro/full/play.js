@@ -5,6 +5,7 @@
  const info=q('[role=status]'), audio=q('.sound'), pause=q('.pause'), title=ui.dataset.game, key='dy-saves-v1:'+title;
  const bindings={ArrowUp:[0,1],ArrowDown:[0,2],ArrowLeft:[0,4],ArrowRight:[0,8],KeyZ:[0,16],KeyX:[0,32],KeyC:[0,64],Enter:[0,128],KeyW:[1,1],KeyS:[1,2],KeyA:[1,4],KeyD:[1,8],KeyF:[1,16],KeyG:[1,32],KeyH:[1,64],KeyR:[1,128]};
  let e,picture,view,screen,ram,colors,pix,frame,clock=0,paused=false,muted=false,actx,voices=[],preserve=true;
+ let backdrop;
  const pressed=new Map(),pulse=[0,0];
  function enable(){
   if(!window.AudioContext||muted)return;
@@ -38,7 +39,9 @@
    let k=(t&2047)*32,d=(a%40)*8+((a/40)|0)*2560;
    for(let row=0;row<8;row++,d+=312){
     for(let i=0;i<4;i++){
-     const pair=pix[k++];view[d++]=colors[bank+(pair>>4)];view[d++]=colors[bank+(pair&15)];
+     const pair=pix[k++];
+     view[d]=(pair>>4 || !backdrop)?colors[bank+(pair>>4)]:backdrop[d];d++;
+     view[d]=(pair&15 || !backdrop)?colors[bank+(pair&15)]:backdrop[d];d++;
     }
    }
   }
@@ -102,7 +105,7 @@
  try{
   const logo=new Image();
   logo.src='/roms/retro/full/play.boot.png';
-  const load=fetch(title+'.wasm');
+  const load=fetch(title+'.wasm?v=5');
   try{
    await logo.decode();context.drawImage(logo,0,0);
    canvas.dataset.boot='Drunk Yeti Studio';
@@ -122,6 +125,15 @@
   colors=Uint32Array.from(new Uint16Array(e.memory.buffer,e.colors(),64),c=>{
    const ch=k=>Math.round(((c>>k)&7)*255/7);return 0xff000000|ch(9)<<16|ch(5)<<8|ch(1);
   });
+  if(e.backdrop){
+   const map=new Uint16Array(e.memory.buffer,e.backdrop(),1120);
+   backdrop=new Uint32Array(320*224);
+   for(let y=0;y<224;y++)for(let x=0;x<320;x++){
+    const cell=map[(y>>3)*40+(x>>3)];
+    const pair=pix[(cell&2047)*32+(y&7)*4+((x&7)>>1)];
+    backdrop[y*320+x]=colors[((cell>>13)&3)*16+((x&1)?pair&15:pair>>4)];
+   }
+  }
   info.textContent=preserve?'':'Storage unavailable. This session only.';
   canvas.onpointerdown=enable;
   clock=performance.now();loop(clock);
