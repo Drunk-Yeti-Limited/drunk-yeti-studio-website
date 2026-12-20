@@ -14,11 +14,11 @@ SHORTS = json.loads((ROOT / 'brands/catalog.json').read_bytes())
 BY_PAGE = {'/games/' + game['slug'] + '/': game for game in GAMES}
 SYSTEMS = [
     ('z64', 'Nintendo 64', 'n64', 'Choose an eight-stage 3D campaign or the classic arcade game. In 3D, Z changes the view.'),
-    ('sfc', 'Super Nintendo', 'snes', 'Mode 7 rotation and zoom. Hold L or R to turn the playfield and press Select to zoom.'),
-    ('md', 'Sega Genesis', 'genesis', 'Animated line scrolling bends the playfield while the score stays fixed. Use A or C and B.'),
+    ('sfc', 'Super Nintendo', 'snes', 'Hold L or R to rotate the Mode 7 playfield and press Select to zoom. In the browser, use Q, E and C.'),
+    ('md', 'Sega Genesis', 'genesis', 'Thirteen games use line scrolling. The three card games keep the table steady. Use A or C for the first action and B for the second.'),
     ('exe', 'PlayStation', 'ps1', 'In 3D, use Cross for A, Circle for B, Square for L and Triangle to change the view. Open PS-X EXE files in a PS1 emulator.'),
     ('gg', 'Game Gear', 'game-gear', '160 × 144 color display with a compact scoreboard. Use buttons 1 and 2.'),
-    ('gba', 'Game Boy Advance', 'gba', '240 × 160 bitmap graphics. Use A and B.'),
+    ('gba', 'Game Boy Advance', 'gba', 'Look for the new shaded sprites and 15-bit color at 240 × 160. Use A and B.'),
     ('sms', 'Master System', 'master-system', '256 × 192 display. Use the console Pause button to begin and 1 and 2 for actions.'),
     ('gb', 'Game Boy', 'game-boy', 'Four shades, compact sprites and a 160 × 144 display.'),
     ('gbc', 'Game Boy Color', 'game-boy-color', 'Eight color palettes and a compact 160 × 144 display.'),
@@ -124,11 +124,11 @@ def build(page, write, origin):
           <nav aria-label="Browse by console" class="arc-systems"><a href="{PATH}">All consoles</a>{LINKS}</nav>{featured}
           <details class="arc-packs"><summary>Download all games or choose a console pack</summary>
             <div class="arc-pack-grid">{packs}</div>
-            <p>The full ZIP includes 144 arcade ROMs and 32 additional 3D games. N64 and PlayStation packs include both modes. Files marked .3d are the extra campaigns. Open PS-X EXE files in a PS1 emulator.</p>
+            <p>The featured ZIP includes 144 arcade ROMs and 32 additional 3D games. N64 and PlayStation packs include both modes. Files marked .3d are the extra campaigns. Open PS-X EXE files in a PS1 emulator.</p>
             <p>Tested in ParaLLEl N64, Snes9x, Genesis Plus GX, mGBA and PCSX-ReARMed. Physical consoles are untested. Browser versions use the same game logic with web graphics and audio. Timing can differ.</p>
             <p><a href="{PATH}play-guide.txt">Read the controls</a> · <a href="{PATH}drunk-yeti-3d-original.zip" download>Original three-course games (archive)</a> · <a href="{PATH}catalog.json">File checksums</a> · <a href="/roms/">Original NES and Game Boy games</a></p>
           </details>
-          <p><a href="{PATH}brands/">Studio ports · 60 arcade adaptations on all nine consoles →</a></p>
+          <p><a href="{PATH}full/">21 Genesis originals →</a> · <a href="{PATH}brands/">60 arcade adaptations on nine consoles →</a></p>
           <div class="arc-tools" hidden>
             <label>Find a game<input type="search" id="arc-filter" placeholder="Title, mode or genre"></label>
             <label>Show edition<select id="arc-choose">{options}</select></label>
