@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('fuse','splinter-fuse','Splinter & Fuse','1–2 local players · Delivery puzzle',
+ 'Deliver an arcade cabinet to Pixel Pit without flattening Dot’s fern. Play the three original jobs alone or with a partner.',
+ 'Break the three crates marked + and build the ramp on the blue pad. Flip the red lever to protect the fern, then swing at the brake marked ! below the cart. Follow the cabinet up the ramp and install it in the raised bay.',
+ [('Move','Arrow keys · D-pad'),('Swing or select','Z · A'),('Use or install','X · B'),('Jump','C'),('Swap solo hero','X + C · B + C or use the pause menu'),('Confirm or pause','Enter · Start'),('Second keyboard player','WASD to move, F to swing, G to use, H to jump, R to pause')],
+ 'Choose Local Co-op on the title screen, then Start Odd Job. The Fragile Express requires the fern to survive. One Terrible Shift has a 90-second deadline. Jobs / Records keeps medals, best scores and seven achievement stamps in cartridge SRAM or this browser. The Genesis version projects the original yard onto a fixed camera with pixel sprites.',
+ [('yard','Splinter and Fuse in the workshop yard with three crates and the arcade cabinet'),('team','Two players sending the cart toward Pixel Pit on the safe route'),('records','Gold medals and personal best scores for all three contracts')]),
  ('flipper','flipper-riot','Flipper Riot','1–8 local players · Battle pinball',
  'Defend your drain in a circle of rival flippers. Win the 16-stage Adventure Circuit or build a new table in Arena Workshop.',
  'Pick Standard, Mayhem or Precision. Set Battle Seats before choosing Local Players. Up to 16 seats share the arena. In Mayhem, eight balls can race through moving gates at once. Each pickup follows the last player to hit the ball that collected it.',
@@ -165,7 +171,7 @@ def render(page,write,origin):
         touch=''.join(buttons(a,m) for a,m in [('↑',1),('←',4),('↓',2),('→',8),('A',16),('B',32),('C',64),('Start',128)])
         gallery=''.join(f'<figure><a href="{pic}"><img src="{pic}" width="320" height="224" alt="{alt}"></a><figcaption>{alt}</figcaption></figure>' for pic,alt in pics)
         links=f'<a class="get" href="{rom}" download>Download Genesis ROM ↓</a>'
-        multi=key in ('block','nexus','chain','foos','bands','corner','flipper')
+        multi=key in ('block','nexus','chain','foos','bands','corner','flipper','fuse')
         preview=1 if key in ('snow','foos','bell','chain','six') else 0
         pic,alt=pics[preview]
         cards+=f'<article data-local="{int(multi)}"><a href="{path}"><img src="{pic}" width="320" height="224" loading="lazy" alt="{alt}"></a><div><small>{mode}</small><h2><a href="{path}">{name}</a></h2><p>{intro}</p><a class="go" href="{path}">Play now →</a> {links}</div></article>'
@@ -182,6 +188,8 @@ def render(page,write,origin):
         <h2>Genesis screenshots</h2><div class="captures">{gallery}</div>
         <p>Captured in Genesis Plus GX. Physical hardware is untested. The browser runs the game code compiled for the web. Browser saves stay on this device.</p>
         <script defer src="{URL}play.js?v={6 if key=='moth' else 5}"></script>"""
+        if key=='fuse':
+            body=body.replace(URL+'play.js?v=5',path+'play.js?v=1').replace('aria-label="Touch controller" hidden','aria-label="Touch controller"')
         if key=='flipper':
             options=''.join(f'<option value="{i}">Player {i+1}</option>' for i in range(12))
             body=body.replace('<select aria-label="Touch controller" hidden><option value="0">Pad 1</option><option value="1">Pad 2</option></select>',
