@@ -180,6 +180,7 @@ def render(page,write,origin):
     title='Genesis games from the originals'
     intro=f'Play {len(items)} games in your browser or download their Genesis ROMs. Each edition draws on its original project and includes new 16-bit artwork.'
     cards=f"""<p><a class="go" href="{URL}drunk-yeti-genesis-originals.zip" download>Download all {len(items)} Genesis ROMs ↓</a> ZIP with a play guide and checksums</p>
+    <p>Also on the web · <a href="/roms/retro/flipper-riot/">Play Flipper Riot with Adventure Circuit and Arena Workshop →</a></p>
     <div class="finder" hidden><label>Find a game <input type="search" placeholder="Title or genre" autocomplete="off"></label>
     <label><input type="checkbox"> Local multiplayer</label><output aria-live="polite"></output></div>
     <div class="shelf">{cards}</div><script defer src="{URL}play-find.js?v=1"></script>"""

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import retro_maker
 import genesis_games
+import flipper_riot
 
 ROOT = Path(__file__).resolve().parents[1] / 'roms' / 'retro'
 PATH = '/roms/retro/'
@@ -28,7 +29,7 @@ CAMPAIGNS = ('both', '3D campaigns', '3d', 'Play a quick match or an eight-stage
 LINKS = f'<a href="{PATH}full/">Genesis originals</a><a href="{PATH}brands/">Studio ports</a><a href="{PATH}3d/">3D campaigns</a>' + ''.join(f'<a href="{PATH}{folder}/">{name}</a>' for _,name,folder,_ in SYSTEMS)
 BANNER = f"""<section class="wide port-call"><div><strong>16 games · 144 console editions</strong>
 <p>Play in the browser or download a ROM. Try local multiplayer and 3D campaigns on N64 and PlayStation, plus 60 more titles in Studio ports.</p>
-<p class="arc-links">{LINKS}</p></div><a href="{PATH}">Open retro arcade →</a></section>"""
+<p class="arc-links"><a href="{PATH}flipper-riot/">Flipper Riot · Browser game</a>{LINKS}</p></div><a href="{PATH}">Open retro arcade →</a></section>"""
 
 
 def product_link(url):
@@ -128,7 +129,7 @@ def build(page, write, origin):
             <p>Tested in ParaLLEl N64, Snes9x, Genesis Plus GX, mGBA and PCSX-ReARMed. Physical consoles are untested. Browser versions use the same game logic with web graphics and audio. Timing can differ.</p>
             <p><a href="{PATH}play-guide.txt">Read the controls</a> · <a href="{PATH}drunk-yeti-3d-original.zip" download>Original three-course games (archive)</a> · <a href="{PATH}catalog.json">File checksums</a> · <a href="/roms/">Original NES and Game Boy games</a></p>
           </details>
-          <p><a href="{PATH}full/">{len(genesis_games.GAMES)} Genesis originals →</a> · <a href="{PATH}brands/">60 arcade adaptations on nine consoles →</a></p>
+          <p><a href="{PATH}flipper-riot/">Play Flipper Riot in your browser →</a> · <a href="{PATH}full/">{len(genesis_games.GAMES)} Genesis originals →</a> · <a href="{PATH}brands/">60 arcade adaptations on nine consoles →</a></p>
           <div class="arc-tools" hidden>
             <label>Find a game<input type="search" id="arc-filter" placeholder="Title, mode or genre"></label>
             <label>Show edition<select id="arc-choose">{options}</select></label>
@@ -157,6 +158,7 @@ def build(page, write, origin):
         write(path.strip('/')+'/index.html', html)
         urls.append(path)
     urls.extend(genesis_games.render(page,write,origin))
+    urls.append(flipper_riot.render(page,write,origin))
     urls.append(build_shorts(page,write,origin))
     return urls
 
@@ -186,6 +188,8 @@ def build_shorts(page,write,origin):
         c=c.replace('Enlarge ','Open browser capture of ')
         c=c.replace(f'<a href="/games/{g["slug"]}/">{E(g["name"])}</a>',E(g['name']))
         c=c.replace('</h2>',f'</h2><p>{g["stages"]} stages · {E(g["guide"])}</p>' if g['stages']>1 else f'</h2><p>78-card deal · {E(g["guide"])}</p>')
+        if g['slug']=='flipper-riot':
+            c=c.replace('<select hidden',f'<p><a href="{flipper_riot.PATH}">Play Adventure Circuit and Arena Workshop in the browser →</a></p><select hidden',1)
         if g['slug']=='orbitbreak':
             c=c.replace('data-text="','data-text="Orbitbreak ',1)
         for _,slug,name,*_ in genesis_games.GAMES:

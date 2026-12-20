@@ -58,6 +58,8 @@ def build(page, write, pages, products, posts, catalog):
     for url, (title, description) in pages.items():
         if url in comics:
             index.append(bookshelf.entry(comics[url]))
+        elif url == '/roms/retro/flipper-riot/':
+            add(url,title,description,'product','Browser game','Flipper Riot pinball Adventure Circuit Arena Workshop local multiplayer controller 12 players browser game play online')
         elif url == retro_maker.PATH:
             add(url,title,description,'product','Game development tool',retro_maker.KEYWORDS)
         elif url == navigation.GUIDE:

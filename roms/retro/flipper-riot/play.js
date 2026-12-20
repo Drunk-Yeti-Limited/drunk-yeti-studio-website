@@ -1,0 +1,141 @@
+/* The browser and the cartridge run one set of game rules. */
+'use strict';
+(async function(){
+ const ui=document.querySelector('.desk'), q=s=>ui.querySelector(s), canvas=q('canvas'), context=canvas.getContext('2d',{alpha:false});
+ const info=q('[role=status]'), audio=q('.sound'), pause=q('.pause'), title=ui.dataset.game, key='dy-saves-v1:'+title;
+ const bindings={ArrowUp:[0,1],ArrowDown:[0,2],ArrowLeft:[0,4],ArrowRight:[0,8],KeyZ:[0,16],KeyX:[0,32],KeyC:[0,64],Enter:[0,128],KeyW:[1,1],KeyS:[1,2],KeyA:[1,4],KeyD:[1,8],KeyF:[1,16],KeyG:[1,32],KeyH:[1,64],KeyR:[1,128]};
+ let e,picture,view,screen,ram,colors,pix,frame,clock=0,paused=false,muted=false,actx,voices=[],preserve=true;
+ const padCount=title==='flipper'?12:2;
+ const pressed=new Map(),pulse=Array(padCount).fill(0);
+ const padSeats=new Map();
+ function enable(){
+  if(!window.AudioContext||muted)return;
+  if(!actx){
+   actx=new AudioContext();
+   for(let i=0;i<3;i++){
+    const tone=actx.createOscillator(),amp=actx.createGain();
+    tone.type='square';amp.gain.value=0;tone.connect(amp).connect(actx.destination);tone.start();
+    voices.push({tone,amp});
+   }
+  }
+  if(actx.state==='suspended')actx.resume().catch(()=>{});
+ }
+ function mix(){
+  voices.forEach(({tone,amp},i)=>{
+   const value=e.note(i),p=value&1023,v=value>>>10;
+   tone.frequency.value=p?Math.min(13000,111861/p):80;
+   amp.gain.setTargetAtTime(paused||muted||!p||v>=15?0:0.055*Math.pow(10,-v/10),actx.currentTime,.006);
+  });
+ }
+ const photo=q('.photo');
+ if(photo)photo.onclick=()=>{
+  if(!e||(title==='patch'&&![7,8].includes(e.peek(0))))return;
+  const a=document.createElement('a');a.download=(title==='patch'?'pocket-patch-'+(e.peek(13)+1):title==='mine'?'yeti-below':'odd-fixes')+'.png';
+  a.href=canvas.toDataURL('image/png');a.click();canvas.focus({preventScroll:true});
+ };
+ function show(){
+  if(photo)photo.hidden=title==='patch'&&![7,8].includes(e.peek(0));
+  for(let a=0;a<1120;a++){
+   const t=screen[a],bank=(t>>>13&3)*16;
+   let k=(t&2047)*32,d=(a%40)*8+((a/40)|0)*2560;
+   for(let row=0;row<8;row++,d+=312){
+    for(let i=0;i<4;i++){
+     const pair=pix[k++];view[d++]=colors[bank+(pair>>4)];view[d++]=colors[bank+(pair&15)];
+    }
+   }
+  }
+  context.putImageData(picture,0,0);mix();
+  if(e.modified()&&preserve){
+   try{localStorage.setItem(key,btoa(String.fromCharCode(...ram)))}
+   catch{preserve=false;info.textContent='Storage is unavailable. Progress lasts until this page closes.'}
+  }
+ }
+ function read(){
+  let p=[...pulse];pulse.fill(0);
+  for(const [n,v] of pressed.values())p[n]|=v;
+  let n=0;
+  try{
+   for(const pad of navigator.getGamepads?.()||[]){
+    if(!pad)continue;
+    if(padCount===12){
+     if(!padSeats.has(pad.index)&&padSeats.size<padCount)padSeats.set(pad.index,padSeats.size);
+     n=padSeats.get(pad.index);
+     if(n===undefined)continue;
+    }else if(n>=padCount)break;
+    const axis=pad.axes,btn=i=>pad.buttons[i]?.pressed;
+    p[n]|=(axis[1]<-.55||btn(12)?1:0)|(axis[1]>.55||btn(13)?2:0)|(axis[0]<-.55||btn(14)?4:0)|(axis[0]>.55||btn(15)?8:0)|(btn(0)?16:0)|(btn(1)?32:0)|(btn(2)?64:0)|(btn(9)?128:0);
+    if(padCount===2)n++;
+   }
+  }catch{}
+  return p;
+ }
+ function loop(now){
+  if(paused)return;
+  let count=0;
+  while(clock<=now&&count++<5){
+   const inputs=read();
+   if(e.seatInput)for(let seat=2;seat<inputs.length;seat++)e.seatInput(seat,inputs[seat]);
+   e.step(inputs[0],inputs[1]);clock+=1000/60
+  }
+  if(clock<=now)clock=now+1000/60;
+  if(count)show();
+  frame=requestAnimationFrame(loop);
+ }
+ function setPause(on){
+  if(!e)return;
+  paused=on;pressed.clear();pulse.fill(0);cancelAnimationFrame(frame);
+  pause.textContent=on?'Resume':'Pause';
+  info.textContent=on?'Paused':preserve?'':'Storage unavailable. This session only.';
+  if(!on){enable();clock=performance.now();loop(clock);canvas.focus({preventScroll:true})}else mix();
+ }
+ function action(id,b){
+  if(!e||paused)return;
+  enable();pulse[b[0]]|=b[1];pressed.set(id,b);
+ }
+ window.addEventListener('keydown',ev=>{
+  if(ev.metaKey||ev.ctrlKey||ev.altKey||!e||ev.target.closest('a,input,select,textarea,summary')||ev.target.closest('button')&&ev.code==='Enter')return;
+  if(ev.code==='KeyP'&&!ev.repeat){setPause(!paused);return}
+  const b=bindings[ev.code];if(b&&!paused){ev.preventDefault();if(!ev.repeat)action(ev.code,b)}
+ });
+ window.addEventListener('keyup',ev=>pressed.delete(ev.code));
+ window.addEventListener('blur',()=>{if(e)setPause(true)});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&e)setPause(true)});
+ for(const btn of ui.querySelectorAll('[data-pad]')){
+  btn.addEventListener('pointerdown',ev=>{ev.preventDefault();btn.setPointerCapture(ev.pointerId);action(ev.pointerId,[+q('select').value,+btn.dataset.pad])});
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(name,ev=>pressed.delete(ev.pointerId));
+  btn.addEventListener('click',ev=>{if(ev.detail===0){action('accessible',[+q('select').value,+btn.dataset.pad]);pressed.delete('accessible')}});
+ }
+ audio.onclick=()=>{muted=!muted;if(!muted)enable();audio.textContent=muted?'Sound off':'Sound on';audio.setAttribute('aria-pressed',String(!muted));if(e)mix();canvas.focus({preventScroll:true})};
+ pause.onclick=()=>setPause(!paused);
+ q('.expand').onclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await ui.requestFullscreen()}
+  catch{ui.classList.toggle('maximized')}
+ };
+ try{
+  const logo=new Image();
+  logo.src='/roms/retro/full/play.boot.png';
+  const load=fetch(title+'.wasm');
+  try{
+   await logo.decode();context.drawImage(logo,0,0);
+   canvas.dataset.boot='Drunk Yeti Studio';
+   await new Promise(done=>setTimeout(done,1050));
+  }catch{info.textContent='Drunk Yeti Studio'}
+  const result=await load;
+  if(!result.ok)throw Error(result.status);
+  const web=await WebAssembly.instantiate(await result.arrayBuffer(),{});e=web.instance.exports;
+  ram=new Uint8Array(e.memory.buffer,e.storage(),title==='bell'?8192:title==='chain'?2048:title==='lid'||title==='flipper'?4096:1024);
+  try{
+   const s=atob(localStorage.getItem(key)||'');
+   if(s.length===ram.length)ram.set(Array.from(s,c=>c.charCodeAt(0)));
+  }catch{preserve=false}
+  const day=new Date();e.init((title==='mine'||title==='fix')?Math.floor(Date.now()/1000):(title==='parcel'||title==='dark'||title==='light'||title==='bell'||title==='snow')?day.getUTCFullYear()*10000+(day.getUTCMonth()+1)*100+day.getUTCDate():day.getFullYear()*10000+(day.getMonth()+1)*100+day.getDate());
+  picture=context.createImageData(320,224);view=new Uint32Array(picture.data.buffer);
+  screen=new Uint16Array(e.memory.buffer,e.board(),1120);pix=new Uint8Array(e.memory.buffer,e.pixels());
+  colors=Uint32Array.from(new Uint16Array(e.memory.buffer,e.colors(),64),c=>{
+   const ch=k=>Math.round(((c>>k)&7)*255/7);return 0xff000000|ch(9)<<16|ch(5)<<8|ch(1);
+  });
+  info.textContent=preserve?'':'Storage unavailable. This session only.';
+  canvas.onpointerdown=enable;
+  clock=performance.now();loop(clock);
+ }catch{e=null;info.textContent='Could not start the web player. Reload the page or download the Genesis ROM below.'}
+})();
