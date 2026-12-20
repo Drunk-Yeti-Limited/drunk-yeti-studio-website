@@ -175,7 +175,7 @@ function frame(now){
  }catch(e){fail(e)}
 }
 async function init(){
- const catalog=await (await fetch(more?'../brands/catalog.json?v=ports1':'../catalog.json?v=mult4')).json()
+ const catalog=await (await fetch(more?'../brands/catalog.json?v=ports1':'../catalog.json?v=scene22')).json()
  game=catalog.find(g=>g.slug===query.get('game'))||catalog[0]
  ext=Object.hasOwn(systems,query.get('system'))?query.get('system'):'sfc'
  const edition=game.files[ext]
@@ -231,7 +231,7 @@ async function init(){
   $('special').textContent='L · Q'
   $('right').textContent='R · E';$('view').textContent=three?'View · C':'Zoom · C'
  }
- const response=await fetch('../'+file.path+(more?'?v='+file.sha256:three?'?v=mult4':''))
+ const response=await fetch('../'+file.path+(more?'?v='+file.sha256:three?'?v=scene22':''))
  if(!response.ok)throw Error('Missing ROM')
  const bytes=await response.arrayBuffer()
  if(bytes.byteLength!==file.size)throw Error('Invalid size')
@@ -241,7 +241,7 @@ async function init(){
  }
  const rom=yetiArcade.unpack(bytes,ext)
  if(three){
-  const mod=await WebAssembly.instantiate(await (await fetch('courses.wasm?v=mult4')).arrayBuffer())
+  const mod=await WebAssembly.instantiate(await (await fetch('courses.wasm?v=scene22')).arrayBuffer())
   cpu=yetiArcade.course(ext,rom,mod.instance.exports)
   setupModes()
   if(ext==='exe'){
