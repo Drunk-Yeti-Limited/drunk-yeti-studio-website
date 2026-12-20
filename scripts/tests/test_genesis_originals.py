@@ -4,6 +4,7 @@ import json
 import runpy
 import struct
 import unittest
+import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -17,6 +18,20 @@ def page(path):
 
 
 class GenesisOriginals(unittest.TestCase):
+    def test_download_pack(self):
+        name = 'drunk-yeti-genesis-originals.zip'
+        self.assertIn(f'href="{BASE}{name}" download', page(BASE))
+        base = ROOT / BASE.strip('/')
+        with zipfile.ZipFile(base / name) as pack:
+            self.assertEqual(len(pack.namelist()), len(MODULE['GAMES']) + 2)
+            checksums = pack.read('SHA256SUMS.txt').decode().splitlines()
+            guide = pack.read('Play guide.txt').decode()
+            for key, slug, name, *_ in MODULE['GAMES']:
+                data = pack.read(slug + '.md')
+                self.assertEqual(data, (base / slug / (key + '.md')).read_bytes())
+                self.assertIn(hashlib.sha256(data).hexdigest() + '  ' + slug + '.md', checksums)
+                self.assertIn(BASE + slug + '/', guide)
+
     def test_catalog(self):
         listing = page(BASE)
         brands = page("/roms/retro/brands/")
