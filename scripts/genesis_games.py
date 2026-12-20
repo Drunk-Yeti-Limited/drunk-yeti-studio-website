@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('rig','riggins','Riggins','1 player · Clay puzzle adventure',
+ 'Guide Riggins and Meepmop through ten scenes in two stories. Collect eight field notes and hang both pictures in the bedroom.',
+ 'In The Impossible Lesson, pick up the crooked house and show it to Meepmop. Roll clay, paint three footprints, aim a pencil bridge and climb the unfinished cliff. In The Rain Garden, choose paper gutters or a sponge, then answer the bells as Meepmop.',
+ [('Move and aim','Arrow keys · D-pad'),('Use or confirm','Z · A'),('Roll clay','Hold Z or A and move right'),('Jump or cancel','X · B'),('Field notebook','C'),('Pause or confirm','Enter · Start')],
+ 'The gold arrow marks your next task. Investigate mint marks for notebook entries. Story Shelf keeps separate checkpoints. Finish The Rain Garden and choose Try the Other Tool to earn the other watering mark. The Genesis cartridge uses the original sets and puppet poses with a new PSG score and bell tones. Use Genesis Plus GX with SRAM enabled.',
+ [('river','Riggins aiming the pencil over Coffee-Stain River'),('cliff','Choosing handholds on the Unfinished Cliff'),('garden','Meepmop in the moonlit bell garden')]),
  ('fuse','splinter-fuse','Splinter & Fuse','1–2 local players · Delivery puzzle',
  'Deliver an arcade cabinet to Pixel Pit without flattening Dot’s fern. Play the three original jobs alone or with a partner.',
  'Break the three crates marked + and build the ramp on the blue pad. Flip the red lever to protect the fern, then swing at the brake marked ! below the cart. Follow the cabinet up the ramp and install it in the raised bay.',
@@ -188,6 +194,8 @@ def render(page,write,origin):
         <h2>Genesis screenshots</h2><div class="captures">{gallery}</div>
         <p>Captured in Genesis Plus GX. Physical hardware is untested. The browser runs the game code compiled for the web. Browser saves stay on this device.</p>
         <script defer src="{URL}play.js?v={6 if key=='moth' else 5}"></script>"""
+        if key=='rig':
+            body=body.replace(URL+'play.js?v=5',path+'play.js?v=1')
         if key=='fuse':
             body=body.replace(URL+'play.js?v=5',path+'play.js?v=1').replace('aria-label="Touch controller" hidden','aria-label="Touch controller"')
         if key=='flipper':
