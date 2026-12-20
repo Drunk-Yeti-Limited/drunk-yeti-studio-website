@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('flipper','flipper-riot','Flipper Riot','1–8 local players · Battle pinball',
+ 'Defend your drain in a circle of rival flippers. Win the 16-stage Adventure Circuit or build a new table in Arena Workshop.',
+ 'Pick Standard, Mayhem or Precision. Set Battle Seats before choosing Local Players. Up to 16 seats share the arena. In Mayhem, eight balls can race through moving gates at once. Each pickup follows the last player to hit the ball that collected it.',
+ [('Flippers','← and → or A and B on a pad'),('Select or place','Z · A'),('Back or erase','X · B'),('Change tool','C'),('Start or pause','Enter · Start'),('Second keyboard player','A and D or F and G')],
+ 'The cartridge supports two regular controllers or up to eight players with two Team Player adapters. Use Genesis Plus GX with SRAM enabled to keep medals and Workshop tables. The web player supports up to 12 local seats with compatible controllers. Its saves stay in this browser.',
+ [('chaos','Eight-ball Mayhem on Chaos with two rotating gates'),('tidal','A late rally on Tidal with Heavy Ball active'),('circuit','The opening stage of Adventure Circuit and the locked arenas ahead')]),
  ('moth','mothlight-commons','Mothlight Commons','1 player · Rooftop puzzle',
  'Build a tiny rooftop garden for glowing moths. Play all 18 original contracts, grow a daily garden or design freely.',
  'Lanterns light rows and columns until they reach a chimney or roost. Each lit garden draws one visitor and earns one extra visitor beside a pond. A roost beside two or more lit gardens brings three more. Only shared edges count. A hint clears mismatched pieces and restores one piece of the reference design.',
@@ -159,7 +165,7 @@ def render(page,write,origin):
         touch=''.join(buttons(a,m) for a,m in [('↑',1),('←',4),('↓',2),('→',8),('A',16),('B',32),('C',64),('Start',128)])
         gallery=''.join(f'<figure><a href="{pic}"><img src="{pic}" width="320" height="224" alt="{alt}"></a><figcaption>{alt}</figcaption></figure>' for pic,alt in pics)
         links=f'<a class="get" href="{rom}" download>Download Genesis ROM ↓</a>'
-        multi=key in ('block','nexus','chain','foos','bands','corner')
+        multi=key in ('block','nexus','chain','foos','bands','corner','flipper')
         preview=1 if key in ('snow','foos','bell','chain','six') else 0
         pic,alt=pics[preview]
         cards+=f'<article data-local="{int(multi)}"><a href="{path}"><img src="{pic}" width="320" height="224" loading="lazy" alt="{alt}"></a><div><small>{mode}</small><h2><a href="{path}">{name}</a></h2><p>{intro}</p><a class="go" href="{path}">Play now →</a> {links}</div></article>'
@@ -176,11 +182,16 @@ def render(page,write,origin):
         <h2>Genesis screenshots</h2><div class="captures">{gallery}</div>
         <p>Captured in Genesis Plus GX. Physical hardware is untested. The browser runs the game code compiled for the web. Browser saves stay on this device.</p>
         <script defer src="{URL}play.js?v={6 if key=='moth' else 5}"></script>"""
+        if key=='flipper':
+            options=''.join(f'<option value="{i}">Player {i+1}</option>' for i in range(12))
+            body=body.replace('<select aria-label="Touch controller" hidden><option value="0">Pad 1</option><option value="1">Pad 2</option></select>',
+                              f'<label>Touch controller <select>{options}</select></label>')
+            body=body.replace(URL+'play.js?v=5','/roms/retro/flipper-riot/play.js?v=1')
+            body=body.replace('Press P to pause the browser player.','Use Pause to stop the browser player.')
         emit(path,name+' · Genesis',intro,body,{'@context':'https://schema.org',**info},pics[0][0])
     title='Genesis games from the originals'
     intro=f'Play {len(items)} games in your browser or download their Genesis ROMs. Each edition draws on its original project and includes new 16-bit artwork.'
     cards=f"""<p><a class="go" href="{URL}drunk-yeti-genesis-originals.zip" download>Download all {len(items)} Genesis ROMs ↓</a> ZIP with a play guide and checksums</p>
-    <p>Also on the web · <a href="/roms/retro/flipper-riot/">Play Flipper Riot with Adventure Circuit and Arena Workshop →</a></p>
     <div class="finder" hidden><label>Find a game <input type="search" placeholder="Title or genre" autocomplete="off"></label>
     <label><input type="checkbox"> Local multiplayer</label><output aria-live="polite"></output></div>
     <div class="shelf">{cards}</div><script defer src="{URL}play-find.js?v=1"></script>"""

@@ -28,7 +28,7 @@ def render(page,write,origin):
     <p>Choose Adventure Circuit on the title screen. Win to unlock the next stop. Try three variations of each arena, from First Contact to Glacier Express. The game saves medals and best times in this browser.</p>
     <p>For a quick battle, choose Standard, Mayhem or Precision. Match Options includes rival difficulty, lives, team play and series length.</p></div>
     <div><h2>Arena Workshop</h2><p>Move the cursor with the arrows. Press C to change tools, Z to place and X to erase. Press Enter for playtesting, terrain, rotation, save slots, undo and redo.</p>
-    <p>This browser edition saves progress on this device. The Genesis cartridge is still undergoing performance testing.</p></div></div>
+    <p>This browser edition saves progress on this device. <a href="/roms/retro/full/flipper-riot/">Get the Genesis ROM, cartridge controls and screenshots →</a></p></div></div>
     <h2>In the game</h2><div class="captures">{gallery}</div>
     </div><script defer src="{PATH}play.js?v=1"></script>"""
     info={'@context':'https://schema.org','@type':'VideoGame','name':TITLE,'description':INTRO,
