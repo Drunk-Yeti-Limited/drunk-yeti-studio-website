@@ -28,12 +28,12 @@
  }
  const photo=q('.photo');
  if(photo)photo.onclick=()=>{
-  if(!e||(title==='patch'&&![7,8].includes(e.peek(0))))return;
-  const a=document.createElement('a');a.download=(title==='patch'?'pocket-patch-'+(e.peek(13)+1):title==='mine'?'yeti-below':'odd-fixes')+'.png';
+  if(!e||(title==='patch'&&![7,8].includes(e.peek(0)))||(title==='moth'&&e.peek(0)!==3))return;
+  const a=document.createElement('a');a.download=(title==='patch'?'pocket-patch-'+(e.peek(13)+1):title==='mine'?'yeti-below':title==='moth'?'mothlight-commons':'odd-fixes')+'.png';
   a.href=canvas.toDataURL('image/png');a.click();canvas.focus({preventScroll:true});
  };
  function show(){
-  if(photo)photo.hidden=title==='patch'&&![7,8].includes(e.peek(0));
+  if(photo)photo.hidden=(title==='patch'&&![7,8].includes(e.peek(0)))||(title==='moth'&&e.peek(0)!==3);
   for(let a=0;a<1120;a++){
    const t=screen[a],bank=(t>>>13&3)*16;
    let k=(t&2047)*32,d=(a%40)*8+((a/40)|0)*2560;

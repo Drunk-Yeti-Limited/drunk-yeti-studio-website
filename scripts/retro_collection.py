@@ -128,7 +128,7 @@ def build(page, write, origin):
             <p>Tested in ParaLLEl N64, Snes9x, Genesis Plus GX, mGBA and PCSX-ReARMed. Physical consoles are untested. Browser versions use the same game logic with web graphics and audio. Timing can differ.</p>
             <p><a href="{PATH}play-guide.txt">Read the controls</a> · <a href="{PATH}drunk-yeti-3d-original.zip" download>Original three-course games (archive)</a> · <a href="{PATH}catalog.json">File checksums</a> · <a href="/roms/">Original NES and Game Boy games</a></p>
           </details>
-          <p><a href="{PATH}full/">21 Genesis originals →</a> · <a href="{PATH}brands/">60 arcade adaptations on nine consoles →</a></p>
+          <p><a href="{PATH}full/">{len(genesis_games.GAMES)} Genesis originals →</a> · <a href="{PATH}brands/">60 arcade adaptations on nine consoles →</a></p>
           <div class="arc-tools" hidden>
             <label>Find a game<input type="search" id="arc-filter" placeholder="Title, mode or genre"></label>
             <label>Show edition<select id="arc-choose">{options}</select></label>
@@ -170,7 +170,12 @@ def big_intro():
 def build_shorts(page,write,origin):
     path=PATH+'brands/'
     title='Studio ports'
-    ordered=sorted(SYSTEMS,key=lambda row:row[0]!='md')
+    features={
+        'md':'Animated line scrolling bends the playfield while the score stays fixed. Use A or C and B.',
+        'sfc':'Mode 7 rotation and zoom. Hold L or R to turn the playfield and press Select to zoom.',
+        'gba':'240 × 160 bitmap graphics. Use A and B.',
+    }
+    ordered=sorted([(ext,name,folder,features.get(ext,feature)) for ext,name,folder,feature in SYSTEMS],key=lambda row:row[0]!='md')
     intro='Play 60 compact arcade adaptations across nine consoles. The Genesis games based on the original projects have their own collection.'
     buttons=''.join(f'<a href="{path}shorts-{key}.zip" download>{name}<small>ZIP ↓</small></a>' for key,name in [('all','All 540 editions')]+[(folder,name) for _,name,folder,_ in ordered])
     options=''.join(f'<option value="{ext}">{name}</option>' for ext,name,_,_ in ordered)
@@ -184,7 +189,7 @@ def build_shorts(page,write,origin):
         if g['slug']=='orbitbreak':
             c=c.replace('data-text="','data-text="Orbitbreak ',1)
         for _,slug,name,*_ in genesis_games.GAMES:
-            if name==g['name'] or slug==g['slug'] or (slug=='bottled-tuesdays' and g['slug']=='bottle-tuesdays'):
+            if name==g['name'] or slug==g['slug'] or (slug=='bottled-tuesdays' and g['slug']=='bottle-tuesdays') or (slug=='mothlight-commons' and g['slug']=='moonlight-commons'):
                 c=c.replace('<select hidden',f'<p><a href="{PATH}full/{slug}/">Play the Genesis edition based on the original game →</a></p><select hidden',1)
         cards.append(c)
     body=f"""

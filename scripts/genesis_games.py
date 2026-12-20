@@ -5,6 +5,12 @@ import hashlib
 ROOT=Path(__file__).resolve().parents[1]
 URL='/roms/retro/full/'
 GAMES=[
+ ('moth','mothlight-commons','Mothlight Commons','1 player · Rooftop puzzle',
+ 'Build a tiny rooftop garden for glowing moths. Play all 18 original contracts, grow a daily garden or design freely.',
+ 'Lanterns light rows and columns until they reach a chimney or roost. Each lit garden draws one visitor and earns one extra visitor beside a pond. A roost beside two or more lit gardens brings three more. Only shared edges count. A hint clears mismatched pieces and restores one piece of the reference design.',
+ [('Select a roof','← → on Contract'),('Move on the roof','Arrow keys'),('Place selected piece','Z · A'),('Undo','X · B'),('Cycle tools, including Erase','C'),('Reveal a hint','Hold X, press C · B + C'),('Menu and photo mode','Enter · Start')],
+ 'All 18 roofs are selectable. Daily play uses your local date in the browser. On Genesis, set the date with the directional pad. The cartridge saves cleared contracts, high scores, settings and the most recent photo. In photo mode, use Save PNG in the browser. Press a game button to return.',
+ [('garden','Lanterns lighting a rooftop garden by moonlight'),('photo','A completed rooftop with the controls hidden'),('all','All 18 campaign contracts complete')]),
  ('six','sixfold','Sixfold','1 player · Six-suit Klondike',
  'Play the original 78-card solitaire game with six matching foundations, alternate-color runs and Draw One or Draw Three.',
  'Build each foundation from Ace to King in the matching suit. Move alternating runs between the seven columns. Only a King-led run can fill an empty column. Recycle the stock as often as needed.',
@@ -159,7 +165,7 @@ def render(page,write,origin):
         cards+=f'<article data-local="{int(multi)}"><a href="{path}"><img src="{pic}" width="320" height="224" loading="lazy" alt="{alt}"></a><div><small>{mode}</small><h2><a href="{path}">{name}</a></h2><p>{intro}</p><a class="go" href="{path}">Play now →</a> {links}</div></article>'
         body=f"""{nav}<div class="cab"><section aria-label="Web game" class="desk" data-game="{key}">
         <canvas width="320" height="224" tabindex="0" aria-label="{name} game. Choose Start to begin."></canvas>
-        <div class="tools"><button class="pause">Pause</button><button class="sound" aria-pressed="true">Sound on</button><button class="expand">Fullscreen</button>{'<button class="photo" hidden>Save PNG</button>' if key in ('patch','fix','mine') else ''}
+        <div class="tools"><button class="pause">Pause</button><button class="sound" aria-pressed="true">Sound on</button><button class="expand">Fullscreen</button>{'<button class="photo" hidden>Save PNG</button>' if key in ('patch','fix','mine','moth') else ''}
         <select aria-label="Touch controller" {'' if key in ('block','corner','nexus','bands') else 'hidden'}><option value="0">Pad 1</option><option value="1">Pad 2</option></select></div>
         <div class="touch">{touch}</div><div role="status">Starting game…</div></section>
         <aside><small>{mode}</small><h2>How to play</h2><dl>{keys}</dl>
@@ -169,7 +175,7 @@ def render(page,write,origin):
         <div class="story"><p>{details}</p><p>{note}</p></div>
         <h2>Genesis screenshots</h2><div class="captures">{gallery}</div>
         <p>Captured in Genesis Plus GX. Physical hardware is untested. The browser runs the game code compiled for the web. Browser saves stay on this device.</p>
-        <script defer src="{URL}play.js?v=5"></script>"""
+        <script defer src="{URL}play.js?v={6 if key=='moth' else 5}"></script>"""
         emit(path,name+' · Genesis',intro,body,{'@context':'https://schema.org',**info},pics[0][0])
     title='Genesis games from the originals'
     intro=f'Play {len(items)} games in your browser or download their Genesis ROMs. Each edition draws on its original project and includes new 16-bit artwork.'
