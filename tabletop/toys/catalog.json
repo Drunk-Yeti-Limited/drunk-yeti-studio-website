@@ -24,5 +24,40 @@
       {"url": "/games/xero/", "label": "Play Xero in Endless City"},
       {"url": "/tabletop/#product-887420196", "label": "See the Xero booster pack"}
     ]
+  },
+  {
+    "slug": "into-the-intensity",
+    "name": "Into the Intensity",
+    "kind": "Display figure",
+    "world": "A Rocket’s Intensity",
+    "keywords": "rocket spaceship collectible full color 3D print",
+    "description": "A 91 mm full-color nylon rocket display figure from A Rocket’s Intensity, available through Thangs.",
+    "story": "The red nose cone, blue porthole and gold trim bring the rocket from A Rocket’s Intensity to your shelf.",
+    "summary": "A 91 mm rocket display figure printed in full-color nylon.",
+    "specs": {
+      "Height": "91 mm (3.6 in)",
+      "Material": "Full-color PA12 nylon",
+      "Print process": "Multi Jet Fusion"
+    },
+    "contents": "One full-color rocket figure with its display base. The rocket and base print as one piece.",
+    "vendor": "Thangs",
+    "shop": "https://thangs.com/designer/drunkyetilimited/3d-model/04-A-Rockets-Intensity-Into-the-Intensity-mm.stl-1678975/3d-print/87874",
+    "art": "upright.webp",
+    "preview": "Full-color render",
+    "alt": "Red and white rocket pointing upward, with a blue porthole and a navy display base",
+    "views": [
+      {
+        "label": "Full color",
+        "file": "upright.webp",
+        "alt": "Red and white rocket pointing upward, with a blue porthole and a navy display base",
+        "caption": "Upright render of the full-color nylon figure."
+      }
+    ],
+    "related": [
+      {
+        "url": "/games/rockets-intensity/",
+        "label": "Explore A Rocket’s Intensity"
+      }
+    ]
   }
 ]
