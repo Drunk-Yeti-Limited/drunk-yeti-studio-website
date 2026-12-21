@@ -222,7 +222,7 @@ def render(page,write,origin):
         for version in ('1','5','6'):
             body=body.replace('play.js?v='+version,'play.js?v=art25')
         if key=='sun':
-            body=body.replace('<h2>Genesis gameplay</h2>','<p>Genesis edition by Drunk Kitty Studio</p><h2>Genesis gameplay</h2>')
+            body=body.replace('<h2>Genesis gameplay</h2>','<section id="edition"><h2>About this edition</h2><p>Drunk Kitty Studio released this free Sega Genesis / Mega Drive port on December 20, 2026. It adapts the original <em>Riggins and the Borrowed Sun</em> into a 2D adventure with six chapters and two endings.</p><p>We used generative AI to help write game code and create sprite and background artwork. The characters draw on the original clay models. The score adapts three musical cues from the original game.</p><p><a href="/roms/retro/releases/distribution.txt">ROM sharing terms</a> · <a href="/roms/retro/releases/">Browse the console releases</a></p></section><h2>Genesis gameplay</h2>')
         emit(path,name+' · Genesis',intro,body,{'@context':'https://schema.org',**info},pics[0][0])
     title='Genesis games from the originals'
     intro=f'Play {len(items)} games in your browser or download their Genesis ROMs. Each edition draws on its original project and includes new 16-bit artwork.'
