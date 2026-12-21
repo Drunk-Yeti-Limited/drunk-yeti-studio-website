@@ -31,9 +31,9 @@
     "kind": "Display figure",
     "world": "A Rocket’s Intensity",
     "keywords": "rocket spaceship collectible full color 3D print",
-    "description": "A 91 mm full-color nylon rocket display figure from A Rocket’s Intensity, available through Thangs.",
-    "story": "The red nose cone, blue porthole and gold trim bring the rocket from A Rocket’s Intensity to your shelf.",
-    "summary": "A 91 mm rocket display figure printed in full-color nylon.",
+    "description": "Preview the sky-blue rocket from A Rocket’s Intensity, a 91 mm display figure with gold fins and a silver porthole.",
+    "story": "The sky-blue rocket lifts off on a plume of white smoke. Its gold fins and silver porthole stand out against the dark blue launch base.",
+    "summary": "Preview the sky-blue rocket with gold fins and a white exhaust plume.",
     "specs": {
       "Height": "91 mm (3.6 in)",
       "Material": "Full-color PA12 nylon",
@@ -42,15 +42,15 @@
     "contents": "One full-color rocket figure with its display base. The rocket and base print as one piece.",
     "vendor": "Thangs",
     "shop": "https://thangs.com/designer/drunkyetilimited/3d-model/04-A-Rockets-Intensity-Into-the-Intensity-mm.stl-1678975/3d-print/87874",
-    "art": "upright.webp",
-    "preview": "Full-color render",
-    "alt": "Red and white rocket pointing upward, with a blue porthole and a navy display base",
+    "art": "studio-blue.webp",
+    "preview": "Color study",
+    "alt": "Sky-blue rocket with gold fins lifting off above white smoke on a circular navy base",
     "views": [
       {
-        "label": "Full color",
-        "file": "upright.webp",
-        "alt": "Red and white rocket pointing upward, with a blue porthole and a navy display base",
-        "caption": "Upright render of the full-color nylon figure."
+        "label": "Studio colors",
+        "file": "studio-blue.webp",
+        "alt": "Sky-blue rocket with gold fins lifting off above white smoke on a circular navy base",
+        "caption": "Render of the revised full-color print file. The printed finish may vary."
       }
     ],
     "related": [
@@ -58,6 +58,7 @@
         "url": "/games/rockets-intensity/",
         "label": "Explore A Rocket’s Intensity"
       }
-    ]
+    ],
+    "availability": "preview"
   }
 ]

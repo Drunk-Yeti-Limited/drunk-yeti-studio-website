@@ -113,6 +113,11 @@ def detail(item):
     specs = ''.join(f'<div><dt>{e(key)}</dt><dd>{e(value)}</dd></div>' for key, value in item['specs'].items())
     more = ''.join(f'<a href="{e(x["url"])}">{e(x["label"])}</a>' for x in item.get('related', []))
     vendor = e(item['vendor'])
+    if item.get('availability') == 'preview':
+        purchase = '<p class="dy-label">Preview only</p><p class="dy-fine">Ordering will open after the updated colors are approved for printing.</p>'
+    else:
+        purchase = f"""<a class="dy-button" href="{e(item['shop'])}">Buy on {vendor}</a>
+        <p class="dy-fine">{vendor} lists current pricing, availability and shipping options.</p>"""
     return nav() + f"""<div class="dy-detail">
       <div class="dy-gallery">
         <div class="dy-tabs" role="group" aria-label="Choose a preview" hidden>{''.join(tabs)}</div>
@@ -122,8 +127,7 @@ def detail(item):
         <p class="dy-label">{e(item['kind'])} · {e(item['world'])}</p>
         <h1>{e(item['name'])}</h1><p class="dy-story">{e(item['story'])}</p>
         <dl>{specs}</dl><h2>What you get</h2><p>{e(item['contents'])}</p>
-        <a class="dy-button" href="{e(item['shop'])}">Buy on {vendor}</a>
-        <p class="dy-fine">{vendor} lists current pricing, availability and shipping options.</p>
+        {purchase}
         <div class="dy-related">{more}</div>
       </div></div>"""
 
@@ -148,6 +152,8 @@ def build(page, write):
                   'brand': {'@type':'Brand','name':'Drunk Yeti Studio'},
                   'image': [SITE + asset(item, v['file']) for v in item['views']],
                   'sameAs': item['shop']}
+        if item.get("availability") == "preview":
+            schema.pop("sameAs")
         emit(url, item['name']+' '+item['kind'].lower(), item['description'], detail(item), schema,
              asset(item, item['views'][0]['file']))
     return [PATH, *BY_URL]

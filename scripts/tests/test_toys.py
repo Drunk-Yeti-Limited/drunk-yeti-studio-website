@@ -24,7 +24,13 @@ class ToyPages(unittest.TestCase):
             self.assertIn('href="/tabletop/#card-games"', body)
             self.assertNotIn('/mythangs/', body)
             if item := toys.BY_URL.get(path):
-                self.assertIn(item['shop'], body)
+                if item.get("availability") == "preview":
+                    self.assertNotIn(item['shop'], body)
+                    self.assertNotIn("Buy on ", body)
+                    self.assertIn("Preview only", body)
+                else:
+                    self.assertIn(item['shop'], body)
+                    self.assertIn("Buy on ", body)
                 self.assertIn(item['name'], index[path]['title'])
         first = next(iter(toys.BY_URL))
         for page in ['index.html', 'tabletop/index.html']:
