@@ -175,7 +175,7 @@ function frame(now){
  }catch(e){fail(e)}
 }
 async function init(){
- const catalog=await (await fetch(more?'../brands/catalog.json?v=prism26':'../catalog.json?v=prism26')).json()
+ const catalog=await (await fetch(more?'../brands/catalog.json?v=yeti26b':'../catalog.json?v=yeti26b')).json()
  game=catalog.find(g=>g.slug===query.get('game'))||catalog[0]
  ext=Object.hasOwn(systems,query.get('system'))?query.get('system'):'sfc'
  const edition=game.files[ext]
@@ -190,7 +190,7 @@ async function init(){
  for(const g of catalog)$('chooser').add(new Option(g.name,g.slug,false,g===game))
  function change(){location.href='?'+(more?'collection=arcade&':'')+'game='+$('chooser').value+'&system='+$('system').value+(query.get('mode')==='arcade'?'&mode=arcade':'')}
  $('chooser').onchange=$('system').onchange=change
- $('title').textContent=game.name;document.title=game.name+' · '+systems[ext]+' | Drunk Kitty Studio'
+ $('title').textContent=game.name;document.title=game.name+' · '+systems[ext]+' | Drunk Yeti Studio'
  $('back').href=(more?'../brands/#':'../#')+game.slug;$('download').href='../'+file.path
  $('genre').textContent=game.genre
  $('instructions').textContent=three?game.course.keys:game.controls
@@ -242,7 +242,7 @@ async function init(){
  }
  const rom=yetiArcade.unpack(bytes,ext)
  if(three){
-  const mod=await WebAssembly.instantiate(await (await fetch('courses.wasm?v=prism26')).arrayBuffer())
+  const mod=await WebAssembly.instantiate(await (await fetch('courses.wasm?v=yeti26b')).arrayBuffer())
   cpu=yetiArcade.course(ext,rom,mod.instance.exports)
   setupModes()
   if(ext==='exe'){

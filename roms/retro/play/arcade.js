@@ -97,7 +97,7 @@ function arcade(ext,bytes,meta){
   const row=(x,y)=>screen[x+y*32]
   lines(ui.title,0,1);lines(ui.line1,14,1);lines(ui.line2,16)
   if(mem[7]===0){
-   lines(ui.sub,3,2);lines('PRESS START',10,2)
+   lines(ui.sub,3,2);lines('PRESS START',10,2);lines('DRUNK YETI STUDIO',12,1)
    ui.icons.forEach((v,i)=>put(6+4*i,7,v))
   }else if(mem[7]!==1){
    lines(['STAGE CLEAR','CIRCUIT WON','TRY AGAIN','PAUSED'][mem[7]-2],5,2);lines('SCORE',8,1);lines('PRESS START',11,2)

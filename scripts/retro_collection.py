@@ -124,7 +124,7 @@ def build(page, write, origin):
         options = ''.join(f'<option value="{key}">{label}</option>' for key,label,*_ in versions(GAMES[0],platforms))
         cards = ''.join(card(i,g,platforms) for i,g in enumerate(GAMES,1))
         body = f"""
-        <div class="wide arcade"><p><a class="go" href="/roms/retro/releases/">Drunk Kitty Studio · 109 ROM releases →</a></p>
+        <div class="wide arcade"><p><a class="go" href="/roms/retro/releases/">Drunk Yeti Studio · 110 ROM releases →</a></p>
           <nav aria-label="Browse by console" class="arc-systems"><a href="{PATH}">All consoles</a>{LINKS}</nav>{featured}
           <details class="arc-packs"><summary>Download all games or choose a console pack</summary>
             <div class="arc-pack-grid">{packs}</div>
@@ -201,7 +201,7 @@ def build_shorts(page,write,origin):
                 c=c.replace('<select hidden',f'<p><a href="{PATH}full/{slug}/">Play the Genesis edition based on the original game →</a></p><select hidden',1)
         cards.append(c)
     body=f"""
-    <div class="wide arcade"><p><a class="go" href="/roms/retro/releases/">Drunk Kitty Studio · 109 ROM releases →</a></p>
+    <div class="wide arcade"><p><a class="go" href="/roms/retro/releases/">Drunk Yeti Studio · 110 ROM releases →</a></p>
       <nav aria-label="Arcade library" class="arc-systems"><a href="/roms/">ROMs and emulation</a><a href="{PATH}">Featured games</a><a href="{PATH}3d/">3D campaigns</a><a href="{path}" aria-current="page">Studio ports</a></nav>
       <p><a href="{PATH}full/">Play {len(genesis_games.GAMES)} Genesis games built from the original projects →</a></p>
       <p>New arcade art for all 60 games on Genesis, SNES and GBA. Choose a console to see its screenshots or download a pack below.</p>

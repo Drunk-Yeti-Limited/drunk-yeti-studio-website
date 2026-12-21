@@ -227,7 +227,7 @@ function fail(error) {
   el('reload').onclick = () => location.reload();
 }
 async function load() {
-  const response = await fetch('/roms/ar3na-circuit.nes');
+  const response = await fetch('/roms/ar3na-circuit.nes?v=yeti26b');
   if (!response.ok) throw new Error('ROM request failed: ' + response.status);
   const rom = new Uint8Array(await response.arrayBuffer());
   if (rom.length !== 24592 || rom[0] !== 78 || rom[1] !== 69 || rom[2] !== 83 || rom[3] !== 26) {

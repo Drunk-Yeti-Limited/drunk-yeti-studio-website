@@ -127,11 +127,11 @@
  };
  try{
   const logo=new Image();
-  logo.src='studio.png';
-  const load=fetch(title+'.wasm?v=art25');
+  logo.src='studio.png?v=yeti26b';
+  const load=fetch(title+'.wasm?v=yeti26b');
   try{
    await logo.decode();context.drawImage(logo,0,0);
-   canvas.dataset.boot='Drunk Kitty Studio';
+   canvas.dataset.boot='Drunk Yeti Studio';
    await new Promise(done=>setTimeout(done,1050));
   }catch{info.textContent='Drunk Yeti Studio'}
   const result=await load;

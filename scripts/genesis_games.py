@@ -172,12 +172,9 @@ def render(page,write,origin):
     pages=[]
     def emit(p,title,intro,body,schema,image):
         doc=page(p,title,intro,'<div class="wide cart">'+body+'</div>',schema,image=image)
-        if p.endswith('/riggins-and-the-borrowed-sun/'):
-            import rom_releases
-            doc=rom_releases.identity(doc)
         write(p.strip('/')+'/index.html',doc.replace('</head>',f'<link rel="stylesheet" href="{URL}play.css?v=5"></head>'))
         pages.append(p)
-    nav='<nav aria-label="More games"><a href="/roms/retro/releases/">Drunk Kitty Studio releases</a><a href="/roms/">ROMs &amp; emulation</a><a href="'+URL+'">Genesis games</a><a href="/roms/retro/brands/">Arcade editions</a></nav>'
+    nav='<nav aria-label="More games"><a href="/roms/retro/releases/">Drunk Yeti Studio releases</a><a href="/roms/">ROMs &amp; emulation</a><a href="'+URL+'">Genesis games</a><a href="/roms/retro/brands/">Arcade editions</a></nav>'
     items=[];cards=''
     for key,slug,name,mode,intro,details,controls,note,images in GAMES:
         path=URL+slug+'/'
@@ -190,12 +187,12 @@ def render(page,write,origin):
         def buttons(label,m):return f'<button data-pad="{m}" type="button">{label}</button>'
         keys=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in controls)
         touch=''.join(buttons(a,m) for a,m in [('↑',1),('←',4),('↓',2),('→',8),('A',16),('B',32),('C',64),('Start',128)])
-        gallery=''.join(f'<figure><a href="{pic}"><img src="{pic}?v=art25" width="320" height="224" alt="{alt}"></a><figcaption>{alt}</figcaption></figure>' for pic,alt in pics)
+        gallery=''.join(f'<figure><a href="{pic}"><img src="{pic}?v=yeti26b" width="320" height="224" alt="{alt}"></a><figcaption>{alt}</figcaption></figure>' for pic,alt in pics)
         links=f'<a class="get" href="{rom}" download>Download Genesis ROM ↓</a>'
         multi=key in ('block','nexus','chain','foos','bands','corner','flipper','fuse')
         preview=1 if key in ('snow','foos','bell','chain','six') else 0
         pic,alt=pics[preview]
-        cards+=f'<article data-local="{int(multi)}"><a href="{path}"><img src="{pic}?v=art25" width="320" height="224" loading="lazy" alt="{alt}"></a><div><small>{mode}</small><h2><a href="{path}">{name}</a></h2><p>{intro}</p><a class="go" href="{path}">Play now →</a> {links}</div></article>'
+        cards+=f'<article data-local="{int(multi)}"><a href="{path}"><img src="{pic}?v=yeti26b" width="320" height="224" loading="lazy" alt="{alt}"></a><div><small>{mode}</small><h2><a href="{path}">{name}</a></h2><p>{intro}</p><a class="go" href="{path}">Play now →</a> {links}</div></article>'
         body=f"""{nav}<div class="cab"><section aria-label="Web game" class="desk" data-game="{key}">
         <canvas width="320" height="224" tabindex="0" aria-label="{name} game. Choose Start to begin."></canvas>
         <div class="tools"><button class="pause">Pause</button><button class="sound" aria-pressed="true">Sound on</button><button class="expand">Fullscreen</button>{'<button class="photo" hidden>Save PNG</button>' if key in ('patch','fix','mine','moth') else ''}
@@ -220,9 +217,9 @@ def render(page,write,origin):
             body=body.replace(URL+'play.js?v=5','/roms/retro/flipper-riot/play.js?v=1')
             body=body.replace('Press P to pause the browser player.','Use Pause to stop the browser player.')
         for version in ('1','5','6'):
-            body=body.replace('play.js?v='+version,'play.js?v=art25')
+            body=body.replace('play.js?v='+version,'play.js?v=yeti26b')
         if key=='sun':
-            body=body.replace('<h2>Genesis gameplay</h2>','<section id="edition"><h2>About this edition</h2><p>Drunk Kitty Studio released this free Sega Genesis / Mega Drive port on December 20, 2026. It adapts the original <em>Riggins and the Borrowed Sun</em> into a 2D adventure with six chapters and two endings.</p><p>We used generative AI to help write game code and create sprite and background artwork. The characters draw on the original clay models. The score adapts three musical cues from the original game.</p><p><a href="/roms/retro/releases/distribution.txt">ROM sharing terms</a> · <a href="/roms/retro/releases/">Browse the console releases</a></p></section><h2>Genesis gameplay</h2>')
+            body=body.replace('<h2>Genesis gameplay</h2>','<section id="edition"><h2>About this edition</h2><p>Drunk Yeti Studio released this free Sega Genesis / Mega Drive port on December 20, 2026. It adapts the original <em>Riggins and the Borrowed Sun</em> into a 2D adventure with six chapters and two endings.</p><p>We used generative AI to help write game code and create sprite and background artwork. The characters draw on the original clay models. The score adapts three musical cues from the original game.</p><p><a href="/roms/retro/releases/distribution.txt">ROM sharing terms</a> · <a href="/roms/retro/releases/">Browse the console releases</a></p></section><h2>Genesis gameplay</h2>')
         emit(path,name+' · Genesis',intro,body,{'@context':'https://schema.org',**info},pics[0][0])
     title='Genesis games from the originals'
     intro=f'Play {len(items)} games in your browser or download their Genesis ROMs. Each edition draws on its original project and includes new 16-bit artwork.'

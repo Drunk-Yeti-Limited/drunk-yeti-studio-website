@@ -6,11 +6,11 @@ URL='/roms/retro/releases/'
 def render(page,write,origin):
     base=Path(__file__).resolve().parents[1]/URL[1:]
     with (base/'games.csv').open(encoding='utf-8-sig') as f:rows=list(csv.DictReader(f))
-    assert len({r['Download'] for r in rows})==len(rows)==109
-    title='Drunk Kitty Studio ROM releases'
-    desc='Play 109 tested releases in your browser or download them for your emulator. Filter by console to find the right version.'
+    assert len({r['Download'] for r in rows})==len(rows)==110
+    title='Drunk Yeti Studio ROM releases'
+    desc='Play 110 tested releases in your browser or download them for your emulator. Filter by console to find the right version.'
     cards=[]
-    for r in sorted(rows,key=lambda r:({'Genesis':0,'Nintendo 64':1,'PlayStation':2,'SNES':3}[r['System']],r['Title'])):
+    for r in sorted(rows,key=lambda r:({'Genesis':0,'Nintendo 64':1,'PlayStation':2,'SNES':3,'NES':4}[r['System']],r['Title'])):
         img=escape(r['Screenshot']);name=escape(r['Title']);play=escape(r['Play'])
         other=f'<a href="{r["Mode 7"]}">Mode 7 capture</a>' if r['Mode 7'] else ''
         buttons=f'<a class="begin" href="{play}">Play</a><a download href="{r["Download"]}">Download {r["File"]} ↓</a>'
@@ -42,22 +42,18 @@ def render(page,write,origin):
     .dk a:focus-visible,.dk button:focus-visible,.dk input:focus-visible{outline:3px solid #ed9553;outline-offset:3px}
     @media(max-width:640px){.dk .notice{grid-template-columns:1fr;gap:.8rem}.dk .notice img{max-width:222px;margin:auto}.dk .search input{flex-basis:100%}}
     </style>"""
-    intro="""<div class="notice"><img src="studio.png" alt="Drunk Kitty Studio"><div><h2>Choose a system</h2>
-    <p>Turn the playfield in 76 SNES arcade games with Q or E. Press C to zoom and Q + E to reset. On a controller, use L, R and Select.</p>
+    intro="""<div class="notice"><img src="studio.png?v=yeti26b" alt="Drunk Yeti Studio"><div><h2>Choose a system</h2>
+    <p>Play AR3NA Circuit on NES. Turn the playfield in 76 SNES arcade games with Q or E. Press C to zoom and Q + E to reset. On a controller, use L, R and Select.</p>
     <p>Explore 16 eight-stage campaigns on Nintendo 64 and PlayStation. On Genesis, join Riggins and Meepmop for a six-chapter adventure with two endings.</p>
     <p><a href="/roms/retro/full/">All Genesis originals</a> · <a href="/roms/">All systems</a> · <a href="games.csv">Release list</a></p>
-    <p>These listed ROMs may be shared free and unmodified with credit to Drunk Kitty Studio. Copyright is retained. Resale is excluded. <a href="distribution.txt">Distribution terms</a></p></div></div>"""
-    filters='<div class="search" hidden><input type="search" aria-label="Search game titles" placeholder="Find a game">'+''.join(f'<button aria-pressed="{str(i==0).lower()}">{n}</button>' for i,n in enumerate(['All','SNES','Nintendo 64','PlayStation','Genesis']))+'<output aria-live="polite"></output></div>'
+    <p>These listed ROMs may be shared free and unmodified with credit to Drunk Yeti Studio. Copyright is retained. Resale is excluded. <a href="distribution.txt">Distribution terms</a></p></div></div>"""
+    filters='<div class="search" hidden><input type="search" aria-label="Search game titles" placeholder="Find a game">'+''.join(f'<button aria-pressed="{str(i==0).lower()}">{n}</button>' for i,n in enumerate(['All','NES','SNES','Nintendo 64','PlayStation','Genesis']))+'<output aria-live="polite"></output></div>'
     script="""<script>(()=>{const root=document.querySelector('.dk'),form=root.querySelector('.search'),q=form.querySelector('input'),bs=[...form.querySelectorAll('button')],list=[...root.querySelectorAll('article')];let current=bs.find(b=>b.textContent===new URLSearchParams(location.search).get('system'))||bs[0];function update(){let n=0;for(const a of list){a.hidden=(current!==bs[0]&&a.dataset.console!==current.textContent)||!a.querySelector('h2').textContent.toLowerCase().includes(q.value.toLowerCase().trim());if(!a.hidden)n++}for(const b of bs)b.setAttribute('aria-pressed',b===current);form.querySelector('output').textContent=n+' '+(n===1?'release':'releases');root.querySelector('.dk-none').hidden=!!n}bs.forEach(b=>b.onclick=()=>{current=b;update()});q.oninput=update;form.hidden=false;update()})()</script>"""
     body=style+'<div class="dk">'+intro+filters+'<div class="dk-grid">'+''.join(cards)+'</div><p class="dk-none" hidden>No matches. Try a different title or console.</p></div>'+script
     schema={'@context':'https://schema.org','@type':'CollectionPage','name':title,'url':origin+URL,'description':desc,'mainEntity':{'@type':'ItemList','numberOfItems':len(rows),'itemListElement':[{'@type':'ListItem','position':i+1,'name':r['Title']+' · '+r['System'],'url':r['Play']} for i,r in enumerate(rows)]}}
     html=page(URL,title,desc,body,schema,image=URL+'studio.png')
-    html=identity(html)
+    
     write(URL.strip('/')+'/index.html',html)
     return URL
 
 
-def identity(doc):
-    old='<a class="dy-brand" aria-label="Drunk Yeti Studio home" href="/"><img src="/assets/account-logo.webp" width="49" height="42" alt=""><span>DRUNK YETI<small>STUDIO</small></span></a>'
-    brand='<a class="dy-brand" aria-label="Drunk Kitty Studio releases" href="'+URL+'"><img src="'+URL+'mark.png" width="49" height="42" alt=""><span>DRUNK KITTY<small>STUDIO</small></span></a>'
-    return doc.replace(old,brand).replace('Drunk Kitty Studio ROM releases | Drunk Yeti Studio','Drunk Kitty Studio ROM releases').replace(' · Genesis | Drunk Yeti Studio',' · Genesis | Drunk Kitty Studio')
