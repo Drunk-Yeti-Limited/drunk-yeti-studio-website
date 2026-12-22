@@ -1,0 +1,51 @@
+"""Guard visible store inventories, Steam DLC grouping and published press credits."""
+import json
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[2]
+CATALOG = json.loads((ROOT/'assets/catalog.json').read_text())
+
+class Links(HTMLParser):
+    def __init__(self, source):
+        super().__init__(); self.links = []; self.feed(source)
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a' and (url := dict(attrs).get('href')):
+            self.links.append(url)
+
+class StoreFeatured(unittest.TestCase):
+    def test_platform_cards(self):
+        home = (ROOT/'index.html').read_text()
+        for store, section, page, minimum in (
+            ('Microsoft Store', 'windows-games', 'windows', 16),
+            ('Google Play', 'android-games', 'android', 11),
+        ):
+            cards = [c for c in CATALOG if c.get('storefront') == store]
+            self.assertGreaterEqual(len(cards), minimum)
+            chunk = home.split(f'id="{section}"', 1)[1].split('</section>',1)[0]
+            self.assertEqual(chunk.count('<article'), len(cards))
+            homepage_links = Links(chunk).links
+            collection_links = Links((ROOT/page/'index.html').read_text()).links
+            for card in cards:
+                self.assertIn(card['url'], homepage_links)
+                self.assertIn(card['url'], collection_links)
+    def test_dlc_is_grouped_and_labeled(self):
+        steam = (ROOT/'steam/index.html').read_text()
+        game_grid, add_ons = steam.split('id="steam-addons"',1)
+        dlc, music = add_ons.split('id="steam-soundtracks"',1)
+        cards = [c for c in CATALOG if c.get('productType') == 'dlc']
+        self.assertGreaterEqual(len(cards),12)
+        for card in cards:
+            self.assertNotIn(card['url'], Links(game_grid).links)
+            self.assertIn(card['url'], Links(dlc).links)
+            self.assertNotIn(card['url'], Links(music).links)
+        self.assertIn('Released add-ons',dlc); self.assertIn('Coming soon',dlc)
+        for app_id in ('2381810', '2435520', '2440590'):
+            self.assertIn(f'https://store.steampowered.com/app/{app_id}/', Links(dlc).links)
+    def test_press_and_magazine_preserved(self):
+        press = Links((ROOT/'press/index.html').read_text()).links
+        self.assertEqual(press.count('https://pemo.jp/dev-now-mochikomi-mail-14/'),1)
+        self.assertEqual(press.count('https://steamturkey.com/forage-ahead-android-25-ada/'),1)
+        self.assertIn('/magazines/', Links((ROOT/'worlds/index.html').read_text()).links)

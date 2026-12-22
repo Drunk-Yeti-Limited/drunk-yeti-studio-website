@@ -26,6 +26,11 @@ PACKAGE_ID = re.compile(r'[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)+')
 COVERS = {
     'com.drunkyeti.houseofwilds': './assets/covers/chainfall-pi.webp',
     'games.drunkyeti.schmuck': './assets/covers/schmuck-deluxe.webp',
+    'com.drunkyeti.pocketpatch': './assets/covers/pocket-patch.webp',
+    'studio.drunkyeti.cometkettle': './assets/covers/comet-kettle.webp',
+    'studio.drunkyeti.parceljunction': './assets/covers/parcel-junction.webp',
+    'com.forageahead.arpg': './assets/covers/forage-ahead.webp',
+    'com.drunkyetistudio.nexuswars': './assets/covers/nexus-wars.webp',
 }
 DEFAULT_COVER = './assets/logo.png'
 AVAILABLE_ACTION = re.compile(r'install|buy(?: .*)?|\$\s*\d+(?:\.\d{2})?(?: buy)?', re.IGNORECASE)

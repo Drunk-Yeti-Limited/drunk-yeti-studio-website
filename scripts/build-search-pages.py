@@ -130,7 +130,7 @@ def main():
                       'or explore the catalogs of <a href="https://3ichael7ambert.com/music/">3ichael 7ambert</a> and '
                       '<a href="https://3ichael7ambert.com/music/a-rockets-intensity/">A Rocket’s Intensity</a>.</p>')
         if slug == 'games':
-            intro = ('<aside class="collection-intro"><p><a href="/windows/">Browse Microsoft Store releases</a> · <a href="/android/">Browse Android releases</a> · <a href="/steam/">Browse Steam releases</a> · <a href="/apple/">Browse App Store releases</a> · <a href="/play/">Find browser games</a> · <a href="/roms/">ROMs &amp; emulation</a> · <a href="/tabletop/board-games/">Browse board games</a></p><p>'
+            intro = ('<aside class="collection-intro"><p><a href="/windows/">Browse Microsoft Store releases</a> · <a href="/android/">Browse Android releases</a> · <a href="/steam/">Browse Steam releases</a> · <a href="/steam/#steam-addons">Steam add-ons</a> · <a href="/apple/">Browse App Store releases</a> · <a href="/play/">Find browser games</a> · <a href="/roms/">ROMs &amp; emulation</a> · <a href="/tabletop/board-games/">Browse board games</a></p><p>'
                      + store_link('https://drunkyeti.itch.io/', 'Browse our itch.io catalog ↗', 'release') + '</p></aside>')
         if slug == 'games':
             intro = '<p class="studio-links"><a href="/roblox/">Play Yeti Crossroads and ten games on Roblox ↗</a></p>' + intro
@@ -148,6 +148,7 @@ def main():
         if android_development:
             intro = '<p class="studio-links"><a href="#android-in-development">Android games in development ↓</a></p>' + intro
         if slug == 'steam':
+            intro += '<p class="studio-links"><a href="#steam-addons">Browse downloadable game add-ons ↓</a> · <a href="#steam-soundtracks">Soundtracks ↓</a></p>'
             intro += '<p>' + store_link('https://store.steampowered.com/curator/45875400/', 'Follow Drunk Yeti Studio on Steam ↗', 'release') + '</p>'
         if slug == 'windows':
             intro = '<aside class="collection-intro"><p>' + store_link(MICROSOFT_PUBLISHER, 'Browse the Microsoft Store publisher catalog', 'release') + '</p><p><a href="/games/">All games</a> · <a href="/steam/">Steam releases</a> · <a href="/android/">Google Play releases</a></p></aside>'
@@ -155,6 +156,38 @@ def main():
             intro += ('<div class="dy-filter" data-dy-filter hidden><label for="collection-filter">Filter this collection</label>'
                       '<input type="search" id="collection-filter" placeholder="Title or keyword" maxlength="100"><output aria-live="polite"></output></div>')
         body=intro+'<p class="note"> Availability, prices and platform support are listed on each official release page.</p><div class="grid">'+''.join(markup)+'</div>'+guides.get(slug,'')
+        if slug == 'steam':
+            # The store catalog remains authoritative for release status. Keep add-ons
+            # out of the base-game grid and group by the Steam parent app.
+            pairs = list(zip(items, markup))
+            addons = [(c, m) for c, m in pairs if c.get('productType') == 'dlc']
+            tracks = [(c, m) for c, m in pairs if c['category'] == 'Soundtracks']
+            games = [m for c, m in pairs if c.get('productType') != 'dlc' and c['category'] != 'Soundtracks']
+            groups = (
+                ('The Paper Arcade', '2381810', ('2426480','2426490','2426491','2426510','2426540','2426541','2426542','2431420','2431421')),
+                ('Avalanca', '2435520', ('2435550','2435551')),
+                ('AR3NA', '2440590', ('2715150',)),
+            )
+            def app_id(card):
+                return urlparse(card['url']).path.split('/')[2]
+            body = intro + '<p class="note">Availability, prices and platform support are listed on each official release page.</p>'
+            body += '<h2>Base games &amp; standalone releases</h2><div class="grid">' + ''.join(games) + '</div>'
+            body += '<h2 id="steam-addons">Steam game add-ons (DLC)</h2><p>These add-ons require their parent game; upcoming titles can be wishlisted on Steam.</p>'
+            grouped = set()
+            for name, parent, ids in groups:
+                group = [(c, m) for c, m in addons if app_id(c) in ids]
+                if not group:
+                    continue
+                grouped.update(app_id(c) for c, _ in group)
+                body += f'<h3><a href="https://store.steampowered.com/app/{parent}/">{esc(name)}</a></h3>'
+                for label, available in (('Released add-ons', True), ('Coming soon', False)):
+                    selected = [m for c, m in group if (c.get('releaseStatus') == 'Released') == available]
+                    if selected:
+                        body += '<h4>' + label + '</h4><div class="grid">' + ''.join(selected) + '</div>'
+            other = [m for c, m in addons if app_id(c) not in grouped]
+            if other:
+                body += '<h3>Other game add-ons</h3><div class="grid">' + ''.join(other) + '</div>'
+            body += '<h2 id="steam-soundtracks">Soundtracks</h2><p>Music releases are listed separately from game add-ons.</p><div class="grid">' + ''.join(m for _, m in tracks) + '</div>'
         body += android_development
         schema={'@context':'https://schema.org','@type':'CollectionPage','name':title,'description':description,'url':ORIGIN+'/'+slug+'/','mainEntity':{'@type':'ItemList','numberOfItems':len(items),'itemListElement':[{'@type':'ListItem','position':i+1,'name':c['title'],'url':ORIGIN+url if url.startswith('/') else url} for i,(c,url) in enumerate(zip(items,listing_links))]}}
         write(slug+'/index.html',recorded_page('/'+slug+'/',title,description,body,schema));urls.append('/'+slug+'/')

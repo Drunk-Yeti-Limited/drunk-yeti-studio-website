@@ -80,7 +80,7 @@
   {
     "title": "Nexus Wars — Android",
     "url": "https://play.google.com/store/apps/details?id=com.drunkyetistudio.nexuswars",
-    "image": "./assets/logo.png",
+    "image": "./assets/covers/nexus-wars.webp",
     "description": "Place shapes, capture tiles, and connect Nexus crystals in 3D hex strategy. Available on Google Play for Android.",
     "category": "Games",
     "browser": false,
@@ -93,7 +93,7 @@
   {
     "title": "Forage Ahead — Android",
     "url": "https://play.google.com/store/apps/details?id=com.forageahead.arpg",
-    "image": "./assets/logo.png",
+    "image": "./assets/covers/forage-ahead.webp",
     "description": "Gather, craft and fight across 25 islands in a pixel-art action RPG. Available on Google Play for Android.",
     "category": "Games",
     "browser": false,
@@ -106,7 +106,7 @@
   {
     "title": "Pocket Patch — Android",
     "url": "https://play.google.com/store/apps/details?id=com.drunkyeti.pocketpatch",
-    "image": "./assets/logo.png",
+    "image": "./assets/covers/pocket-patch.webp",
     "description": "Plant flowers, welcome visitors, and decorate a garden of your own. Available on Google Play for Android.",
     "category": "Games",
     "browser": false,
@@ -119,7 +119,7 @@
   {
     "title": "Comet Kettle — Android",
     "url": "https://play.google.com/store/apps/details?id=studio.drunkyeti.cometkettle",
-    "image": "./assets/logo.png",
+    "image": "./assets/covers/comet-kettle.webp",
     "description": "Brew cosmic tea by slinging a comet around planets and into a waiting cup. Available on Google Play for Android.",
     "category": "Games",
     "browser": false,
@@ -132,7 +132,7 @@
   {
     "title": "Parcel Junction — Android",
     "url": "https://play.google.com/store/apps/details?id=studio.drunkyeti.parceljunction",
-    "image": "./assets/logo.png",
+    "image": "./assets/covers/parcel-junction.webp",
     "description": "Rotate rails, time cart departures, and deliver every parcel to its depot. Available on Google Play for Android.",
     "category": "Games",
     "browser": false,
