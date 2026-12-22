@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#131921">
 <meta name="description" content="Flip through or scroll Play / Signal Issue 01, download the PDF, or buy the print edition.">
 <link rel="canonical" href="https://www.drunkyetistudio.com/magazines/issue-01/">
-<title>Play / Signal 01 · December 2026 · Drunk Yeti Studio</title>
+<title>Play / Signal 01 · Magazine · December 2026 · Drunk Yeti Studio</title>
 <style>
 :root{color-scheme:dark;--ink:#131921;--night:#0c1117;--rule:#44545b;--lime:#ccf459;--paper:#fff9e8;--muted:#c0cbcc}
 *{box-sizing:border-box}
@@ -34,17 +34,23 @@ select{max-width:min(15rem,56vw)}
 .page{width:min(100%,42rem);margin:0 auto 2rem;scroll-margin-top:8.75rem;min-width:0}
 .page h2{font: .72rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.045em;color:var(--muted);margin:0 0 .5rem}
 .sheet{position:relative;background:#23323a;box-shadow:0 14px 35px #0008;border-radius:.25rem;perspective:1250px}
-.sheet img{display:block;width:100%;height:auto;border-radius:inherit;backface-visibility:hidden;user-select:none}
+.sheet-media{display:block;width:100%;height:auto;border-radius:inherit;backface-visibility:hidden;user-select:none}
 .reader[data-mode=flip]{display:flex;justify-content:center;align-items:start;touch-action:pan-y}
 .reader[data-mode=flip] .page{margin:0;max-width:min(42rem,calc((100svh - 12rem)*.78));width:100%;min-width:min(96%,21rem)}
 .reader[data-wide=true] .page{min-width:0;width:50%;max-width:min(34rem,calc((100svh - 12rem)*.78))}
 .reader[data-wide=true] .page,.reader[data-mode=flip] .page{margin-bottom:0}
 .reader[data-wide=true] .page + .page h2,.reader[data-wide=true] .page + .page details{padding-inline-start:.65rem}
 .reader[data-wide=true] .page:not([hidden]) + .page:not([hidden]) .sheet{border-inline-start:1px solid #0008}
-.sheet.turn-next img{animation:turn-next .48s ease-out both;transform-origin:left center}
-.sheet.turn-prev img{animation:turn-prev .48s ease-out both;transform-origin:right center}
+.sheet.turn-next .sheet-media{animation:turn-next .48s ease-out both;transform-origin:left center}
+.sheet.turn-prev .sheet-media{animation:turn-prev .48s ease-out both;transform-origin:right center}
 @keyframes turn-next{0%{transform:rotateY(-62deg) translateX(4%);filter:brightness(.66)}100%{transform:rotateY(0);filter:brightness(1)}}
 @keyframes turn-prev{0%{transform:rotateY(62deg) translateX(-4%);filter:brightness(.66)}100%{transform:rotateY(0);filter:brightness(1)}}
+.poster{aspect-ratio:748/968;background-repeat:no-repeat}
+.reading-area:fullscreen,.reading-area.is-full{background:var(--night);overflow:auto;overscroll-behavior:contain;width:100%;height:100%;padding:10px 0}
+.reading-area.is-full{position:fixed;inset:0;z-index:99}
+body.reader-full{overflow:hidden}
+.reading-area:fullscreen .reader[data-mode=flip] .page,.reading-area.is-full .reader[data-mode=flip] .page{max-width:min(42rem,calc((100svh - 8rem)*.78))}
+.reader-download{display:flex;gap:.45rem;flex-wrap:wrap}
 summary{padding:.65rem 0;color:var(--muted);font-size:.84rem}
 .transcript{white-space:pre-line;overflow-wrap:anywhere;background:#172129;padding:1rem;border-radius:.35rem}
 details ul{padding-inline-start:1.4rem}
@@ -62,9 +68,10 @@ footer{border-top:1px solid var(--rule);padding:1.25rem 0 2rem;margin-top:1rem}
 <body>
 <header>
  <div><a class="back" href="../">← Drunk Yeti Studio Magazines</a>
- <h1>PLAY <span>/ SIGNAL</span></h1><p class="edition">Issue 01 · December 2026 · The First Move</p></div>
- <nav class="actions" aria-label="Get the issue"><a class="buy" href="https://www.lulu.com/shop/drunk-yeti-studio/play-signal/paperback/product-kvqgndw.html">Buy print on Lulu ↗</a><a href="play-signal-01.pdf" download>Download PDF</a></nav>
+ <h1>PLAY <span>/ SIGNAL</span></h1><p class="edition">Issue 01 · December 2026 · The First Move · Magazine</p></div>
+ <nav class="actions" aria-label="Get the issue"><a class="buy" href="https://www.lulu.com/shop/drunk-yeti-studio/play-signal/paperback/product-kvqgndw.html">Buy print on Lulu ↗</a><a href="play-signal-01.pdf" download>Free PDF</a><a href="play-signal-01-magazine.epub" download>Free EPUB</a><a href="expanded/">Extended Edition</a></nav>
 </header>
+<div class="reading-area" id="reading-area">
 <div class="tools" aria-label="Reading controls">
  <div class="modes" role="group" aria-label="Reading mode">
   <button type="button" id="flip" aria-pressed="true">Page flip</button>
@@ -76,13 +83,12 @@ footer{border-top:1px solid var(--rule);padding:1.25rem 0 2rem;margin-top:1rem}
   <button type="button" class="turn" id="next" aria-label="Next page">→</button>
   <output id="position" aria-label="Page position"></output>
  </div>
- <a class="buy" href="https://www.lulu.com/shop/drunk-yeti-studio/play-signal/paperback/product-kvqgndw.html">Buy print ↗</a>
+ <button type="button" id="fullscreen">Full screen</button>
+ <a class="buy" href="https://www.lulu.com/shop/drunk-yeti-studio/play-signal/paperback/product-kvqgndw.html">Buy print on Lulu ↗</a>
 </div>
-<main class="reader" id="reader" aria-label="Play / Signal Issue 01">
-<section class="page" id="page-1" aria-labelledby="title-1">
+<main class="reader" id="reader" aria-label="Play / Signal Issue 01"><section class="page" id="page-1" aria-labelledby="title-1">
   <h2 id="title-1">01 / Front cover</h2>
-  <div class="sheet"><img src="page-01.webp" width="845" height="1093" alt=""
-       loading="eager" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-01.webp" width="845" height="1093" alt="" loading="eager" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
 PLAY /
 SIGNAL
@@ -90,11 +96,9 @@ THE FIRST MOVE
 SEVEN INDIE PICKS  /  FOUR STUDIO GAMES
 Portals, parkour and the line a rocket leaves behind
 </div></details>
-</section>
-<section class="page" id="page-2" aria-labelledby="title-2">
+</section><section class="page" id="page-2" aria-labelledby="title-2">
   <h2 id="title-2">02 / Contents</h2>
-  <div class="sheet"><img src="page-02.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-02.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">CONTENTS
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -138,11 +142,9 @@ Where to play
 20
 Credits
 </div></details>
-</section>
-<section class="page" id="page-3" aria-labelledby="title-3">
+</section><section class="page" id="page-3" aria-labelledby="title-3">
   <h2 id="title-3">03 / The first move</h2>
-  <div class="sheet"><img src="page-03.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-03.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">FROM THE EDITOR
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -165,11 +167,9 @@ publicly show and describe. They’re invitations to explore.
 If you make a game, tell us about the choice you want a new player to
 notice. One clear example can give us a place to start.
 </div></details>
-</section>
-<section class="page" id="page-4" aria-labelledby="title-4">
+</section><section class="page" id="page-4" aria-labelledby="title-4">
   <h2 id="title-4">04 / Hubble Bubble</h2>
-  <div class="sheet"><img src="page-04.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-04.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">INDIE SPOTLIGHT
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -196,11 +196,9 @@ The room is part of the problem.
 Paid · Steam
 https://store.steampowered.com/app/5013160/
 </div><ul><li><a href="https://store.steampowered.com/app/5013160/">https://store.steampowered.com/app/5013160/</a></li></ul></details>
-</section>
-<section class="page" id="page-5" aria-labelledby="title-5">
+</section><section class="page" id="page-5" aria-labelledby="title-5">
   <h2 id="title-5">05 / Link Loop</h2>
-  <div class="sheet"><img src="page-05.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-05.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">INDIE SPOTLIGHT
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -228,11 +226,9 @@ What else can use the shortcut?
 Paid · Steam
 https://store.steampowered.com/app/5375410/
 </div><ul><li><a href="https://store.steampowered.com/app/5375410/">https://store.steampowered.com/app/5375410/</a></li></ul></details>
-</section>
-<section class="page" id="page-6" aria-labelledby="title-6">
+</section><section class="page" id="page-6" aria-labelledby="title-6">
   <h2 id="title-6">06 / Synthopolis</h2>
-  <div class="sheet"><img src="page-06.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-06.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">INDIE SPOTLIGHT
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -260,11 +256,9 @@ The fastest route can give you away.
 Free Early Access · Steam
 https://store.steampowered.com/app/3694040/
 </div><ul><li><a href="https://store.steampowered.com/app/3694040/">https://store.steampowered.com/app/3694040/</a></li></ul></details>
-</section>
-<section class="page" id="page-7" aria-labelledby="title-7">
+</section><section class="page" id="page-7" aria-labelledby="title-7">
   <h2 id="title-7">07 / Pitu</h2>
-  <div class="sheet"><img src="page-07.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-07.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">INDIE SPOTLIGHT
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -291,11 +285,9 @@ Build a party you can afford to lose.
 Free demo · Steam
 https://store.steampowered.com/app/2444440/Pitu/
 </div><ul><li><a href="https://store.steampowered.com/app/2444440/Pitu/">https://store.steampowered.com/app/2444440/Pitu/</a></li></ul></details>
-</section>
-<section class="page" id="page-8" aria-labelledby="title-8">
+</section><section class="page" id="page-8" aria-labelledby="title-8">
   <h2 id="title-8">08 / Labyrinth of Aetheria</h2>
-  <div class="sheet"><img src="page-08.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-08.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">INDIE SPOTLIGHT
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -322,11 +314,9 @@ A map can show the way back. It can’t get you there.
 Paid Early Access · Steam
 https://store.steampowered.com/app/3301710/
 </div><ul><li><a href="https://store.steampowered.com/app/3301710/">https://store.steampowered.com/app/3301710/</a></li></ul></details>
-</section>
-<section class="page" id="page-9" aria-labelledby="title-9">
+</section><section class="page" id="page-9" aria-labelledby="title-9">
   <h2 id="title-9">09 / Octopus Restaurant</h2>
-  <div class="sheet"><img src="page-09.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-09.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">INDIE SPOTLIGHT
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -354,11 +344,9 @@ Who gets to reach for what?
 Browser · itch.io
 https://befuddlebug.itch.io/octopus-restaurant
 </div><ul><li><a href="https://befuddlebug.itch.io/octopus-restaurant">https://befuddlebug.itch.io/octopus-restaurant</a></li></ul></details>
-</section>
-<section class="page" id="page-10" aria-labelledby="title-10">
+</section><section class="page" id="page-10" aria-labelledby="title-10">
   <h2 id="title-10">10 / Draftfall</h2>
-  <div class="sheet"><img src="page-10.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-10.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">INDIE SPOTLIGHT
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -383,11 +371,9 @@ One pick is enough to change the next fight.
 Paid + free demo · Steam
 https://store.steampowered.com/app/5058410/
 </div><ul><li><a href="https://store.steampowered.com/app/5058410/">https://store.steampowered.com/app/5058410/</a></li></ul></details>
-</section>
-<section class="page" id="page-11" aria-labelledby="title-11">
+</section><section class="page" id="page-11" aria-labelledby="title-11">
   <h2 id="title-11">11 / A Rocket’s Intensity Classic</h2>
-  <div class="sheet"><img src="page-11.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-11.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">STUDIO DISPATCH / OUR GAMES
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -413,11 +399,9 @@ The last run leaves you something to study.
 Paid Windows download · itch.io
 https://drunkyeti.itch.io/a-rockets-intensity-classic
 </div><ul><li><a href="https://drunkyeti.itch.io/a-rockets-intensity-classic">https://drunkyeti.itch.io/a-rockets-intensity-classic</a></li></ul></details>
-</section>
-<section class="page" id="page-12" aria-labelledby="title-12">
+</section><section class="page" id="page-12" aria-labelledby="title-12">
   <h2 id="title-12">12 / Forage Ahead</h2>
-  <div class="sheet"><img src="page-12.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-12.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">STUDIO DISPATCH / OUR GAMES
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -443,11 +427,9 @@ The first upgrade is somewhere new to stand.
 Paid desktop download · itch.io
 https://drunkyeti.itch.io/forage-ahead
 </div><ul><li><a href="https://drunkyeti.itch.io/forage-ahead">https://drunkyeti.itch.io/forage-ahead</a></li></ul></details>
-</section>
-<section class="page" id="page-13" aria-labelledby="title-13">
+</section><section class="page" id="page-13" aria-labelledby="title-13">
   <h2 id="title-13">13 / Avalanca Classic</h2>
-  <div class="sheet"><img src="page-13.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-13.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">STUDIO DISPATCH / OUR GAMES
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -474,11 +456,9 @@ A better turn starts before the gate.
 Paid Windows download · itch.io
 https://drunkyeti.itch.io/avalanca-classic
 </div><ul><li><a href="https://drunkyeti.itch.io/avalanca-classic">https://drunkyeti.itch.io/avalanca-classic</a></li></ul></details>
-</section>
-<section class="page" id="page-14" aria-labelledby="title-14">
+</section><section class="page" id="page-14" aria-labelledby="title-14">
   <h2 id="title-14">14 / Emu Empire: Dynasty</h2>
-  <div class="sheet"><img src="page-14.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-14.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">STUDIO DISPATCH / OUR GAMES
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -504,11 +484,9 @@ You can plan five moves. You get three.
 Paid development build · itch.io
 https://drunkyeti.itch.io/emu-empire-dynasty
 </div><ul><li><a href="https://drunkyeti.itch.io/emu-empire-dynasty">https://drunkyeti.itch.io/emu-empire-dynasty</a></li></ul></details>
-</section>
-<section class="page" id="page-15" aria-labelledby="title-15">
+</section><section class="page" id="page-15" aria-labelledby="title-15">
   <h2 id="title-15">15 / Build gallery</h2>
-  <div class="sheet"><img src="page-15.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-15.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">BUILD GALLERY
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -521,11 +499,9 @@ Avalanca Classic
 Emu Empire: Dynasty
 Screenshots supplied by Drunk Yeti Studio.
 </div></details>
-</section>
-<section class="page" id="page-16" aria-labelledby="title-16">
+</section><section class="page" id="page-16" aria-labelledby="title-16">
   <h2 id="title-16">16 / Teach with a trace</h2>
-  <div class="sheet"><img src="page-16.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-16.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">DESIGN COLUMN
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -548,11 +524,9 @@ after a failure. If they can point at something on screen and tell you
 where they’d do it differently, the game has done some teaching
 without a tutorial box.
 </div></details>
-</section>
-<section class="page" id="page-17" aria-labelledby="title-17">
+</section><section class="page" id="page-17" aria-labelledby="title-17">
   <h2 id="title-17">17 / Give a jam game a second weekend</h2>
-  <div class="sheet"><img src="page-17.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-17.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">STUDIO DESK
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -577,11 +551,9 @@ range of games while the arcade grows at a pace the studio can
 support.
 www.drunkyetistudio.com
 </div><ul><li><a href="https://www.drunkyetistudio.com/">https://www.drunkyetistudio.com/</a></li></ul></details>
-</section>
-<section class="page" id="page-18" aria-labelledby="title-18">
+</section><section class="page" id="page-18" aria-labelledby="title-18">
   <h2 id="title-18">18 / Designing room for a friend</h2>
-  <div class="sheet"><img src="page-18.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-18.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">DESIGN COLUMN
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -604,11 +576,9 @@ they chose and what made it look available. That answer tells you more
 about how readable the room is than a perfectly coordinated run by the
 people who built it.
 </div></details>
-</section>
-<section class="page" id="page-19" aria-labelledby="title-19">
+</section><section class="page" id="page-19" aria-labelledby="title-19">
   <h2 id="title-19">19 / Where to play</h2>
-  <div class="sheet"><img src="page-19.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-19.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">PLAY DIRECTORY
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -637,11 +607,9 @@ Draftfall
 Paid + free demo · Steam
 https://store.steampowered.com/app/5058410/
 </div><ul><li><a href="https://store.steampowered.com/app/5013160/">https://store.steampowered.com/app/5013160/</a></li><li><a href="https://store.steampowered.com/app/5375410/">https://store.steampowered.com/app/5375410/</a></li><li><a href="https://store.steampowered.com/app/3694040/">https://store.steampowered.com/app/3694040/</a></li><li><a href="https://store.steampowered.com/app/2444440/Pitu/">https://store.steampowered.com/app/2444440/Pitu/</a></li><li><a href="https://store.steampowered.com/app/3301710/">https://store.steampowered.com/app/3301710/</a></li><li><a href="https://befuddlebug.itch.io/octopus-restaurant">https://befuddlebug.itch.io/octopus-restaurant</a></li><li><a href="https://store.steampowered.com/app/5058410/">https://store.steampowered.com/app/5058410/</a></li></ul></details>
-</section>
-<section class="page" id="page-20" aria-labelledby="title-20">
+</section><section class="page" id="page-20" aria-labelledby="title-20">
   <h2 id="title-20">20 / From our studio</h2>
-  <div class="sheet"><img src="page-20.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-20.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">PLAY DIRECTORY
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -661,11 +629,9 @@ Emu Empire: Dynasty
 Paid development build · itch.io
 https://drunkyeti.itch.io/emu-empire-dynasty
 </div><ul><li><a href="https://drunkyeti.itch.io/a-rockets-intensity-classic">https://drunkyeti.itch.io/a-rockets-intensity-classic</a></li><li><a href="https://drunkyeti.itch.io/forage-ahead">https://drunkyeti.itch.io/forage-ahead</a></li><li><a href="https://drunkyeti.itch.io/avalanca-classic">https://drunkyeti.itch.io/avalanca-classic</a></li><li><a href="https://drunkyeti.itch.io/emu-empire-dynasty">https://drunkyeti.itch.io/emu-empire-dynasty</a></li></ul></details>
-</section>
-<section class="page" id="page-21" aria-labelledby="title-21">
+</section><section class="page" id="page-21" aria-labelledby="title-21">
   <h2 id="title-21">21 / Credits</h2>
-  <div class="sheet"><img src="page-21.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-21.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">CREDITS
 PLAY / SIGNAL
 DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
@@ -692,20 +658,44 @@ Studio screenshots are from the Drunk Yeti itch.io catalog. The cover and Octopu
 illustration were created for this issue.
 drunkyeti.itch.io
 </div><ul><li><a href="https://paritagames.com/press-kit">https://paritagames.com/press-kit</a></li><li><a href="https://www.playlinkloop.com/press-kit">https://www.playlinkloop.com/press-kit</a></li><li><a href="https://reydiogames.com/en/press/">https://reydiogames.com/en/press/</a></li><li><a href="https://pitugame.com/presskit.html">https://pitugame.com/presskit.html</a></li><li><a href="https://jiminekogames.com/en/presskit_en/">https://jiminekogames.com/en/presskit_en/</a></li><li><a href="https://www.befuddlebug.com/presskit.html">https://www.befuddlebug.com/presskit.html</a></li><li><a href="https://www.draftfallgame.com/en/press">https://www.draftfallgame.com/en/press</a></li><li><a href="https://drunkyeti.itch.io/">https://drunkyeti.itch.io/</a></li></ul></details>
-</section>
-<section class="page" id="page-22" aria-labelledby="title-22">
+</section><section class="page" id="page-22" aria-labelledby="title-22">
   <h2 id="title-22">22 / Back cover</h2>
-  <div class="sheet"><img src="page-22.webp" width="845" height="1093" alt=""
-       loading="lazy" decoding="async" draggable="false"></div>
+  <div class="sheet"><img class="sheet-media" src="page-22.webp" width="845" height="1093" alt="" loading="lazy" decoding="async" draggable="false"></div>
   <details><summary>Page text and links</summary><div class="transcript">KEEP PLAYING
 Games and the choices that make them.
 www.drunkyetistudio.com
 </div><ul><li><a href="https://www.drunkyetistudio.com/">https://www.drunkyetistudio.com/</a></li></ul></details>
-</section></main>
-<footer><nav class="actions" aria-label="Issue downloads and purchase"><a class="buy" href="https://www.lulu.com/shop/drunk-yeti-studio/play-signal/paperback/product-kvqgndw.html">Buy print on Lulu ↗</a><a href="play-signal-01.pdf" download>Download PDF</a><a href="../">All magazines</a></nav></footer>
+</section></main></div>
+<footer><nav class="actions" aria-label="Issue downloads and purchase"><a class="buy" href="https://www.lulu.com/shop/drunk-yeti-studio/play-signal/paperback/product-kvqgndw.html">Buy print on Lulu ↗</a><a href="play-signal-01.pdf" download>Free PDF</a><a href="play-signal-01-magazine.epub" download>Free EPUB</a><a href="expanded/">Extended Edition</a><a href="../">All magazines</a></nav></footer>
 <script>
 (() => {
  const reader = document.querySelector('#reader');
+ const area = document.querySelector('#reading-area');
+ const full = document.querySelector('#fullscreen');
+ function showFullLabel() {
+  full.textContent = document.fullscreenElement === area || area.classList.contains('is-full') ? 'Exit full screen' : 'Full screen';
+ }
+ function setFallback(active) {
+  area.classList.toggle('is-full',active);
+  document.body.classList.toggle('reader-full',active);
+  showFullLabel();
+  if (active && mode === 'scroll') moveTo(current);
+ }
+ full.addEventListener('click',async () => {
+  if (document.fullscreenElement === area) {await document.exitFullscreen();return;}
+  if (area.classList.contains('is-full')) {setFallback(false);return;}
+  try {
+   if (!area.requestFullscreen) throw Error('fullscreen unavailable');
+   await area.requestFullscreen();
+  } catch (_) {setFallback(true);}
+ });
+ document.addEventListener('fullscreenchange',() => {
+  showFullLabel();
+  if (document.fullscreenElement === area && mode === 'scroll') moveTo(current);
+ });
+ addEventListener('keydown',event => {
+  if (event.key === 'Escape' && area.classList.contains('is-full')) setFallback(false);
+ });
  const pages = [...reader.querySelectorAll('.page')];
  const prev = document.querySelector('#prev');
  const next = document.querySelector('#next');
@@ -739,7 +729,8 @@ www.drunkyetistudio.com
    const page = pages[i], sheet = page.querySelector('.sheet');
    page.hidden = mode === 'flip' && i !== start && !(spread && i === start + 1);
    sheet.classList.remove('turn-next', 'turn-prev');
-   if (mode === 'flip' && i >= start - 1 && i <= start + 2) page.querySelector('img').loading = 'eager';
+   const image = page.querySelector('img');
+   if (image && mode === 'flip' && i >= start - 1 && i <= start + 2) image.loading = 'eager';
    if (!page.hidden && mode === 'flip' && direction && !reduced.matches) {
     void sheet.offsetWidth;
     sheet.classList.add(direction > 0 ? 'turn-next' : 'turn-prev');
@@ -786,7 +777,7 @@ www.drunkyetistudio.com
  scroll.addEventListener('click', () => setMode('scroll'));
  wide.addEventListener('change', () => { if (mode === 'flip') draw(); });
  addEventListener('hashchange', () => moveTo(hash()));
- addEventListener('scroll', () => {
+ function trackScroll() {
   if (mode !== 'scroll' || frame) return;
   frame = requestAnimationFrame(() => {
    frame = 0;
@@ -796,14 +787,17 @@ www.drunkyetistudio.com
     const target = pages[scrollTarget];
     const rect = target.getBoundingClientRect();
     const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-    if (scrollY <= 1 || Math.abs(rect.top - margin) <= 12 || scrollY + innerHeight >= document.documentElement.scrollHeight - 2) scrollTarget = null;
+    const scroller = document.fullscreenElement === area || area.classList.contains('is-full') ? area : document.scrollingElement;
+    if (scroller.scrollTop <= 1 || Math.abs(rect.top - margin) <= 12 || scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) scrollTarget = null;
     else return;
    }
    let index = pages.findIndex(page => page.getBoundingClientRect().bottom > line);
    if (index < 0) index = last;
    if (index !== current) {current = index; remember(); updateControls();}
   });
- }, {passive:true});
+ }
+ addEventListener('scroll',trackScroll,{passive:true});
+ area.addEventListener('scroll',trackScroll,{passive:true});
  for (const event of ['wheel','touchstart']) addEventListener(event, () => { if (mode === 'scroll') scrollTarget = null; }, {passive:true});
  reader.addEventListener('pointerdown', event => {
   if (mode === 'flip' && event.pointerType === 'touch' && event.target.closest('.sheet')) touchStart = [event.clientX,event.clientY];

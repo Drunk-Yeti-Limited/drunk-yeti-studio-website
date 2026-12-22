@@ -1,0 +1,1997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#131921">
+<meta name="description" content="Flip through or scroll Play / Signal Issue 01, download the PDF, or buy the print edition.">
+<link rel="canonical" href="https://www.drunkyetistudio.com/magazines/issue-01/expanded/">
+<title>Play / Signal 01 · Extended Edition · December 2026 · Drunk Yeti Studio</title>
+<style>
+:root{color-scheme:dark;--ink:#131921;--night:#0c1117;--rule:#44545b;--lime:#ccf459;--paper:#fff9e8;--muted:#c0cbcc}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#25343d,var(--night) 47rem);color:var(--paper);font:1rem/1.45 system-ui,sans-serif}
+a{color:var(--lime);overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9de7de;outline-offset:3px}
+header,.tools,main,footer{width:min(94%,74rem);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;padding:1.3rem 0 1.15rem}
+.back{font-size:.82rem;color:var(--muted)}
+h1{margin:.28rem 0 .1rem;font-size:clamp(2.35rem,7.6vw,5rem);font-weight:900;font-style:italic;line-height:.9;letter-spacing:-.065em}
+h1 span{color:var(--lime)}
+.edition{margin:.65rem 0 0;color:var(--muted);font-size:.9rem}
+.actions,.modes,.turns{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.actions a,.tools a,button,select{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--rule);border-radius:.45rem;padding:.45rem .7rem;color:var(--paper);font:inherit;text-decoration:none;background:#202b34}
+.actions .buy,.tools .buy{background:var(--lime);border-color:var(--lime);color:#152008;font-weight:850}
+.buy:hover{background:#dcff83}
+.tools{display:none;position:sticky;top:0;z-index:5;background:#171f27;border:1px solid var(--rule);border-radius:.65rem;padding:.55rem;gap:.55rem 1rem;align-items:center;justify-content:space-between;box-shadow:0 6px 22px #0005}
+.js .tools{display:flex;flex-wrap:wrap}
+.modes button[aria-pressed=true]{color:var(--ink);background:var(--paper);border-color:var(--paper);font-weight:750}
+button:disabled{opacity:.4;cursor:default}
+button:not(:disabled),summary,select{cursor:pointer}
+.turn{min-width:44px;font-size:1.1rem}
+select{max-width:min(15rem,56vw)}
+#position{font: .75rem ui-monospace,monospace;color:var(--muted);min-width:7ch;text-align:center}
+.reader{margin:1.1rem auto 2rem;scroll-margin-top:8.75rem}
+.page{width:min(100%,42rem);margin:0 auto 2rem;scroll-margin-top:8.75rem;min-width:0}
+.page h2{font: .72rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.045em;color:var(--muted);margin:0 0 .5rem}
+.sheet{position:relative;background:#23323a;box-shadow:0 14px 35px #0008;border-radius:.25rem;perspective:1250px}
+.sheet-media{display:block;width:100%;height:auto;border-radius:inherit;backface-visibility:hidden;user-select:none}
+.reader[data-mode=flip]{display:flex;justify-content:center;align-items:start;touch-action:pan-y}
+.reader[data-mode=flip] .page{margin:0;max-width:min(42rem,calc((100svh - 12rem)*.78));width:100%;min-width:min(96%,21rem)}
+.reader[data-wide=true] .page{min-width:0;width:50%;max-width:min(34rem,calc((100svh - 12rem)*.78))}
+.reader[data-wide=true] .page,.reader[data-mode=flip] .page{margin-bottom:0}
+.reader[data-wide=true] .page + .page h2,.reader[data-wide=true] .page + .page details{padding-inline-start:.65rem}
+.reader[data-wide=true] .page:not([hidden]) + .page:not([hidden]) .sheet{border-inline-start:1px solid #0008}
+.sheet.turn-next .sheet-media{animation:turn-next .48s ease-out both;transform-origin:left center}
+.sheet.turn-prev .sheet-media{animation:turn-prev .48s ease-out both;transform-origin:right center}
+@keyframes turn-next{0%{transform:rotateY(-62deg) translateX(4%);filter:brightness(.66)}100%{transform:rotateY(0);filter:brightness(1)}}
+@keyframes turn-prev{0%{transform:rotateY(62deg) translateX(-4%);filter:brightness(.66)}100%{transform:rotateY(0);filter:brightness(1)}}
+.poster{aspect-ratio:748/968;background-repeat:no-repeat}
+.reading-area:fullscreen,.reading-area.is-full{background:var(--night);overflow:auto;overscroll-behavior:contain;width:100%;height:100%;padding:10px 0}
+.reading-area.is-full{position:fixed;inset:0;z-index:99}
+body.reader-full{overflow:hidden}
+.reading-area:fullscreen .reader[data-mode=flip] .page,.reading-area.is-full .reader[data-mode=flip] .page{max-width:min(42rem,calc((100svh - 8rem)*.78))}
+.reader-download{display:flex;gap:.45rem;flex-wrap:wrap}
+summary{padding:.65rem 0;color:var(--muted);font-size:.84rem}
+.transcript{white-space:pre-line;overflow-wrap:anywhere;background:#172129;padding:1rem;border-radius:.35rem}
+details ul{padding-inline-start:1.4rem}
+footer{border-top:1px solid var(--rule);padding:1.25rem 0 2rem;margin-top:1rem}
+[hidden]{display:none!important}
+@media(max-width:700px){
+ header{align-items:start;padding:.95rem 0}
+ .tools{justify-content:start;gap:.45rem}
+ .tools .buy{margin-inline-start:auto}
+ .turns{order:1;flex:1 1 100%;justify-content:space-between}
+ .reader[data-mode=flip] .page{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important}}
+</style></head>
+<body>
+<header>
+ <div><a class="back" href="../../">← Drunk Yeti Studio Magazines</a>
+ <h1>PLAY <span>/ SIGNAL</span></h1><p class="edition">Issue 01 · December 2026 · The First Move · Extended Edition</p></div>
+ <nav class="actions" aria-label="Get the issue"><a class="buy" href="https://www.lulu.com/shop/drunk-yeti-studio/play-signal/paperback/product-kvqgndw.html">Buy the coated magazine ↗</a><a href="play-signal-01-extended.pdf" download>Free PDF</a><a href="play-signal-01-extended.epub" download>Free EPUB</a><a href="../">Magazine edition</a></nav>
+</header>
+<div class="reading-area" id="reading-area">
+<div class="tools" aria-label="Reading controls">
+ <div class="modes" role="group" aria-label="Reading mode">
+  <button type="button" id="flip" aria-pressed="true">Page flip</button>
+  <button type="button" id="scroll" aria-pressed="false">Scroll all</button>
+ </div>
+ <div class="turns" role="group" aria-label="Page navigation">
+  <button type="button" class="turn" id="prev" aria-label="Previous page">←</button>
+  <select id="jump" aria-label="Jump to page"><option value="0">01 · Front cover</option><option value="1">02 · Title page</option><option value="2">03 · Extended contents</option><option value="3">04 · Contents</option><option value="4">05 · From the editor</option><option value="5">06 · Hubble Bubble</option><option value="6">07 · Link Loop</option><option value="7">08 · Synthopolis</option><option value="8">09 · Pitu</option><option value="9">10 · Labyrinth of Aetheria</option><option value="10">11 · Octopus Restaurant</option><option value="11">12 · Draftfall</option><option value="12">13 · A Rocket’s Intensity Classic</option><option value="13">14 · Forage Ahead</option><option value="14">15 · Avalanca Classic</option><option value="15">16 · Emu Empire: Dynasty</option><option value="16">17 · Build gallery</option><option value="17">18 · Teach with a trace</option><option value="18">19 · Give a jam game a second weekend</option><option value="19">20 · Designing room for a friend</option><option value="20">21 · Where to play</option><option value="21">22 · From our studio</option><option value="22">23 · Credits</option><option value="23">24 · The first verb</option><option value="24">25 · The first obstacle</option><option value="25">26 · An objective in the world</option><option value="26">27 · The opening’s second minute</option><option value="27">28 · A corner has a history</option><option value="28">29 · The difference between speed and control</option><option value="29">30 · Lookahead is a resource</option><option value="30">31 · A restart should answer a question</option><option value="31">32 · A portal is a relationship</option><option value="32">33 · What the machine remembers</option><option value="33">34 · A room that allows two answers</option><option value="34">35 · Make one rule testable</option><option value="35">36 · Three routes to the same ledge</option><option value="36">37 · The marker changes the map</option><option value="37">38 · Learn a route, then surprise it</option><option value="38">39 · Perception at speed</option><option value="39">40 · Draft for the next wave</option><option value="40">41 · One fight, three possible explanations</option><option value="41">42 · A loss that carries forward</option><option value="42">43 · Teach the trade-off, then add the combinations</option><option value="43">44 · A line through the dungeon</option><option value="44">45 · A chest that changes the pace</option><option value="45">46 · What to give the map</option><option value="46">47 · The trip back</option><option value="47">48 · The room explains the job</option><option value="48">49 · One creature, multiple intentions</option><option value="49">50 · When chaos becomes readable</option><option value="50">51 · Notice who never gets a turn</option><option value="51">52 · Three actions</option><option value="52">53 · Upgrades change choices</option><option value="53">54 · A forecast earns its space</option><option value="54">55 · Make scarcity visible</option><option value="55">56 · Build a hierarchy of glances</option><option value="56">57 · Signals should agree</option><option value="57">58 · Short text that does work</option><option value="58">59 · Look away, look back</option><option value="59">60 · The question before the build</option><option value="60">61 · The observation between attempts</option><option value="61">62 · Change one variable</option><option value="62">63 · Know when to stop</option><option value="63">64 · Make the first link work</option><option value="64">65 · Credit follows the build</option><option value="65">66 · Hosting is its own release</option><option value="66">67 · Keep the rough edge that matters</option><option value="67">68 · Play in pairs</option><option value="68">69 · Watch when a team speeds up</option><option value="69">70 · Compare what persists</option><option value="70">71 · Four routes back into the issue</option><option value="71">72 · Keep a record of the build</option><option value="72">73 · Ask one better question</option><option value="73">74 · Make a link earn its line</option><option value="74">75 · Keep the next question open</option><option value="75">76 · Back cover</option></select>
+  <button type="button" class="turn" id="next" aria-label="Next page">→</button>
+  <output id="position" aria-label="Page position"></output>
+ </div>
+ <button type="button" id="fullscreen">Full screen</button>
+ <a class="buy" href="https://www.lulu.com/shop/drunk-yeti-studio/play-signal/paperback/product-kvqgndw.html">Buy the coated magazine ↗</a>
+</div>
+<main class="reader" id="reader" aria-label="Play / Signal Issue 01"><section class="page" id="page-1" aria-labelledby="title-1">
+  <h2 id="title-1">01 / Front cover</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-01.webp);background-size:100% 800%;background-position:0 0.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+PLAY /
+SIGNAL
+THE FIRST MOVE
+SEVEN INDIE PICKS  /  FOUR STUDIO GAMES
+Portals, parkour and the line a rocket leaves behind
+EXTENDED EDITION
+</div></details>
+</section><section class="page" id="page-2" aria-labelledby="title-2">
+  <h2 id="title-2">02 / Title page</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-01.webp);background-size:100% 800%;background-position:0 14.285714%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">ISSUE 01 · DECEMBER 2026 · EXTENDED EDITION
+PLAY / SIGNAL
+THE FIRST MOVE
+Drunk Yeti Studio
+</div></details>
+</section><section class="page" id="page-3" aria-labelledby="title-3">
+  <h2 id="title-3">03 / Extended contents</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-01.webp);background-size:100% 800%;background-position:0 28.571429%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">ISSUE 01 · DECEMBER 2026 · EXTENDED EDITION
+TITLE &amp; COPYRIGHT
+Play / Signal: The First Move. Issue 01 · December 2026 · Extended Edition. By Drunk Yeti
+Studio. Copyright © 2026 Drunk Yeti Studio. All rights reserved for original editorial and
+designs. Game images appear with the credits given in the issue.
+IN THIS EDITION
+01
+Magazine contents
+21
+First moves
+25
+Motion and traces
+29
+Tools that change a rule
+33
+Chases and routes
+37
+Choices before the battle
+41
+Maps and the unknown
+45
+Working together
+49
+Systems with a budget
+53
+A readable screen
+57
+Make the test small
+61
+Jam games after the weekend
+65
+A studio’s reading list
+69
+From issue to issue
+The original magazine opens this edition. The field notes that follow develop its design themes with
+worked examples and small playtest exercises.
+</div></details>
+</section><section class="page" id="page-4" aria-labelledby="title-4">
+  <h2 id="title-4">04 / Contents</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-01.webp);background-size:100% 800%;background-position:0 42.857143%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">CONTENTS
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+01
+THE FIRST
+MOVE
+02
+From the editor
+03
+Hubble Bubble
+04
+Link Loop
+05
+Synthopolis
+06
+Pitu
+07
+Labyrinth of Aetheria
+08
+Octopus Restaurant
+09
+Draftfall
+10
+A Rocket’s Intensity Classic
+11
+Forage Ahead
+12
+Avalanca Classic
+13
+Emu Empire: Dynasty
+14
+Build gallery
+15
+Teach with a trace
+16
+Give a jam game a second weekend
+17
+Designing room for a friend
+18
+Where to play
+20
+Credits
+</div></details>
+</section><section class="page" id="page-5" aria-labelledby="title-5">
+  <h2 id="title-5">05 / From the editor</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-01.webp);background-size:100% 800%;background-position:0 57.142857%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">FROM THE EDITOR
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+02
+THE FIRST MOVE
+A game can tell you a lot before you know all its
+rules.
+We wanted a first issue you could read with a controller nearby. A link
+at the end of a story ought to take you somewhere concrete: a
+download, a demo or a browser window ready for a friend to join. The
+pieces here choose one idea worth following into the game. Some of
+those ideas are as small as a chest in a dark corridor. Others change an
+entire room when the gravity goes out.
+The issue also gives us room to show what Drunk Yeti is making. Our
+own games carry a studio label because the perspective is different. We
+can use that space to talk about what a flight trail shows the player, or
+why a bridge makes a better first goal than another number in an
+inventory. The pages on other studios start with what their games
+publicly show and describe. They’re invitations to explore.
+If you make a game, tell us about the choice you want a new player to
+notice. One clear example can give us a place to start.
+</div></details>
+</section><section class="page" id="page-6" aria-labelledby="title-6">
+  <h2 id="title-6">06 / Hubble Bubble</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-01.webp);background-size:100% 800%;background-position:0 71.428571%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">INDIE SPOTLIGHT
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+03
+HUBBLE BUBBLE
+Parita Games
+The shift gravity forgot
+Press image: Parita Games
+A customer is waiting at the drive-through.
+The vehicle happens to be a spaceship. Inside,
+up to four people can share responsibility for a
+hookah lounge, making coffee, tea and burgers
+by hand. Then the gravity cuts out. The joke
+works because the job already has a rhythm
+before the station breaks it.
+A shop sim usually makes expansion look like
+the reward for getting efficient. Hubble Bubble
+asks a better co-op question: what happens
+when the room gets bigger but your crew still
+has to talk its way through a rush? Watch
+whether people settle into stations or keep
+improvising as the lounge grows.
+The room is part of the problem.
+Paid · Steam
+https://store.steampowered.com/app/5013160/
+</div><ul><li><a href="https://store.steampowered.com/app/5013160/">https://store.steampowered.com/app/5013160/</a></li></ul></details>
+</section><section class="page" id="page-7" aria-labelledby="title-7">
+  <h2 id="title-7">07 / Link Loop</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-01.webp);background-size:100% 800%;background-position:0 85.714286%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">INDIE SPOTLIGHT
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+04
+LINK LOOP
+Bocary Studios
+A shortcut for a laser
+Press image: Bocary Studios
+A portal is interesting when it changes who or
+what gets to take the shortcut. Here it can
+send a crate across a room, redirect a laser or
+move a fluid. Each object changes what you
+need to think about. A useful doorway for your
+character might be in exactly the wrong place
+for everything else.
+The campaign supports co-op and the level
+editor lets players build and share puzzles. Try
+thinking like a level maker when you reach the
+exit. What would you have to take away to
+force one answer? Then ask whether the
+puzzle would be better with that restriction.
+The space between those two answers is
+where this game earns its place in the issue.
+What else can use the shortcut?
+Paid · Steam
+https://store.steampowered.com/app/5375410/
+</div><ul><li><a href="https://store.steampowered.com/app/5375410/">https://store.steampowered.com/app/5375410/</a></li></ul></details>
+</section><section class="page" id="page-8" aria-labelledby="title-8">
+  <h2 id="title-8">08 / Synthopolis</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-01.webp);background-size:100% 800%;background-position:0 100.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">INDIE SPOTLIGHT
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+05
+SYNTHOPOLIS
+ReyDio Games
+Tag in three dimensions
+Press image: ReyDio Games
+Grab the Elyr and a vertical city becomes a
+chase route. The player holding it has to make
+decisions in the air while rivals close in. Two
+grappling hooks and wall-runs turn the skyline
+into a network of possible exits. The fastest
+line and the least predictable line can be very
+different things.
+Start with solo speedruns if you want time to
+learn what makes a route repeatable. Then
+bring that knowledge into a match where
+other players move the target. A route you can
+complete quickly may still leave you too
+exposed. That tension between a clean run
+and a clever escape gives the parkour a reason
+to matter.
+The fastest route can give you away.
+Free Early Access · Steam
+https://store.steampowered.com/app/3694040/
+</div><ul><li><a href="https://store.steampowered.com/app/3694040/">https://store.steampowered.com/app/3694040/</a></li></ul></details>
+</section><section class="page" id="page-9" aria-labelledby="title-9">
+  <h2 id="title-9">09 / Pitu</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-02.webp);background-size:100% 800%;background-position:0 0.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">INDIE SPOTLIGHT
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+06
+PITU
+Elkhorn Strand
+The fight before the fight
+Press image: Elkhorn Strand
+Leaving the settlement means choosing who
+goes with you. This fantasy roguelike puts the
+decisions in card drafting, recruiting and
+equipment, then hands combat over to the
+party you put together. Permanent death gives
+a gear choice consequences beyond the next
+fight.
+A good auto-battler gives you enough
+feedback to connect a loss to a decision. The
+demo is a place to watch for that. When a
+party falls apart, can you tell whether it
+needed a different recruit, better equipment
+or a different arrangement? The appeal is in
+returning with a specific change in mind.
+Build a party you can afford to lose.
+Free demo · Steam
+https://store.steampowered.com/app/2444440/Pitu/
+</div><ul><li><a href="https://store.steampowered.com/app/2444440/Pitu/">https://store.steampowered.com/app/2444440/Pitu/</a></li></ul></details>
+</section><section class="page" id="page-10" aria-labelledby="title-10">
+  <h2 id="title-10">10 / Labyrinth of Aetheria</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-02.webp);background-size:100% 800%;background-position:0 14.285714%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">INDIE SPOTLIGHT
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+07
+LABYRINTH OF AETHERIA
+Jimineko Games
+One more square
+Press image: Jimineko Games
+A treasure chest promises two things:
+equipment for the next fight and the
+possibility of a trap. In this first-person,
+grid-based RPG, each corridor is a sequence of
+discrete decisions. Turn-based fights,
+character classes and item appraisal call back
+to Wizardry and Might &amp; Magic.
+An automap takes some bookkeeping out of
+the expedition. It can show the route you took
+while leaving you to decide how far to push.
+That distinction gives the old format a reason
+to stick around. Knowing where you are still
+leaves a question about whether you can make
+it back.
+A map can show the way back. It can’t get you there.
+Paid Early Access · Steam
+https://store.steampowered.com/app/3301710/
+</div><ul><li><a href="https://store.steampowered.com/app/3301710/">https://store.steampowered.com/app/3301710/</a></li></ul></details>
+</section><section class="page" id="page-11" aria-labelledby="title-11">
+  <h2 id="title-11">11 / Octopus Restaurant</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-02.webp);background-size:100% 800%;background-position:0 28.571429%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">INDIE SPOTLIGHT
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+08
+OCTOPUS RESTAURANT
+BefuddleBug
+Too many cooks, one octopus
+Illustration: Drunk Yeti Studio
+Most kitchen games split the work among
+separate cooks. Here friends play the tentacles
+of an octopus running the restaurant. It’s a
+compact premise for the moment when two
+people reach for the same thing and everyone
+has an opinion about what should happen
+next.
+Put this next to Hubble Bubble and the
+difference is the source of the friction. In one,
+a space station interrupts the job. In the other,
+the premise puts coordination inside the crew
+itself. It’s the kind of comparison a browser
+game makes easy: send the link, bring your
+friends and see which arrangement gets
+everyone talking first.
+Who gets to reach for what?
+Browser · itch.io
+https://befuddlebug.itch.io/octopus-restaurant
+</div><ul><li><a href="https://befuddlebug.itch.io/octopus-restaurant">https://befuddlebug.itch.io/octopus-restaurant</a></li></ul></details>
+</section><section class="page" id="page-12" aria-labelledby="title-12">
+  <h2 id="title-12">12 / Draftfall</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-02.webp);background-size:100% 800%;background-position:0 42.857143%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">INDIE SPOTLIGHT
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+09
+DRAFTFALL
+JJ Battlelokit
+Change one card
+Press image: JJ Battlelokit
+Between waves you choose a card from six.
+Jake handles the fight. Weapons and affinities
+give the draft direction, while the story follows
+a stranger trying to help a village caught in a
+war. The studio lists 90 cards across nine
+affinities.
+The format gives you a small experiment every
+time a wave ends. Strengthen the plan that just
+worked or take a pick that may pay off in a
+later fight. The developer discloses AI
+assistance on much of the visual art and
+portions of the text on Steam.
+One pick is enough to change the next fight.
+Paid + free demo · Steam
+https://store.steampowered.com/app/5058410/
+</div><ul><li><a href="https://store.steampowered.com/app/5058410/">https://store.steampowered.com/app/5058410/</a></li></ul></details>
+</section><section class="page" id="page-13" aria-labelledby="title-13">
+  <h2 id="title-13">13 / A Rocket’s Intensity Classic</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-02.webp);background-size:100% 800%;background-position:0 57.142857%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">STUDIO DISPATCH / OUR GAMES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+10
+A ROCKET’S INTENSITY CLASSIC
+Drunk Yeti Studio
+Read the rocket’s trail
+Screenshot: Drunk Yeti Studio
+Fly through Blue Marble and Last Aurora,
+picking up supplies while protecting the hull.
+The rocket’s visible trail leaves a record of your
+line. Take a corner too wide and you can look
+at the trace and decide where to steer earlier
+on the next run.
+The GameMaker release also includes Classic
+Workshop. From the title screen, F9 opens it
+and M selects a grid challenge. A second player
+can join on the same keyboard with shared
+shields and a shared timer. One mode asks you
+to refine an arc, the other lets you edit a route
+and hand it to a friend.
+The last run leaves you something to study.
+Paid Windows download · itch.io
+https://drunkyeti.itch.io/a-rockets-intensity-classic
+</div><ul><li><a href="https://drunkyeti.itch.io/a-rockets-intensity-classic">https://drunkyeti.itch.io/a-rockets-intensity-classic</a></li></ul></details>
+</section><section class="page" id="page-14" aria-labelledby="title-14">
+  <h2 id="title-14">14 / Forage Ahead</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-02.webp);background-size:100% 800%;background-position:0 71.428571%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">STUDIO DISPATCH / OUR GAMES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+11
+FORAGE AHEAD
+Drunk Yeti Studio
+Start with a bridge
+Screenshot: Drunk Yeti Studio
+A pickaxe and a small island are enough to
+start. Timber gets you your first bridge, and
+the far shore gives you somewhere to put a
+workshop. The journey stretches across 25
+islands with four playable heroes, familiars,
+guild contracts and a trail of hidden keepsakes.
+The bridge is an early lesson in what gathering
+can do. Picking up material changes the map
+when you turn that material into a crossing.
+Later, four regional dungeons and the
+twenty-floor Void Spire give the island
+itinerary a harder edge. It’s a long way from
+the first plank to Vaelkor at the top.
+The first upgrade is somewhere new to stand.
+Paid desktop download · itch.io
+https://drunkyeti.itch.io/forage-ahead
+</div><ul><li><a href="https://drunkyeti.itch.io/forage-ahead">https://drunkyeti.itch.io/forage-ahead</a></li></ul></details>
+</section><section class="page" id="page-15" aria-labelledby="title-15">
+  <h2 id="title-15">15 / Avalanca Classic</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-02.webp);background-size:100% 800%;background-position:0 85.714286%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">STUDIO DISPATCH / OUR GAMES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+12
+AVALANCA CLASSIC
+Drunk Yeti Studio
+Pick a line downhill
+Screenshot: Drunk Yeti Studio
+The snow course puts three demands on your
+attention: the next gate, the other rider and
+the avalanche gaining behind you. Run a
+tighter line and you may get ahead. Give
+yourself more room and the route can be
+easier to read at speed.
+The island course trades snowy gates for
+scattered flags. The scenery changes, along
+with what you have to pick out before you
+turn. Classic Workshop gives the release a
+different pace: edit a grid course or share the
+timer with a second player. It’s a chance to see
+how much pressure you can create with
+placement alone.
+A better turn starts before the gate.
+Paid Windows download · itch.io
+https://drunkyeti.itch.io/avalanca-classic
+</div><ul><li><a href="https://drunkyeti.itch.io/avalanca-classic">https://drunkyeti.itch.io/avalanca-classic</a></li></ul></details>
+</section><section class="page" id="page-16" aria-labelledby="title-16">
+  <h2 id="title-16">16 / Emu Empire: Dynasty</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-02.webp);background-size:100% 800%;background-position:0 100.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">STUDIO DISPATCH / OUR GAMES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+13
+EMU EMPIRE: DYNASTY
+Drunk Yeti Studio
+Three moves make a season
+Screenshot: Drunk Yeti Studio
+The roost at First Nest could use an orchard.
+The workers need feeding, and timber also
+looks tempting. An embassy might open a
+relationship with a rival. Every move comes
+out of the same three-action budget before
+the season ends.
+The Unity edition stretches those short
+seasons across five courts. Wages, forecasts
+and council proposals turn a familiar strategy
+question into one about timing: what can wait
+until next season? The Chronicle lets you
+compare reigns, while Five Crowns carries a
+bonus into a new dynasty.
+You can plan five moves. You get three.
+Paid development build · itch.io
+https://drunkyeti.itch.io/emu-empire-dynasty
+</div><ul><li><a href="https://drunkyeti.itch.io/emu-empire-dynasty">https://drunkyeti.itch.io/emu-empire-dynasty</a></li></ul></details>
+</section><section class="page" id="page-17" aria-labelledby="title-17">
+  <h2 id="title-17">17 / Build gallery</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-03.webp);background-size:100% 800%;background-position:0 0.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">BUILD GALLERY
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+14
+INSIDE THE BUILD
+Four views from Drunk Yeti’s public game pages.
+A Rocket’s Intensity Classic
+Forage Ahead
+Avalanca Classic
+Emu Empire: Dynasty
+Screenshots supplied by Drunk Yeti Studio.
+</div></details>
+</section><section class="page" id="page-18" aria-labelledby="title-18">
+  <h2 id="title-18">18 / Teach with a trace</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-03.webp);background-size:100% 800%;background-position:0 14.285714%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">DESIGN COLUMN
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+15
+TEACH WITH A TRACE
+A useful trail turns a mistake into information.
+Think about a missed turn in a rocket game. You know you hit the rock.
+You may have no idea when your line became impossible. Leave the
+previous arc on screen and the mistake gets a shape. Now the player
+has something specific to change when they try again. A trail works
+because it answers a question the player just asked.
+That same principle can show up almost anywhere. After an
+auto-battle, show which unit went down first and what was hitting it. In
+a puzzle room, give the beam enough persistence to make its path easy
+to follow. In a builder, make the resulting road or bridge obvious from
+the view the player already uses. The feedback belongs close to the
+decision.
+Try one exercise with a build. Ask a new player what they would change
+after a failure. If they can point at something on screen and tell you
+where they’d do it differently, the game has done some teaching
+without a tutorial box.
+</div></details>
+</section><section class="page" id="page-19" aria-labelledby="title-19">
+  <h2 id="title-19">19 / Give a jam game a second weekend</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-03.webp);background-size:100% 800%;background-position:0 28.571429%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">STUDIO DESK
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+16
+GIVE A JAM GAME A SECOND WEEKEND
+The handoff from a finished jam entry to a playable
+link is its own design job.
+A game jam gives a team a finish line. The arcade we’re planning is
+about what happens after that line. We want readers to be able to open
+a link and try selected winners and studio favorites, alongside games
+submitted independently. The submission and approval flow is part of
+the work ahead.
+Think of a submission as the smallest package another person needs to
+understand the game: a playable build, controls, creator credits and a
+short note about what it’s trying to do. For browser games, the first
+useful test is a fresh tab on a device the developer wasn’t using. See
+whether the entry starts, the controls make sense and the screen fits.
+Editorial coverage and arcade hosting are separate decisions. Coverage
+can link to a creator’s own release. Hosting a build requires the
+creator’s permission. That lets the magazine send readers to a wider
+range of games while the arcade grows at a pace the studio can
+support.
+www.drunkyetistudio.com
+</div><ul><li><a href="https://www.drunkyetistudio.com/">https://www.drunkyetistudio.com/</a></li></ul></details>
+</section><section class="page" id="page-20" aria-labelledby="title-20">
+  <h2 id="title-20">20 / Designing room for a friend</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-03.webp);background-size:100% 800%;background-position:0 42.857143%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">DESIGN COLUMN
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+17
+DESIGNING ROOM FOR A FRIEND
+Shared pressure works when people can see where
+they’re needed.
+In a co-op game, an empty job is an invitation. A customer waiting at
+the counter, an unclaimed station or a stuck puzzle object gives
+someone a place to start. The real trick is keeping that job readable
+while other players are doing things nearby. When the room is busy,
+the group needs a fast answer to who is doing what.
+The two restaurant games in this issue start from different places. A
+large room can spread out the work and create bottlenecks at
+particular stations. Giving everyone a part of the same creature puts
+the bottleneck in movement itself. Both setups give a team a way to get
+better together if the feedback makes the snag visible.
+Try watching the second player during a first session. Ask which task
+they chose and what made it look available. That answer tells you more
+about how readable the room is than a perfectly coordinated run by the
+people who built it.
+</div></details>
+</section><section class="page" id="page-21" aria-labelledby="title-21">
+  <h2 id="title-21">21 / Where to play</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-03.webp);background-size:100% 800%;background-position:0 57.142857%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">PLAY DIRECTORY
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+18
+WHERE TO PLAY
+Type the address as printed, or tap it in the digital edition.
+Hubble Bubble
+Paid · Steam
+https://store.steampowered.com/app/5013160/
+Link Loop
+Paid · Steam
+https://store.steampowered.com/app/5375410/
+Synthopolis
+Free Early Access · Steam
+https://store.steampowered.com/app/3694040/
+Pitu
+Free demo · Steam
+https://store.steampowered.com/app/2444440/Pitu/
+Labyrinth of Aetheria
+Paid Early Access · Steam
+https://store.steampowered.com/app/3301710/
+Octopus Restaurant
+Browser · itch.io
+https://befuddlebug.itch.io/octopus-restaurant
+Draftfall
+Paid + free demo · Steam
+https://store.steampowered.com/app/5058410/
+</div><ul><li><a href="https://store.steampowered.com/app/5013160/">https://store.steampowered.com/app/5013160/</a></li><li><a href="https://store.steampowered.com/app/5375410/">https://store.steampowered.com/app/5375410/</a></li><li><a href="https://store.steampowered.com/app/3694040/">https://store.steampowered.com/app/3694040/</a></li><li><a href="https://store.steampowered.com/app/2444440/Pitu/">https://store.steampowered.com/app/2444440/Pitu/</a></li><li><a href="https://store.steampowered.com/app/3301710/">https://store.steampowered.com/app/3301710/</a></li><li><a href="https://befuddlebug.itch.io/octopus-restaurant">https://befuddlebug.itch.io/octopus-restaurant</a></li><li><a href="https://store.steampowered.com/app/5058410/">https://store.steampowered.com/app/5058410/</a></li></ul></details>
+</section><section class="page" id="page-22" aria-labelledby="title-22">
+  <h2 id="title-22">22 / From our studio</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-03.webp);background-size:100% 800%;background-position:0 71.428571%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">PLAY DIRECTORY
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+19
+FROM OUR STUDIO
+Type the address as printed, or tap it in the digital edition.
+A Rocket’s Intensity Classic
+Paid Windows download · itch.io
+https://drunkyeti.itch.io/a-rockets-intensity-classic
+Forage Ahead
+Paid desktop download · itch.io
+https://drunkyeti.itch.io/forage-ahead
+Avalanca Classic
+Paid Windows download · itch.io
+https://drunkyeti.itch.io/avalanca-classic
+Emu Empire: Dynasty
+Paid development build · itch.io
+https://drunkyeti.itch.io/emu-empire-dynasty
+</div><ul><li><a href="https://drunkyeti.itch.io/a-rockets-intensity-classic">https://drunkyeti.itch.io/a-rockets-intensity-classic</a></li><li><a href="https://drunkyeti.itch.io/forage-ahead">https://drunkyeti.itch.io/forage-ahead</a></li><li><a href="https://drunkyeti.itch.io/avalanca-classic">https://drunkyeti.itch.io/avalanca-classic</a></li><li><a href="https://drunkyeti.itch.io/emu-empire-dynasty">https://drunkyeti.itch.io/emu-empire-dynasty</a></li></ul></details>
+</section><section class="page" id="page-23" aria-labelledby="title-23">
+  <h2 id="title-23">23 / Credits</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-03.webp);background-size:100% 800%;background-position:0 85.714286%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">CREDITS
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+20
+MADE TO BE PLAYED
+Play / Signal is published by Drunk Yeti Studio. Issue 01 · December 2026.
+Independent-game spotlights are based on official game listings and press materials.
+Studio dispatches cover our own games.
+Parita Games
+https://paritagames.com/press-kit
+Bocary Studios
+https://www.playlinkloop.com/press-kit
+ReyDio Games
+https://reydiogames.com/en/press/
+Elkhorn Strand
+https://pitugame.com/presskit.html
+Jimineko Games
+https://jiminekogames.com/en/presskit_en/
+BefuddleBug
+https://www.befuddlebug.com/presskit.html
+JJ Battlelokit
+https://www.draftfallgame.com/en/press
+Studio screenshots are from the Drunk Yeti itch.io catalog. The cover and Octopus Restaurant
+illustration were created for this issue.
+drunkyeti.itch.io
+</div><ul><li><a href="https://paritagames.com/press-kit">https://paritagames.com/press-kit</a></li><li><a href="https://www.playlinkloop.com/press-kit">https://www.playlinkloop.com/press-kit</a></li><li><a href="https://reydiogames.com/en/press/">https://reydiogames.com/en/press/</a></li><li><a href="https://pitugame.com/presskit.html">https://pitugame.com/presskit.html</a></li><li><a href="https://jiminekogames.com/en/presskit_en/">https://jiminekogames.com/en/presskit_en/</a></li><li><a href="https://www.befuddlebug.com/presskit.html">https://www.befuddlebug.com/presskit.html</a></li><li><a href="https://www.draftfallgame.com/en/press">https://www.draftfallgame.com/en/press</a></li><li><a href="https://drunkyeti.itch.io/">https://drunkyeti.itch.io/</a></li></ul></details>
+</section><section class="page" id="page-24" aria-labelledby="title-24">
+  <h2 id="title-24">24 / The first verb</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-03.webp);background-size:100% 800%;background-position:0 100.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">FIRST MOVES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+21
+THE FIRST VERB
+FIELD NOTES  /  01.01
+Before the first enemy or score counter, a game makes a promise through a
+verb. A rocket nudges, a rider leans, a builder puts down a bridge. That verb
+sets the reader’s expectations more precisely than a genre label. A character
+who can turn quickly invites different planning than a vehicle that carries speed
+through the turn.
+Start with one ordinary use of the verb and one case where it produces a
+surprise. In Forage Ahead, a piece of timber can become the route to a new
+island. The crossing gives gathering a visible consequence. A new player can
+point to a place that was out of reach and understand exactly why the material
+mattered.
+A good opening gives players a reason to try the verb again. Add a second shore,
+a tighter corner, or a destination with a different approach. The best evidence
+of understanding is often an unprompted repeat under slightly different
+conditions.
+</div></details>
+</section><section class="page" id="page-25" aria-labelledby="title-25">
+  <h2 id="title-25">25 / The first obstacle</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-04.webp);background-size:100% 800%;background-position:0 0.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">FIRST MOVES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+22
+THE FIRST OBSTACLE
+FIELD NOTES  /  01.02
+An opening obstacle should say what kind of attention the game wants. A
+gate asks for alignment. A fragile hull asks for clearance. A timed switch
+asks for sequence. If the obstacle combines all three immediately, a
+stumble tells the player very little about what to change.
+Sketch a room with one obstacle and two routes. One route has a wide
+approach and a long travel time. The other asks for a sharp turn. Both
+routes should reach the same destination so a player can compare their
+own choices without having to learn new controls at the same time.
+Read a failed attempt back as a sentence. “I aimed too early” suggests a
+useful signal. “I guess I just died” suggests the room never showed what it
+was asking. Keep the moments that give the player a specific next attempt.
+</div></details>
+</section><section class="page" id="page-26" aria-labelledby="title-26">
+  <h2 id="title-26">26 / An objective in the world</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-04.webp);background-size:100% 800%;background-position:0 14.285714%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">FIRST MOVES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+23
+AN OBJECTIVE IN THE WORLD
+FIELD NOTES  /  01.03
+An objective can be visible as a place, an
+object, or a change in state. In a gathering
+game, the near bank and far bank can do
+much of the explanatory work before any text
+mentions a bridge. In a chase, a clear marker
+above the runner can connect body,
+direction, and objective.
+Consider a new route with a locked door at
+one end. Put the lock where the player can
+inspect it before asking them to search. An
+unclear hunt begins with a missing noun. A
+useful hunt begins with a known destination
+and an unanswered question about how to
+get there.
+If a goal has several stages, give each stage a distinct visual outcome. A pile shrinks, a
+platform rises, a trail fills in. A series of progress messages is easier to overlook than an
+environment that shows the work.
+</div></details>
+</section><section class="page" id="page-27" aria-labelledby="title-27">
+  <h2 id="title-27">27 / The opening’s second minute</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-04.webp);background-size:100% 800%;background-position:0 28.571429%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">FIRST MOVES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+24
+THE OPENING’S SECOND MINUTE
+FIELD NOTES  /  01.04
+A first screen can teach input; the next minute teaches what the player can
+accomplish. Give the player an opportunity to make a plan based on the input
+they just learned. Keep one familiar anchor in the frame while some other
+variable changes so they can tell what carried over.
+A simple design exercise uses two test players. Ask one to describe the opening
+from memory and the other to draw where they went. Different descriptions
+can both be valuable. The useful gap is when neither person can identify what
+changed after a successful move.
+Capture the one thing the first minute has to teach and the one choice the
+second minute should allow. If the second answer is only “repeat the
+instructions,” the opening may end before the game begins.
+</div></details>
+</section><section class="page" id="page-28" aria-labelledby="title-28">
+  <h2 id="title-28">28 / A corner has a history</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-04.webp);background-size:100% 800%;background-position:0 42.857143%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">MOTION AND TRACES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+25
+A CORNER HAS A HISTORY
+FIELD NOTES  /  02.01
+A Rocket’s Intensity Classic gives motion a visible trace. The trace is especially
+useful after a mistake because it can locate the moment when things began to
+go wrong. A player can see where a correction started rather than
+remembering only the point of impact.
+A useful trace is short enough to compare with the current view. Let it fade or
+reset at the boundaries that make sense for the game. A long history of every
+attempt can obscure the current line. A brief history can turn a close call into
+something the player knows how to repeat.
+When deciding how long the trace should stay visible, run the same turn at
+unusually slow and fast speeds. If both produce a readable answer about where
+input changed the line, the trail is doing work at both extremes.
+</div></details>
+</section><section class="page" id="page-29" aria-labelledby="title-29">
+  <h2 id="title-29">29 / The difference between speed and control</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-04.webp);background-size:100% 800%;background-position:0 57.142857%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">MOTION AND TRACES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+26
+THE DIFFERENCE BETWEEN SPEED AND CONTROL
+FIELD NOTES  /  02.02
+A speed number measures how fast the player is moving. It says little
+about how easily they can stop or change direction. In a game about
+carving or flying, the approach to a turn can matter more than the instant
+of the turn itself.
+Avalanca Classic offers a practical way to think about this distinction. The
+next gate supplies a visible destination while the slope and pursuing
+avalanche put urgency on the approach. A rider can compare a
+conservative route with one that trades room for speed.
+For a prototype, put two turns in sequence. Make the first generous and
+the second slightly tighter. If a fast line through the first turn removes
+options before the second, players need a readable cue while there is still
+time to choose the line.
+</div></details>
+</section><section class="page" id="page-30" aria-labelledby="title-30">
+  <h2 id="title-30">30 / Lookahead is a resource</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-04.webp);background-size:100% 800%;background-position:0 71.428571%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">MOTION AND TRACES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+27
+LOOKAHEAD IS A RESOURCE
+FIELD NOTES  /  02.03
+A camera that lets the player see farther gives
+them more planning time. It can also make
+nearby obstacles smaller and make exact
+steering harder. A camera with less lookahead
+gives a close view at the cost of surprise.
+Neither crop can solve both problems equally
+well.
+Think of visibility in seconds. A wall three
+meters ahead may offer plenty of time at
+walking speed and almost none at vehicle
+speed. A camera can respond to that
+difference with more lookahead, a directional
+indicator, or an earlier landmark.
+Check the busiest turn at normal play speed, then watch the scene again at half speed. The
+second viewing can show whether the original signal was present but brief, or whether it
+was hidden entirely behind a camera move that arrived too late.
+</div></details>
+</section><section class="page" id="page-31" aria-labelledby="title-31">
+  <h2 id="title-31">31 / A restart should answer a question</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-04.webp);background-size:100% 800%;background-position:0 85.714286%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">MOTION AND TRACES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+28
+A RESTART SHOULD ANSWER A QUESTION
+FIELD NOTES  /  02.04
+A quick restart is most useful when the player knows what they want to try. The
+previous run can supply that question through a trace, a checkpoint split, or a
+clear marker for the last mistake. The next start supplies a chance to isolate the
+change.
+Offer the same starting conditions when comparison matters. A new obstacle
+pattern can be exciting once the player understands a route, but an unchanged
+approach makes an early lesson easier to test.
+For an action game, record one attempt that almost succeeds and one that fails
+immediately. If the restart screen looks and feels identical in both cases,
+consider whether a single piece of context could make the near miss more
+actionable without making the quick retry any slower.
+</div></details>
+</section><section class="page" id="page-32" aria-labelledby="title-32">
+  <h2 id="title-32">32 / A portal is a relationship</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-04.webp);background-size:100% 800%;background-position:0 100.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">TOOLS THAT CHANGE A RULE
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+29
+A PORTAL IS A RELATIONSHIP
+FIELD NOTES  /  03.01
+The obvious use of a portal is to move a character. Link Loop is an invitation to
+consider what else is allowed through. A crate has momentum; a laser has
+direction; a fluid has volume. Each object lets the designer express a different
+relationship with the same pair of doors.
+A useful puzzle arrangement gives the player a safe chance to learn one
+relationship before asking them to combine several. One beam entering one
+door can make a visual rule clear. A second beam is interesting after the first
+has established what the doors preserve.
+The tool can then be reused in a room where the same trick no longer applies
+directly. Familiar tools feel richer when the rules stay consistent and the
+situation changes around them.
+</div></details>
+</section><section class="page" id="page-33" aria-labelledby="title-33">
+  <h2 id="title-33">33 / What the machine remembers</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-05.webp);background-size:100% 800%;background-position:0 0.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">TOOLS THAT CHANGE A RULE
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+30
+WHAT THE MACHINE REMEMBERS
+FIELD NOTES  /  03.02
+A puzzle tool can preserve position, direction, timing, color, or occupancy.
+Once players know what survives a transformation they can reason about
+what will happen after the next input. Hidden changes make a tool feel less
+dependable even when the rule itself is elegant.
+Draw two schematic frames for a fictional laser puzzle. In the first, the
+beam enters from the left. In the second, it exits from a door facing down.
+Label the frames with what you expect to preserve. Try the same exercise
+for a falling crate and notice which assumptions differ.
+An in-game preview might show the beam’s path before activating it. In a
+different puzzle, a brief replay after activation could be enough. The right
+signal depends on when the player needs information to make a decision.
+</div></details>
+</section><section class="page" id="page-34" aria-labelledby="title-34">
+  <h2 id="title-34">34 / A room that allows two answers</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-05.webp);background-size:100% 800%;background-position:0 14.285714%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">TOOLS THAT CHANGE A RULE
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+31
+A ROOM THAT ALLOWS TWO ANSWERS
+FIELD NOTES  /  03.03
+Multiple solutions are easiest to value when
+they produce distinct decisions. One route
+may need an extra placement but keep a laser
+away from the player. Another may require
+careful timing with fewer steps. Merely
+offering two entrances to the same sequence
+does less for a puzzle.
+A room built around alternatives benefits
+from a clear way to compare outcomes. Time,
+object count, exposure, and number of moves
+can all matter in different designs. A formal
+score is optional; a player can recognize an
+easier route from the order of actions.
+The trick as a designer is to avoid removing an answer just because a tester found it sooner
+than expected. Ask what makes the answer satisfying and whether it teaches the intended
+rule.
+</div></details>
+</section><section class="page" id="page-35" aria-labelledby="title-35">
+  <h2 id="title-35">35 / Make one rule testable</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-05.webp);background-size:100% 800%;background-position:0 28.571429%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">TOOLS THAT CHANGE A RULE
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+32
+MAKE ONE RULE TESTABLE
+FIELD NOTES  /  03.04
+A level editor can turn playing a puzzle into a practical design lesson. Start with
+a three-object scene: the player, the goal, and one object that can travel or be
+redirected. Add the minimum scenery needed to make the relationship visible.
+Hand the scene to another person with no explanation. Ask them to predict the
+result before making the first move. Their prediction is useful even when it is
+wrong. It tells you which properties of the scene appeared relevant.
+Add one change after each repeat, such as turning an exit or moving a barrier.
+Keep a short record of which change altered the prediction. The point is to find
+the cue that made the rule clear, then put that cue where a real level can use it.
+</div></details>
+</section><section class="page" id="page-36" aria-labelledby="title-36">
+  <h2 id="title-36">36 / Three routes to the same ledge</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-05.webp);background-size:100% 800%;background-position:0 42.857143%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">CHASES AND ROUTES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+33
+THREE ROUTES TO THE SAME LEDGE
+FIELD NOTES  /  04.01
+Synthopolis treats a vertical city as a chase course. Two grappling hooks and
+wall-runs make route choice as important as straight-line speed. A roof can be
+a shortcut for one contender and a visible commitment for everyone watching.
+A pursuit map benefits from destinations that can be approached at different
+heights. Imagine a ledge reached by a high swing, a short wall-run, and a lower
+route that stays out of sight. Each route gives up or gains information about
+what the other player might do.
+Test the approaches by placing the runner and pursuer at different starting
+angles. A route that dominates from a familiar start may be less useful when
+another player is already ahead or can see the entrance.
+</div></details>
+</section><section class="page" id="page-37" aria-labelledby="title-37">
+  <h2 id="title-37">37 / The marker changes the map</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-05.webp);background-size:100% 800%;background-position:0 57.142857%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">CHASES AND ROUTES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+34
+THE MARKER CHANGES THE MAP
+FIELD NOTES  /  04.02
+A chase needs a clear way to know who is currently being pursued. In
+Synthopolis, the objective gives one player a reason to run and the others
+a reason to follow. That shift makes an otherwise familiar skyline feel
+different to the person holding the objective.
+Design a marker that can be read while moving. Look at whether it
+competes with scenery and whether it suggests height as well as bearing.
+An indicator that says “left” is incomplete in a city with three stacked
+walkways.
+The marker can be accurate without telling a pursuer which move to
+make. Preserving that distinction keeps route prediction meaningful. The
+player knows the target is up ahead and still needs to choose how to get
+there.
+</div></details>
+</section><section class="page" id="page-38" aria-labelledby="title-38">
+  <h2 id="title-38">38 / Learn a route, then surprise it</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-05.webp);background-size:100% 800%;background-position:0 71.428571%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">CHASES AND ROUTES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+35
+LEARN A ROUTE, THEN SURPRISE IT
+FIELD NOTES  /  04.03
+A solo route practice gives a player control
+over the experiment. They can run the same
+line until arrival time becomes predictable. A
+chase asks them to treat predictability as
+something opponents can exploit.
+A familiar route can have more than one
+decision point. At the first grapple a runner
+commits to crossing a gap. At the second, a
+change in ceiling height might allow a sudden
+turn. A good course lets knowledge create
+opportunities for improvisation.
+Record an imagined race split at three points, then replay the route with a pursuer
+approaching from the side. Look for the point where a timed route stopped being the best
+choice. That point is often where the chase feels most alive.
+</div></details>
+</section><section class="page" id="page-39" aria-labelledby="title-39">
+  <h2 id="title-39">39 / Perception at speed</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-05.webp);background-size:100% 800%;background-position:0 85.714286%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">CHASES AND ROUTES
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+36
+PERCEPTION AT SPEED
+FIELD NOTES  /  04.04
+A high-speed game needs visual landmarks that stay recognizable under motion.
+A silhouette, a repeated structural shape, or a bright edge can help a player
+remember an approach. A sign that depends on reading small type may be gone
+before it can do much.
+Try a route in grayscale or at a distance. If the turning landmark disappears, look
+for a contrast in shape or scale. Color can reinforce the result rather than
+carrying all the meaning by itself.
+Then check the route with a crowded foreground. A useful landmark survives an
+opponent crossing the screen or a moving effect passing through. Build the
+signal where the player is already looking when the choice appears.
+</div></details>
+</section><section class="page" id="page-40" aria-labelledby="title-40">
+  <h2 id="title-40">40 / Draft for the next wave</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-05.webp);background-size:100% 800%;background-position:0 100.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">CHOICES BEFORE THE BATTLE
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+37
+DRAFT FOR THE NEXT WAVE
+FIELD NOTES  /  05.01
+Draftfall and Pitu make planning legible by separating some decisions from the
+fighting they influence. A player chooses a card, recruits someone, or
+reallocates equipment. Combat then becomes feedback on the thing they
+decided to test.
+A useful draft hand contains a near-term option and a long-term possibility.
+Improving a dependable attack may help the next wave. Adding a weak piece of
+a future combination can pay off if another piece shows up later. The right
+answer depends on how close the player is to failing now.
+For a fictional wave, describe the next threat before presenting the cards.
+Compare that hand with one presented in complete ignorance. The amount of
+advance information determines whether the draft feels like diagnosis, a wager,
+or a mix of both.
+</div></details>
+</section><section class="page" id="page-41" aria-labelledby="title-41">
+  <h2 id="title-41">41 / One fight, three possible explanations</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-06.webp);background-size:100% 800%;background-position:0 0.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">CHOICES BEFORE THE BATTLE
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+38
+ONE FIGHT, THREE POSSIBLE EXPLANATIONS
+FIELD NOTES  /  05.02
+A failed auto-battle can have several causes. The front line may have fallen
+too fast. The slower attackers may have been paired with the wrong
+enemies. A skill could have triggered after the group had already lost its
+advantage.
+The end screen does more useful work if it shows a sequence. The first
+unit down and the enemy that defeated it can let a player distinguish an
+equipment problem from a formation problem. A single final damage total
+may conceal the same distinction.
+For a simple combat prototype, review two losses with identical final
+scores but different openings. Ask a tester what they would change. If they
+suggest the same change on both runs, the presentation may be flattening
+information that the mechanics already know.
+</div></details>
+</section><section class="page" id="page-42" aria-labelledby="title-42">
+  <h2 id="title-42">42 / A loss that carries forward</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-06.webp);background-size:100% 800%;background-position:0 14.285714%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">CHOICES BEFORE THE BATTLE
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+39
+A LOSS THAT CARRIES FORWARD
+FIELD NOTES  /  05.03
+Pitu’s permanent death makes recruitment
+and equipment choices matter beyond one
+fight. When a roster is scarce, putting the
+best item on one character can be a strong
+immediate move with a serious cost if that
+character is lost.
+Threat legibility matters more when
+consequences persist. A cryptic ambush can
+make a permanent loss feel unrelated to the
+player’s choice. A visible danger gives the
+player something to consider, even when the
+outcome stays uncertain.
+Think about whether recovery after a loss is possible through an alternate route or reserve
+recruit. A setback that changes the plan can feel dramatic. A setback with no choices left
+can end the player’s interest long before the run is formally over.
+</div></details>
+</section><section class="page" id="page-43" aria-labelledby="title-43">
+  <h2 id="title-43">43 / Teach the trade-off, then add the combinations</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-06.webp);background-size:100% 800%;background-position:0 28.571429%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">CHOICES BEFORE THE BATTLE
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+40
+TEACH THE TRADE-OFF, THEN ADD THE COMBINATIONS
+FIELD NOTES  /  05.04
+A draft screen can drown its best ideas in numbers. Introduce a trade-off in
+language the player can connect to the next fight. “Protect the front” and “finish
+one enemy early” establish an intention before the exact values have to do the
+explaining.
+The next hand can add complexity by mixing effects. This comes after the player
+understands why defense or speed mattered in the earlier outcome. Pair the
+text with a consistent icon and an effect that remains identifiable in combat.
+For a reference exercise, write two cards with equal apparent power and
+different jobs. Build a wave where one wins, then make one small change so the
+other wins. The resulting pair makes the reasoning behind both cards visible.
+</div></details>
+</section><section class="page" id="page-44" aria-labelledby="title-44">
+  <h2 id="title-44">44 / A line through the dungeon</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-06.webp);background-size:100% 800%;background-position:0 42.857143%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">MAPS AND THE UNKNOWN
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+41
+A LINE THROUGH THE DUNGEON
+FIELD NOTES  /  06.01
+Grid movement is a way to quote distance. A corridor with three squares tells a
+different story than a room whose width is hard to judge. In Labyrinth of
+Aetheria, map knowledge can lower uncertainty about location while leaving
+combat and traps open questions.
+Sketch a loop that returns to a familiar doorway. Give the doorway a visual
+detail the player recognizes when arriving from the other direction. The
+recognition teaches something a map alone can obscure: the world really does
+connect the way the drawing suggests.
+A satisfying loop can turn a previous obstacle into a shortcut. Once a door
+opens, count the steps the player saves on the next visit. That small difference
+is one way a dungeon can make knowledge tangible.
+</div></details>
+</section><section class="page" id="page-45" aria-labelledby="title-45">
+  <h2 id="title-45">45 / A chest that changes the pace</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-06.webp);background-size:100% 800%;background-position:0 57.142857%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">MAPS AND THE UNKNOWN
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+42
+A CHEST THAT CHANGES THE PACE
+FIELD NOTES  /  06.02
+A chest slows the player down because it raises a question about reward
+and danger. The designer can control how much evidence appears before
+the choice. A suspicious sound, a scratched floor, or a recent encounter
+can hint at risk without deciding for the player.
+Test a room with one unmarked chest and one with a visible clue. Give
+both a reward that matters to the party. Compare how people describe the
+moment afterward. A clue is successful when the player can connect it to
+their decision.
+The same technique can work for a locked gate or a resource pile. The
+object needs enough context to become a choice with consequences
+rather than an interruption that produces a random penalty.
+</div></details>
+</section><section class="page" id="page-46" aria-labelledby="title-46">
+  <h2 id="title-46">46 / What to give the map</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-06.webp);background-size:100% 800%;background-position:0 71.428571%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">MAPS AND THE UNKNOWN
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+43
+WHAT TO GIVE THE MAP
+FIELD NOTES  /  06.03
+Maps can show the route, the objects
+encountered, the direction of travel, or the
+unexplored area. They do not need to track
+every detail. Offer the information that helps
+players make the next meaningful choice.
+A static map that omits a moving danger may
+preserve suspense. A compass that quietly
+drifts or changes color might indicate a local
+effect. Treat inconsistencies carefully so
+players know whether a mismatch reflects a
+game rule or a confusing interface.
+Ask a tester to navigate back to a previous location using a map but without a marker. Note
+where they stop. If they are always at the same intersection, the environmental clue may be
+less distinct than it looked from the editor.
+</div></details>
+</section><section class="page" id="page-47" aria-labelledby="title-47">
+  <h2 id="title-47">47 / The trip back</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-06.webp);background-size:100% 800%;background-position:0 85.714286%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">MAPS AND THE UNKNOWN
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+44
+THE TRIP BACK
+FIELD NOTES  /  06.04
+An expedition can quietly change genre on the return. With a fuller inventory
+and fewer resources, a route that felt routine on the way in now invites caution.
+The known map supports new decisions about risk.
+Give the return trip at least one consequential alternative. A shorter route could
+cross a danger; a longer route could preserve equipment. The player’s current
+condition should change how that choice feels.
+One test is to draw a return route from three conditions: healthy, weakened, and
+carrying a rare item. If all three paths are identical, consider whether an
+interesting choice already exists in the world but is being hidden by unclear
+signs or a dominant shortcut.
+</div></details>
+</section><section class="page" id="page-48" aria-labelledby="title-48">
+  <h2 id="title-48">48 / The room explains the job</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-06.webp);background-size:100% 800%;background-position:0 100.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">WORKING TOGETHER
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+45
+THE ROOM EXPLAINS THE JOB
+FIELD NOTES  /  07.01
+A restaurant game can teach roles with objects. A dirty counter, a line of orders,
+and a place to set finished food show several kinds of work before a tutorial
+needs to name them. Hubble Bubble adds irregular interruptions that can move
+the priority from one corner of the room to another.
+Draw a small floor plan with a waiting area, preparation space, and serving
+point. Mark the first item a player sees on arrival. If two players enter from
+different doors, check whether both can tell which task is unattended.
+When a shared room grows, keep visible connections between the stations. A
+co-op game can tolerate more simultaneous work when the work itself signals
+who needs help.
+</div></details>
+</section><section class="page" id="page-49" aria-labelledby="title-49">
+  <h2 id="title-49">49 / One creature, multiple intentions</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-07.webp);background-size:100% 800%;background-position:0 0.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">WORKING TOGETHER
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+46
+ONE CREATURE, MULTIPLE INTENTIONS
+FIELD NOTES  /  07.02
+Octopus Restaurant turns the crew into separate tentacles of the same
+creature. It suggests a novel kind of collision: two players can agree on the
+goal and still disagree about which arm should move first.
+Consider three positions for a plate on a crowded counter. At the edge,
+one arm can reach it easily. In the center, two arms might compete.
+Behind a hot pan, timing and approach enter the picture. Each position
+asks a different coordination question without new controls.
+Look for a moment when one player pauses to wait for the other. If that
+pause comes from reading an obvious intention rather than negotiating
+every input, the shared body is communicating through play.
+</div></details>
+</section><section class="page" id="page-50" aria-labelledby="title-50">
+  <h2 id="title-50">50 / When chaos becomes readable</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-07.webp);background-size:100% 800%;background-position:0 14.285714%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">WORKING TOGETHER
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+47
+WHEN CHAOS BECOMES READABLE
+FIELD NOTES  /  07.03
+An interruption can create comedy when
+everyone understands what went wrong. A
+loose object drifting through a room can
+become a story if the players saw where it
+came from and why it mattered.
+Choose one object and give it a distinct
+silhouette. Add a small warning or a
+consistent movement pattern before the next
+interruption. See whether players who were
+busy at another station can still identify what
+happened when they look up.
+A clear interruption also gives teams a way to improve. A well-timed handoff, an empty
+path, or a backup station can prevent the next pileup. Good co-op chaos creates options
+for the team to discover between disasters.
+</div></details>
+</section><section class="page" id="page-51" aria-labelledby="title-51">
+  <h2 id="title-51">51 / Notice who never gets a turn</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-07.webp);background-size:100% 800%;background-position:0 28.571429%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">WORKING TOGETHER
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+48
+NOTICE WHO NEVER GETS A TURN
+FIELD NOTES  /  07.04
+In a cooperative game, the fastest player can quietly become the only one
+making decisions. Watch for shared controls, scarce objects, or a central role
+that determines whether everyone else has something meaningful to do.
+A room can distribute attention through two tasks that finish at similar times. It
+can also give a waiting player a useful opportunity to stage materials, watch a
+route, or warn about an incoming problem.
+During a test, note who initiated the last three actions. Then ask the quietest
+player what information they were waiting for. Their answer may show that the
+role appeared optional or that the interface never made its contribution visible.
+</div></details>
+</section><section class="page" id="page-52" aria-labelledby="title-52">
+  <h2 id="title-52">52 / Three actions</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-07.webp);background-size:100% 800%;background-position:0 42.857143%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">SYSTEMS WITH A BUDGET
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+49
+THREE ACTIONS
+FIELD NOTES  /  08.01
+Emu Empire: Dynasty makes time concrete by giving a season three moves. A
+road, orchard, or diplomatic action occupies the same scarce budget. The
+tension becomes legible before any player memorizes the whole economy.
+Try planning a fictional season with three jobs and only two actions left. One
+job prevents a shortage, one expands future options, and one improves a
+relationship. Each has a plausible reason to come first.
+An action budget benefits from a readable summary before ending the season.
+Show what was already spent and whether critical jobs remain. That gives the
+player a moment to notice a missed action without making the game decide
+which job they should value.
+</div></details>
+</section><section class="page" id="page-53" aria-labelledby="title-53">
+  <h2 id="title-53">53 / Upgrades change choices</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-07.webp);background-size:100% 800%;background-position:0 57.142857%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">SYSTEMS WITH A BUDGET
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+50
+UPGRADES CHANGE CHOICES
+FIELD NOTES  /  08.02
+In Forage Ahead, the first bridge expands movement. That is a different
+kind of upgrade from carrying more timber or gathering it faster. Better
+numbers accelerate a familiar action; access changes what the player can
+imagine doing next.
+Plot a small progression with a destination, a tool, and a return visit. The
+destination introduces a problem. The tool solves it. On returning, the
+player can use the same tool somewhere else and feel the world get larger.
+Show the upgrade’s outcome in the scene the player already knows. A
+visible connection to a new area makes a change concrete before any
+detailed system explanation appears.
+</div></details>
+</section><section class="page" id="page-54" aria-labelledby="title-54">
+  <h2 id="title-54">54 / A forecast earns its space</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-07.webp);background-size:100% 800%;background-position:0 71.428571%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">SYSTEMS WITH A BUDGET
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+51
+A FORECAST EARNS ITS SPACE
+FIELD NOTES  /  08.03
+A forecast is useful when it gives the player
+time to respond. If it arrives after the last
+move is spent, it may explain a loss while
+doing little to support planning. Place
+information about the next season near the
+choices that can affect it.
+A concise forecast might show a specific risk
+and the period when it can matter. A range
+can preserve uncertainty while allowing
+preparation. Too much precision can make a
+dynamic system feel solved before the move
+is made.
+Test a forecast by asking players to explain why they chose one ordinary action today. If
+they mention a risk coming later and can point to the source, the forecast has become part
+of their strategy.
+</div></details>
+</section><section class="page" id="page-55" aria-labelledby="title-55">
+  <h2 id="title-55">55 / Make scarcity visible</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-07.webp);background-size:100% 800%;background-position:0 85.714286%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">SYSTEMS WITH A BUDGET
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+52
+MAKE SCARCITY VISIBLE
+FIELD NOTES  /  08.04
+A budget has different effects when people can see what it limits. A nearly empty
+inventory, a closing gate, and a small remaining move count all create pressure
+with very little text. The right visual cue answers what is running out and when
+it will run out.
+In a small prototype, show current supply beside the action that uses it. Place
+incoming supply in a separate visual state. Players can then understand why an
+action is impossible now even when a delivery is coming.
+When several resources matter, prioritize the one that blocks the current
+decision. The rest can be accessible one step away. A crowded display makes
+ordinary scarcity feel like bookkeeping instead of a meaningful strategic choice.
+</div></details>
+</section><section class="page" id="page-56" aria-labelledby="title-56">
+  <h2 id="title-56">56 / Build a hierarchy of glances</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-07.webp);background-size:100% 800%;background-position:0 100.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">A READABLE SCREEN
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+53
+BUILD A HIERARCHY OF GLANCES
+FIELD NOTES  /  09.01
+Games distribute attention across the world, the interface, and the next
+decision. A useful screen tells a player where to glance first. Large shapes
+establish state, smaller shapes explain exceptions, and text is available for
+questions that need precision.
+Pick a frame in which several things happen at once. On paper, circle the one
+fact a player needs immediately. Then mark the fact they can read after the
+current action ends. If both facts use the same weight and position, the screen
+is asking for a choice it could resolve itself.
+Check the same frame while moving. A cue that reads at rest may be too small
+or short-lived during a quick turn.
+</div></details>
+</section><section class="page" id="page-57" aria-labelledby="title-57">
+  <h2 id="title-57">57 / Signals should agree</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-08.webp);background-size:100% 800%;background-position:0 0.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">A READABLE SCREEN
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+54
+SIGNALS SHOULD AGREE
+FIELD NOTES  /  09.02
+Color, shape, text, sound, and motion can describe the same event. They
+are especially useful when one channel becomes unavailable. A flashing
+red state that also changes shape or displays a label can be read in more
+conditions than hue alone.
+Think about the difference between a warning and a confirmation. A
+warning should happen while something can still be changed; a
+confirmation should establish what already happened. If they share the
+same sound and visual motion, both lose meaning.
+Prototype one cue for an intended action, one for an invalid action, and
+one for a finished action. Ask testers to match what they saw to the state
+they expected. Use the mismatch to decide which channel needs a clearer
+distinction.
+</div></details>
+</section><section class="page" id="page-58" aria-labelledby="title-58">
+  <h2 id="title-58">58 / Short text that does work</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-08.webp);background-size:100% 800%;background-position:0 14.285714%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">A READABLE SCREEN
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+55
+SHORT TEXT THAT DOES WORK
+FIELD NOTES  /  09.03
+Good interface copy often names an action or
+a consequence. “Bridge ready” answers a
+state question. “Hold to place” answers an
+input question. A wordy tooltip that tries to
+cover both can be harder to understand
+during play.
+Find a long message in a prototype and split it
+into the useful noun and verb. Check whether
+the rest belongs in a permanent reference or
+a nearby icon. Put a short instruction close to
+the moment where it changes a decision.
+If text explains a surprising rule, link the explanation to the object involved. A player will
+understand “out of range” faster when the affected destination is visibly marked.
+</div></details>
+</section><section class="page" id="page-59" aria-labelledby="title-59">
+  <h2 id="title-59">59 / Look away, look back</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-08.webp);background-size:100% 800%;background-position:0 28.571429%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">A READABLE SCREEN
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+56
+LOOK AWAY, LOOK BACK
+FIELD NOTES  /  09.04
+A reliable interface survives interruption. A player can glance away and recover
+state without replaying the entire sequence in their head. Important events
+need persistence or a convenient history, especially in games that continue
+moving while people look elsewhere.
+Use a simple test: let the game run for five seconds while someone covers the
+center of their screen. When they return, ask them to say what changed. A recap
+can be lightweight: an empty slot, a new marker, or a changed counter.
+Treat recovery as part of the design. Clear return cues help when co-op players
+answer a question, when a stream viewer arrives mid-run, and when someone
+reads a magazine between rounds.
+</div></details>
+</section><section class="page" id="page-60" aria-labelledby="title-60">
+  <h2 id="title-60">60 / The question before the build</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-08.webp);background-size:100% 800%;background-position:0 42.857143%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">MAKE THE TEST SMALL
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+57
+THE QUESTION BEFORE THE BUILD
+FIELD NOTES  /  10.01
+A useful prototype begins with a question a player can answer by acting. “Can
+you tell where the rocket will go?” is more testable than “Is flying fun?” A
+focused question makes it easier to decide what the prototype needs.
+Choose one screen, one rule, and one result that distinguishes two possibilities.
+A steering test might keep the same course and compare two levels of inertia.
+An onboarding test might keep movement constant while changing the first
+prompt.
+Write down what an ambiguous result would look like. If the player had trouble
+using the controls, for example, use a short control warm-up before asking the
+route question again. A small test can be repeated without turning into a whole
+production schedule.
+</div></details>
+</section><section class="page" id="page-61" aria-labelledby="title-61">
+  <h2 id="title-61">61 / The observation between attempts</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-08.webp);background-size:100% 800%;background-position:0 57.142857%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">MAKE THE TEST SMALL
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+58
+THE OBSERVATION BETWEEN ATTEMPTS
+FIELD NOTES  /  10.02
+Useful playtest notes distinguish what a person did from what they later
+said. Someone may report that a hint helped even though they turned
+before it appeared. A note about timing makes the apparent contradiction
+useful.
+Record the state when the hesitation happened. Include the visible route,
+the nearby obstacle, and the clue that was on screen. Then ask what the
+player expected before the attempt. That expectation can reveal the rule
+they thought they had learned.
+When two people struggle in different spots, avoid averaging away the
+difference. One might see the cue and misread it; the other might never
+look toward it. Those are different design problems with different fixes.
+</div></details>
+</section><section class="page" id="page-62" aria-labelledby="title-62">
+  <h2 id="title-62">62 / Change one variable</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-08.webp);background-size:100% 800%;background-position:0 71.428571%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">MAKE THE TEST SMALL
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+59
+CHANGE ONE VARIABLE
+FIELD NOTES  /  10.03
+A revised build often changes several things
+together. That makes it hard to tell whether
+improved results came from a new hint,
+easier timing, or clearer geometry. A small
+test lets you hold most of the scene steady
+and change one item at a time.
+For a fictional downhill course, compare a
+larger gate marker with a smaller one while
+keeping gate position fixed. Then test
+position with marker size fixed. If only
+position matters, you may keep the screen
+cleaner by changing the route.
+Use test notes to explain the reason for the final choice, especially when the outcome was
+unexpected. Future you may see only the final geometry and forget why the simpler
+alternative failed.
+</div></details>
+</section><section class="page" id="page-63" aria-labelledby="title-63">
+  <h2 id="title-63">63 / Know when to stop</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-08.webp);background-size:100% 800%;background-position:0 85.714286%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">MAKE THE TEST SMALL
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+60
+KNOW WHEN TO STOP
+FIELD NOTES  /  10.04
+A prototype can answer its question even if the result points away from the
+original idea. There is value in saying that a signal changed what testers noticed
+but did not change the choice they made.
+Define the smallest reasonable stopping condition. It could be two fresh players
+successfully predicting the next move or two different camera settings creating
+observable trade-offs. A short test should guide the next build rather than
+becoming an indefinite study.
+Keep the source build and the few notes someone would need to repeat the test.
+When the larger game changes later, the same small scene can help isolate
+whether the original assumption still holds.
+</div></details>
+</section><section class="page" id="page-64" aria-labelledby="title-64">
+  <h2 id="title-64">64 / Make the first link work</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-08.webp);background-size:100% 800%;background-position:0 100.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">JAM GAMES AFTER THE WEEKEND
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+61
+MAKE THE FIRST LINK WORK
+FIELD NOTES  /  11.01
+People often meet a jam entry through a single tab. A first build that opens
+quickly and explains its controls can keep a good idea from getting lost before
+anyone tries it. A minimal launch path is especially useful for a small team with
+no time for support tickets.
+Try the entry in a fresh session and ask another person to reach play from the
+public page. Notice what they must read, install, or allow. Remove duplicate
+instructions and make any required step explicit.
+Keep a short description of what kind of game it is. A good line gives the player
+an action and a situation: “Steer a failing boat down a river at dusk” is more
+useful than a list of tags alone.
+</div></details>
+</section><section class="page" id="page-65" aria-labelledby="title-65">
+  <h2 id="title-65">65 / Credit follows the build</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-09.webp);background-size:100% 800%;background-position:0 0.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">JAM GAMES AFTER THE WEEKEND
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+62
+CREDIT FOLLOWS THE BUILD
+FIELD NOTES  /  11.02
+A jam team can include people who only contributed for a few hours. A
+good release page still carries those credits forward. Record the name
+each creator wants displayed and the piece they contributed while
+everyone is still reachable.
+When a build uses music, sound, fonts, or stock art, keep a record of the
+permission and its conditions. A license may require a credit, limit
+redistribution, or cover the jam submission but need a different
+agreement for a later release.
+Keep documentation with the project rather than in one person’s memory.
+A short credits and permissions file makes future hosting and coverage
+easier without flooding the game’s title screen with administrative detail.
+</div></details>
+</section><section class="page" id="page-66" aria-labelledby="title-66">
+  <h2 id="title-66">66 / Hosting is its own release</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-09.webp);background-size:100% 800%;background-position:0 14.285714%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">JAM GAMES AFTER THE WEEKEND
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+63
+HOSTING IS ITS OWN RELEASE
+FIELD NOTES  /  11.03
+A team may publish on a jam page and later
+decide to allow a copy elsewhere. Treat those
+as separate release decisions. A public play
+link is useful to a reader, while hosting
+requires a build and an agreement about what
+can be served.
+For a studio arcade, ask what the player needs
+for a successful first run: a build that starts
+from a clean browser, clear controls, and an
+honest note about desktop or mobile support.
+Then confirm the creator wants that specific
+build hosted.
+Keep a path back to the creator’s original page. It gives readers a place to find updates and
+keeps attribution attached when the game travels.
+</div></details>
+</section><section class="page" id="page-67" aria-labelledby="title-67">
+  <h2 id="title-67">67 / Keep the rough edge that matters</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-09.webp);background-size:100% 800%;background-position:0 28.571429%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">JAM GAMES AFTER THE WEEKEND
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+64
+KEEP THE ROUGH EDGE THAT MATTERS
+FIELD NOTES  /  11.04
+A jam project often has one unusual interaction worth carrying forward and
+several rough edges that were never central to it. The first post-jam update
+should preserve the reason people remembered it.
+Ask a new player to describe one moment they would tell someone about.
+Compare that answer with the team’s intended hook. If the two match, make the
+path to that moment clearer. If they differ, see whether the surprise points to an
+idea better than the original plan.
+A smaller revision can be more informative than a full remake. Change the
+introduction, fix the unreliable control, or improve the moment of feedback.
+Watch whether the same core idea survives the cleanup.
+</div></details>
+</section><section class="page" id="page-68" aria-labelledby="title-68">
+  <h2 id="title-68">68 / Play in pairs</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-09.webp);background-size:100% 800%;background-position:0 42.857143%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">A STUDIO’S READING LIST
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+65
+PLAY IN PAIRS
+FIELD NOTES  /  12.01
+Pairing games can expose relationships that an individual spotlight has little
+space to explain. Try Link Loop and Synthopolis as games about routes. One
+asks where an object should go; the other asks what another person thinks your
+route will be.
+Use one question in both games: “What becomes possible once I see the route?”
+A laser redirected by portals may reveal a new use for an old room. A newly
+discovered ledge may create an escape line. The similarities make the
+differences meaningful.
+Write a short note after each session. Focus on what changed in your planning
+and what let you notice it. That comparison can become a stronger entry point
+for a game discussion than a score.
+</div></details>
+</section><section class="page" id="page-69" aria-labelledby="title-69">
+  <h2 id="title-69">69 / Watch when a team speeds up</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-09.webp);background-size:100% 800%;background-position:0 57.142857%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">A STUDIO’S READING LIST
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+66
+WATCH WHEN A TEAM SPEEDS UP
+FIELD NOTES  /  12.02
+Pair Hubble Bubble with Octopus Restaurant and watch who reaches for
+the first waiting task. Each game starts with a familiar workplace, but the
+first game spreads the crew through a shared room while the second
+makes motion itself a shared problem.
+Play with more than one group if you can. One group may talk through a
+route, another may invent visible hand signals by moving toward an object,
+and a third may simply split the space. The useful observation is when the
+game makes a strategy obvious.
+After a session, ask which moment first felt coordinated. A small success,
+such as passing an object without being asked, can explain what the design
+did well.
+</div></details>
+</section><section class="page" id="page-70" aria-labelledby="title-70">
+  <h2 id="title-70">70 / Compare what persists</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-09.webp);background-size:100% 800%;background-position:0 71.428571%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">A STUDIO’S READING LIST
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+67
+COMPARE WHAT PERSISTS
+FIELD NOTES  /  12.03
+Pair a fighting run in Pitu or Draftfall with a
+season in Emu Empire: Dynasty. Each format
+separates immediate action from its later
+consequences. Look at what carries forward:
+surviving party members, stronger
+combinations, or a province supported by one
+early investment.
+A long-term decision needs a way back into
+memory. A run summary, a visible road, or an
+item still in use can connect a present result
+to a past choice. A repeated menu of numbers
+might conceal the same cause.
+Try telling the story backward. Begin at a result and identify the first choice that made it
+more likely. The distance between those events is part of the pleasure of these systems.
+</div></details>
+</section><section class="page" id="page-71" aria-labelledby="title-71">
+  <h2 id="title-71">71 / Four routes back into the issue</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-09.webp);background-size:100% 800%;background-position:0 85.714286%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">A STUDIO’S READING LIST
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+68
+FOUR ROUTES BACK INTO THE ISSUE
+FIELD NOTES  /  12.04
+For motion, return to A Rocket’s Intensity Classic and watch the line after a turn.
+For visibility, revisit Labyrinth of Aetheria and ask what the map can tell you
+before the next door opens. For cooperation, watch which task comes into focus
+when a friend takes the other station.
+For growth, follow the first useful crossing in Forage Ahead and see how much
+of the world opens to an ordinary building material. Games that feel very
+different can share the habit of making a new option visible.
+Use the play directory in the original issue to reach the games. The useful notes
+come from the moments you actually try: the first corner, the uncertain chest,
+the improvised handoff, and the first successful crossing.
+</div></details>
+</section><section class="page" id="page-72" aria-labelledby="title-72">
+  <h2 id="title-72">72 / Keep a record of the build</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-09.webp);background-size:100% 800%;background-position:0 100.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">FROM ISSUE TO ISSUE
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+69
+KEEP A RECORD OF THE BUILD
+FIELD NOTES  /  13.01
+An issue is a record of what readers could see at a point in time. A playable
+demo may become a full release. A press kit can move. A studio prototype may
+get a new home. The value of documenting the edition is that readers can still
+tell which build an article described.
+Keep a dated source note with a release page and a short description of what
+was available. If a link moves, update the archive without rewriting old coverage
+to suggest a new mode was already present.
+A clear difference between a dated claim and a current access link gives a
+monthly magazine room to stay useful without pretending every page reports
+the same moment.
+</div></details>
+</section><section class="page" id="page-73" aria-labelledby="title-73">
+  <h2 id="title-73">73 / Ask one better question</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-10.webp);background-size:100% 400%;background-position:0 0.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">FROM ISSUE TO ISSUE
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+70
+ASK ONE BETTER QUESTION
+FIELD NOTES  /  13.02
+A good interview question starts with something visible in the game. Ask
+why a camera follows a certain route, why a character’s warning is sound
+rather than text, or why an especially difficult move appears where it does.
+The answer can get beyond a general description of the feature.
+Leave room for a designer to correct the premise. Sometimes the difficult
+moment was a consequence of another constraint. Those explanations
+show how real games get made with schedules, budgets, and tools as part
+of the design.
+When a developer has no time for an interview, a focused note can still
+help a reader see the choice in action. Write from what is public and
+distinguish a reading of the design from a claim about the team’s intention.
+</div></details>
+</section><section class="page" id="page-74" aria-labelledby="title-74">
+  <h2 id="title-74">74 / Make a link earn its line</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-10.webp);background-size:100% 400%;background-position:0 33.333333%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">FROM ISSUE TO ISSUE
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+71
+MAKE A LINK EARN ITS LINE
+FIELD NOTES  /  13.03
+A play directory can do more than collect
+addresses. A reader benefits from knowing
+whether a page opens a free browser demo, a
+paid desktop game, or a build that is still
+changing. That information shapes whether
+someone tries it immediately or saves the link
+for later.
+Keep printed addresses complete enough to
+type. A digital link can use the same visible
+title and still open the exact page with one
+tap. Choose destinations that a reader can
+recognize without needing an account in a
+private workspace.
+Check that a link opens for a person who has never visited the platform. A developer’s
+dashboard is a real page, but it cannot do the job of a public play link.
+</div></details>
+</section><section class="page" id="page-75" aria-labelledby="title-75">
+  <h2 id="title-75">75 / Keep the next question open</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-10.webp);background-size:100% 400%;background-position:0 66.666667%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">FROM ISSUE TO ISSUE
+PLAY / SIGNAL
+DRUNK YETI STUDIO   /   ISSUE 01   /   DECEMBER 2026
+72
+KEEP THE NEXT QUESTION OPEN
+FIELD NOTES  /  13.04
+The first December issue began with one editorial idea: a game’s first move can
+tell you what the game believes is worth noticing. That idea connects a dungeon
+chest, a restaurant shift, a bridge, and a rocket’s line through rocks.
+A monthly magazine can return to those games when something changes and
+introduce a different group when a new theme asks for it. The strongest
+follow-up is a question readers can take back into a game themselves.
+For this edition, end with one concrete thing to watch the next time you play.
+Look for the first clue that helps you revise a plan. That clue could be a trace
+behind the ship, a friend’s movement, or a newly visible route across water.
+</div></details>
+</section><section class="page" id="page-76" aria-labelledby="title-76">
+  <h2 id="title-76">76 / Back cover</h2>
+  <div class="sheet"><div class="sheet-media poster" aria-hidden="true" style="background-image:url(pages/strip-10.webp);background-size:100% 400%;background-position:0 100.000000%"></div></div>
+  <details><summary>Page text and links</summary><div class="transcript">KEEP PLAYING
+Games and the choices that make them.
+www.drunkyetistudio.com
+</div><ul><li><a href="https://www.drunkyetistudio.com/">https://www.drunkyetistudio.com/</a></li></ul></details>
+</section></main></div>
+<footer><nav class="actions" aria-label="Issue downloads and purchase"><a class="buy" href="https://www.lulu.com/shop/drunk-yeti-studio/play-signal/paperback/product-kvqgndw.html">Buy the coated magazine ↗</a><a href="play-signal-01-extended.pdf" download>Free PDF</a><a href="play-signal-01-extended.epub" download>Free EPUB</a><a href="../">Magazine edition</a><a href="../../">All magazines</a></nav></footer>
+<script>
+(() => {
+ const reader = document.querySelector('#reader');
+ const area = document.querySelector('#reading-area');
+ const full = document.querySelector('#fullscreen');
+ function showFullLabel() {
+  full.textContent = document.fullscreenElement === area || area.classList.contains('is-full') ? 'Exit full screen' : 'Full screen';
+ }
+ function setFallback(active) {
+  area.classList.toggle('is-full',active);
+  document.body.classList.toggle('reader-full',active);
+  showFullLabel();
+  if (active && mode === 'scroll') moveTo(current);
+ }
+ full.addEventListener('click',async () => {
+  if (document.fullscreenElement === area) {await document.exitFullscreen();return;}
+  if (area.classList.contains('is-full')) {setFallback(false);return;}
+  try {
+   if (!area.requestFullscreen) throw Error('fullscreen unavailable');
+   await area.requestFullscreen();
+  } catch (_) {setFallback(true);}
+ });
+ document.addEventListener('fullscreenchange',() => {
+  showFullLabel();
+  if (document.fullscreenElement === area && mode === 'scroll') moveTo(current);
+ });
+ addEventListener('keydown',event => {
+  if (event.key === 'Escape' && area.classList.contains('is-full')) setFallback(false);
+ });
+ const pages = [...reader.querySelectorAll('.page')];
+ const prev = document.querySelector('#prev');
+ const next = document.querySelector('#next');
+ const jump = document.querySelector('#jump');
+ const position = document.querySelector('#position');
+ const flip = document.querySelector('#flip');
+ const scroll = document.querySelector('#scroll');
+ const wide = matchMedia('(min-width: 850px)');
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+ const last = pages.length - 1;
+ let mode = 'flip', current = 0, touchStart = null, frame = 0, scrollTarget = null;
+ const bound = index => Math.max(0, Math.min(last, index));
+ const firstOfSpread = index => wide.matches && index > 0 && index < last && index % 2 === 0 ? index - 1 : index;
+ const hasSpread = index => mode === 'flip' && wide.matches && index > 0 && index < last;
+ function updateControls() {
+  const start = mode === 'flip' ? firstOfSpread(current) : current;
+  const end = start + Number(hasSpread(start));
+  prev.disabled = start === 0;
+  next.disabled = end === last;
+  jump.value = current;
+  position.value = end === start ? (start + 1) + ' / ' + pages.length : (start + 1) + '–' + (end + 1) + ' / ' + pages.length;
+ }
+ function draw(direction = 0) {
+  const start = firstOfSpread(current);
+  const spread = hasSpread(start);
+  reader.dataset.mode = mode;
+  reader.dataset.wide = String(spread);
+  flip.setAttribute('aria-pressed', String(mode === 'flip'));
+  scroll.setAttribute('aria-pressed', String(mode === 'scroll'));
+  for (let i = 0; i < pages.length; i++) {
+   const page = pages[i], sheet = page.querySelector('.sheet');
+   page.hidden = mode === 'flip' && i !== start && !(spread && i === start + 1);
+   sheet.classList.remove('turn-next', 'turn-prev');
+   const image = page.querySelector('img');
+   if (image && mode === 'flip' && i >= start - 1 && i <= start + 2) image.loading = 'eager';
+   if (!page.hidden && mode === 'flip' && direction && !reduced.matches) {
+    void sheet.offsetWidth;
+    sheet.classList.add(direction > 0 ? 'turn-next' : 'turn-prev');
+   }
+  }
+  updateControls();
+ }
+ function hash() {
+  const match = location.hash.match(/^#page-(\d+)$/);
+  return match ? bound(Number(match[1]) - 1) : 0;
+ }
+ function remember() { history.replaceState(null, '', '#page-' + (current + 1)); }
+ function moveTo(index, direction = 0, animateScroll = false) {
+  current = bound(index);
+  remember();
+  if (mode === 'flip') draw(direction);
+  else {
+   scrollTarget = current;
+   pages[current].scrollIntoView({behavior: animateScroll && !reduced.matches ? 'smooth' : 'instant', block:'start'});
+   updateControls();
+  }
+ }
+ function step(direction) {
+  const start = mode === 'flip' ? firstOfSpread(current) : current;
+  const count = direction > 0 && hasSpread(start) ? 2 : 1;
+  const index = bound(start + direction * count);
+  if (index !== start) moveTo(index, direction, true);
+ }
+ function setMode(nextMode) {
+  if (mode === nextMode) return;
+  scrollTarget = null;
+  mode = nextMode;
+  draw();
+  if (mode === 'scroll') moveTo(current);
+  else reader.scrollIntoView({behavior:'instant', block:'start'});
+ }
+ document.documentElement.classList.add('js');
+ current = hash();
+ draw();
+ prev.addEventListener('click', () => step(-1));
+ next.addEventListener('click', () => step(1));
+ jump.addEventListener('change', () => moveTo(Number(jump.value), Math.sign(Number(jump.value) - current), true));
+ flip.addEventListener('click', () => setMode('flip'));
+ scroll.addEventListener('click', () => setMode('scroll'));
+ wide.addEventListener('change', () => { if (mode === 'flip') draw(); });
+ addEventListener('hashchange', () => moveTo(hash()));
+ function trackScroll() {
+  if (mode !== 'scroll' || frame) return;
+  frame = requestAnimationFrame(() => {
+   frame = 0;
+   if (mode !== 'scroll') return;
+   const line = document.querySelector('.tools').getBoundingClientRect().bottom + 24;
+   if (scrollTarget !== null) {
+    const target = pages[scrollTarget];
+    const rect = target.getBoundingClientRect();
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    const scroller = document.fullscreenElement === area || area.classList.contains('is-full') ? area : document.scrollingElement;
+    if (scroller.scrollTop <= 1 || Math.abs(rect.top - margin) <= 12 || scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) scrollTarget = null;
+    else return;
+   }
+   let index = pages.findIndex(page => page.getBoundingClientRect().bottom > line);
+   if (index < 0) index = last;
+   if (index !== current) {current = index; remember(); updateControls();}
+  });
+ }
+ addEventListener('scroll',trackScroll,{passive:true});
+ area.addEventListener('scroll',trackScroll,{passive:true});
+ for (const event of ['wheel','touchstart']) addEventListener(event, () => { if (mode === 'scroll') scrollTarget = null; }, {passive:true});
+ reader.addEventListener('pointerdown', event => {
+  if (mode === 'flip' && event.pointerType === 'touch' && event.target.closest('.sheet')) touchStart = [event.clientX,event.clientY];
+ });
+ reader.addEventListener('pointerup', event => {
+  if (!touchStart) return;
+  const dx = event.clientX - touchStart[0], dy = event.clientY - touchStart[1];
+  touchStart = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+ });
+ reader.addEventListener('pointercancel', () => {touchStart = null;});
+ addEventListener('keydown', event => {
+  if (mode !== 'flip' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
+      event.target.closest?.('input, select, textarea, button, a, summary, [contenteditable]')) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+   event.preventDefault();
+   step(event.key === 'ArrowRight' ? 1 : -1);
+  }
+ });
+})();
+</script></body></html>
