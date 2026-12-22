@@ -64,7 +64,7 @@ def build(page, write, pages, products, posts, catalog):
             add(url,title,description,'product','Game development tool',retro_maker.KEYWORDS)
         elif url == navigation.GUIDE:
             add(url,title,description,'support','Maker guide','install setup tutorial instructions getting started scripting code commands 3D OBJ model import')
-            add(url+'#scripting','Scripting in Retro Maker','Add rewards, triggers, timers and conditions with an editable example.','support','Script reference','retro maker 2.1 scripting event script programming variables')
+            add(url+'#scripting','Scripting in Retro Maker','Add rewards, triggers, timers and conditions with an editable example.','support','Script reference','retro maker 2.2 2.1 scripting event script programming variables')
             add(url+'#models','Import a 3D model into Retro Maker','Load a Wavefront OBJ and place props on an N64 island.','support','OBJ tutorial','retro maker n64 obj import models meshes 3d')
         elif edition := card_games.BY_URL.get(url):
             label = 'Playing deck' if 'suits' in edition else 'Card game'
@@ -115,7 +115,7 @@ def build(page, write, pages, products, posts, catalog):
         <input type="search" id="site-query" name="q" placeholder="Search games, tools, guides and support" maxlength="120" required>
         <button class="button ink" type="submit">Search</button>
     </form>
-    <div class="dy-jumps"><a href="/tools/retro-maker/">Retro Maker 2.1</a><a href="/roms/">ROMs &amp; emulation</a><a href="/play/">Play online</a><a href="/explore/">Browse the directory</a></div>
+    <div class="dy-jumps"><a href="/tools/retro-maker/">Retro Maker 2.2</a><a href="/roms/">ROMs &amp; emulation</a><a href="/play/">Play online</a><a href="/explore/">Browse the directory</a></div>
     <div data-search-results>
         <p role="status" data-search-status>Enter a title, topic, or platform.</p>
         <ol class="site-search-list" data-search-list></ol>

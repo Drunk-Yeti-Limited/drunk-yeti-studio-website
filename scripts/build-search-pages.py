@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build crawlable collections from the same catalog as the interactive homepage."""
 from pathlib import Path
-import json, html
+import json, html, re
 from urllib.parse import urlparse
 import game_coverage
 import short_films
@@ -114,6 +114,8 @@ def main():
             store_label = 'Wishlist on Steam' if c.get('storefront') == 'Steam' and c.get('releaseStatus') == 'Coming soon' else 'Get it on Google Play' if c.get('storefront') == 'Google Play' else 'View on Steam' if c.get('storefront') == 'Steam' else 'View on Microsoft Store' if c.get('storefront') == 'Microsoft Store' else 'View on itch.io'
             alternate = microsoft_by_game.get(destination) if slug == "games" and c.get("storefront") is None else None
             alternate_link = store_link(alternate, "Get it from Microsoft", "release") if alternate else ""
+            if is_android and c.get('packageId') == 'com.drunkyeti.ortegasauce':
+                alternate_link += '<p><a href="https://reviews.handdaily.com/games/ortega-sauce-alexandria/">Read the Hand Daily Reviews feature ↗</a></p>'
             markup.append(
                 f'<article><a href="{esc(destination, quote=True)}"><img src="{esc(img, quote=True)}" '
                 f'alt="" loading="lazy" width="315" height="250"><h2>{esc(c["title"])}</h2></a>'
@@ -239,6 +241,18 @@ def main():
     urls.extend(retro_collection.build(recorded_page, write, ORIGIN))
     urls.append(retro_maker.build(recorded_page, write, ORIGIN))
     urls.append(retro_maker.guide(recorded_page,write,ORIGIN))
+    # Magazine issues are hand-authored; discover their canonical public pages
+    # so future issues survive daily sitemap and search regeneration.
+    for magazine in sorted((R/'magazines').rglob('index.html')):
+        url = '/' + magazine.parent.relative_to(R).as_posix() + '/'
+        source = magazine.read_text()
+        meta = IndexMetadata(source)
+        if not meta.noindex and meta.canonical == ORIGIN + url:
+            title = re.search(r'<title>(.*?)</title>', source, re.S)
+            description = re.search(r'<meta name="description" content="([^"]+)"', source)
+            if title and description:
+                search_pages[url] = (html.unescape(title.group(1)).split(' · Drunk Yeti Studio')[0], html.unescape(description.group(1)))
+                urls.append(url)
     urls.append(navigation.directory(recorded_page,write,search_pages,ORIGIN))
     navigation.update_static()
     urls = list(dict.fromkeys(urls))

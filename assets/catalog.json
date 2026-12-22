@@ -26,7 +26,10 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzM0Mzg2NzQyLnBuZw==/315x250%23c/6qWRU5.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "verified",
+    "platforms": [
+      "windows"
+    ]
   },
   {
     "title": "XERO: Skyline Relay (Unreal Edition)",
@@ -37,7 +40,10 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzM0Mzg2NjU5LnBuZw==/315x250%23c/%2FKpPle.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "verified",
+    "platforms": [
+      "windows"
+    ]
   },
   {
     "title": "Frontiers: The Unreal Collection",
@@ -48,7 +54,10 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzM0Mzg2NjYyLnBuZw==/315x250%23c/HviMfd.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "verified",
+    "platforms": [
+      "windows"
+    ]
   },
   {
     "title": "Emu Empire: Dynasty (Unity Edition)",
@@ -59,62 +68,80 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzM0Mzg2Njc2LnBuZw==/315x250%23c/YbG8L8.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "verified",
+    "platforms": [
+      "windows"
+    ]
   },
   {
     "title": "A Rocket's Intensity Classic (GameMaker Edition)",
     "url": "https://drunkyeti.itch.io/a-rockets-intensity-classic",
     "image": "./assets/covers/a-rockets-intensity-classic.webp",
     "description": "Thread an asteroid field and string together a trail of beacons on the flight home.",
-    "category": "Tools",
+    "category": "Games",
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzM0Mzg2NjE1LnBuZw==/315x250%23c/HbNlsL.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "verified",
+    "platforms": [
+      "windows"
+    ]
   },
   {
     "title": "Avalanca Classic (GameMaker Edition)",
     "url": "https://drunkyeti.itch.io/avalanca-classic",
     "image": "./assets/covers/avalanca-classic.webp",
     "description": "Carve through a blizzard and outrun an avalanche before trading snowy gates for island flags.",
-    "category": "Tools",
+    "category": "Games",
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzM0Mzg2NTQxLnBuZw==/315x250%23c/%2FaFtiH.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "verified",
+    "platforms": [
+      "windows"
+    ]
   },
   {
     "title": "Dillingham Classic (GameMaker Edition)",
     "url": "https://drunkyeti.itch.io/dillingham-classic",
     "image": "./assets/covers/dillingham-classic.webp",
     "description": "Work the salmon line on the waterfront, then design a two-player route in Classic Workshop.",
-    "category": "Tools",
+    "category": "Games",
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzM0Mzg2NTAzLnBuZw==/315x250%23c/6ibazC.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "verified",
+    "platforms": [
+      "windows"
+    ]
   },
   {
     "title": "AR3NA Classic (GameMaker Edition)",
     "url": "https://drunkyeti.itch.io/ar3na-classic",
     "image": "./assets/covers/ar3na-classic.webp",
     "description": "Leap from the curved arena into the water and chase the tide relay beneath the city lights.",
-    "category": "Tools",
+    "category": "Games",
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzM0Mzg1OTY4LnBuZw==/315x250%23c/J0Klkf.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "verified",
+    "platforms": [
+      "windows"
+    ]
   },
   {
     "title": "XERO Classic (GameMaker Edition)",
     "url": "https://drunkyeti.itch.io/xero-classic",
     "image": "./assets/covers/xero-classic.webp",
     "description": "Fly the skyline by jetpack, trade the rooftops for a motorcycle and face the dragon over the city.",
-    "category": "Tools",
+    "category": "Games",
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzM0Mzg1ODY4LnBuZw==/315x250%23c/QlUze2.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "verified",
+    "platforms": [
+      "windows"
+    ]
   },
   {
     "title": "Forage Ahead",
@@ -637,7 +664,7 @@
     "title": "Kingdom Kitty II: The Silent Bell",
     "url": "https://drunkyeti.itch.io/pocket-pandemonium-soundtrack",
     "image": "./assets/covers/pocket-pandemonium-soundtrack.webp",
-    "description": "hree cats, a broken breakfast bell and eight districts to wake",
+    "description": "Three cats, a broken breakfast bell and eight districts to wake",
     "category": "Games",
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMyNzYzODU1LnBuZw==/315x250%23c/PkDUYD.png",
@@ -920,7 +947,7 @@
     "frostpassCheck": "unavailable"
   },
   {
-    "title": "Cross World Overdive",
+    "title": "Cross World Overdrive",
     "url": "https://drunkyeti.itch.io/crossworld-overdive",
     "image": "./assets/covers/crossworld-overdive.webp",
     "description": "Land, Water and Air racer",
@@ -928,7 +955,11 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxNDAwMjQ2LnBuZw==/315x250%23c/cArTzQ.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "unavailable",
+    "platforms": [
+      "windows",
+      "linux"
+    ]
   },
   {
     "title": "Sixfold",
@@ -1074,7 +1105,7 @@
     "frostpassCheck": "unavailable"
   },
   {
-    "title": "Orbitbreak: Alien Frontier is built.",
+    "title": "Clock Out, Ghost In",
     "url": "https://drunkyeti.itch.io/orbitbreak-alien-frontier-is-built",
     "image": "./assets/covers/orbitbreak-alien-frontier-is-built.webp",
     "description": "Train your past selves to hold the office together. Clock out. Leave a ghost.",
@@ -1082,7 +1113,12 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxMDU1ODM1LnBuZw==/315x250%23c/BqsIyR.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "unavailable",
+    "platforms": [
+      "windows",
+      "linux",
+      "macos"
+    ]
   },
   {
     "title": "Desktop Impact",

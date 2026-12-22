@@ -109,7 +109,7 @@ def build(page, write, origin):
     </section>
     <section class="wide rom-help"><h2>How to play</h2>
     <div><h3>In your browser</h3><p>Choose <a href="/roms/play/">Game Boy</a> or
-    <a href="/roms/play-nes/">NES</a>. Press Enter to start, use the arrow keys to move, Z to fire,
+    <a href="/roms/play-nes/">NES</a> · <a href="/roms/play-nes/terms.txt">NES ROM release terms</a>. Press Enter to start, use the arrow keys to move, Z to fire,
     X for a burst or pulse and Space to pause. On a phone, use the on-screen controls.</p>
     <p>Game Boy progress saves in this browser. On NES, press Shift at the title to choose a difficulty.
     Keep the tab open to keep your run.</p></div>

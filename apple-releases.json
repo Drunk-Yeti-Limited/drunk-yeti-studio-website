@@ -30,5 +30,11 @@
       "url": "https://reviews.handdaily.com/games/ortega-sauce-alexandria/",
       "label": "Read the Hand Daily Reviews feature ↗"
     }
+  },
+  {
+    "name": "Hexfold Hold’em",
+    "url": "https://apps.apple.com/us/app/hexfold-holdem/id6835485119?mt=12",
+    "image": "/assets/google-play/com.hexfold.holdem.png",
+    "description": "Six-suit simulated poker for Mac; check the App Store for system requirements and age restrictions."
   }
 ]

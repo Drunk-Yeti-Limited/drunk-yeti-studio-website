@@ -33,7 +33,6 @@ jobs:
         run: python -m pip install --disable-pip-version-check 'Pillow>=11,<13'
       - name: Refresh public catalogs
         id: refresh
-        continue-on-error: true
         run: python scripts/prepare-assets.py
       - name: Validate catalogs and artwork references
         run: |
@@ -51,19 +50,30 @@ jobs:
                           image.verify()
               print(f'{name}: {len(cards)} entries verified')
           PY
+      - name: Check generated site and protected routes
+        run: |
+          python -m unittest discover -s scripts/tests -p 'test_store_featured.py'
+          python -m unittest discover -s scripts/tests -p 'test_catalog_retention.py'
+          python -m unittest discover -s scripts/tests -p 'test_search_pages.py'
+          python -m unittest discover -s scripts/tests -p 'test_studio_routes.py'
       - name: Commit changed catalog files
         id: commit
         run: |
           git add -- google-play-releases.json assets/itch-releases.json news.json news-drafts.json news
-          git add -- index.html desktop-buddy/index.html games android steam windows tools assets/index.html mods soundtracks os comics about help play create worlds press search sitemap.xml robots.txt
+          git add -- 404.html index.html desktop-buddy/index.html games android steam windows tools assets/index.html mods soundtracks os comics about help play create worlds press search sitemap.xml robots.txt
           # The generator also updates these public collections. Stage only known output paths.
-          for path in apple explore roms tabletop privacy; do
+          for path in apple explore roms tabletop privacy roblox short-films gifs magazines; do
             if [ -d "$path" ]; then git add -- "$path"; fi
           done
           git status --short
           git add -- assets/catalog.json assets/catalog-meta.json assets/merch.json assets/merch-meta.json assets/covers assets/site-search.json
           if [ -d assets/merch ]; then git add -- assets/merch; fi
           if [ -d assets/google-play ]; then git add -- assets/google-play; fi
+          if ! git diff --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
+            echo '::error::Unexpected generated paths remain outside the reviewed output allowlist.'
+            git status --short
+            exit 1
+          fi
           if git diff --cached --quiet; then
             echo 'No content changes.'
             exit 0
@@ -87,7 +97,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
       - name: Report a source refresh failure
-        if: steps.refresh.outcome == 'failure'
+        if: steps.refresh.outputs.source_warning == 'true'
         run: |
           echo '::error::A storefront could not refresh. Valid changes from other sources were saved; the failed source retained its previous catalog. See the refresh log.'
           exit 1

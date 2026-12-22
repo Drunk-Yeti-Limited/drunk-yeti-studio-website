@@ -1,0 +1,65 @@
+{
+  "https://drunkyeti.itch.io/a-rockets-intensity-classic": {
+    "platforms": [
+      "windows"
+    ]
+  },
+  "https://drunkyeti.itch.io/avalanca-classic": {
+    "platforms": [
+      "windows"
+    ]
+  },
+  "https://drunkyeti.itch.io/dillingham-classic": {
+    "platforms": [
+      "windows"
+    ]
+  },
+  "https://drunkyeti.itch.io/ar3na-classic": {
+    "platforms": [
+      "windows"
+    ]
+  },
+  "https://drunkyeti.itch.io/xero-classic": {
+    "platforms": [
+      "windows"
+    ]
+  },
+  "https://drunkyeti.itch.io/goat-nuclear-clicker": {
+    "platforms": [
+      "windows"
+    ]
+  },
+  "https://drunkyeti.itch.io/xero-skyline-relay": {
+    "platforms": [
+      "windows"
+    ]
+  },
+  "https://drunkyeti.itch.io/frontiers-unreal": {
+    "platforms": [
+      "windows"
+    ]
+  },
+  "https://drunkyeti.itch.io/emu-empire-dynasty": {
+    "platforms": [
+      "windows"
+    ]
+  },
+  "https://drunkyeti.itch.io/orbitbreak-alien-frontier-is-built": {
+    "title": "Clock Out, Ghost In",
+    "platforms": [
+      "windows",
+      "linux",
+      "macos"
+    ]
+  },
+  "https://drunkyeti.itch.io/crossworld-overdive": {
+    "title": "Cross World Overdrive",
+    "platforms": [
+      "windows",
+      "linux"
+    ]
+  },
+  "https://drunkyeti.itch.io/pocket-pandemonium-soundtrack": {
+    "description": "Three cats, a broken breakfast bell and eight districts to wake"
+  }
+}

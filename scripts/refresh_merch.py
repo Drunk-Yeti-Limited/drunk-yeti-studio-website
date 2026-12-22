@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from urllib.request import urlopen
 from PIL import Image
+from catalog_retention import retain_missing, reviewed_retirements
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOP = 'https://www.redbubble.com/people/drunkyeti/shop'
@@ -86,8 +87,9 @@ def refresh_merch():
             found, next_url = parse_shop(response.read().decode('utf-8'))
         cards.extend(found)
     cards = list({p['id']: p for p in cards}.values())
-    if not cards or len(cards) < len(previous) * .75:
-        raise RuntimeError('Empty or incomplete shop response; existing merch catalog retained')
+    if not cards:
+        raise RuntimeError('Empty shop response; existing merch catalog retained')
+    cards, retained = retain_missing(cards, previous, lambda p: p['id'], reviewed_retirements('redbubble'))
     (ROOT / 'assets/merch').mkdir(parents=True, exist_ok=True)
 
     def cover(card):
@@ -116,7 +118,9 @@ def refresh_merch():
     # A shop/schema failure never replaces the catalog. CDN failures retain
     # cached thumbnails or the public image URLs from that same shop response.
     with ThreadPoolExecutor(max_workers=4) as pool:
-        warnings = [warning for warning in pool.map(cover, cards) if warning]
+        warnings = [warning for warning in pool.map(cover, [c for c in cards if c['id'] not in retained]) if warning]
+    if retained:
+        warnings.insert(0, f'Shop omitted {len(retained)} prior items; retained until reviewed: ' + ', '.join(retained))
     changed = atomic_json(output, cards)
     if changed or not (ROOT / 'assets/merch-meta.json').exists():
         atomic_json(ROOT / 'assets/merch-meta.json', dict(source=SHOP, count=len(cards),

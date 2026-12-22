@@ -49,3 +49,18 @@ class StoreFeatured(unittest.TestCase):
         self.assertEqual(press.count('https://pemo.jp/dev-now-mochikomi-mail-14/'),1)
         self.assertEqual(press.count('https://steamturkey.com/forage-ahead-android-25-ada/'),1)
         self.assertIn('/magazines/', Links((ROOT/'worlds/index.html').read_text()).links)
+
+    def test_historical_routes_and_homepage(self):
+        home=(ROOT/'index.html').read_text()
+        self.assertIn('id="xero-steam-release"',home)
+        self.assertIn('<a href="/games/">Games</a>',home)
+        self.assertEqual(home.count('GAME DEVELOPMENT  /  VERSION 2.2'),1)
+        featured=home.split('id="featured"',1)[1].split('</section>',1)[0]
+        for slug in ('snowlight','ar3na','klay-karts','avalanca'):
+            self.assertIn('/games/'+slug+'/',featured)
+        self.assertIn('/roms/play-nes/terms.txt',Links((ROOT/'roms/index.html').read_text()).links)
+        sitemap=(ROOT/'sitemap.xml').read_text()
+        index=json.loads((ROOT/'assets/site-search.json').read_text())
+        for route in ('/magazines/','/magazines/issue-01/','/roblox/'):
+            self.assertIn('https://www.drunkyetistudio.com'+route,sitemap)
+            self.assertTrue(any(row['url']==route for row in index))

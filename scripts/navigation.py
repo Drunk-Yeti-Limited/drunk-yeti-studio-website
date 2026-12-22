@@ -18,9 +18,13 @@ def anchor(title, url, path=''):
     return f'<a href="{esc(url,quote=True)}"{attr}>{esc(title)}</a>'
 
 def header(path):
-    links = ''.join(anchor(label, url, path) for label,url in [
-        ('Play','/play/'),('Create','/create/'),('Retro Maker',MAKER),('ROMs','/roms/'),('Tabletop','/tabletop/'),('Worlds','/worlds/')])
+    direct = [('Play','/play/'),('Create','/create/'),('Retro Maker',MAKER),('ROMs','/roms/'),('Tabletop','/tabletop/'),('Worlds','/worlds/')]
+    if path == '/':
+        direct = [('Games','/games/'),('Play','/play/'),('Create','/create/'),('Retro Maker',MAKER),('ROMs','/roms/'),('Tabletop','/tabletop/'),('Worlds','/worlds/')]
+    links = ''.join(anchor(label, url, path) for label,url in direct)
     groups = ''.join('<div><strong>'+esc(label)+'</strong>'+''.join(anchor(t,u,path) for t,u in items)+'</div>' for label,items in GROUPS)
+    if path == '/':
+        groups = groups.replace('Retro Maker 2.1', 'Retro Maker 2.2')
     return f"""<header class="dy-head"><div class="dy-bar">
     <a class="dy-brand" aria-label="Drunk Yeti Studio home" href="/"><img src="/assets/account-logo.webp" width="49" height="42" alt=""><span>DRUNK YETI<small>STUDIO</small></span></a>
     <nav class="dy-direct" aria-label="Main navigation">{links}</nav>
@@ -33,7 +37,7 @@ def header(path):
 def directory(page,write,pages,origin):
     """Use generator metadata so new product and article routes show up automatically."""
     groups = [('Games',('games','play','roms','mods')),('Tools & assets',('create','tools','assets','os')),
-              ('Tabletop & toys',('tabletop',)),('Comics & media',('comics','worlds','short-films','soundtracks','gifs')),
+              ('Tabletop & toys',('tabletop',)),('Comics & media',('comics','worlds','short-films','soundtracks','gifs','magazines')),
               ('Platforms',('windows','steam','android','apple')),('News',('news',)),('Studio & help',())]
     entries = [[] for _ in groups]
     allpages = {**pages, '/desktop-buddy/':('Desktop Buddy',''), '/press/game-coverage/':('Game coverage',''),
@@ -73,7 +77,7 @@ def update_static():
 
 PROMO = """<div class="dy-promo">
 <a class="dy-cover" href="/tools/retro-maker/" aria-label="See the Retro Maker editors"><img src="/tools/retro-maker/cover.png" width="1260" height="1000" alt=""></a>
-<div><span>GAME DEVELOPMENT  /  VERSION 2.1</span><h2><a href="/tools/retro-maker/">Retro Maker</a></h2>
-<p>Build for nine classic consoles. Write a game event or bring your own 3D models to Nintendo 64.</p></div>
+<div><span>GAME DEVELOPMENT  /  VERSION 2.2</span><h2><a href="/tools/retro-maker/">Retro Maker</a></h2>
+<p>Build for nine classic consoles. Write game events, build 3D models for Nintendo 64 and PlayStation, or make 16×16 art.</p></div>
 <div class="dy-promo-actions"><a href="/tools/retro-maker/">Explore Retro Maker →</a><a href="/tools/retro-maker/guide/">Read the guide</a></div>
 </div>"""

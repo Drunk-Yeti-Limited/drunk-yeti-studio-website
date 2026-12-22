@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -18,6 +19,7 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 from PIL import Image
+from catalog_retention import retain_missing, reviewed_retirements
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = 'https://drunkyeti.itch.io/'
@@ -208,6 +210,19 @@ def normalize(card):
                 browser=bool(card.get('browser')), **({'coverSource': card['coverSource']} if card.get('coverSource') else {}))
 
 
+def apply_itch_overrides(card):
+    if urlparse(card['url']).hostname != 'drunkyeti.itch.io':
+        return card
+    category = json.loads((ROOT / 'category-overrides.json').read_text()).get(card['url'])
+    if category:
+        card['category'] = category
+    fields = json.loads((ROOT / 'itch-edition-overrides.json').read_text()).get(card['url'], {})
+    if set(fields) - {'title', 'platforms', 'description'}:
+        raise ValueError('Unsupported itch edition metadata override')
+    card.update(fields)
+    return card
+
+
 def write_if_changed(path, content):
     if path.exists() and path.read_bytes() == content:
         return False
@@ -260,29 +275,37 @@ def main():
         if card['url'] not in seen:
             cards.append(card)
             seen.add(card['url'])
+    old_path = ROOT / 'assets/catalog.json'
+    old = json.loads(old_path.read_text()) if old_path.exists() else []
+    retired = reviewed_retirements('itch')
+    if not cards:
+        raise RuntimeError('Empty itch profile response; existing catalog was preserved.')
+    previous_itch = [c for c in old if urlparse(c['url']).hostname == 'drunkyeti.itch.io']
+    cards, retained = retain_missing(cards, previous_itch, lambda c: c['url'], retired)
+    seen = {c['url'] for c in cards}
     extras_path = ROOT / 'catalog-extras.json'
     if extras_path.exists():
         for extra in json.loads(extras_path.read_text()) + json.loads((ROOT/'google-play-releases.json').read_text()):
             if urlparse(extra['url']).hostname not in ('store.steampowered.com', 'drunkyeti.itch.io', 'play.google.com', 'apps.microsoft.com', 'www.crazygames.com'):
                 raise ValueError('Unsupported extra storefront')
-            if extra['url'] not in seen:
+            if extra['url'] not in seen and extra['url'] not in retired:
                 cards.append(extra)
                 seen.add(extra['url'])
-    old_path = ROOT / 'assets/catalog.json'
-    old = json.loads(old_path.read_text()) if old_path.exists() else []
-    if not cards or len(cards) < len(old) * .75:
-        raise RuntimeError('Profile response appears incomplete; existing catalog was preserved.')
+    cards = [apply_itch_overrides(c) for c in cards]
+    if not cards:
+        raise RuntimeError('Catalog unexpectedly empty; existing catalog was preserved.')
     (ROOT / 'assets/covers').mkdir(parents=True, exist_ok=True)
     previous = {card['url']: card for card in old}
     with ThreadPoolExecutor(max_workers=4) as pool:
         description_warnings = [warning for warning in pool.map(
-            lambda card: refresh_frostpass(card, previous.get(card['url']), args.pages_dir), cards) if warning]
+            lambda card: refresh_frostpass(card, previous.get(card['url']), args.pages_dir) if card['url'] not in retained else None, cards) if warning]
     with ThreadPoolExecutor(max_workers=6) as pool:
         warnings = [warning for warning in pool.map(
-            lambda card: refresh_cover(card, previous.get(card['url'])), cards) if warning]
-    warnings = description_warnings + warnings
+            lambda card: refresh_cover(card, previous.get(card['url'])) if card['url'] not in retained else None, cards) if warning]
+    warnings = ([f'Profile omitted {len(retained)} prior itch listings; retained until reviewed: ' + ', '.join(retained)] if retained else []) + description_warnings + warnings
     from retro_maker import include_release
     include_release(cards)
+    cards = [c for c in cards if c['url'] not in retired]
     frostpass_count = sum(card.get('frostpass') is True for card in cards)
     changed = write_if_changed(old_path, (json.dumps(cards, ensure_ascii=False, indent=2) + '\n').encode())
     categories = dict(sorted(Counter(card['category'] for card in cards).items()))
@@ -311,9 +334,19 @@ if __name__ == '__main__':
             failures.append(name)
             print(f'{name} refresh failed: {error}. Last saved catalog retained.', file=sys.stderr)
     import runpy
-    runpy.run_path(str(ROOT / "scripts/build-search-pages.py"), run_name="__main__")
-    social_output = ROOT / "preview" / "release-social"
-    build_packages(social_output)
-    summarize_new_releases(social_output, previously_published)
+    try:
+        runpy.run_path(str(ROOT / "scripts/build-search-pages.py"), run_name="__main__")
+        social_output = ROOT / "preview" / "release-social"
+        build_packages(social_output)
+        summarize_new_releases(social_output, previously_published)
+    except Exception as error:
+        print(f'Fatal website generation failure: {error}', file=sys.stderr)
+        sys.exit(2)
     if failures:
-        sys.exit(1)
+        # The CI warning is emitted only once generation succeeded. All other
+        # exceptions remain fatal and cannot publish a partially built tree.
+        if output := os.environ.get('GITHUB_OUTPUT'):
+            with open(output, 'a') as report:
+                report.write('source_warning=true\n')
+        else:
+            sys.exit(1)
