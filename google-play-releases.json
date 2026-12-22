@@ -102,5 +102,44 @@
       "Android"
     ],
     "packageId": "com.forageahead.arpg"
+  },
+  {
+    "title": "Pocket Patch — Android",
+    "url": "https://play.google.com/store/apps/details?id=com.drunkyeti.pocketpatch",
+    "image": "./assets/logo.png",
+    "description": "Plant flowers, welcome visitors, and decorate a garden of your own. Available on Google Play for Android.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Google Play",
+    "platforms": [
+      "Android"
+    ],
+    "packageId": "com.drunkyeti.pocketpatch"
+  },
+  {
+    "title": "Comet Kettle — Android",
+    "url": "https://play.google.com/store/apps/details?id=studio.drunkyeti.cometkettle",
+    "image": "./assets/logo.png",
+    "description": "Brew cosmic tea by slinging a comet around planets and into a waiting cup. Available on Google Play for Android.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Google Play",
+    "platforms": [
+      "Android"
+    ],
+    "packageId": "studio.drunkyeti.cometkettle"
+  },
+  {
+    "title": "Parcel Junction — Android",
+    "url": "https://play.google.com/store/apps/details?id=studio.drunkyeti.parceljunction",
+    "image": "./assets/logo.png",
+    "description": "Rotate rails, time cart departures, and deliver every parcel to its depot. Available on Google Play for Android.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Google Play",
+    "platforms": [
+      "Android"
+    ],
+    "packageId": "studio.drunkyeti.parceljunction"
   }
 ]

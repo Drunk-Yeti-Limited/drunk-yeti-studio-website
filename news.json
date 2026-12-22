@@ -497,5 +497,65 @@
         "url": "https://play.google.com/store/apps/developer?id=Drunk+Yeti+Studio"
       }
     ]
+  },
+  {
+    "slug": "com-drunkyeti-pocketpatch-android-launch",
+    "date": "2026-12-22",
+    "title": "Pocket Patch is now on Google Play",
+    "summary": "Pocket Patch is available for Android from Drunk Yeti Studio.",
+    "body": [
+      "Plant flowers, welcome visitors, and decorate a garden of your own.",
+      "Check the Google Play listing for device compatibility, availability, and current release details."
+    ],
+    "links": [
+      {
+        "label": "Get it on Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.drunkyeti.pocketpatch"
+      },
+      {
+        "label": "More Drunk Yeti apps on Google Play",
+        "url": "https://play.google.com/store/apps/developer?id=Drunk+Yeti+Studio"
+      }
+    ]
+  },
+  {
+    "slug": "studio-drunkyeti-cometkettle-android-launch",
+    "date": "2026-12-22",
+    "title": "Comet Kettle is now on Google Play",
+    "summary": "Comet Kettle is available for Android from Drunk Yeti Studio.",
+    "body": [
+      "Brew cosmic tea by slinging a comet around planets and into a waiting cup.",
+      "Check the Google Play listing for device compatibility, availability, and current release details."
+    ],
+    "links": [
+      {
+        "label": "Get it on Google Play",
+        "url": "https://play.google.com/store/apps/details?id=studio.drunkyeti.cometkettle"
+      },
+      {
+        "label": "More Drunk Yeti apps on Google Play",
+        "url": "https://play.google.com/store/apps/developer?id=Drunk+Yeti+Studio"
+      }
+    ]
+  },
+  {
+    "slug": "studio-drunkyeti-parceljunction-android-launch",
+    "date": "2026-12-22",
+    "title": "Parcel Junction is now on Google Play",
+    "summary": "Parcel Junction is available for Android from Drunk Yeti Studio.",
+    "body": [
+      "Rotate rails, time cart departures, and deliver every parcel to its depot.",
+      "Check the Google Play listing for device compatibility, availability, and current release details."
+    ],
+    "links": [
+      {
+        "label": "Get it on Google Play",
+        "url": "https://play.google.com/store/apps/details?id=studio.drunkyeti.parceljunction"
+      },
+      {
+        "label": "More Drunk Yeti apps on Google Play",
+        "url": "https://play.google.com/store/apps/developer?id=Drunk+Yeti+Studio"
+      }
+    ]
   }
 ]
