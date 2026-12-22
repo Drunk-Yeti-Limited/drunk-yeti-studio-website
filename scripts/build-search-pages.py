@@ -4,6 +4,7 @@ from pathlib import Path
 import json, html, re
 from urllib.parse import urlparse
 import game_coverage
+import press_kit
 import short_films
 import retro_games
 import retro_collection
@@ -230,6 +231,7 @@ def main():
     urls.extend(('/gifs/', '/worlds/field-guide/'))
     urls.append(short_films.build(recorded_page, write, ORIGIN))
     urls.append(game_coverage.build(page, write, cards))
+    urls.extend(press_kit.build(recorded_page, write, ORIGIN))
     urls.extend(studio_pages.build(recorded_page, write, cards, products, posts))
     urls.extend(tabletop_site.build(recorded_page, write))
     urls.extend(bookshelf.build_stories(recorded_page, write, ORIGIN))

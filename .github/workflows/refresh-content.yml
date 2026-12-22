@@ -56,13 +56,14 @@ jobs:
           python -m unittest discover -s scripts/tests -p 'test_catalog_retention.py'
           python -m unittest discover -s scripts/tests -p 'test_search_pages.py'
           python -m unittest discover -s scripts/tests -p 'test_studio_routes.py'
+          python -m unittest discover -s scripts/tests -p 'test_press_kit.py'
       - name: Commit changed catalog files
         id: commit
         run: |
           git add -- google-play-releases.json assets/itch-releases.json news.json news-drafts.json news
           git add -- 404.html index.html desktop-buddy/index.html games android steam windows tools assets/index.html mods soundtracks os comics about help play create worlds press search sitemap.xml robots.txt
           # The generator also updates these public collections. Stage only known output paths.
-          for path in apple explore roms tabletop privacy roblox short-films gifs magazines; do
+          for path in apple explore roms tabletop privacy roblox short-films gifs magazines press-kit; do
             if [ -d "$path" ]; then git add -- "$path"; fi
           done
           git status --short

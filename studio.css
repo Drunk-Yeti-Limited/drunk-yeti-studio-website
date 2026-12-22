@@ -132,3 +132,19 @@ body.studio-page{font-family:'Trebuchet MS',Arial,sans-serif}.studio-page header
 
 .tabletop-promo-art { display: block; max-width: 960px; margin: 28px 0; border: 2px solid #14242b; border-radius: 12px; overflow: hidden; background: #14242b; box-shadow: 5px 5px #82dcf5; }
 .tabletop-promo-art img { display: block; width: 100%; max-height: 360px; object-fit: contain; }
+
+/* Editorial media kits: responsive cards using the studio's existing palette. */
+.press-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(20px,4vw,50px);background:#e4f1f2;border:1px solid #14242b;border-radius:14px;padding:clamp(22px,5vw,48px);margin:26px 0 38px}
+.press-hero img{width:100%;height:auto;max-width:100%;object-fit:contain;border:1px solid #14242b;border-radius:8px}
+.press-permission,.press-highlight{background:#f2ecdd;border:1px solid #14242b;padding:clamp(20px,4vw,38px);border-radius:12px;margin:28px 0}
+.press-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px;margin:22px 0 40px}
+.press-card{background:#faf6e9;border:1px solid #14242b;border-radius:12px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.press-card>a{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;background:#dce9e9}
+.press-card>a img{width:100%;height:100%;object-fit:contain}
+.press-card-copy{padding:18px}
+.press-card-copy h3{margin:0 0 8px}
+.press-credit{font-size:.9rem;color:#425359}
+.press-link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 28px;list-style:none;padding:0}
+.press-link-grid li{border-bottom:1px solid #ccd9d7;padding:8px 0}
+.press-card .button,.press-hero .button{max-width:100%;white-space:normal}
+@media(max-width:700px){.press-hero{grid-template-columns:1fr}.press-card-copy{padding:15px}}

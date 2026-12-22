@@ -1,0 +1,25 @@
+A ROCKET’S INTENSITY | VIDEO GAME FACT SHEET
+
+A Rocket’s Intensity is an arcade space-action game from Drunk Yeti Studio. The browser hangar offers missions including Convoy Escort, Dogfight, Survival, Rift Race and Free Flight, with choices of airframes and visual styles. The hosted browser edition is a release candidate; the separately listed Steam edition has its own release information.
+
+Developer/publisher details and current Windows listing: https://store.steampowered.com/app/2376430/
+Studio game page: https://www.drunkyetistudio.com/games/rockets-intensity/
+Hosted browser release candidate: https://arocketsintensity.drunkyetistudio.com/
+Artist/music electronic press kit (separate): https://3ichael7ambert.com/music/a-rockets-intensity/epk/
+
+The browser and Steam editions are separate. Features and controls may vary by build. The Steam gallery filenames below do not establish the exact running version or physical-controller testing.
+
+Journalists, bloggers, reviewers and other editorial publishers are welcome to feature our work and reproduce the studio-owned materials supplied here for editorial coverage. No advance permission is needed; please credit Drunk Yeti Studio and link to the relevant project when practical.
+
+This invitation does not authorize commercial resale of the supplied assets, redistribution of complete games, books or source files, use of third-party material outside its rights, or implying studio endorsement. Ownership stays with the respective rights holders. Nothing here limits lawful editorial use or fair use.
+
+Credit: Drunk Yeti Studio
+Official page: https://www.drunkyetistudio.com/press-kit/a-rockets-intensity/
+Contact: support@drunkyetistudio.com
+
+MEDIA
+A Rocket’s Intensity game logo | arockets-intensity.webp | Official game logo. Not artist/music portraiture.
+A Rocket’s Intensity cover | a-rockets-intensity.webp | Promotional game cover artwork; not a gameplay screenshot.
+Flight over a cloud field | ari-steam-gallery-1.webp | Official Steam release-gallery gameplay image, cloud flight and visible HUD. Build version not supplied.
+Cloud flight | ari-steam-gallery-2.webp | Official Steam release-gallery gameplay image, cloud field and visible HUD. Build version not supplied.
+Built environment | ari-steam-gallery-3.webp | Official Steam release-gallery gameplay image, structures and visible HUD. Build version not supplied.

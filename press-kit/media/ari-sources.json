@@ -1,0 +1,26 @@
+[
+  {
+    "file": "/press-kit/media/ari-steam-gallery-1.webp",
+    "officialSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2376430/ss_32e11702a0b43d9d27c9739604164f4c870b1d83.1920x1080.jpg?t=1797800603",
+    "originalWidth": 1920,
+    "originalHeight": 1067,
+    "width": 1920,
+    "height": 1067
+  },
+  {
+    "file": "/press-kit/media/ari-steam-gallery-2.webp",
+    "officialSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2376430/ss_398b6de7e81a3d1a1743379a669c19296b1dd220.1920x1080.jpg?t=1797800603",
+    "originalWidth": 1920,
+    "originalHeight": 1067,
+    "width": 1920,
+    "height": 1067
+  },
+  {
+    "file": "/press-kit/media/ari-steam-gallery-3.webp",
+    "officialSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2376430/ss_9a9359d826714a987e76fdc275153ebf49b1beaa.1920x1080.jpg?t=1797800603",
+    "originalWidth": 1920,
+    "originalHeight": 1067,
+    "width": 1920,
+    "height": 1067
+  }
+]
