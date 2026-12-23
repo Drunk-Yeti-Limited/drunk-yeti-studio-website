@@ -558,7 +558,7 @@
       "releaseUrl": "https://drunkyeti.itch.io/yeti-brawl",
       "releaseLabel": "View on itch.io ↗",
       "microsoftUrl": "https://apps.microsoft.com/detail/9phhrx42ld9p?hl=en-US&gl=US",
-      "crazyGamesUrl": "https://www.crazygames.com/game/yeti-brawl",
+      "featuredLinks": [{"url": "https://arcade.drunkyetistudio.com/play/yeti-brawl/", "label": "Play Yeti Brawl: Ice Ring 3D ↗"}],
       "features": [
         [
           "Win the next exchange",

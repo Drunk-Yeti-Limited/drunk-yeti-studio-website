@@ -111,11 +111,11 @@ def main():
         markup = []
         listing_links = []
         for c in items:
-            assert urlparse(c['url']).scheme=='https' and urlparse(c['url']).hostname in ('drunkyeti.itch.io','store.steampowered.com','play.google.com','apps.microsoft.com','www.crazygames.com')
+            assert urlparse(c['url']).scheme=='https' and urlparse(c['url']).hostname in ('drunkyeti.itch.io','store.steampowered.com','play.google.com','apps.microsoft.com','www.crazygames.com','arcade.drunkyetistudio.com')
             img='/'+c['image'].removeprefix('./') if c['image'].startswith('./') else c['image']
             destination = catalog_destination(c)
             listing_links.append(destination)
-            store_label = 'Wishlist on Steam' if c.get('storefront') == 'Steam' and c.get('releaseStatus') == 'Coming soon' else 'Get it on Google Play' if c.get('storefront') == 'Google Play' else 'View on Steam' if c.get('storefront') == 'Steam' else 'View on Microsoft Store' if c.get('storefront') == 'Microsoft Store' else 'View on itch.io'
+            store_label = 'Wishlist on Steam' if c.get('storefront') == 'Steam' and c.get('releaseStatus') == 'Coming soon' else 'Get it on Google Play' if c.get('storefront') == 'Google Play' else 'View on Steam' if c.get('storefront') == 'Steam' else 'View on Microsoft Store' if c.get('storefront') == 'Microsoft Store' else 'Play in the arcade' if c.get('storefront') == 'Drunk Yeti Arcade' else 'View on itch.io'
             alternate = microsoft_by_game.get(destination) if slug == "games" and c.get("storefront") is None else None
             alternate_link = store_link(alternate, "Get it from Microsoft", "release") if alternate else ""
             if is_android and c.get('packageId') == 'com.drunkyeti.ortegasauce':

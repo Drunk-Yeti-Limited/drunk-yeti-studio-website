@@ -504,13 +504,13 @@
     "coverSource": "https://store-images.s-microsoft.com/image/apps.50044.14411220874307743.e04db392-1716-4a7f-a325-10a8964c54ac.e368e694-ca98-47e1-b852-3f1b1356ac0a"
   },
   {
-    "title": "Yeti Brawl — CrazyGames",
-    "url": "https://www.crazygames.com/game/yeti-brawl",
+    "title": "Yeti Brawl — Ice Ring 3D",
+    "url": "https://arcade.drunkyetistudio.com/play/yeti-brawl/",
     "image": "./assets/covers/yeti-brawl.webp",
-    "description": "Play Yeti Brawl in your browser on CrazyGames. Approved for Basic Launch.",
+    "description": "Jump, guard and smash rivals off the Ice Ring in the Drunk Yeti Arcade.",
     "category": "Games",
     "browser": true,
-    "storefront": "CrazyGames",
+    "storefront": "Drunk Yeti Arcade",
     "platforms": [
       "browser"
     ]
