@@ -37,7 +37,7 @@ if (placement && codes.has(placement.dataset.studioAd)) {
     },
     CONSENT_DATA_READY() {
       if (typeof window.__tcfapi !== 'function') return;
-      window.__tcfapi('addEventListener', 0, (data, success) => {
+      window.__tcfapi('addEventListener', 2.2, (data, success) => {
         if (!success || !data) return;
         if (data.gdprApplies === false) updatePermission(true);
         else if (['tcloaded', 'useractioncomplete'].includes(data.eventStatus)) {
@@ -49,8 +49,8 @@ if (placement && codes.has(placement.dataset.studioAd)) {
       const value = cmp.getGoogleConsentModeValues?.().adStoragePurposeConsentStatus;
       const statuses = cmp.ConsentModePurposeStatusEnum;
       if (!statuses) return;
-      if (value === statuses.GRANTED || value === statuses.NOT_APPLICABLE) updatePermission(true);
-      else if (value === statuses.DENIED) updatePermission(false);
+      if (value === (statuses.NOT_APPLICABLE ?? statuses.CONSENT_MODE_PURPOSE_STATUS_NOT_APPLICABLE) && value !== undefined) updatePermission(true);
+      else if (value === (statuses.DENIED ?? statuses.CONSENT_MODE_PURPOSE_STATUS_DENIED) && value !== undefined) updatePermission(false);
     },
   });
 
