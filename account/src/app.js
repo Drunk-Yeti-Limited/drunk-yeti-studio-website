@@ -109,7 +109,50 @@ $('reset-form').onsubmit=async e=>{
 };
 $('reset-continue').onclick=()=>action(async()=>{clearRecovery();await refresh()});
 $('export').onclick=()=>action(async()=>{const mine=generation,data=check(await sb.rpc('dy_export_account'));if(mine!==generation)return;const url=globalThis.URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='drunk-yeti-game-data.json';a.click();setTimeout(()=>globalThis.URL.revokeObjectURL(url),1000);message('Game data exported. Authentication/provider records are not included.')});
-async function consent(){if(!launch.oauthServer){message('Shared app sign-in is not activated yet.');return}const mine=generation;const details=check(await sb.auth.oauth.getAuthorizationDetails(authorizationId));if(mine!==generation)return;if(!details.authorization_id){safeRedirect(details.redirect_url);return}consentDetails=details;$('consent').hidden=false;$('client-name').textContent=details.client.name;$('callback').textContent='Return to: '+details.redirect_uri;const apps=check(await sb.from('dy_apps').select('scopes').eq('oauth_client_id',details.client.id).eq('enabled',true));if(mine!==generation)return;if(!apps.length){consentDetails=null;message('This app has not been enabled by Drunk Yeti.');$('approve').hidden=true;return}$('approve').hidden=false;const scopes=consentScopes(details,apps[0]);$('scope-list').replaceChildren(...scopes.map(s=>{const li=document.createElement('li');li.textContent=s;return li}))}
+const arcadePilotCallback = new globalThis.URL('https://arcade.drunkyetistudio.com/auth/drunk-yeti/callback');
+
+function isArcadePilotCallback(value) {
+ const target = new globalThis.URL(value);
+ return target.origin === arcadePilotCallback.origin &&
+  target.pathname === arcadePilotCallback.pathname &&
+  !target.username && !target.password && !target.hash;
+}
+
+async function consent() {
+ const mine = generation;
+ const details = check(await sb.auth.oauth.getAuthorizationDetails(authorizationId));
+ if (mine !== generation) return;
+ if (!details.authorization_id) {
+  if (!launch.oauthServer && !isArcadePilotCallback(details.redirect_url)) {
+   message('Shared app sign-in is not activated for this app.');
+   return;
+  }
+  safeRedirect(details.redirect_url);
+  return;
+ }
+ const apps = check(await sb.from('dy_apps').select('id,scopes').eq('oauth_client_id',details.client.id).eq('enabled',true));
+ if (mine !== generation) return;
+ const app = apps[0];
+ const pilotAllowed = app?.id === 'a-rockets-intensity' &&
+  isArcadePilotCallback(details.redirect_uri) && details.scope === 'openid';
+ $('consent').hidden = false;
+ $('client-name').textContent = details.client.name;
+ $('callback').textContent = 'Return to: ' + details.redirect_uri;
+ if (!app || (!launch.oauthServer && !pilotAllowed)) {
+  consentDetails = null;
+  $('approve').hidden = true;
+  message('This app has not been enabled by Drunk Yeti.');
+  return;
+ }
+ consentDetails = details;
+ $('approve').hidden = false;
+ const scopes = consentScopes(details, app);
+ $('scope-list').replaceChildren(...scopes.map(scope => {
+  const item = document.createElement('li');
+  item.textContent = scope === 'openid' ? 'Drunk Yeti account ID' : scope;
+  return item;
+ }));
+}
 $('approve').onclick=()=>action(async()=>{if(!consentDetails)throw Error('App is not available.');const data=check(await sb.auth.oauth.approveAuthorization(authorizationId,{skipBrowserRedirect:true}));safeRedirect(data.redirect_url)});
 $('deny').onclick=()=>action(async()=>{const data=check(await sb.auth.oauth.denyAuthorization(authorizationId,{skipBrowserRedirect:true}));safeRedirect(data.redirect_url)});
 sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){rememberRecovery();$('dashboard').hidden=true;$('consent').hidden=true;setTimeout(()=>action(refresh),0)}else if(event==='SIGNED_OUT'){adminAccess.reset();clearMicrosoftXbox(sessionStorage);clearRecovery();generation++;platformSequence++;platformAccount=null;avatarDirty=false;clearSocial();$('world-sections').replaceChildren();$('marketplace-content').replaceChildren();$('shard-inventory').textContent='Loading your Shard balance…';$('payment-shop').replaceChildren();$('frostpass-content').replaceChildren();$('world-payment-note').textContent='';$('multiplayer-content').replaceChildren();$('multiplayer-status').textContent='';$('payment-status').textContent='';user=null;$('dashboard').hidden=true;$('consent').hidden=true;$('auth').hidden=false}else if(event==='SIGNED_IN'){setTimeout(()=>action(refresh),0)}});
