@@ -1,0 +1,22 @@
+.studio-ad:not([hidden]) {
+  display: grid;
+  justify-content: center;
+  gap: .25rem;
+  margin: 2rem auto;
+  max-width: 100%;
+  text-align: center;
+}
+
+.studio-ad-label {
+  font-size: .8rem;
+  opacity: .8;
+}
+
+.studio-ad-slot {
+  width: 300px;
+  min-height: 250px;
+}
+
+[data-ad-privacy]:not([hidden]) {
+  margin: .75rem .5rem .75rem 0;
+}
