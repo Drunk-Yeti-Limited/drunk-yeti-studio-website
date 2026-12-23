@@ -243,11 +243,14 @@ def main():
     urls.extend(retro_collection.build(recorded_page, write, ORIGIN))
     urls.append(retro_maker.build(recorded_page, write, ORIGIN))
     urls.append(retro_maker.guide(recorded_page,write,ORIGIN))
-    # Magazine issues are hand-authored; discover their canonical public pages
-    # so future issues survive daily sitemap and search regeneration.
-    for magazine in sorted((R/'magazines').rglob('index.html')):
-        url = '/' + magazine.parent.relative_to(R).as_posix() + '/'
-        source = magazine.read_text()
+    # Discover hand-authored public pages on every sitemap and search rebuild.
+    curated = [page for directory in ('magazines', 'jams') for page in (R/directory).rglob('index.html')]
+    curated.extend(R/directory/'index.html' for directory in ('play/websocket', 'play/rocket-clip'))
+    for page in sorted(curated):
+        if not page.is_file():
+            continue
+        url = '/' + page.parent.relative_to(R).as_posix() + '/'
+        source = page.read_text(encoding='utf-8')
         meta = IndexMetadata(source)
         if not meta.noindex and meta.canonical == ORIGIN + url:
             title = re.search(r'<title>(.*?)</title>', source, re.S)
