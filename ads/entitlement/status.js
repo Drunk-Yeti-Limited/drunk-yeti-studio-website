@@ -1,3 +1,5 @@
+import { createClient } from '@supabase/supabase-js';
+
 const accountOrigin = 'https://www.drunkyetistudio.com';
 const siteOrigins = new Set([
   accountOrigin,
@@ -17,10 +19,22 @@ async function mayShowAds() {
   try {
     const storedSession = localStorage.getItem(`sb-${project}-auth-token`);
     if (!storedSession) return true;
-    const { access_token: accessToken } = JSON.parse(storedSession);
-    if (typeof accessToken !== 'string' || !accessToken) return false;
+    const authOrigin = `https://${project}.supabase.co`;
+    const client = createClient(authOrigin, publishableKey, {
+      auth: {
+        flowType: 'pkce',
+        detectSessionInUrl: false,
+        persistSession: true,
+        autoRefreshToken: false,
+      },
+    });
+    // getSession refreshes an expired browser session. The authenticated RPC
+    // determines membership from the refreshed token on the server.
+    const { data, error } = await client.auth.getSession();
+    const accessToken = data?.session?.access_token;
+    if (error || !accessToken) return false;
 
-    const response = await fetch(`https://${project}.supabase.co/rest/v1/rpc/dy_subscription_status`, {
+    const response = await fetch(`${authOrigin}/rest/v1/rpc/dy_subscription_status`, {
       method: 'POST',
       headers: {
         apikey: publishableKey,

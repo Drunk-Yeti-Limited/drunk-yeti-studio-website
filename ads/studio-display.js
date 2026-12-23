@@ -40,7 +40,7 @@ function checkAdEntitlement() {
       }
     }
 
-    const timer = setTimeout(() => finish(false), 5000);
+    const timer = setTimeout(() => finish(false), 8000);
     window.addEventListener('message', receive);
     document.body.appendChild(frame);
   });
