@@ -1,0 +1,22 @@
+.island-portfolio .creator-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem 1rem;
+  padding: 1rem;
+  border: 1px solid currentColor;
+  border-radius: .65rem;
+  margin-block: 1.75rem 2.5rem;
+}
+.island-portfolio section { margin-block: 2rem 3rem; }
+.island-portfolio .island-grid { gap: 1.25rem; }
+.island-portfolio #ar3na { grid-column: span 2; }
+.island-portfolio figure { margin: 0; }
+.island-portfolio figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.island-portfolio figcaption { margin-top: .4rem; font-size: .85rem; }
+.island-portfolio .island-status { margin-block: .75rem .2rem; font-size: .85rem; font-weight: 700; }
+.island-portfolio .island-live { color: inherit; }
+.island-portfolio .island-code strong { font-family: ui-monospace, monospace; white-space: nowrap; }
+@media (max-width: 700px) {
+  .island-portfolio #ar3na { grid-column: 1 / -1; }
+}
