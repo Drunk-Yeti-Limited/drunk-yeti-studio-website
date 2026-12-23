@@ -118,12 +118,23 @@ function isArcadePilotCallback(value) {
   !target.username && !target.password && !target.hash;
 }
 
+async function sdkCallbackAllowed(value, appId = null) {
+ const target = new URL(value);
+ if (target.protocol !== 'https:' || target.username || target.password || target.hash) return false;
+ target.search = '';
+ const { data, error } = await sb.rpc('dy_sdk_callback_allowed', { p_callback: target.href, p_app: appId });
+ return !error && data === true;
+}
+
 async function consent() {
  const mine = generation;
  const details = check(await sb.auth.oauth.getAuthorizationDetails(authorizationId));
  if (mine !== generation) return;
  if (!details.authorization_id) {
-  if (!launch.oauthServer && !isArcadePilotCallback(details.redirect_url)) {
+  const callbackAllowed = launch.oauthServer || isArcadePilotCallback(details.redirect_url) ||
+   await sdkCallbackAllowed(details.redirect_url);
+  if (mine !== generation) return;
+  if (!callbackAllowed) {
    message('Shared app sign-in is not activated for this app.');
    return;
   }
@@ -135,10 +146,13 @@ async function consent() {
  const app = apps[0];
  const pilotAllowed = app?.id === 'a-rockets-intensity' &&
   isArcadePilotCallback(details.redirect_uri) && details.scope === 'openid';
+ const sdkAllowed = app?.scopes.includes('sdk_connect') && details.scope === 'openid' &&
+  await sdkCallbackAllowed(details.redirect_uri, app.id);
+ if (mine !== generation) return;
  $('consent').hidden = false;
  $('client-name').textContent = details.client.name;
  $('callback').textContent = 'Return to: ' + details.redirect_uri;
- if (!app || (!launch.oauthServer && !pilotAllowed)) {
+ if (!app || (!launch.oauthServer && !pilotAllowed && !sdkAllowed)) {
   consentDetails = null;
   $('approve').hidden = true;
   message('This app has not been enabled by Drunk Yeti.');
@@ -146,10 +160,15 @@ async function consent() {
  }
  consentDetails = details;
  $('approve').hidden = false;
- const scopes = consentScopes(details, app);
+ const scopes = consentScopes(details, app).filter(scope => scope !== 'sdk_connect');
  $('scope-list').replaceChildren(...scopes.map(scope => {
   const item = document.createElement('li');
-  item.textContent = scope === 'openid' ? 'Drunk Yeti account ID' : scope;
+  const labels = {
+   openid: 'Drunk Yeti account ID',
+   frostpass_read: 'Check whether your Yeti Frostpass is active',
+   stats_write: 'Save approved game statistics to your Drunk Yeti account',
+  };
+  item.textContent = labels[scope] || scope;
   return item;
  }));
 }
