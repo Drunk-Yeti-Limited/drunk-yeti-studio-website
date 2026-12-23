@@ -246,11 +246,11 @@ def main():
     # Discover hand-authored public pages on every sitemap and search rebuild.
     curated = [page for directory in ('magazines', 'jams') for page in (R/directory).rglob('index.html')]
     curated.extend(R/directory/'index.html' for directory in ('play/websocket', 'play/rocket-clip'))
-    for page in sorted(curated):
-        if not page.is_file():
+    for source_file in sorted(curated):
+        if not source_file.is_file():
             continue
-        url = '/' + page.parent.relative_to(R).as_posix() + '/'
-        source = page.read_text(encoding='utf-8')
+        url = '/' + source_file.parent.relative_to(R).as_posix() + '/'
+        source = source_file.read_text(encoding='utf-8')
         meta = IndexMetadata(source)
         if not meta.noindex and meta.canonical == ORIGIN + url:
             title = re.search(r'<title>(.*?)</title>', source, re.S)
