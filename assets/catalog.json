@@ -449,7 +449,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMxNjU5NzAyLnBuZw==/315x250%23c/KbpmQJ.png",
     "frostpass": true,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Voxel Royale",
@@ -482,7 +482,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMxNzI2OTg2LnBuZw==/315x250%23c/FFi8jU.png",
     "frostpass": true,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "AR3NA: All-Stars",
@@ -504,7 +504,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMxNzI2NDIyLnBuZw==/315x250%23c/1VlvQp.png",
     "frostpass": true,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Novel Maker",
@@ -515,7 +515,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMxNTA4NDc0LnBuZw==/315x250%23c/6SpWGF.png",
     "frostpass": true,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Strategy Maker",
@@ -537,7 +537,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMxNDU5ODgyLnBuZw==/315x250%23c/k33g1r.png",
     "frostpass": true,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Desktop Daydream",
@@ -548,7 +548,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMxNDQyMjIwLnBuZw==/315x250%23c/5byNP9.png",
     "frostpass": true,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Drunk Yeti World of Sounds Volume I",
@@ -559,7 +559,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxODEyODUyLnBuZw==/315x250%23c/nP27M7.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Pocket Bellworks",
@@ -570,7 +570,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMxODU2Njc3LnBuZw==/315x250%23c/uzRqq%2F.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Tidebreak Desktop Platformer",
@@ -581,7 +581,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMxODU2OTMyLnBuZw==/315x250%23c/zAw6Ce.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Prismatic Linux OS",
@@ -614,7 +614,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMyNzkwNDQ3LnBuZw==/315x250%23c/Ly73v2.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "MANA",
@@ -647,7 +647,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMyNzYzMDUxLnBuZw==/315x250%23c/AB8W61.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Kingdom Kitty: Fold and Behold!",
@@ -669,7 +669,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMyNzYzODU1LnBuZw==/315x250%23c/PkDUYD.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Riggins",
@@ -680,7 +680,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMyNzkwMDU1LnBuZw==/315x250%23c/uMCBYw.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "PenPals: Battle for the Blank",
@@ -691,7 +691,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMyNzkwMjk0LnBuZw==/315x250%23c/5QE54a.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Dillingham: Salmon Run",
@@ -735,7 +735,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMyOTQwOTU1LnBuZw==/315x250%23c/agqOZH.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "The Paper Arcade",
@@ -757,7 +757,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMxODE2NjY1LnBuZw==/315x250%23c/EbhDz6.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Mikeyland: An Inked Odyssey",
@@ -790,7 +790,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMyOTQyMjM1LmpwZw==/315x250%23c/8ZJDi9.jpg",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Brassroot Hallow",
@@ -823,7 +823,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMzMDE1MTUwLnBuZw==/315x250%23c/ud3yvM.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Punk Skeleton: The Last Nerve",
@@ -834,7 +834,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMzMDE1MzQ4LmpwZw==/315x250%23c/Wn4Xt2.jpg",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Cloudstep Adventures Soundtrack",
@@ -911,7 +911,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxNDA0Nzc5LnBuZw==/315x250%23c/R4nr3E.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Dillingham: Cannery Cove Minecraft Mod",
@@ -922,7 +922,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxNDA0NTg2LnBuZw==/315x250%23c/Cg%2FR7K.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "DeathWish: Spirit Garden Minecraft Mod",
@@ -933,7 +933,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxNDA0Mjg5LnBuZw==/315x250%23c/Q5K5F%2F.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "AR3NA Neon Circuit Minecraft Mod",
@@ -944,7 +944,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxNDA0MTA4LnBuZw==/315x250%23c/rQokZS.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Cross World Overdrive",
@@ -981,7 +981,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxNDE4NDg2LmpwZWc=/315x250%23c/C6rY5u.jpeg",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Minecraft Frostbound Lodge Mod",
@@ -1003,7 +1003,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxMjA4MTY4LnBuZw==/315x250%23c/WZ2tAI.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Moonlight Commons",
@@ -1025,7 +1025,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMxMTY4MTE1LnBuZw==/315x250%23c/bo81iA.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Moly, Bart & Skid: The Heart Under The Mountain",
@@ -1036,7 +1036,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxMTI0MzU5LnBuZw==/315x250%23cb/OT3lwF.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Fighter Maker",
@@ -1058,7 +1058,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxMDY2NzU0LnBuZw==/315x250%23c/Vv64n6.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Bottle Tuesdays",
@@ -1069,7 +1069,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxMDY1OTM4LnBuZw==/315x250%23c/pBazCh.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Racing Maker",
@@ -1080,7 +1080,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMxNjYyMjc0LnBuZw==/315x250%23c/YopITV.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Shoot'em Up Maker",
@@ -1102,7 +1102,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxMDU2Mjk1LnBuZw==/315x250%23c/3R76st.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Clock Out, Ghost In",
@@ -1118,7 +1118,7 @@
       "macos"
     ],
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Desktop Impact",
@@ -1151,7 +1151,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxNDE3NDQ1LnBuZw==/315x250%23c/REjvNm.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Lastlight Battery",
@@ -1162,7 +1162,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxMDI5MDE2LnBuZw==/315x250%23c/kR1mSo.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "HEARTPOST: VALENTINE VILLAGE",
@@ -1173,7 +1173,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxMDI4NTM4LnBuZw==/315x250%23c/LN%2BRak.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Quadrift: Gravity Riot",
@@ -1184,7 +1184,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxMDI3MTU4LnBuZw==/315x250%23c/hqWiet.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Platform Maker",
@@ -1195,7 +1195,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMxNjI1MjI5LnBuZw==/315x250%23c/jLEk8K.png",
     "frostpass": true,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Top Down Maker",
@@ -1206,7 +1206,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMxNjI0OTAyLnBuZw==/315x250%23c/X%2B5igr.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Parcel Junction",
@@ -1217,7 +1217,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwOTg3MDc1LnBuZw==/315x250%23c/9T%2FG1b.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Flipper Riot",
@@ -1228,7 +1228,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwOTUwMTQyLnBuZw==/315x250%23c/TQysXz.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Pocket Pandemonium",
@@ -1250,7 +1250,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwOTQ5MzExLnBuZw==/315x250%23c/W43cbM.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Heartpost: Cupid's Crossing - Sidescroller Asset Pack",
@@ -1272,7 +1272,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwOTQ4NTgxLnBuZw==/315x250%23c/Vd4xLm.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Oddly Stacked",
@@ -1283,7 +1283,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwOTQ4NDE3LnBuZw==/315x250%23c/V1kckG.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Puzzle Maker",
@@ -1294,7 +1294,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMxNjYwMzkwLnBuZw==/315x250%23c/CGrSha.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Pinball Maker",
@@ -1316,7 +1316,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwOTA1ODMzLnBuZw==/315x250%23c/TUm0Yt.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Quadrift",
@@ -1327,7 +1327,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwOTA1NTgxLnBuZw==/315x250%23c/1USYqD.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Cornerfall: Chaos Circuit",
@@ -1338,7 +1338,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMwOTAxODY1LnBuZw==/315x250%23c/vE0GQ9.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Chainfall Deluxe",
@@ -1360,7 +1360,7 @@
     "browser": true,
     "coverSource": "https://img.itch.zone/aW1nLzMwOTAxNTY3LnBuZw==/315x250%23c/p20SBn.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Nexus Wars Deluxe",
@@ -1371,7 +1371,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwOTAxNDA1LnBuZw==/315x250%23c/gDPQDi.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Snowball Showdown",
@@ -1426,7 +1426,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwOTAwMzM0LnBuZw==/315x250%23c/0AahgK.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "LANTERN SKY — CHINESE NEW YEAR",
@@ -1448,7 +1448,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwODU4OTg0LnBuZw==/315x250%23c/p7SSIc.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Yeti Below",
@@ -1492,7 +1492,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwNzY0ODQ3LnBuZw==/315x250%23c/0Ix1h7.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "New Year’s Midnight — 2D Side-Scroller Asset Pack",
@@ -1503,7 +1503,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwNzY0Mzk0LnBuZw==/315x250%23c/S6%2B53Y.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Winter & Christmas — 2D Side-Scroller Asset Pack",
@@ -1514,7 +1514,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwNzQ4MTg0LnBuZw==/315x250%23c/%2FmvQyy.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Autumn & Thanksgiving — Top-Down Collection",
@@ -1525,7 +1525,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwNzQ4MTU0LnBuZw==/315x250%23c/7dbkcG.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Winter & Christmas — Top-Down Adventure Pack",
@@ -1536,7 +1536,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwNzQ4MTgwLnBuZw==/315x250%23c/TWJXEU.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Autumn & Thanksgiving — 2D Side-Scroller Asset Pack",
@@ -1547,7 +1547,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwNzQ4MTU5LnBuZw==/315x250%23c/PiZSeb.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Halloween Realms — Complete Top-Down Asset Pack",
@@ -1569,7 +1569,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwNzQ4MTczLnBuZw==/315x250%23c/qxgMZQ.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Violin/Cello Solo MIDI Generator",
@@ -1580,7 +1580,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwODU4NDIwLnBuZw==/315x250%23c/H3WzdO.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Piano Solo MIDI Generator",
@@ -1591,7 +1591,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwODU4NDM1LnBuZw==/315x250%23c/lHE0Ns.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Drum Solo MIDI Generator",
@@ -1613,7 +1613,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwODU4NDY4LnBuZw==/315x250%23c/AkDrB0.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "eBook Maker",
@@ -1624,7 +1624,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwODU4NDQ4LnBuZw==/315x250%23c/vhXPgs.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Chainfall — Jump, Convert, Dominate",
@@ -1646,7 +1646,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzI0NTkyMDAyLnBuZw==/315x250%23c/agi7fQ.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Hover Rancher",
@@ -1657,7 +1657,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzI0MjU0ODc4LmpwZw==/315x250%23c/j%2FEhY6.jpg",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Squirrel Idle Tycoon",
@@ -1668,7 +1668,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzI0NDExMDYxLnBuZw==/315x250%23c/MJiJgA.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Emu Empire",
@@ -1679,7 +1679,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzI0NTMwMDE0LnBuZw==/315x250%23c/XdZXCP.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Nexus Wars",
@@ -1690,7 +1690,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzI0NDExODUyLnBuZw==/315x250%23c/XxI5PK.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "YHETI Studio",
@@ -1701,7 +1701,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMxNzg1MzU2LnBuZw==/315x250%23c/H5a%2Bjx.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Block Battler",
@@ -1734,7 +1734,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwODU4NDM4LnBuZw==/315x250%23c/Cl0BuJ.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Prompt Pioneer",
@@ -1789,7 +1789,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwODU4NDg4LnBuZw==/315x250%23c/H0mlDK.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Guitar Solo Midi Generator",
@@ -1800,7 +1800,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwODU4NDQxLnBuZw==/315x250%23c/uxiBtP.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Deep Web Explorer",
@@ -1822,7 +1822,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwODU4NDc0LnBuZw==/315x250%23c/QCsjW4.png",
     "frostpass": false,
-    "frostpassCheck": "verified"
+    "frostpassCheck": "unavailable"
   },
   {
     "title": "Document to Video Converter",
@@ -1833,7 +1833,7 @@
     "browser": false,
     "coverSource": "https://img.itch.zone/aW1nLzMwODU4NDcyLnBuZw==/315x250%23c/0qt%2Bt0.png",
     "frostpass": false,
-    "frostpassCheck": "unavailable"
+    "frostpassCheck": "verified"
   },
   {
     "title": "Hover Rancher Soundtrack",
