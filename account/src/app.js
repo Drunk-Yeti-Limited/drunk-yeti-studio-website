@@ -119,7 +119,7 @@ function isArcadePilotCallback(value) {
 }
 
 async function sdkCallbackAllowed(value, appId = null) {
- const target = new URL(value);
+ const target = new globalThis.URL(value);
  if (target.protocol !== 'https:' || target.username || target.password || target.hash) return false;
  target.search = '';
  const { data, error } = await sb.rpc('dy_sdk_callback_allowed', { p_callback: target.href, p_app: appId });
