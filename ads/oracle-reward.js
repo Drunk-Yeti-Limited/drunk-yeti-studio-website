@@ -8,6 +8,7 @@ if (offer) {
   const unit = '/23415879812/oracle_games_rewarded';
   let started = false;
   let finishOffer;
+  let readinessTimer;
 
   function report(text) {
     message.textContent = text;
@@ -32,6 +33,7 @@ if (offer) {
     const listeners = {
       rewardedSlotReady(event) {
         if (event.slot !== slot || !started) return;
+        clearTimeout(readinessTimer);
         watch.hidden = false;
         watch.onclick = () => {
           watch.hidden = true;
@@ -79,12 +81,11 @@ if (offer) {
     load.disabled = true;
     cancel.hidden = false;
     report('Checking for an ad…');
-    const deadline = setTimeout(() => {
-      if (!watch.hidden) return;
+    readinessTimer = setTimeout(() => {
       finishOffer('No reward ad is available right now.');
     }, 12000);
     finishOffer = (text) => {
-      clearTimeout(deadline);
+      clearTimeout(readinessTimer);
       started = false;
       watch.hidden = true;
       watch.onclick = null;
