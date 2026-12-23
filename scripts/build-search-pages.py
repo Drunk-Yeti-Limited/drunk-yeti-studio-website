@@ -136,7 +136,7 @@ def main():
             intro = ('<aside class="collection-intro"><p><a href="/windows/">Browse Microsoft Store releases</a> · <a href="/android/">Browse Android releases</a> · <a href="/steam/">Browse Steam releases</a> · <a href="/steam/#steam-addons">Steam add-ons</a> · <a href="/apple/">Browse App Store releases</a> · <a href="/play/">Find browser games</a> · <a href="/roms/">ROMs &amp; emulation</a> · <a href="/tabletop/board-games/">Browse board games</a></p><p>'
                      + store_link('https://drunkyeti.itch.io/', 'Browse our itch.io catalog ↗', 'release') + '</p></aside>')
         if slug == 'games':
-            intro = '<p class="studio-links"><a href="/roblox/">Play Yeti Crossroads and ten games on Roblox ↗</a></p>' + intro
+            intro = '<p class="studio-links"><a href="/fortnite/">Explore our Fortnite islands</a> &middot; <a href="/roblox/">Play Yeti Crossroads and ten games on Roblox ↗</a></p>' + intro
         if is_android:
             intro = (
                 '<aside class="collection-intro"><p>Each app’s Google Play listing shows whether you can install it on your device. '
@@ -255,6 +255,9 @@ def main():
             if title and description:
                 search_pages[url] = (html.unescape(title.group(1)).split(' · Drunk Yeti Studio')[0], html.unescape(description.group(1)))
                 urls.append(url)
+    if (R / "fortnite/index.html").is_file():
+        urls.append("/fortnite/")
+        search_pages["/fortnite/"] = ("Fortnite Island Portfolio", "Explore Drunk Yeti Studio islands and find public Fortnite island codes.")
     urls.append(navigation.directory(recorded_page,write,search_pages,ORIGIN))
     navigation.update_static()
     urls = list(dict.fromkeys(urls))

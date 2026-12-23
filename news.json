@@ -557,5 +557,28 @@
         "url": "https://play.google.com/store/apps/developer?id=Drunk+Yeti+Studio"
       }
     ]
+  },
+  {
+    "slug": "ar3na-fortnite-launch",
+    "date": "2026-12-23",
+    "title": "AR3NA is live in Fortnite",
+    "summary": "Play pulse-kick football with island code 7554-2147-7315 and preview the rest of our Fortnite maps.",
+    "product": "/games/ar3na/",
+    "image": "/assets/fortnite/ar3na.webp",
+    "imageAlt": "AR3NA Fortnite pitch in Unreal Editor for Fortnite.",
+    "body": [
+      "Take the pitch for Red or Pink. Line up a pulse kick, turn rebounds into counterattacks and be the first team to score three goals. Enter island code 7554-2147-7315 in Fortnite to play.",
+      "Explore all eleven maps in our Fortnite portfolio, including Flipper Riot. AR3NA is available now. The other ten islands are awaiting release. Use drunkyetistudio in Support a Creator to support the studio."
+    ],
+    "links": [
+      {
+        "label": "Play AR3NA on Fortnite",
+        "url": "https://www.fortnite.com/@drunkyetistudio/7554-2147-7315"
+      },
+      {
+        "label": "Explore our Fortnite map portfolio",
+        "url": "https://www.drunkyetistudio.com/fortnite/"
+      }
+    ]
   }
 ]
