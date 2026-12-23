@@ -11,3 +11,5 @@ img { display: block; width: 100%; height: auto; border-radius: .65rem; }
 .jam-card { padding: clamp(.75rem, 3vw, 1.5rem); border: 1px solid #445779; border-radius: 1rem; background: #192444; }
 .jam-prizes strong { color: #ffe19a; }
 .jam-button { display: inline-block; padding: .65rem 1.05rem; border-radius: .5rem; background: #89f6e8; color: #10172e; font-weight: 700; }
+
+.jam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: 1rem; }
