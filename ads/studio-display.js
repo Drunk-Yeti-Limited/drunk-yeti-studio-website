@@ -47,7 +47,8 @@ function checkAdEntitlement() {
 }
 
 async function startStudioAds() {
-  if (!placement || !codes.has(placement.dataset.studioAd) || document.documentElement.clientWidth < 300) return;
+  if (!placement || !codes.has(placement.dataset.studioAd) || document.documentElement.clientWidth < 300 ||
+      !placement.parentElement.getClientRects().length) return;
   const target = placement.querySelector('.studio-ad-slot');
   if (!target?.id || !await checkAdEntitlement()) return;
   const gpt = window.googletag ||= { cmd: [] };
