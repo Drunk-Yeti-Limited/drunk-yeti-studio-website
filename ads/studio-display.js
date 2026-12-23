@@ -22,16 +22,20 @@ if (placement && codes.has(placement.dataset.studioAd) && placement.parentElemen
   });
 
   gpt.cmd.push(() => {
-    gpt.setConfig({ collapseDiv: 'BEFORE_FETCH', safeFrame: { forceSafeFrame: true } });
+    gpt.setConfig({ safeFrame: { forceSafeFrame: true } });
     const ads = gpt.pubads();
     // GPT applies the published Google CMP's TCF signals to ad serving.
     ads.setPrivacySettings({ nonPersonalizedAds: true, restrictDataProcessing: true });
     const slot = gpt.defineSlot(`/23415879812/${placement.dataset.studioAd}`, [300, 250], target.id)?.addService(ads);
     if (!slot) return;
     ads.addEventListener('slotRenderEnded', event => {
-      if (event.slot === slot) placement.hidden = event.isEmpty;
+      if (event.slot !== slot) return;
+      placement.hidden = event.isEmpty;
+      placement.style.removeProperty('visibility');
     });
     gpt.enableServices();
+    placement.style.visibility = 'hidden';
+    placement.hidden = false;
     gpt.display(target.id);
   });
 
