@@ -47,7 +47,7 @@ function checkAdEntitlement() {
 }
 
 async function startStudioAds() {
-  if (!placement || !codes.has(placement.dataset.studioAd) || placement.parentElement.clientWidth < 300) return;
+  if (!placement || !codes.has(placement.dataset.studioAd) || document.documentElement.clientWidth < 300) return;
   const target = placement.querySelector('.studio-ad-slot');
   if (!target?.id || !await checkAdEntitlement()) return;
   const gpt = window.googletag ||= { cmd: [] };
@@ -91,6 +91,8 @@ async function startStudioAds() {
   script.crossOrigin = 'anonymous';
   script.src = 'https://securepubads.g.doubleclick.net/tag/js/gpt.js';
   document.head.appendChild(script);
+  document.documentElement.dataset.studioAds = 'allowed';
+  document.dispatchEvent(new Event('studio-ads-allowed'));
 }
 
 void startStudioAds();

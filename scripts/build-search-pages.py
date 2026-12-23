@@ -32,6 +32,9 @@ def page(path,title,description,body,schema=None,intro=None,*,image=None,indexab
     social_image = image if image and urlparse(image).scheme == 'https' else ORIGIN + (image or '/assets/social-preview-v1.png')
     robots = 'index,follow,max-image-preview:large' if indexable else 'noindex,follow'
     analytics = METRICOOL if indexable else ''
+    if indexable and path in {'/play/', '/news/', '/games/'}:
+        analytics += '<link rel="stylesheet" href="/ads/studio-display.css?v=frostpass-v3"><script defer src="/ads/studio-display.js?v=20261223-frostpass-v3"></script>'
+        body += '<aside class="studio-ad" data-studio-ad="studio_content" aria-label="Advertisement" hidden><span class="studio-ad-label">Advertisement</span><div id="studio-ad-studio_content" class="studio-ad-slot"></div></aside><button type="button" data-ad-privacy hidden>Privacy and cookie settings</button>'
     social_type = "article" if schema and schema.get("@type") == "BlogPosting" else "website"
     metadata={'@context':'https://schema.org','@type':'WebPage','name':title,'description':description,'url':url} if schema is None else schema
     data=json.dumps(metadata,ensure_ascii=False).replace('<','\\u003c')
