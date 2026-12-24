@@ -192,5 +192,51 @@
         "url": "https://findindiegame.com/games/emu-empire-4260870/"
       }
     ]
-  }
+  },
+  "homebrew": [
+    {
+      "title": "Arena Circuit (Game Boy)",
+      "listings": [
+        {
+          "label": "GameBrew wiki",
+          "url": "https://www.gamebrew.org/wiki/Arena_Circuit_GB"
+        },
+        {
+          "label": "Libretro database entry",
+          "url": "https://github.com/libretro/libretro-database/pull/1822"
+        }
+      ]
+    },
+    {
+      "title": "AR3NA Circuit (NES)",
+      "listings": [
+        {
+          "label": "GemEPIC",
+          "url": "https://gemepic.com/games/ar3na-circuit-nes"
+        }
+      ]
+    },
+    {
+      "title": "Klay Karts",
+      "listings": [
+        {
+          "label": "GameHavn",
+          "url": "https://gamehavn.com/games/klay-karts"
+        },
+        {
+          "label": "GemEPIC · Nintendo 64",
+          "url": "https://gemepic.com/games/klay-karts-n64"
+        }
+      ]
+    },
+    {
+      "title": "Riggins and the Borrowed Sun (Genesis / Mega Drive)",
+      "listings": [
+        {
+          "label": "GemEPIC",
+          "url": "https://gemepic.com/games/riggins-and-the-borrowed-sun-genesis"
+        }
+      ]
+    }
+  ]
 }

@@ -50,6 +50,17 @@ def build(page, write, cards):
             'Browse this game’s curators on Steam</a></p></details>'
             f'{profile_body}</div></details>'
         )
-    body = '<section aria-label="Games in alphabetical order">\n' + '\n'.join(entries) + '\n</section>'
+    homebrew = coverage.get('homebrew', [])
+    homebrew_section = ''
+    if homebrew:
+        rows = ''.join(
+            f'<dt>{ESCAPE(game["title"])}</dt><dd>{link_list(game["listings"])}</dd>'
+            for game in homebrew
+        )
+        homebrew_section = (
+            '<section aria-labelledby="homebrew-listings"><h2 id="homebrew-listings">Homebrew listings</h2>'
+            f'<dl>{rows}</dl></section>\n'
+        )
+    body = homebrew_section + '<section aria-label="Games in alphabetical order">\n' + '\n'.join(entries) + '\n</section>'
     write(PATH.strip('/') + '/index.html', page(PATH, TITLE, DESCRIPTION, body))
     return PATH
