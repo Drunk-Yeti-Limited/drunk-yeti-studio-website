@@ -238,5 +238,23 @@
         }
       ]
     }
+  ],
+  "steam_store_pages": [
+    {
+      "label": "AR3NA Circuit (Game Boy)",
+      "url": "https://store.steampowered.com/app/5891010/"
+    },
+    {
+      "label": "AR3NA Circuit (NES)",
+      "url": "https://store.steampowered.com/app/5891020/"
+    },
+    {
+      "label": "AR3NA Foosball Circuit",
+      "url": "https://store.steampowered.com/app/5891000/"
+    },
+    {
+      "label": "AR3NA Voxel Royale",
+      "url": "https://store.steampowered.com/app/5890990/"
+    }
   ]
 }

@@ -61,6 +61,12 @@ def build(page, write, cards):
             '<section aria-labelledby="homebrew-listings"><h2 id="homebrew-listings">Homebrew listings</h2>'
             f'<dl>{rows}</dl></section>\n'
         )
-    body = homebrew_section + '<section aria-label="Games in alphabetical order">\n' + '\n'.join(entries) + '\n</section>'
+    store_pages = coverage.get('steam_store_pages', [])
+    store_section = (
+        '<section aria-labelledby="steam-store-pages"><h2 id="steam-store-pages">Steam store pages</h2>'
+        + link_list(store_pages) + '</section>\n'
+        if store_pages else ''
+    )
+    body = homebrew_section + store_section + '<section aria-label="Games in alphabetical order">\n' + '\n'.join(entries) + '\n</section>'
     write(PATH.strip('/') + '/index.html', page(PATH, TITLE, DESCRIPTION, body))
     return PATH
