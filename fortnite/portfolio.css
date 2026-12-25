@@ -20,3 +20,91 @@
 @media (max-width: 700px) {
   .island-portfolio #ar3na { grid-column: 1 / -1; }
 }
+/* The arcade previews and the live island codes have distinct destinations. */
+.island-portfolio .jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.6rem;
+  margin-block: -1.2rem 2rem;
+}
+.island-portfolio .jump-links a { font-weight: 800; }
+.island-portfolio .jump-links span { color: #455961; font-size: .93rem; }
+.island-portfolio .crew-preview {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding-top: .8rem;
+  border-top: 1px dashed #829395;
+  line-height: 1.32;
+  font-size: .95rem;
+}
+.island-portfolio .crew-preview img {
+  width: clamp(60px, 6vw, 80px);
+  height: auto;
+  flex: none;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #e3f4ee;
+}
+.island-portfolio .crew-preview b {
+  display: block;
+  color: #236450;
+  font-size: .75rem;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+  margin-bottom: .3rem;
+}
+.island-portfolio .workshop {
+  --ice: #b8ffcb;
+  background: #122932;
+  color: #fff9ed;
+  padding: clamp(18px,3vw,40px);
+  border-radius: 22px;
+}
+.island-portfolio .workshop .eyebrow { color: var(--ice); margin: 0 0 .5rem; }
+.island-portfolio .workshop h2 {
+  font-size: clamp(2rem,4vw,3.7rem);
+  letter-spacing: -.045em;
+  margin: 0;
+  color: inherit;
+}
+.island-portfolio .workshop .studio-tables {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 2rem;
+  margin: 1.5rem 0 .3rem;
+}
+.island-portfolio .table-preview { position: relative; }
+.island-portfolio .table-preview .art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #56737c;
+}
+.island-portfolio .workshop a:focus-visible { outline-color: var(--ice); }
+.island-portfolio .table-preview .pilot {
+  float: right;
+  position: relative;
+  margin: -15% 2% 0 .3rem;
+  width: 28%;
+  height: auto;
+  filter: drop-shadow(0 6px 4px #0d1b2566);
+}
+.island-portfolio .table-preview h3 {
+  margin: 1rem 0 0;
+  color: var(--ice);
+  font-size: clamp(1.45rem,2.6vw,2.3rem);
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+.island-portfolio .table-preview p { margin: .8rem 0 0; line-height: 1.55; }
+.island-portfolio .table-preview .players { font-size: .91rem; color: #d2e9ed; }
+.island-portfolio .workshop small { display: block; margin-top: 1.55rem; color: #cacfd4; }
+@media(max-width:760px) {
+  .island-portfolio .workshop .studio-tables { grid-template-columns: minmax(0,1fr); }
+  .island-portfolio .crew-preview img { width: 74px; }
+  .island-portfolio .workshop { margin-inline: -.4rem; }
+}
