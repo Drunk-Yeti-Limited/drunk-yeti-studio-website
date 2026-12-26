@@ -10,8 +10,8 @@
   <meta property="og:image" content="https://www.drunkyetistudio.com/arcade/ice-ring.webp">
   <link rel="icon" href="/assets/account-logo.webp">
   <link rel="stylesheet" href="/ads/studio-display.css?v=frostpass-v3">
-  <link rel="stylesheet" href="/arcade/arcade.css?v=5">
-  <script type="module" src="/arcade/app.js?v=5"></script>
+  <link rel="stylesheet" href="/arcade/arcade.css?v=6">
+  <script type="module" src="/arcade/app.js?v=6"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to games</a>
@@ -61,7 +61,7 @@
         </select></label></div>
       </div>
       <div id="grid" class="grid"></div>
-      <div id="empty" hidden><h3>No games here yet</h3><p></p><a class="primary" href="/arcade/">Browse games</a></div>
+      <div id="empty" hidden><h3>No games here yet</h3><p></p><div class="tools"><button id="reset-search">Reset filters</button><a class="primary" href="/arcade/">Browse games</a></div></div>
     </section>
     <noscript><p>Enable JavaScript for the interactive arcade, or <a href="https://arcade.drunkyetistudio.com/">open the original collection</a>.</p></noscript>
     <div id="commerce"></div>
@@ -74,6 +74,11 @@
     <button id="mode" hidden>Play as guest</button><button id="clear">Clear my data</button></div>
   </dialog>
   <dialog id="confirm"><h2>Clear arcade data?</h2><p>This removes favorites, play history, likes and ratings for this profile. Game saves stay intact.</p><form method="dialog" class="tools"><button value="cancel" autofocus>Cancel</button><button value="clear" class="danger">Clear data</button></form></dialog>
+  <dialog id="reload-confirm" aria-labelledby="reload-title">
+    <h2 id="reload-title">Reload this game?</h2>
+    <p>This restarts the game and disconnects any online match. Unsaved progress may be lost.</p>
+    <form method="dialog" class="tools"><button value="cancel" autofocus>Cancel</button><button value="reload" class="primary">Reload</button></form>
+  </dialog>
   <div role="status" id="toast" hidden></div>
 </body>
 </html>

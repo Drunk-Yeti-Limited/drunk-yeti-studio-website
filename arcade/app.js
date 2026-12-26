@@ -139,8 +139,10 @@ function draw(){
   for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.category===filters.category));
   gameGrid($('#grid'),matches);
   $('#empty').hidden=matches.length!==0;
-  $('#empty h3').textContent=filters.search||filters.fresh||filters.touch||filters.category!=='All'?'No matching games':'No games here yet';
-  $('#empty p').textContent=filters.search||filters.fresh||filters.touch||filters.category!=='All'?'Try a different title, genre or collection.':({favorites:'Tap the heart on a game to save it here.',recent:'Choose a game and start playing to see it here.',liked:'Like a game from its player page.',rated:'Give a game a star rating from its player page.'})[view]||'Try a different filter.';
+  const narrowing=!!filters.search||filters.fresh||filters.category!=='All';
+  $('#reset-search').hidden=!narrowing;
+  $('#empty h3').textContent=narrowing?'No matching games':'No games here yet';
+  $('#empty p').textContent=narrowing?'Try a different title, genre or collection.':({favorites:'Tap the heart on a game to save it here.',recent:'Choose a game and start playing to see it here.',liked:'Like a game from its player page.',rated:'Give a game a star rating from its player page.'})[view]||'Try a different filter.';
   syncButtons();
 }
 function configureFilters(){
@@ -158,6 +160,12 @@ function configureFilters(){
     if(b){filters.category=b.dataset.category;updateURL();draw();}
   };
   $('#fresh').onclick=()=>{filters.fresh=!filters.fresh;updateURL();draw();};
+  $('#reset-search').onclick=()=>{
+    search.value=filters.search='';
+    filters.fresh=false;
+    filters.category='All';
+    updateURL();draw();search.focus();
+  };
   $('#shuffle').onclick=async()=>{
     await profile;
     const game=pickNext(selectGames(list,mobile,filters,state.mine,state.votes),state.mine);
@@ -280,6 +288,15 @@ function setupStage(g) {
     paint();
   }
   fit.onclick=()=>toggle(false);full.onclick=()=>toggle(true);
+  const dialog=$('#reload-confirm');
+  $('#reload-game').onclick=()=>{dialog.returnValue='';dialog.showModal();};
+  dialog.onclose=()=>{
+    if(dialog.returnValue!=='reload')return;
+    // Keep the same player, session timer and ad slots while restarting the build.
+    frame.src=g.src;
+    stage.scrollIntoView({block:'center'});
+    toast('Reloading '+g.title+'…');
+  };
   document.addEventListener('fullscreenchange',paint);
   document.addEventListener('keydown',e=>{if(e.key==='Escape' && stage.classList.contains('expanded'))toggle(false);});
   paint();frame.src=g.src;
@@ -303,9 +320,10 @@ function showPlayer(g){
     <div class="stagebar"><small>Click or tap the game to play</small>
     <button id="fit">${icon('fit')} Fill window</button><button id="full">Fullscreen</button></div></div>
     <section class="details"><div><p id="play-history" hidden></p><p>${esc(g.about||'Select the game to start. Check the game menu for controls.')}</p>
-    ${!g.community?`<a class="text" href="${esc(g.src)}" target="_blank" rel="noopener noreferrer">Open directly ↗</a>`:''}
-    ${g.publisher?` · <a class="text" target="_blank" rel="noopener noreferrer" href="${esc(g.publisher)}">Publisher page ↗</a>`:''}
-    ${g.id==='a-rockets-intensity'?'<a class="text" href="https://arcade.drunkyetistudio.com/play/a-rockets-intensity/">Original account edition ↗</a>':''}</div>
+    <div class="game-links">${!g.lobby?'<button id="reload-game">Reload game</button>':''}
+    ${!g.community&&!g.lobby?`<a class="text" href="${esc(g.src)}" target="_blank" rel="noopener noreferrer">Open directly ↗</a>`:''}
+    ${g.publisher?`<a class="text" target="_blank" rel="noopener noreferrer" href="${esc(g.publisher)}">Publisher page ↗</a>`:''}
+    ${g.id==='a-rockets-intensity'?'<a class="text" href="https://arcade.drunkyetistudio.com/play/a-rockets-intensity/">Original account edition ↗</a>':''}</div></div>
     <div><strong>Rate this game</strong><div class="rating" role="group" aria-label="Rate this game">
     ${[1,2,3,4,5].map(n=>`<button aria-label="${n} out of 5" data-star="${n}">${icon('star')}</button>`).join('')}
     <button id="unrate" data-star="0" hidden>Clear</button></div><p id="rating-note"></p></div></section>

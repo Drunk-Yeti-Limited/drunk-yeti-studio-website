@@ -33,7 +33,7 @@ for (const button of buttons) button.onclick=()=>{
   frame.style.setProperty('--width',width+'px');
   frame.style.setProperty('--height',height+'px');
   for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
-  const next='/arcade/?preview='+(button===desktop?'desktop':'touch');
+  const next='/arcade/?preview='+(button===desktop?'desktop':'touch')+'&release=6';
   if(next!==frame.getAttribute('src')){inventory(button!==desktop);frame.src=next;}
 };
 new ResizeObserver(()=>document.querySelector('[role=status]').textContent=frame.clientWidth+' × '+frame.clientHeight).observe(frame);
