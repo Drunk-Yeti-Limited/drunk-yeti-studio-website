@@ -108,3 +108,64 @@
   .island-portfolio .crew-preview img { width: 74px; }
   .island-portfolio .workshop { margin-inline: -.4rem; }
 }
+
+.island-portfolio .island-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.island-portfolio .island-code,
+.island-portfolio .festival-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem .6rem;
+}
+.island-portfolio .island-code strong { font-size: 1rem; user-select: all; }
+.island-portfolio .copy-island {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  border: 1px solid #98b9b0;
+  background: #eef9ee;
+  color: #134538;
+  padding: .55rem .75rem;
+  border-radius: .55rem;
+  min-height: 40px;
+}
+.island-portfolio .copy-island:hover,
+.island-portfolio .copy-island:focus-visible { background: #cafa7c; color: #142c38; }
+.island-portfolio .copy-island:focus-visible { outline: 3px solid #2285ac; outline-offset: 3px; }
+.island-portfolio .copy-manual { font: inherit; max-width: 100%; width: 100%; padding: .4rem; color: #14242b; background: white; }
+.island-portfolio #festival { scroll-margin-top: clamp(48px, 6vw, 76px); }
+.island-portfolio .festival a { color: var(--ice); }
+.island-portfolio .festival-note { max-width: 64ch; color: #d2e9ed; }
+.island-portfolio .festival-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  margin-top: 1.6rem;
+}
+.island-portfolio .festival-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-bottom: 1px solid #45606a;
+}
+.island-portfolio .festival-card:target { outline: 2px solid var(--ice); outline-offset: .5rem; border-radius: 12px; }
+.island-portfolio .festival-card img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.island-portfolio .festival-card h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.1; letter-spacing: -.025em; margin: .45rem 0; }
+.island-portfolio .festival-card h3 a { text-decoration: none; }
+.island-portfolio .festival-card h3 a:hover { text-decoration: underline; }
+.island-portfolio .festival-card p { line-height: 1.5; margin: .15rem 0 1rem; font-size: 1rem; }
+.island-portfolio .festival-card .festival-meta { margin: 1rem 0 0; font-size: .88rem; color: #bee0eb; }
+.island-portfolio .festival-actions { margin: auto 0 .9rem; justify-content: space-between; color: #ffda96; font-size: .89rem; font-weight: 700; }
+.island-portfolio .festival-actions .copy-island { background: transparent; color: var(--ice); border-color: #608b85; }
+.island-portfolio .festival-actions .copy-island:is(:hover,:focus-visible) { color: #142c38; background: var(--ice); }
+@media (max-width: 980px) {
+  .island-portfolio .festival-grid,
+  .island-portfolio .island-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 695px) {
+  .island-portfolio .festival-grid,
+  .island-portfolio .island-grid { grid-template-columns: minmax(0,1fr); }
+}
