@@ -31,16 +31,21 @@ function addCopyButton(row, label, title, value) {
   row.append(button);
 }
 
-for (const card of document.querySelectorAll(".island-grid article")) {
+for (const card of document.querySelectorAll(".island-grid article, .festival-card")) {
   const row = card.querySelector(".island-code");
   const code = row?.querySelector("strong")?.textContent.trim();
-  if (code && card.querySelector(".release")?.href.endsWith("/" + code)) {
-    addCopyButton(row, "Copy code", card.querySelector("h2").textContent, code);
+  const release = card.querySelector(".release");
+  if (release || row) {
+    if (/^\d{4}-\d{4}-\d{4}$/.test(code) &&
+        release?.href === "https://www.fortnite.com/creative/island-codes/" + code) {
+      addCopyButton(row, "Copy code", card.querySelector("h2, h3").textContent, code);
+    }
+    continue;
   }
-}
-for (const preview of document.querySelectorAll(".festival-card")) {
-  const link = preview.querySelector("h3 a");
+  const link = card.querySelector("h3 a");
+  const actions = card.querySelector(".festival-actions");
+  if (!link || !actions || !card.id) continue;
   const url = new URL(document.querySelector('link[rel="canonical"]').href);
-  url.hash = preview.id;
-  addCopyButton(preview.querySelector(".festival-actions"), "Copy preview link", link.textContent, url.href);
+  url.hash = card.id;
+  addCopyButton(actions, "Copy preview link", link.textContent, url.href);
 }

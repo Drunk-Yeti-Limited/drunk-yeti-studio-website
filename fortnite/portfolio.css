@@ -159,6 +159,10 @@
 .island-portfolio .festival-card p { line-height: 1.5; margin: .15rem 0 1rem; font-size: 1rem; }
 .island-portfolio .festival-card .festival-meta { margin: 1rem 0 0; font-size: .88rem; color: #bee0eb; }
 .island-portfolio .festival-actions { margin: auto 0 .9rem; justify-content: space-between; color: #ffda96; font-size: .89rem; font-weight: 700; }
+.island-portfolio .festival-actions .release { font-size: 1rem; text-underline-offset: .18em; }
+.island-portfolio .festival-actions .island-code { width: 100%; margin: .25rem 0 0; font-size: .9rem; }
+.island-portfolio .festival-actions strong { white-space: nowrap; }
+.island-portfolio .festival-actions .island-code .copy-island { margin-left: auto; }
 .island-portfolio .festival-actions .copy-island { background: transparent; color: var(--ice); border-color: #608b85; }
 .island-portfolio .festival-actions .copy-island:is(:hover,:focus-visible) { color: #142c38; background: var(--ice); }
 @media (max-width: 980px) {
