@@ -1,0 +1,1688 @@
+{
+  "bottle-the-forecast": {
+    "samples": [
+      "Rain",
+      "Cloudkeeper"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Sort 18 Ingredients by kind. Shuffle 12 Orders and display three. Place the 12 Recipe cards face up as a lookup. Shuffle the six Collectors and deal one face up per player. Put the six Market Day cards in number order. Give each player one Sun and one Rain. The Day 1 forecast is Wind. Set tomorrow's forecast blank."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Play",
+            "Each Market Day gives each player two turns, taken one at a time clockwise. Rotate the starting seat at day's end. On a turn Harvest any one available ingredient (or two of the same kind if it matches today's forecast), or Bottle by returning the two printed ingredients of one open Order and taking that Order."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Play",
+            "Refill the market right away. Your first sale matching your Collector earns its bonus. You may pass. Hands hold at most four Ingredients, with excess returned immediately. Players may see ingredient kinds in each hand."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Weather and scoring",
+            "The first seller each day selects either forecast option from the matched Recipe and sets it for tomorrow. Later sales cannot overwrite it. If nobody sells, cycle Sun → Rain → Wind → Sun. After Day 6, score printed Order stars and Collector bonuses. Tie goes to fewer Ingredients held, then share."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Weather and scoring",
+            "If all Orders sell, finish the day and score. Solo uses the same rules and wins at nine stars."
+          ],
+          [
+            "Example",
+            "Sell Rain + Sun for two stars and choose Rain for tomorrow. You score now. The next seat can plan around the new harvest bonus as soon as it is announced."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "The first sale",
+            "Match a Recipe by its pair of Ingredients. Reserve, Market and Special count as the base drink for a Collector. A bonus applies once per player. The first sale of the day sets the forecast, even if the Order came from a refill."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "the-office-remembers": {
+    "samples": [
+      "Printer / Payroll",
+      "Front Desk"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Put the six Station cards clockwise in this order, Front Desk, Printer, Payroll, Archive, Mailroom, IT. Each player's worker starts at Front Desk. Sort the 24 Action cards by name, six each of Step, Service, Clear and Relay. For the teaching game display Jobs 01–04 and put the rest in number order. Take Printer Jam, Payroll Jam and Front Desk Jam, in that order."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Reveal one at the start of each shift. For a challenge, shuffle both piles. Track jobs finished and put ghosts on a note sheet."
+          ],
+          [
+            "Program",
+            "The game lasts three shifts of three beats. At the start of each shift every player programs three named actions in order and records any directions or Relay target station. You can choose the same action repeatedly."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Program",
+            "Cards are a shared reference. Solo programs two workers. All live workers reset to Front Desk each shift. During each beat resolve ghosts in order of creation, then live workers clockwise, rotating the first seat each shift."
+          ],
+          [
+            "Resolve",
+            "Step moves one station in the chosen direction. Service marks one unticked requirement on the oldest displayed job matching your station."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Resolve",
+            "Clear removes one jam at your station. Relay does Service at the named neighboring station. A jam blocks Service and Relay at the target station even if the acting worker is elsewhere. An action with no legal effect passes. Complete a Job when both requirements are marked and refill. Jams carry until cleared and never stack at a station."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "End of shift",
+            "Record at most one worker's entire script as a ghost after shifts 1 and 2. A ghost starts at Front Desk and runs that exact script every later shift against the current state. Retain the original direction and target choices. Win immediately on 3 completed Jobs with 1–2 players, 4 with 3, or 5 with 4. Otherwise lose after Shift 3."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Example",
+            "A ghost Steps to Printer and Clears on beat two. A worker at Payroll can Relay to Printer later that beat."
+          ],
+          [
+            "One beat at the office",
+            "Jobs start in display order. Add each replacement as the newest. A ghost only repeats the recorded actions. It never records a new ghost. Solo controls two live workers but can record just one script per shift. Keep all incomplete jobs and their ticks between shifts."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "mail-between-the-lines": {
+    "samples": [
+      "Blue Loop",
+      "Junction A2"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Draw a 4 by 4 junction grid labeled A1–D4. Put the six Reference cards nearby. Shuffle 24 Strokes, deal three each, and leave the rest as a shared deck. Shuffle Addresses and deal three to each player, keeping them hidden. Start with three neutral roads: A1 to A2 is Blue Loop, A2 to B2 is Red Dash, and C4 to D4 is Green Hook."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Use spare markers for neutral roads. Give each player three envelopes and a marker per envelope. Set the four corner junctions as postboxes. Keep card labels visible on the routes."
+          ],
+          [
+            "Four post cycles",
+            "In seat order, each player takes two turns per cycle. Take one action per turn."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Four post cycles",
+            "Lay a Stroke on an empty orthogonal edge, play a Stroke over an existing edge and discard the covered road, post an Envelope in any corner, or forward up to one opponent's Envelope one step along a legal connected edge. Draw back to three Strokes when possible. If the pile runs out, recycle discarded Strokes. You may always pass. Start each cycle one seat clockwise."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Routing and delivery",
+            "When posting, assign one unused Address from your hand and write one of four glyphs on a slip. The address and glyph stay hidden until the next parcel movement. To forward an opponent's first step or dispatch it, reveal both. After players finish their turns, dispatch every undelivered Envelope one step in posting order. It takes the oldest matching-glyph edge that does not return to its last junction."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Routing and delivery",
+            "If there is none, it waits. A Forward action can choose any adjacent edge, ignoring glyph, but cannot immediately backtrack. Record only the last other player who forwarded each Envelope. Arrival at the printed junction scores three for the sender and one for that last forwarder, if any. Remove delivered parcels. After cycle four, highest score wins, then most delivered, then share."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Example",
+            "Blue Loop dispatch would take a right turn. Another player may forward the letter straight over a different glyph, earning a point if it later arrives."
+          ],
+          [
+            "Deliver a first letter",
+            "Use columns A–D and rows 1–4. A Blue Loop posted at A1 reaches address A2 on dispatch. To replace a road, put a new Stroke in its place and discard the old road. A replacement becomes the newest road. Forwarding can deliver immediately."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "wet-track": {
+    "samples": [
+      "Clay Mold",
+      "Sprint"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Shuffle the 32 Track cards and lay eight in a clockwise ring, starting at the first. Treat a trip around the ring as eight distance. Deal one different Driver card and two Molds per player. Put any four spare Molds back in the box at two players. Share the four aids."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Sort Maneuvers by name and take one of each maneuver for each racer. Start at distance zero with no wet marks. Mark race round and total distance on paper."
+          ],
+          [
+            "Race round",
+            "Racers secretly choose one Maneuver, then reveal together. Resolve from lowest total distance to highest. Ties use a rotating start seat. Maneuvers return to hand afterwards."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Race round",
+            "The card gives its base distance. For Sprint, track fatigue. A racer who played Sprint last round may not play Sprint this round. Apply handling from the Track card being left, minimum one. A racer using Drift marks the edge immediately ahead of their starting position as wet. Before moving, a racer on a wet edge may spend one Mold to fit its printed shortcut condition."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Shortcuts",
+            "A fresh shortcut bridges the first two steps of the ordinary route. A racer starting at that edge with a move of at least one may use it. Spend one point of the current move to cross those two steps, for one extra distance total. The builder uses it immediately. It remains available for one more racer, then clears. It also clears at the end of the next round if unused. Only one shortcut may occupy an edge."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Shortcuts",
+            "Race cars share spaces without blocking. Molds only check the surface where they are played."
+          ],
+          [
+            "Finish",
+            "Finish the entire round once any racer reaches distance 16. Highest distance wins, then fewer Molds spent, then share. Driver cards provide a once-per-game ability. Reset the ability, course and Molds between races."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "When to use a Mold",
+            "The first edge of a move is its starting edge. A Drift or driver ability wets it before movement. Spend a Mold to build a shortcut there. The builder and one later racer may each use it once. Each use adds one distance. Never chain shortcuts. Remove unbuilt wet marks after that move."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "the-last-dispatch": {
+    "samples": [
+      "Parcel 02",
+      "Shift 1"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Draw a two-by-three ladder grid. Label top A–C, bottom D–F. Connect horizontally and vertically. Entrance and exit share the same labels, just beyond each junction. Lay Switches 01–06 in reading order, starting in state I. Choose one Timetable and take the printed numbered Parcel cards in its order."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Other Switches and Parcels are for custom layouts. Start with no carts present. Put four references by the track."
+          ],
+          [
+            "Tick",
+            "A player holds dispatcher duty each tick and passes it clockwise after the tick. Agree on one control action."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Tick",
+            "Toggle a Switch or put one cart on a Siding if its card allows it and the junction has no parked cart. A parked cart can rejoin with the same action when the junction is unoccupied. Then admit scheduled carts to their entry junction. A blocked entry counts as one incident and delays the cart by a tick. A newly arrived or rejoined cart waits until the next tick to move."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Move and resolve",
+            "At each occupied junction the Switch points in the printed direction for its active state. If the indicated neighbor is off-map, hold. A cart already at its matching exit and Gate holds for delivery. Check deliveries after movement. Other carts move one junction. Declare all destinations together. Two carts targeting one junction, swaps, or a move into a waiting cart cause one incident per tick."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Move and resolve",
+            "All affected carts stop, including any moves that now target a stopped cart. Resolve until no collision remains. Turn the dispatcher marker."
+          ],
+          [
+            "Win",
+            "Meet the Timetable delivery quota by its last tick without a third incident. A wrong exit is never taken. In your first game use Timetable 1 with six Switches numbered 01 through 06."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "A first delivery",
+            "Choose Switches 01–06 for all eight timetables. You may leave controls unchanged. Deliver when a cart reaches its exit in the correct state after movement, including a cart that held there. On Shift 1, leave all switches in I. The first cart enters A, rolls to B on tick 2 and reaches C on tick 3."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "tidewatch-commons": {
+    "samples": [
+      "Reed Shore 01",
+      "Low Tide"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Lay six numbered Shore cards in a 2 by 3 grid. All cards are orthogonally linked. Put a matching Habitat card beside each and mark all but the first and last healthy. Each player starts in a corner, holding a different Tool if possible."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Set up",
+            "For the teaching game, display Orders Reed + Shell and Berry + Shell and put a Reed + Berry first in the order draw pile. For a challenge, shuffle and reveal any two different Orders. For the teaching game order the tides Low, Rise, Low, Ebb, High, Low. For a challenge shuffle the Tide cards. Reveal current and next Tide. Use the aids to track resources and six tides."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Work",
+            "Each tide gives the group four actions, split in seat order with any extra actions given to early seats. Rotate start seat each tide. If a player starts a tide on a blocked shore they may move out to an accessible adjacent shore. One action is to move to an adjacent accessible Shore, harvest one resource printed on your accessible Shore, restore that Shore if depleted, or Deliver at any corner."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Work",
+            "Grant an extra resource for the first matching Tool used each tide. Stock is shared and capped at six of each type. A harvest depletes habitat. A depleted site cannot be harvested. Restore costs one action and requires access. A Deliver action pays an open Order’s cost. Keep it as a completed Order and reveal its replacement."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Tide and crossing",
+            "At Low Tide all routes are open. At Rise, Ebb and High Tide the destination must be open (Border cards remain open). At High Tide you may cross a blocked Shore by spending one Reed and ending on an accessible Shore beyond it in a straight line. Restored habitats retain their printed access. After the fourth action, advance forecast. Win after six tides if you completed three Orders and end with at least three healthy habitats."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Tide and crossing",
+            "Replace finished Orders. If there are no playable Orders left, skip replacement."
+          ],
+          [
+            "The first six shores",
+            "Use shores 01–06 in reading order. Sites 01 and 06 begin depleted. Match each Habitat by number. Tools stay with their owners. Only the first matching harvest by its tool holder each tide earns the extra resource. A blocked starting move uses one action. Passing costs one action."
+          ]
+        ],
+        "continued": true
+      }
+    ]
+  },
+  "folded-kingdom": {
+    "samples": [
+      "Street 05",
+      "Lift"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Place Streets 01–09 in a 3 by 3 grid. The middle is the Bell. In the teaching game place Neighbors 01, 02, 03, 04 and 05 at northwest, northeast, southwest, southeast and the south midpoint respectively."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Put each Cat at the Bell and deal one Spell per player. The team has 9 turns in total. Choose a Cat you control for each action. The two Reference cards summarize the 9-turn goal. Leave a stack of other Streets face up."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Turn",
+            "Take two actions in any order. Move one orthogonal step through two matching doorway glyphs, play a Spell and replace it, fold a Street, or wake a Neighbor. A Cat may wake a Neighbor if present and their element matches or a Spell granted an element. Waking the same Neighbor twice does nothing. Advance the turn after two actions. Swap clockwise."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Fold",
+            "Take the top street from reserve and overlap one side of a Street your Cat occupies or that shares a side with its Street. The new card's doorway on that side replaces the target's covered doorway. The other three sides use the original Street. One fold per position. You may rotate the overlay to choose its symbol. Do not move the grid or other cards. The currently occupied positions stay in place."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Fold",
+            "Draw a line on paper to record the side if a card would obscure its neighbor."
+          ],
+          [
+            "Win",
+            "By turn 9 wake at least four Neighbors and return a Cat to the Bell. Alternatively attempt all five as a challenge. When no spells remain, reshuffle discard. The Bell may be folded. Each Cat keeps its assigned element."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Choose your cats",
+            "Use all four Cats as a team. Solo may use any two, with the others in reserve. With two players each controls two. With three or four distribute all four as evenly as possible. Agree on the changing Cat’s fixed element at setup. Only a Cat that has left the Bell can satisfy the return requirement."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "current-below": {
+    "samples": [
+      "Open 01",
+      "Sample Drum"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Lay Rooms 01–09 in a 3 by 3 grid. Center is Surface. Keep the rooms in numeric order. Surface is the only room from which you may unload. Place three Cargo from the top of the shuffled Cargo stack in each of the last two numbered rooms."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Each diver starts at Surface with two different Equipment cards. Circuits A and B start powered. List seven Tide cards in order and use the aid to record the tick."
+          ],
+          [
+            "Dive",
+            "Each tide gives the group four actions divided in seat order. Rotate first seat at each new tide."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Dive",
+            "Move one orthogonal room, Load one cargo, switch the current or an orthogonally adjacent circuit, hand over one card in the same room, or unload any number of Cargo at Surface. Equipment and Cargo share the four-card inventory. A diver can leave a card behind as part of Load. A diver at Surface may draw one Equipment instead of unloading."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Rooms and contracts",
+            "Only enter a dark room using a Light. Only enter a pumped room if its circuit is on or you carry an Air Tank. Gate rooms allow both entry and Load only with their circuit off. Load in a Dark or Pump room requires the same gear as entry."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Rooms and contracts",
+            "A diver in a room when conditions worsen may leave that room but cannot Load there. Read the current Tide modifier before actions. If it changes a rule, use the changed rule until end of tide. After Tide 7, win if at least four Cargo are unloaded and all divers are at Surface."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Load and return",
+            "The cargo rooms are 08 and 09. A load takes one Cargo. Carry at most four cards. A free Light on Tide 2 goes to one diver at Surface with space. If none can take it, skip it. Switching changes the entire named circuit. You can pass unused actions."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "core-shift": {
+    "samples": [
+      "South",
+      "Nova"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Draw a 4 by 4 square. Shuffle Grid cards and place one face up in each interior cell of the 2 by 2 core. Outer cells start empty. Give each player a set of one Gravity card in each direction, two random Powers and a reference. Open the game by placing one random Grid card in each wall's non-corner cell closest to the top or left. Set scores to zero."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Shift",
+            "Secretly choose a Gravity card. Reveal together, then take shifts clockwise starting from the rotating first seat. For your direction, choose a line containing a core card. Slide its nearest core card toward that wall until the next square is occupied or it reaches the edge."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Shift",
+            "If the card moves and lands in an outer cell adjacent to another outer card with the same glyph, score two and remove both. You may then shift those two cards' outer strip one square toward either end with wraparound. If a locked card would move, skip the strip movement. Only the four cells of that row or column move."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Shift",
+            "The matching pair must be orthogonally adjacent. If more than one match exists, choose one pair. A corner uses the wall of the current move. The optional strip slide never triggers another score."
+          ],
+          [
+            "Powers and refill",
+            "Play at most one Power before or after your own movement as printed."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Powers and refill",
+            "Refill empty core spaces after the entire round, using the printed reference order. Shuffle removed cards if the stock runs out. Cards under locked markers can be matched but cannot move until the marker clears at round end. End after eight rounds or when a player reaches eight points, finishing that round. Most points wins, then fewest Powers used, then share."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "A blocked slide",
+            "Choose a column for North or South and a row for East or West. If you have no legal slide, pass. Return Gravity cards after resolving and discard used Powers. A locked card may score but cannot be displaced by a Power. Only the scoring wall can shift. Rotate first seat each round."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "bridges-under-siege": {
+    "samples": [
+      "Reinforce",
+      "Harbor"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Draw a radius-two hex lattice with rows of 3, 4, 5, 4, 3 cells. The center and six radius-two corners are Nexus positions. Use seven Nexus cards as foundations. Their sides are all open. Start each player on a different outer midpoint as evenly spaced as possible, using one all-open Home marker there."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Put one random Edge card in any open cell adjacent to each Home, with no overlaps, oriented by that Home's owner. Each Home also has one bridge token per game. Spend it as a turn to add one open port to an adjacent Edge until end of game. The added port rotates with that Edge. Mark the new port. Reveal three Edge choices and deal two Orders to each player."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Build and pulse",
+            "Play six rounds. Go clockwise twice per round, one action at a time. Rotate the first seat each round. Take a face-up Edge, place it in an empty cell adjacent to an occupied cell and choose its orientation, rotate an existing Edge by one sixth turn, or play one Order. Draw back to two Orders if possible. If that stack is empty, shuffle its discard. Discard each used Order."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Build and pulse",
+            "Order placements follow the usual placement rules. Refill the Edge offer after placement until its stack runs out. Pass is always legal. Connectivity exists only if both cards open along the shared side. You can trace through public Edge cards, Nexuses and your Home, and never through an opposing Home. An Edge's two printed ports can be mirrored only if allowed by an Order."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Claim",
+            "After every round each player checks which Nexuses connect to their Home by two distinct routes. Routes must use different first and last edges and no shared intermediate cell. Place a provisional claim if you alone qualify. Upgrade a provisional claim to secured if you alone qualify at the next pulse. Remove a claim if the owner no longer alone qualifies, even if secured. Each player scores one point per secured claim after each pulse."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Claim",
+            "Highest score after round six wins, then number of current secured claims, then share. No early elimination."
+          ],
+          [
+            "Trace two routes",
+            "Draw small hexes and use numbered cards beside the map. Put port 0 at the top and 1–5 clockwise. A turn clockwise adds 1 to every port, wrapping 5 to 0. A route directly from Home to a Nexus counts once. A second path via a neighboring Edge works if both connections are open."
+          ]
+        ],
+        "continued": true
+      }
+    ]
+  },
+  "one-light-left": {
+    "samples": [
+      "Approach 06",
+      "Heat Sink"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Label six ring sectors 1–6 clockwise around the lighthouse. Start Aim at sector 1, heat zero and beacon health five. Shuffle Approaches and draw two per wave, except the first wave draws one. Sort the Gun cards by type for shared use."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Shuffle Refits, reveal two and set the four Aids nearby. At two players alternate the active station each wave."
+          ],
+          [
+            "Wave",
+            "Spawn the new Approaches in the printed sectors, at their printed distance. At the start of setup, the 8-wave training sequence is 01, 02, 03, 04, 05, 06, 07, 08, one per wave instead of random draws."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Wave",
+            "For the challenge, use the shuffle and full arrival rate. Stacks in a sector are allowed. Then take two actions total. Aim steps one sector clockwise or counterclockwise. At heat 3 or higher, clockwise aiming is blocked. A Shot or Heavy Shot hits the closest target in the aimed sector, with oldest first on ties."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Wave",
+            "A Pulse hits the two adjacent sectors for one damage each, choosing closest then oldest. Cooling removes two heat. Heat cannot drop below zero. Read damage and heat costs on gun cards. After actions reduce all remaining target distances by one. Targets at zero each cost one beacon health and are removed. A used Pulse blocks the next refit opening."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Refit and win",
+            "After waves two, four and six, choose one face-up Refit and apply it, unless blocked. Discard the chosen card and refill. Consume one pending block at a refit opening. A block does not stack. Survive wave eight with positive health to win. Score remaining health, then lower heat for repeat attempts. Remove a target when cumulative damage reaches its printed hull."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Keep the beacon lit",
+            "For your first game, ignore the shuffled stack and use the eight training cards. Each action is shared and repeatable. A target with 2 hull takes two points of damage to remove, even across waves. A Pulse blocks just the next refit. Health must stay above zero throughout."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "follow-the-flow": {
+    "samples": [
+      "Line 05",
+      "Bend"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Shuffle Routes and reveal five. Shuffle Flow and reveal one public condition. Shuffle Photo and reveal three. Deal one objective and one gear aid to each player. Everybody starts at Anchor with zero time and zero points. Set a ten-round sunset clock."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Take a line",
+            "In seat order take one turn each round. Choose exactly one action, Run, Scout, Photo or Rest. Run one shared Route whose entry matches your previous exit, add its printed time and score its points. Change your exit to its printed exit and refill the row."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Take a line",
+            "Pay the active Flow modifier when applicable. Scout by spending one time to refresh a Route and optionally turn over one extra public Photo. Take a Photo by spending one time if your exit matches its icon. A photo can be taken once. The immediate Vista photo is the only extra action."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Take a line",
+            "Rest by spending one time and resetting your exit to Anchor. Gear can be used once."
+          ],
+          [
+            "Sunset",
+            "Your personal budget is ten time. You may pass when a move costs too much. Reveal a fresh Flow at the start of rounds 4 and 7."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Sunset",
+            "On a Route with a Vista, reveal one extra Photo up to the number of remaining cards. If you immediately end at its printed exit and can afford another time, take it now. Otherwise it stays public. After round ten score objectives. Most points wins, then least time spent, then share. Solo wins at 14 points."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Reading a line",
+            "A Flow condition naming a Route refers to its exit. “First” means the first qualifying runner at the table that round. Keep Routes and Photos you score. Add printed Photo points. Rotate first seat each round. Discard replaced cards. If a pile empties, leave its slots empty."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "the-gravity-rail": {
+    "samples": [
+      "Move",
+      "Drone"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Lay three strips of three District cards in numbered order 01–09, left to right. Cross one strip at a time. Start Xero on 01. Leave Districts 10–28 in reserve. Gravity points down. Mark it as down or up. Sort the Motion cards and share as public references. Shuffle Threats."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Choose any one Objective and place its target on the middle tile of strip 2. Set hull to four and track twelve threat beats."
+          ],
+          [
+            "Act",
+            "Each beat allows two actions total. In a pair each player chooses one action. Alternate the lead each beat. Solo takes both actions. Move left or right one tile if the two facing rail labels match when read under current gravity."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Act",
+            "Flip gravity anywhere with a printed inverter. Dash once per beat across two adjacent legal moves. Guard against one damage this beat. Recover the Objective while on its tile and meeting its printed instruction. Repair one hull, up to four, only at a printed dock. Each action costs one, even Dash. Facing rails read the Up pair under up gravity or Down pair under down gravity."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Threat and exit",
+            "After actions reveal a Threat, apply its printed effect using your final gravity, then discard. Guard absorbs up to one damage and clears. A threat cannot move Xero or change exits. On the rightmost tile you may advance to the next strip as a Move, keeping current gravity, unless the current Objective is uncollected on that strip."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Threat and exit",
+            "At the right edge of strip 3, advance to extract after collecting the Objective. The advancing Move costs one action even if you Dashed to the exit this beat. Success ends immediately before the next Threat. Hull zero or failure to extract by beat twelve loses."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Test the first junction",
+            "Tile 01 connects to 02 while Down. The next join is C to A, so flip to Up. Both rails now read A. Dash stays inside one strip. Use a separate Move to advance from 03 to 04, 06 to 07 or 09 to safety. In a pair, one player may call for a Flip and the other for recovery. For a combo Objective use Guard or Flip first and Recover second that beat."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "frame-of-reference": {
+    "samples": [
+      "Top Crop",
+      "Figure / Light"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Display six Image Study cards in a 2 by 3 contact sheet. Shuffle Commissions and reveal three. Give each player the three Lens types, one reference, and a score area. Images show three addressable detail bands and consistent subject tags. Use the numbered bands, even when you can recognize the whole picture."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Choose a crop",
+            "Play four gallery hangs. Each seat secretly selects one coordinate, one Lens and one Commission. Reveal together and resolve in order from fewest points, rotating the starting seat for ties. A Lens reveals its two numbered detail bands and hides the third. Read only those two bands for scoring."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Choose a crop",
+            "Take the selected Image Study (your Photo) out of the grid when scoring. Keep the taken Photo face up by your score. If it was already taken, select an adjacent remaining Photo and keep your original Lens and Commission. If none remain adjacent, take one point and return your Lens."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Score a hang",
+            "Score one per visible tag mentioned by your chosen Commission (two max). Score one more if a still-visible adjacent Image has either of those tags in the same band number, even if its other bands differ. Score one more if you met the Commission's exact pair."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Score a hang",
+            "Refill the contact sheet from the deck starting at upper left, and replace the oldest featured Commission each hang. Return used Lenses. Highest score after four hangs wins, then greatest number of distinct scored tags, then share."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "A two-band crop",
+            "Use columns A–C, rows 1–2. Adjacent means sharing a side. On study 01 the Top Crop shows Figure and Light. The Figure / Light commission scores two tags and one exact-pair bonus. One matching same-band neighbor adds a fourth point. Score only tags visible through your Lens."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "the-second-mix": {
+    "samples": [
+      "Motif 04",
+      "Crossfade"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Set up",
+            "Remove Wild Seed and shuffle the other Motifs. Deal three Motifs and one Show Order to each player. Build a public four-slot loop with a seeded Wild Motif in the first slot and the remaining slots blank. Give each player one Transition of each type and one Aid. The lead slot starts at 2 and increases by one after each phrase, wrapping after slot 4. The slot styles, in order, are Rock, Electronic, Rock, Electronic."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Promise and play",
+            "Each player secretly writes one cue name before any moves. Each player in seat order takes one action: Insert a Motif in the lead slot (or if filled, replace and archive it), Remix a Motif already on the loop using a Transition, or Rest to draw and discard one Motif. Rotate first seat each phrase."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Promise and play",
+            "Insert and Remix must match both occupied neighbors' adjacent cue icons, where Wild matches any. For a Remix, move the Motif to another slot and turn it to use the destination style's icons. Wild Seed may not be Remixed. Compare occupied neighbors after vacating the source and removing any previous destination Motif."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Promise and play",
+            "The source slot becomes empty. If the destination was filled, archive its old Motif. Read each Transition for distance or style limits. You must spend a Transition for each Remix. Refill Motif hands back to three when possible. Write the original contributor of each Motif on paper."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Score",
+            "Reveal cue promises after all actions. Each correct promise for the current lead slot's exit earns one point. An empty lead slot pays zero. The remixer earns one point for the first return in a different style for each Motif. Its original contributor earns one too if they are a different player. At the end of phrase 8 score your Show Order. Highest score wins, then number of unique returned Motifs you remixed, then share."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Start the loop",
+            "Set Wild Seed aside before shuffling. Give each player one each of the four different Transitions. Spend and discard one per Remix. Archive means remove from play. Insert from hand using the slot’s style. Promise Spark, Wave or Flare. A Wild exit matches any promise. Return discarded Motifs only if the draw pile runs out."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "the-lost-spring": {
+    "samples": [
+      "Moss Crossing",
+      "Seed Courier"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Your goal",
+            "The spring has fallen silent. Moly, Bart and Skid must carry the current home. Clear two gates at each reach before time runs out."
+          ],
+          [
+            "Set the river",
+            "Set the two guide jokers aside. Shuffle 52 cards, deal four to each player, then reveal two cards as the first gates. Use three small objects or a pencil for Flow. Start with 2 Flow and no last hero."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Set the river",
+            "Keep the stock and one discard pile. Pick a first player. Solo controls one hand."
+          ],
+          [
+            "One turn, one action",
+            "Play clockwise. Choose one gate and play one card from your hand. Clubs use Moly’s roll at or above the gate rank. Diamonds use Bart’s carry at or below it. Spades use Skid’s dive and must match odd or even. Count A as 1, J as 11, Q as 12 and K as 13. The gate suit never restricts the hero."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Hearts and Flow",
+            "A heart copies the last hero used on a successful clear. If there is no last hero, choose any hero before checking your heart’s rank. When a natural clear also matches the printed gate suit, regain 1 Flow, up to 3. A heart matches only a heart for this bonus. Discard the gate and the played card. Remember the hero you used."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Force or scout",
+            "You may spend 1 Flow to force a gate with any card. It clears even if the rank test fails, and gains no Flow. Its suit still determines the last hero, including the usual echo choice for hearts. Instead of clearing, scout by discarding one card. Each action uses one turn. Draw back to four, then pass play clockwise."
+          ],
+          [
+            "Five reaches",
+            "Each reach allows three team turns. Clear both gates before or on the third turn, then reveal two new gates."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Five reaches",
+            "Unused turns expire. The next player starts. Keep your hands, last hero and Flow between reaches. An uncleared gate after turn three ends the journey. Travel through Reedbank Isle, Cloud Orchard, Glasswater Ruins, Emberroot Caverns and the Heartwell, in order. If a draw ever runs short, shuffle only the discard pile."
+          ],
+          [
+            "Restore the Heartwell",
+            "During the last two reaches, mark each different hero used to clear a gate. Forced clears and heart echoes count as the hero used."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Restore the Heartwell",
+            "Win by clearing all five reaches, using all three heroes over those final four gates and returning at least 2 Flow to the spring. For a first journey, simply clear all five reaches."
+          ],
+          [
+            "At the table",
+            "A 6 of clubs clears a 5 of clubs with Moly and earns 1 Flow. Next, a 7 of hearts can echo Moly to clear a 7 of diamonds, but it earns no Flow. The guide jokers can join the deck when playing traditional games."
+          ]
+        ],
+        "continued": true
+      }
+    ]
+  },
+  "harbor-manifest": {
+    "samples": [
+      "Day Crew",
+      "Boxcar Load"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Your goal",
+            "Work one dispatch desk at the Dillingham waterfront. Fill the open contracts, link departures and move 18 freight before the shift ends."
+          ],
+          [
+            "Start the shift",
+            "Set the two reference jokers aside. Shuffle 52 cards. Deal four to each player, reveal two contracts side by side and leave the rest as stock. Start freight, turns and dispatches at zero."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Start the shift",
+            "Leave one empty space for the last departure. Keep a pencil or use small counters. Choose a first dispatcher, then play clockwise."
+          ],
+          [
+            "Dispatch one cargo",
+            "Play one hand card onto either contract. A matching suit always qualifies and earns 2 freight. A different suit qualifies at equal or higher rank and earns 1. Aces are 1, Jacks 11, Queens 12 and Kings 13."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Dispatch one cargo",
+            "Add 1 freight if your cargo suit matches the previous departure’s suit. The first dispatch has no connection bonus."
+          ],
+          [
+            "Close the paperwork",
+            "Discard the cargo and any previous departure. Move the served contract into the departure space, face up. Refill its contract slot from stock. Draw back to four and count one turn and one dispatch."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Close the paperwork",
+            "The served contract sets the next departure suit."
+          ],
+          [
+            "Stage instead",
+            "Swap one hand card with either face-up contract, leaving the hand at four cards. Score nothing and count one turn. Staging can set up the next dispatcher. Discuss the plan freely. If stock runs out, shuffle only discards, keeping live contracts, hands and the departure on the table."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "End the shift",
+            "Stop immediately after the tenth dispatch or fourteenth turn, whichever comes first. A total of 18 or more freight wins. In Cold Chain, use the same clock and target and also dispatch at least one contract of each suit. Tick Harbor, Crew, Freight and Yard as those contract suits depart."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Dispatch example",
+            "The previous departure was Crew (hearts). Your 4 of Crew serves a Queen of Crew for 2 freight plus 1 connection. A King of Yard could serve that same Queen for 1 freight. In either case the Queen becomes the new departure."
+          ],
+          [
+            "Suit key",
+            "Spades are Harbor, hearts are Crew, diamonds are Freight and clubs are Yard. The jokers double as rules reminders. Standard ranks and suits also support traditional games."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "after-the-bell": {
+    "samples": [
+      "After Practice",
+      "Open Court"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Your goal",
+            "Put together the best afternoon route through Aurora. Everyone sees the same three street cards. Taking one can complete your route or leave the next player exactly what they need."
+          ],
+          [
+            "Meet after school",
+            "Set the two reference jokers aside. Shuffle 52 cards and deal five to each player. Reveal three more as the street."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Meet after school",
+            "Leave the stock face down. Each player needs a strip of table for a three-card line and a way to record points. Start left of the dealer and play clockwise."
+          ],
+          [
+            "Extend your route",
+            "Play one card from your hand onto the right end of your line. Its position is fixed. Take one exposed street card or the top card of the stock. When you take a street card, refill its spot from stock immediately. Keep your hand at five."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Bank a line",
+            "When you place a third card, score the three before drafting. Gain 1 for three different suits, 2 for strictly rising ranks and 2 for an exact consecutive run in either direction. Bonuses stack. Aces are low, Jacks 11, Queens 12 and Kings 13. Ranks never wrap. Put the scored line into a common discard pile."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Three lines each",
+            "After banking a line, start your next one empty. When each player has banked three lines, highest score wins. Share a tie. Skip the final replacement draw for a player who has finished. If a draw or street refill is due with empty stock, reshuffle banked discards only. Never shuffle hands, street cards or unfinished lines."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Called Stop variant",
+            "Before playing the first card of each new line, declare its finishing suit and record it beside your score. Score 1 extra if the third card matches. Each player must call three different suits across their three lines. A missed call scores zero extra."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Score examples",
+            "A 4 of Parks, 5 of Friends and 6 of Rail earns 5 points. A 9 of Rail, 8 of Rail and 7 of Shops earns 2 for the descending run. A Queen, King and Ace never forms a run. A successful called stop adds 1 to any of these."
+          ],
+          [
+            "Suit key",
+            "Spades are Rail, hearts are Friends, diamonds are Shops and clubs are Parks. When your friends prefer an ordinary card game, use the same deck and standard ranks."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "match-point-rc4": {
+    "samples": [
+      "Quick Step",
+      "Magic Soccer"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Choose your match",
+            "Try Magic Soccer in Neon Stadium. Use two fighters or two teams of two. Play to three goals. Put the ball at C2 and leave Drops off. Cards 1–5 teach a first match. Cards 6–18 cover special cases, all eight modes and venues. Rotate your fighter marker 90° to show Air."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Set up the court",
+            "The 108 cards comprise 54 Plays, 8 roster, 8 mode, 12 venue, 12 drop and 14 aids. Put roster, mode and venue cards face up. Keep Drops separate. Draw a five-column by three-lane court, columns A–E, lanes 1–3. Place one fighter per side at B2/D2 or two per side at B1/B3 and D1/D3. A defends the A edge. B defends the E edge. Fighters start Ground, 3 Stamina, 2 Energy and, in Stock only, 2 stocks. Energy caps at 4. Pick a signature per fighter. Check your venue and mode for special cells."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Deal and take initiative",
+            "Keep Plays marked ALL MODES or showing the selected mode in their footer, then shuffle and deal four per fighter around the table. Flag means Capture the Flag, Hill means King of the Hill, and Orb means Orb Rush. The eight core Play types are eligible in every mode except Body Check, which is excluded from Archery. Choose lead initiative randomly and alternate the starting side in a rematch. In teams, seat order is A1, B1, A2, B2."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Deal and take initiative",
+            "Rotate initiative by one seat each beat, keeping eliminated seats in the rotation but skipping their actions and draws."
+          ],
+          [
+            "Commit",
+            "Everybody commits one Play or a written Basic choice, plus all required parameters, face down. Use a folded slip for every commitment so card use stays hidden. Write the targets, directions, height, choices and any optional step. Reveal together. No new selections after reveal except a decision expressly triggered by a live event, such as Guard."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Resolve",
+            "Fast, then Normal, then Slow. Equal speed starts from the initiative seat and wraps around. A defeated fighter skips any unresolved action. A committed Play is spent even if the action fizzles or the phase ends early. Before applying an action, require legal range, height, Energy and targets. If an action contains ordered parts, check each from the current state. Resolve a legal earlier part even if a later part fails."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Settle",
+            "Resolve delayed effects due this beat oldest first, breaking ties by placement order. Then land everyone by changing Air to Ground. Apply entry hazards on landing. Award objective ticks and check for the end of the match. If it continues, respawn defeated fighters, clear temporary Guard/Intercept, discard spent cards, refill to four starting from initiative, and rotate initiative. Reshuffle the discard only when the deck runs out, including this beat's spent cards. Pending or eliminated fighters cannot act, contest, catch or trigger hazards."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Point resets",
+            "In Soccer and Sumo, the first goal or applicable ring-out, including one during delayed effects or landing, scores immediately and interrupts the rest of that beat. Clear queued effects, hazards and objective possession. Reset fighters to starts and Soccer ball to C2 unless the point ends the match. Preserve each fighter's Energy, hand and score. Spent Plays still enter the discard and normal refill/initiative follows. In other modes, settle every action before checking the outcome."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Basic actions",
+            "Step (Normal). Move 1 orthogonal step. Guard (Normal). Ready one Guard. Interact (Normal). Name one object in your cell. Choose an eligible ball/orb, flag including its home spot, or Drop station. Shove (Normal). Choose one adjacent cell. Strike Ground for Push 1, or in Stock declare Impact 1 instead. Illegal in Archery."
+          ],
+          [
+            "Shots and signatures",
+            "Shot (Slow). In Soccer choose a straight direction and Ground or Air. Possession required."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Shots and signatures",
+            "Shoot up to 2 steps including the exit. In Orb Rush the same action sends the orb without scoring. Aim (Slow). In Archery choose a straight direction and height. Range 2. Signature (Normal). Write its target parameters. Costs 3 Energy on a legal resolution."
+          ],
+          [
+            "A first goal",
+            "Step east from B2 onto the ball at C2. Next beat, Interact to claim it. Then Step east to D2. On beat four, shoot east at Air height. An opposing Ground fighter on E2 misses the ball."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "A first goal",
+            "An Air fighter there catches it. The exit costs one step. Only a Shot or an explicit Shoot effect can score."
+          ],
+          [
+            "Clock and contact",
+            "Move orthogonally into empty cells. A Guard reduces Impact or Push by one. On contact drop the ball after displacement. A shot stops at the first matching-height fighter. First to three goals wins. Otherwise the lead after 16 beats wins. If tied, play up to four extra beats, ending on the first lead. A final tie is a draw."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Declare movement",
+            "All distances count cell entries. Paths are orthogonal except an explicitly written turn on a card. Record either a cell or a direction. A cell target stays fixed. Directions start at the current fighter or object position after displacement. Track a fighter only when the card explicitly allows it. For a flexible path, write its entire direction sequence at commitment."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Sharing cells",
+            "Only one fighter may end in any cell at any height. Step cannot enter or cross occupied cells. Jump becomes Air, optionally moves one cell, and may cross occupied Ground cells or gaps when a venue increases reach. Its destination must be empty and supported. Air does not confer immunity to Push. Push into a gap or past an open edge knocks out either height."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Sharing cells",
+            "A wall stops Push, occupied cells stop Push, and solid terrain blocks Ground. Air can occupy an otherwise supported obstacle cell until landing. If landing there, go to the recorded start cell of the current airborne action if Ground-legal and free, else suffer a knockout. Voluntary movement never leaves the court. A Ground landing on a supported ordinary cell requires no relocation."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Strike and push",
+            "Adjacent strikes pick a fixed cell. Straight attacks stop at the first terrain blocker or fighter of the chosen height. Allies stop combat but take no damage. Target gaps block Ground flight. For Push, move away from source along the incoming orthogonal direction. In a turned flight, use the direction of the final segment. Declare height for a line only when offered. Otherwise use its printed height."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Guard and contact",
+            "Guard holds one token. On a hit, the defending player spends it to reduce Impact by 1 or Push by 1 before either resolves. Apply Impact, then surviving displacement, then contacts. In Stock, losing all Stamina or a ring-out costs exactly one stock per defeat. An Impact that remains counts as contact even outside Stock, where it does not reduce Stamina. Actual displacement or a ring-out also counts as contact. A canceled Impact plus a blocked shove does not."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Guard and contact",
+            "Drop a held ball, orb or flag in the last legal supported cell after displacement. A defeated fighter’s scheduled attacks remain due unless a reset ends them. Adjacent weapons, generic Gear, and Signature attacks never move a ball unless explicitly indicated."
+          ],
+          [
+            "Ball and orb",
+            "Interact in your cell claims a loose ball or orb, never a held one. A carried ball or orb follows its holder. A pass or shot releases it."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Ball and orb",
+            "It travels through the declared cells until blocked, and the first matching-height fighter catches it. A ready Intercept may catch a passing ball or orb in its cell at the declared height regardless of its own height, once per beat. A stopped flight becomes loose in the last supported cell if there was no catch. A non-goal exit or gap loss returns the loose object to C2 at settlement. In Orb Rush a caught orb transfers possession immediately."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Scoring a goal",
+            "Basic Shot and actions that explicitly say Shoot can score. Enter the opponent's center goal exit beyond A2 or E2 at the venue's legal height. The exit costs one step. From D2 to beyond E2 costs two steps. From C2 to beyond E2 costs three. A Ground blocker on E2 stops a Ground shot. Passing, Bank Shot, Set Piece and Bat contact cannot score and stop at the last legal inside cell. Goalline exits do not allow fighters to leave voluntarily. Home exits never score."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Delayed effects",
+            "Log owner, exact cells, height, placement order and due beat. All delayed cards resolve once at the next beat's delayed phase. Keep effects after their owner moves or loses stock. A Boomerang records its traversed in-bounds path, including a successful contact cell, excluding walls and gaps. Return from the recorded endpoint toward its original lane, checking the endpoint first and then the remaining recorded cells in reverse, excluding the original origin."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Delayed effects",
+            "Hit the first legal fighter only. An empty outbound trace schedules nothing. Bubble records the original two-step line and checks updated blockers on release. Bomb designates a supported cell on an unobstructed Ground line, affects the center and open orthogonal neighbors for Impact 1 each, enemies only, at Ground, checking center then neighbors in A–E/1–3 order. A Fire Core adds Push 1 on the center target. Its direction is that of placement."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Entry traps",
+            "Mine and Banana are armed immediately on placement and trigger on first enemy Ground entry, including landing, starting with the next action. They expire after the following beat. Replace the same trap type from the same owner on new placement. One trap per cell, in an unoccupied supported Ground cell. Mine Impact follows Guard rules. Banana stops a multi-step voluntary move after entry and reduces Energy by 1, minimum 0. It cannot cancel forced movement already applied to reach that cell."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Optional pickups",
+            "Deal one eligible face-down Drop to each legal C1/C3 station, and reveal only when a fighter Interacts there. Each station is used once per match, with no refill after points or overtime. In Archery, skip the normal Drop draw. If Drops are enabled, place a Practice Arrow at each of A2 and E2 instead. Either fighter can claim it with a Basic Interact. If a station overlaps a protected mode cell, obstacle or gap, omit that station."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Optional pickups",
+            "Health/Magic Charge/Energy resolve immediately. Held bonuses on Fire Core, Bruiser Cache and Practice Arrow are each single-use, last through ordinary cleanup, and expire on defeat, point reset, overtime reset or game end. Duplicate copies refresh rather than stack. Use at most one positive attack modifier of each applicable stat per action, chosen by owner if there is a conflict."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "SOC / Magic Soccer",
+            "First to 3 goals. Start with loose ball at C2. Award only on a legal opposing center exit. Includes all eligible weapons and Play ball moves."
+          ],
+          [
+            "STK / Stock Battle",
+            "Last side with stocks wins. Each surviving fighter respawns at its own start or nearest free, supported Ground cell on its half, then restores Stamina to 3. Measure orthogonal distance, break ties by column then lane."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "STK / Stock Battle",
+            "If no valid spot, remain pending and retry next settlement. Double elimination draws. No respawn at 0 stocks."
+          ],
+          [
+            "SUM / Sumo",
+            "First to 3 ring-outs. A fighter who falls awards one point to the opposing side. Clear open court. No Gear, Impact or scoring ball. Only signatures that move, Guard or Push. Reset after each point."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "CTF / Capture the Flag",
+            "Flags are at A2/E2. Interact with a loose opponent flag to carry, or with your own dropped flag to return it immediately. Capture requires a separately declared Interact at your own base, holding their flag while yours is home at resolution. First capture wins. A dropped flag uses the last supported cell."
+          ],
+          [
+            "HIL / King of the Hill",
+            "C2 is the hill. At settlement one Ground occupant and no adjacent opposing Ground fighter earns one tick. First to 4. Assess after landing."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "TAG / Classic Tag",
+            "One fighter is It. It starts at the opening initiative seat. It passes to the first opponent or teammate It legally contacts per beat, once per beat. Ordinary ally damage rules continue, so a direct adjacent Tag Touch is a special Fast basic in this mode that can contact anyone. Only an active It can pass it to an active fighter. Tag Touch ignores Guard and causes no damage or push. At settlement add one tagged-time tick to the holder's side. Lowest team time at the clock wins. In a duel no transfers to your own side are possible. No point resets."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "ORB / Orb Rush",
+            "Loose orb at C2. One point for holding the orb at settlement, first to 4. Any ball action is an orb action with identical possession behavior, except no goal scores."
+          ],
+          [
+            "ARC / Archery",
+            "Only core Plays, Bow and Prism Launch. For a Signature in Archery, use the printed Prism Launch, Slipstream or Shadow Step. Fire Drive and Iron Quake are replaced in this mode with a declared-height Aim of range 3 at normal Signature speed and cost."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "ARC / Archery",
+            "Use basic Aim or a marked archery shot. At start of each beat announce a target cycling C1 Ground, C3 Air, C3 Ground, C1 Air. A legal shot must start at least 2 steps from the target in a straight line, ending at target height. The active target cell is reserved and never obstructed by a fighter. If it activates under someone, relocate them to the nearest free supported cell by column/lane tie break. Intermediate fighters still block at matching height. No hitting or shoving rivals."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "ARC / Archery",
+            "Score once per side per beat, 1 base point. Practice Arrow adds 1 where applicable. First to 4."
+          ],
+          [
+            "Defeat and respawn",
+            "In CTF, Hill, Tag and Orb Rush, defeated fighters use the Stock respawn timing and placement without spending stock. In Tag, if It is defeated, the holder and clocks remain tied to that fighter during pending respawn. A non-It hit never passes the designation. No running-time accumulation between beats."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Regulation",
+            "Regulation is 16 beats. Apply mode target after all eligible events, except the immediate Soccer/Sumo point interrupt. At expiry compare points, Stock total remaining stocks then living Stamina, or least tagged-time ticks in Tag. CTF compares captures only. A lead wins even below target. For tied regulation or tied target thresholds, enter overtime immediately. Simultaneous final-stock loss always draws."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Overtime",
+            "Clear hazards and modifiers, reset positions of living fighters, reset ball/flags/orb and keep score, Energy, and surviving stocks/Stamina. Maintain the initiative rotation. Play up to four beats. After each complete beat compare the same official totals, and end on the first lead. With no lead, draw after the fourth. Tag enters overtime only after regulation. It may become decided on the first overtime tick."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Overtime",
+            "For competitive play, pair games with sides and the opening lead swapped."
+          ],
+          [
+            "Choosing a venue",
+            "Use modes marked below. Defaults include ordinary supported cells, closed walls, both legal Soccer shot heights. Basic Shot always offers both heights. Drop station exclusions include listed obstacles/gaps and mode reservations. ARC uses Neon Stadium only to make its moving target paths a controlled first test."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Venues 1–3",
+            "Neon Stadium (All). Clear. SUM opens the edges. ARC reserves C1/C3 as targets and uses A2/E2 for optional Practice Arrows. Cloud Circuit (SOC STK CTF HIL TAG ORB). Open edges. Soccer Air goals. Mall After Hours (STK CTF TAG). C2 blocks Ground but supports Air."
+          ],
+          [
+            "Venues 4–6",
+            "Cherry Grove (SOC STK CTF HIL TAG ORB). Open edges. Both goal heights. Lunar Dock (SOC STK CTF HIL TAG ORB). Open edges, Air goals."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Venues 4–6",
+            "Jump may move up to two straight steps with a legal end. Encore Court (SOC STK CTF HIL TAG ORB). First Charge per side adds 1 Energy before cap. Mark side use even at cap."
+          ],
+          [
+            "Venues 7–9",
+            "Sunken Temple (SOC STK CTF HIL TAG ORB). Air goals. Skyline Rooftops (SOC STK CTF HIL TAG ORB). Open edges, Air goals. Crystal Foundry (SOC STK CTF HIL TAG ORB). C1/C3 block Ground. No Drop stations."
+          ]
+        ],
+        "continued": true
+      },
+      {
+        "blocks": [
+          [
+            "Venues 10–12",
+            "Island Causeway (STK CTF HIL TAG ORB, 2 players only). Open edges, gaps at B1/D3. Rotate board 180° for paired tests. Frost Court (SOC STK CTF HIL TAG ORB). Each fighter's first Basic Step may take a declared second straight step, both cells checked. Copperhead Docks (SOC STK CTF HIL TAG ORB). C1 blocks Ground and omits that Drop station. Both goal heights. Mirror the venue in a paired match."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "yeti-lost-and-found": {
+    "samples": [
+      "Mystery Trunk",
+      "Last Lift"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Open the lodge",
+            "Set aside the six Quick Rules cards and these three inserts. Shuffle the 36 Gear, six Lifts and six Snags. Deal three to each player. Place the deck face down beside a discard pile. Leave room for a pack and a separate scored pile in front of everyone. Pick a first player at random."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Take a turn",
+            "Draw one if possible. Choose Pack or Ride. To pack, place one Gear from your hand face up in your pack. If it already holds four, discard one packed Gear first. You may discard one hand card instead of packing. Finish your turn by discarding down to five in hand. With an empty hand and no possible ride, pass."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Catch a lift",
+            "With at least one Gear in your pack, play and discard one Lift. Add the Weight of your packed Gear. If the total is over 5, you may discard packed Gear now to lighten the load. At 5 or less, move the whole remaining pack to your scored pile. Only Gear goes in a pack."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Risk a heavy load",
+            "Still over 5? Reveal the top card. On Gear or Lift, score the entire pack. On a Snag, discard the entire pack. Discard the revealed card either way. A Snag drawn into your hand has no effect. When the deck is empty, skip draws. A safe ride still works, but an overweight ride loses the pack."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Close the lodge",
+            "When someone reaches 12 scored points or the deck runs out for the first time, finish that round so everyone has taken the same number of turns. Add the Points on scored Gear only. Most points wins. If tied, the player with more scored Gear wins. If still tied, share the win."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Try a ride",
+            "Your Lantern weighs 2, a Snow Boot weighs 2 and a Thermos weighs 1. A Lift banks all 5 points safely. Add the Mystery Trunk and you have 9 Weight worth 10 points. Discard the trunk to score 5 automatically, or turn over the next card and risk it all for 10."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  }
+}

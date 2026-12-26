@@ -1,0 +1,20 @@
+/* Only loaded for the standalone illustrated card games. */
+.cg-inserts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(22px,4vw,56px);margin:46px 0}
+.cg-spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.35vw,20px);align-items:start}
+.cg-spread a{display:grid;gap:14px;color:inherit;font-weight:700;text-align:center;font-size:clamp(.86rem,1.15vw,1rem);overflow-wrap:anywhere}
+.cg-spread img{width:100%;height:auto;aspect-ratio:5/7;border-radius:5% / 3.57%;box-shadow:0 7px 12px -4px #10273d52;transition:transform .16s}
+.cg-spread a:hover img,.cg-spread a:focus-visible img{transform:translateY(-4px)}
+.cg-page .cg-handbook h2{margin:.25em 0}
+.cg-handbook p,.cg-rule-grid p{line-height:1.55}
+.cg-handbook .cg-links{margin-top:1.2em}
+.cg-inserts details{grid-column:1/-1;color:var(--ink);border-block:2px solid var(--ink)}
+.cg-inserts summary{cursor:pointer;font-size:1.15rem;font-weight:800;padding:1rem 0}
+.cg-inserts summary:focus-visible{outline:3px solid #327ee7;outline-offset:4px}
+.cg-rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:0 0 1.5rem}
+.cg-rule-grid article{background:#fff8e9;border-radius:12px;border:1px solid #25414e55;padding:clamp(18px,3vw,32px)}
+.cg-page .cg-rule-grid h3{font:800 .94rem Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8f391e;margin:0}
+.cg-page .cg-rule-grid h4{font:bold 1.42rem Georgia,serif;line-height:1.2;color:var(--ink);margin:.6em 0 .4em}
+.cg-page .cg-rule-grid p{margin:.4em 0 0;max-width:54ch;overflow-wrap:anywhere;color:var(--ink)}
+.cg-page .cg-info .cg-note{line-height:1.45;margin-top:1.1em}
+@media(max-width:850px){.cg-inserts,.cg-rule-grid{grid-template-columns:minmax(0,1fr)}.cg-spread{max-width:560px}.cg-handbook{grid-row:1}.cg-rule-grid p{max-width:none}}
+@media(prefers-reduced-motion:reduce){.cg-spread img{transition:none}.cg-spread a:hover img,.cg-spread a:focus-visible img{transform:none}}

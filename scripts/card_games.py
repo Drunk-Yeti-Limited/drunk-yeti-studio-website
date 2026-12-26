@@ -16,6 +16,7 @@ ARENA = '/tabletop/ar3na-three-lanes/'
 RIFT = '/tabletop/riftbreak/'
 MERCHANT = 'https://www.makeplayingcards.com/sell/marketplace/'
 CATALOG = json.loads((ROOT / PATH[1:] / 'catalog.json').read_text())
+INSERTS = json.loads((ROOT / PATH[1:] / 'rule-cards.json').read_text())
 CARDS = json.loads((ROOT / ARENA[1:] / 'cards.json').read_text())
 PRODUCTS = json.loads((ROOT / ARENA[1:] / 'products.json').read_text())
 BY_URL = {PATH + g['slug'] + '/': g for g in CATALOG}
@@ -51,6 +52,13 @@ def validate():
         assert re.fullmatch(re.escape(MERCHANT) + r'[a-z0-9-]+\.html', g['shop'])
         for asset in pictures(g) + ([] if 'suits' in g else [url(g) + 'rules.pdf']):
             assert (ROOT / asset[1:]).is_file(), asset
+    assert set(INSERTS) == {g['slug'] for g in GAMES}
+    for g in GAMES:
+        info = INSERTS[g['slug']]
+        assert len(info['sides']) == (36 if url(g) == MATCH else 6)
+        assert len(info['samples']) == 2
+        for name in ('rule-cards.pdf','rules-1a.webp','sample-2.webp','sample-3.webp'):
+            assert (ROOT / url(g)[1:] / name).is_file(), name
     assert len({c['id'] for c in CARDS}) == len(CARDS)
     for c in CARDS:
         assert (ROOT / ARENA[1:] / 'cards' / (c['id'] + '.webp')).is_file()
@@ -139,11 +147,36 @@ def collection():
     return f"""{toys.nav().replace('/tabletop/#card-games', PATH)}
     <section class="cg-lead wide"><div><small>Drunk Yeti Studio · Physical editions</small>
     <h1>Card games &amp; decks</h1>
-    <p>Find a game for your group, read the rules or pick a deck with up to ten suits.</p>
+    <p>Explore the new illustrated cards and print rules for all 20 games. MPC currently sells the original editions.</p>
     <div class="cg-links"><a href="#games">{len(GAMES)} games ↓</a><a href="#decks">{len(DECKS)} decks ↓</a>
     <a href="{RIFT}">Riftbreak →</a><a href="{ARENA}">AR3NA starters &amp; boosters →</a></div></div>
     {fan([pictures(GAMES[2])[0],pictures(GAMES[0])[0],pictures(GAMES[1])[0]])}</section>
     {controls}{groups}"""
+
+
+def rule_cards(g):
+    entry = INSERTS[g['slug']]
+    total = len(entry['sides']) // 2
+    images = zip(('sample-2','sample-3','rules-1a'), [*entry['samples'], 'Rules · 1A'])
+    examples = ''.join(
+        f'<a href="{url(g)}{key}.webp"><img loading="lazy" width="600" height="840" '
+        f'src="{url(g)}{key}.webp" alt=""><span>{e(label)} ↗</span></a>'
+        for key, label in images)
+    sections = []
+    for i, side in enumerate(entry['sides']):
+        number = str(i // 2 + 1) + 'AB'[i % 2]
+        blocks = ''.join(
+            f'<h4>{e(h)}{" (continued)" if j == 0 and side["continued"] else ""}</h4><p>{e(t)}</p>'
+            for j, (h,t) in enumerate(side['blocks']))
+        sections.append(f'<article><h3>Card {number}</h3>{blocks}</article>')
+    return f"""<section class="wide cg-inserts" id="rule-cards">
+      <div class="cg-spread">{examples}</div>
+      <div class="cg-handbook"><small>Illustrated edition · {total} double-sided cards</small>
+      <h2>Rules for the table</h2>
+      <p>Print single-sided at 100% on US Letter. Cut out each pair and fold it in half. Keep these cards out of play.</p>
+      <div class="cg-links"><a class="button ink" href="{url(g)}rule-cards.pdf">Print rules cards (PDF) ↓</a></div></div>
+      <details><summary>Read all {total} rules cards here</summary><div class="cg-rule-grid">{''.join(sections)}</div></details>
+    </section>"""
 
 
 def detail(g):
@@ -171,6 +204,10 @@ def detail(g):
         related = [x for x in GAMES if x['mode']==g['mode'] and x!=g][:3]
         more = 'More games for your table'
         action = f'<a href="{url(g)}rules.pdf">Read the rules (PDF) ↓</a>'
+    note = 'MakePlayingCards lists current prices, printing options and shipping.'
+    if not deck:
+        action += '<a href="#rule-cards">Rules cards ↓</a>'
+        note = 'The artwork shown is a preview. MPC sells the original edition. Print the new rules cards below.'
     if url(g)==MATCH:
         copy += (f'</p><p>Looking for the collectible set? <a href="{ARENA}">Browse AR3NA Three Lanes</a>. '
                  'Match Point is a separate 108-card game.')
@@ -184,8 +221,9 @@ def detail(g):
     <div class="cg-facts">{''.join('<span>'+e(s)+'</span>' for s in meta)}</div>
     <p>{e(pitch(g))}</p><div class="cg-links">
     <a class="button ink" href="{g['shop']}" rel="noopener noreferrer" target="_blank">Buy on MPC ↗</a>{action}</div>
-    <p class="cg-note">MakePlayingCards lists current prices, printing options and shipping.</p></div></section>
+    <p class="cg-note">{note}</p></div></section>
     <section class="cg-start"><h2>{intro}</h2><p>{copy}</p></section>
+    {rule_cards(g) if not deck else ""}
     <section class="wide"><h2>{more}</h2><ul class="cg-grid cg-three">
     {''.join(tile(x,i) for i,x in enumerate(related))}</ul></section>"""
 
@@ -292,6 +330,8 @@ def build(page, write, manifest):
         out = out[:out.index(marker)+len(marker)] + body + out[out.index('</main>'):]
         out = out.replace('class="studio-page"', 'class="studio-page cg-page"',1)
         assets = CSS + (JS if path in (PATH, ARENA) else '')
+        if path in BY_URL and 'suits' not in BY_URL[path]:
+            assets += f'<link rel="stylesheet" href="{PATH}rule-cards.css">'
         if path == ARENA:
             # Returning visitors may have the old gallery cached at the same URL.
             for filename in ('cards.css', 'cards.js'):
