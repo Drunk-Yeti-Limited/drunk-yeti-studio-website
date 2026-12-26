@@ -23,6 +23,10 @@ from catalog_retention import retain_missing, reviewed_retirements
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = 'https://drunkyeti.itch.io/'
+EXTRA_STOREFRONT_HOSTS = frozenset({
+    'store.steampowered.com', 'drunkyeti.itch.io', 'play.google.com',
+    'apps.microsoft.com', 'www.crazygames.com', 'arcade.drunkyetistudio.com',
+})
 
 
 def fetch(url):
@@ -286,8 +290,9 @@ def main():
     extras_path = ROOT / 'catalog-extras.json'
     if extras_path.exists():
         for extra in json.loads(extras_path.read_text()) + json.loads((ROOT/'google-play-releases.json').read_text()):
-            if urlparse(extra['url']).hostname not in ('store.steampowered.com', 'drunkyeti.itch.io', 'play.google.com', 'apps.microsoft.com', 'www.crazygames.com'):
-                raise ValueError('Unsupported extra storefront')
+            parsed = urlparse(extra['url'])
+            if parsed.scheme != 'https' or parsed.hostname not in EXTRA_STOREFRONT_HOSTS:
+                raise ValueError(f"Unsupported extra storefront: {parsed.hostname}")
             if extra['url'] not in seen and extra['url'] not in retired:
                 cards.append(extra)
                 seen.add(extra['url'])

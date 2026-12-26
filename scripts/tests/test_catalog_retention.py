@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts'))
 from catalog_retention import retain_missing
@@ -41,3 +43,42 @@ class CatalogRetention(unittest.TestCase):
         for slug,title in (('orbitbreak-alien-frontier-is-built','Clock Out, Ghost In'),('crossworld-overdive','Cross World Overdrive')):
             card=module.apply_itch_overrides({'url':'https://drunkyeti.itch.io/'+slug,'title':'old'})
             self.assertEqual(card['title'],title)
+
+    def test_extra_arcade_and_store_rows_survive_clean_and_partial_refresh(self):
+        extras = json.loads((ROOT/'catalog-extras.json').read_text())
+        google = json.loads((ROOT/'google-play-releases.json').read_text())
+        arcade = 'https://arcade.drunkyetistudio.com/play/yeti-brawl/'
+        expected = {c['url'] for c in extras + google}
+        self.assertIn(arcade, expected)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'assets').mkdir()
+            (root/'catalog-extras.json').write_text(json.dumps(extras))
+            (root/'google-play-releases.json').write_text(json.dumps(google))
+            for name in ('category-overrides.json', 'itch-edition-overrides.json', 'os-projects.json'):
+                (root/name).write_text('{}')
+            profile = root/'profile.html'
+            output = root/'assets/catalog.json'
+            def run(*slugs):
+                profile.write_text(''.join(
+                    '<div class="game_cell"><a class="title game_link" '
+                    f'href="https://drunkyeti.itch.io/{slug}">{slug}</a></div>'
+                    for slug in slugs))
+                with patch.object(module, 'ROOT', root), patch.object(module, 'reviewed_retirements', return_value={}), \
+                     patch.object(module, 'refresh_frostpass', return_value=None), patch.object(module, 'refresh_cover', return_value=None), \
+                     patch.object(sys, 'argv', ['prepare-assets.py', '--html', str(profile)]):
+                    module.main()
+                return {c['url'] for c in json.loads(output.read_text())}
+            clean = run('test-old', 'test-other')
+            self.assertTrue(expected <= clean)
+            self.assertIn('https://drunkyeti.itch.io/test-old', clean)
+            refreshed = run('test-new', 'test-other')
+            self.assertTrue(clean <= refreshed)
+            self.assertIn('https://drunkyeti.itch.io/test-new', refreshed)
+            saved = output.read_bytes()
+            # Exact first-party host only; similar unrecognized hosts cannot become extras.
+            for bad in ('https://arcade.drunkyetistudio.com.example.org/play/', 'https://other.drunkyetistudio.com/play/'):
+                (root/'catalog-extras.json').write_text(json.dumps(extras + [{'url': bad}]))
+                with self.assertRaisesRegex(ValueError, 'Unsupported extra storefront'):
+                    run('test-new')
+                self.assertEqual(saved, output.read_bytes())

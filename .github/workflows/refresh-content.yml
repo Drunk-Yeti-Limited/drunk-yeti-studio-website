@@ -7,7 +7,13 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/refresh-content.yml']
+    paths:
+      - '.github/workflows/refresh-content.yml'
+      - 'catalog-extras.json'
+      - 'scripts/prepare-assets.py'
+      - 'scripts/build-search-pages.py'
+      - 'scripts/tests/test_catalog_retention.py'
+      - 'scripts/tests/test_store_featured.py'
 
 permissions:
   contents: write

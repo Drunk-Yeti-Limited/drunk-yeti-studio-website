@@ -36,12 +36,20 @@ class StoreFeatured(unittest.TestCase):
         game_grid, add_ons = steam.split('id="steam-addons"',1)
         dlc, music = add_ons.split('id="steam-soundtracks"',1)
         cards = [c for c in CATALOG if c.get('productType') == 'dlc']
-        self.assertGreaterEqual(len(cards),12)
+        self.assertGreaterEqual(len(cards),16)
         for card in cards:
             self.assertNotIn(card['url'], Links(game_grid).links)
             self.assertIn(card['url'], Links(dlc).links)
             self.assertNotIn(card['url'], Links(music).links)
         self.assertIn('Released add-ons',dlc); self.assertIn('Coming soon',dlc)
+        ar3na = dlc.split('https://store.steampowered.com/app/2440590/\">AR3NA</a></h3>', 1)[1]
+        released, upcoming = ar3na.split('<h4>Coming soon</h4>', 1)
+        for app_id in ('5891010', '5891020', '5891000', '5890990'):
+            url = f'https://store.steampowered.com/app/{app_id}/'
+            self.assertIn(url, Links(released).links)
+            self.assertNotIn(url, Links(upcoming).links)
+            self.assertEqual(next(c for c in cards if c['url'] == url)['releaseStatus'], 'Released')
+        self.assertIn('https://store.steampowered.com/app/2715150/', Links(upcoming).links)
         for app_id in ('2381810', '2435520', '2440590'):
             self.assertIn(f'https://store.steampowered.com/app/{app_id}/', Links(dlc).links)
     def test_press_and_magazine_preserved(self):

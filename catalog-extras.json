@@ -344,6 +344,66 @@
     "productType": "game"
   },
   {
+    "title": "AR3NA - Circuit (Game Boy)",
+    "url": "https://store.steampowered.com/app/5891010/",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5891010/684f3e7aa2ce799abe9c8e310294df6b3bec6cfd/header.jpg?t=1798146479",
+    "description": "Play the original Game Boy cartridge in a desktop player, with eight tours of 15 rounds and 14 achievements. Free DLC; requires AR3NA.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Steam",
+    "platforms": [
+      "windows"
+    ],
+    "releaseDate": "Dec 24, 2026",
+    "releaseStatus": "Released",
+    "productType": "dlc"
+  },
+  {
+    "title": "AR3NA - Circuit (NES)",
+    "url": "https://store.steampowered.com/app/5891020/",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5891020/5fd0bd9a2e6ff3cdeee63dbe11a8a030d04f88c7/header.jpg?t=1798146525",
+    "description": "Take on 16 rings and four wardens in Normal or Expert mode, with 16 achievements. Free DLC; requires AR3NA.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Steam",
+    "platforms": [
+      "windows"
+    ],
+    "releaseDate": "Dec 24, 2026",
+    "releaseStatus": "Released",
+    "productType": "dlc"
+  },
+  {
+    "title": "AR3NA - Foosball Circuit",
+    "url": "https://store.steampowered.com/app/5891000/",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5891000/261086f2db53aa923a72f34a3ad6c40b5c71f869/header.jpg?t=1798146546",
+    "description": "Choose Spring Flick or Classic Rod Table, compete across eight modes and track 18 achievements. DLC; requires AR3NA.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Steam",
+    "platforms": [
+      "windows"
+    ],
+    "releaseDate": "Dec 24, 2026",
+    "releaseStatus": "Released",
+    "productType": "dlc"
+  },
+  {
+    "title": "AR3NA - Voxel Royale",
+    "url": "https://store.steampowered.com/app/5890990/",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5890990/1aeccb47c4e1a2aad6f3580f0572d80b74c33e74/header.jpg?t=1798146551",
+    "description": "Battle across five destructible voxel arenas and 11 modes with 22 achievements. DLC; requires AR3NA.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Steam",
+    "platforms": [
+      "windows"
+    ],
+    "releaseDate": "Dec 24, 2026",
+    "releaseStatus": "Released",
+    "productType": "dlc"
+  },
+  {
     "title": "Arena (Gameboy Edition)",
     "url": "https://store.steampowered.com/app/2715150/",
     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2715150/header.jpg?t=1702400362",
