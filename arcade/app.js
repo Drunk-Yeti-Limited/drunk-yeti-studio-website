@@ -1,4 +1,4 @@
-import {games} from './games.js?v=3';
+import {games} from './games.js?v=4';
 import {selectGames,onPhone,compatible,duration} from './core.js';
 import {icon} from './icons.js';
 import {state,initialize,community,loadVotes,change} from './store.js?v=3';
@@ -65,7 +65,8 @@ function syncButtons(){
 }
 function card(g,stats=false){
   const data=mine(g),v=votes(g);
-  const details=stats||view==='recent' ? (data.plays||0)+(data.plays===1?' play · ':' plays · ')+duration(data.seconds) :
+  const history=g.lobby?(data.plays||0)+(data.plays===1?' launch':' launches'):(data.plays||0)+(data.plays===1?' play · ':' plays · ')+duration(data.seconds);
+  const details=stats||view==='recent' ? history :
     g.credit?'By '+g.credit:g.genre+(g.edition==='HTML5'?'':' · '+g.edition);
   const score=v.count?Number(v.average).toFixed(1):'';
   return `<article class="tile"><a href="${playLink(g)}" title="${esc(g.title)} · ${deviceName(g)}">
@@ -92,7 +93,7 @@ function drawShelf(){
     const ranked=played.sort((a,b)=>(mine(b).seconds||0)-(mine(a).seconds||0));
     shelf.innerHTML=`<h1>My stats</h1><p class="sub">For games on this device · ${isGuest()?'Guest history in this browser':'Synced to your account'}</p>
       <div class="totals">${[[played.length,'Games played'],[total('plays'),'Sessions'],[duration(total('seconds')),'Active time'],[total('favorite'),'Favorites']].map(([n,l])=>'<p><strong>'+n+'</strong>'+l+'</p>').join('')}</div>
-      <p class="sub">Time counts while the game has focus in a visible tab.</p>
+      <p class="sub">Time counts while an embedded game has focus in a visible tab. External lobbies count launches only.</p>
       ${ranked.length?'<h2>Most played</h2><div class="grid" id="played"></div>':'<a class="primary" href="/arcade/">Play your first game</a>'}`;
     if(ranked.length)gameGrid($('#played'),ranked,true);
   } else if(view){
@@ -195,6 +196,7 @@ function track(g,frame) {
     const now=performance.now(),dt=now-last;last=now;
     if(active()){
       if(!started){
+        if(flush)return;
         started=true;
         change('play',g.id,0,run).catch(()=>{started=false;status('Your play history couldn’t sync. You can keep playing.');});
       }else if(dt<3000)elapsed+=dt;
@@ -207,9 +209,25 @@ function track(g,frame) {
   setInterval(()=>tick(),1000);
   for(const event of ['focus','blur','pagehide'])window.addEventListener(event,()=>tick(true));
   document.addEventListener('visibilitychange',()=>tick(true));
-  frame.addEventListener('focus',()=>tick());
+  frame.addEventListener('focus',()=>{last=performance.now();});
+}
+function shareGame(g){
+  $('#share').onclick=async()=>{
+    try{await navigator.clipboard.writeText(location.origin+playLink(g));toast('Play link copied');}
+    catch{window.prompt('Copy this play link',location.origin+playLink(g));}
+  };
 }
 function setupStage(g) {
+  shareGame(g);
+  if(g.lobby){
+    const stage=$('#stage');
+    stage.className='lobby';
+    stage.innerHTML=`<img src="${esc(g.cover)}" alt=""><div><div class="eyebrow">Online multiplayer</div>
+      <h2>The Concourse</h2><p>Choose a character and join as a guest. The arena opens in its own tab.</p>
+      <a class="primary" target="_blank" rel="noopener noreferrer" href="${esc(g.lobby)}">${icon('play')} Launch AR3NA ↗</a></div>`;
+    stage.querySelector('a').addEventListener('click',()=>profile.then(()=>change('play',g.id,0,crypto.randomUUID())).catch(()=>toast('Launch history could not sync.')));
+    return;
+  }
   const frame=$('#stage iframe'), stage=$('#stage'),full=$('#full'),fit=$('#fit');
   const expanded=()=>document.fullscreenElement===stage || stage.classList.contains('expanded');
   function paint(){
@@ -232,10 +250,6 @@ function setupStage(g) {
   fit.onclick=()=>toggle(false);full.onclick=()=>toggle(true);
   document.addEventListener('fullscreenchange',paint);
   document.addEventListener('keydown',e=>{if(e.key==='Escape' && stage.classList.contains('expanded'))toggle(false);});
-  $('#share').onclick=async()=>{
-    try{await navigator.clipboard.writeText(location.origin+playLink(g));toast('Play link copied');}
-    catch{window.prompt('Copy this play link',location.origin+playLink(g));}
-  };
   paint();frame.src=g.src;
   profile.then(()=>track(g,frame));
 }
@@ -265,7 +279,9 @@ function showPlayer(g){
     <button id="unrate" data-star="0" hidden>Clear</button></div><p id="rating-note"></p></div></section>
     <h2>More to play</h2><div id="related" class="grid" style="margin-top:18px"></div>`;
   gameGrid($('#related'),deviceList().filter(i=>i.id!==g.id).sort((a,b)=>Number(b.genre===g.genre)-Number(a.genre===g.genre)).slice(0,mobile?4:5));
-  setupStage(g);refreshPlayer();ads(g);
+  setupStage(g);refreshPlayer();
+  // The standalone lobby runs the existing Frostpass check before its own ad request.
+  if(!g.lobby)ads(g);
 }
 async function mutate(action,id,value){
   await profile;

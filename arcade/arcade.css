@@ -152,3 +152,10 @@ body:has(.expanded){overflow:hidden}
 #hero h1{letter-spacing:-.05em;word-spacing:.06em}
 @media(max-width:650px){.tile .save{width:42px;min-height:42px}.rating button{width:43px}.categories button{min-height:42px}.stagebar button{min-height:44px}}
 @media(min-width:651px) and (max-width:860px){#hero{background-position:75% center;background-image:linear-gradient(90deg,#030b33fa,#090f3980 48%,transparent 74%),url(ice-ring.webp)}}
+
+#stage.lobby{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(18px,5vw,74px);background:radial-gradient(circle at 22% 90%,#4f3d97,transparent 64%),#101e39;padding:clamp(26px,5vw,80px)}
+.lobby img{width:min(310px,40%);border-radius:17px;box-shadow:0 14px 42px #06071688}
+.lobby h2{font-size:clamp(2rem,4vw,4rem);margin:8px 0 12px}
+.lobby p{max-width:38ch;color:#e2eafa;margin-bottom:24px}
+@media(max-width:650px){#stage.lobby{flex-direction:column;align-items:flex-start}.lobby img{width:100%;height:175px;object-fit:cover}}
+@media(max-width:380px){#shuffle,.select{font-size:.78rem}#shuffle svg,.select svg{width:15px}.select{padding-inline:7px;gap:3px}.section-head .tools{gap:4px}.section-head select{max-width:118px}}
