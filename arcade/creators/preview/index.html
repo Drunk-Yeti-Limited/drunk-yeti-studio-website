@@ -5,14 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Arcade device preview · Drunk Yeti Studio</title>
-  <link rel="stylesheet" href="/arcade/arcade.css?v=3">
+  <link rel="stylesheet" href="/arcade/arcade.css?v=5">
   <style>
     .tools{margin:18px 0}
     button[aria-pressed=true]{color:var(--cyan);border-color:var(--cyan)}
     .wrap{margin-block:20px;max-width:1300px}
+    details{margin:16px 0 24px;background:var(--panel);padding:15px 18px;border:1px solid var(--border);border-radius:15px}
+    summary{cursor:pointer;color:var(--cyan);font-weight:700}
+    .scroll{max-height:350px;overflow:auto}
+    table{width:100%;border-collapse:collapse;font-size:.9rem;white-space:nowrap}
+    td,th{padding:9px 12px;border-bottom:1px solid var(--border);text-align:left}
+    th{position:sticky;top:0;background:#0d1424}
+    td a{color:var(--cyan)}
+    #download{margin-bottom:12px}
     iframe{width:min(100%,var(--width,390px));height:var(--height,844px);display:block;margin:auto;border:none;outline:2px solid var(--border);border-radius:12px}
   </style>
-  <script type="module" src="preview.js"></script>
+  <script type="module" src="preview.js?v=5"></script>
 </head>
 <body>
 <main class="wrap">
@@ -27,6 +35,14 @@
     <button data-size="1280,850">Desktop</button>
     <span role="status"></span>
   </div>
+  <details>
+    <summary id="summary">Studio games by device</summary>
+    <p class="sub">The list follows the selected layout. Reporting IDs identify games in ad requests. Ad delivery and revenue are measured separately.</p>
+    <a id="download" class="ghost">Download CSV</a>
+    <div class="scroll" tabindex="0" aria-label="Studio games">
+      <table><thead><tr><th>Game</th><th>Desktop</th><th>Mobile</th><th>Edition</th><th>Reporting ID</th></tr></thead><tbody></tbody></table>
+    </div>
+  </details>
   <iframe title="Arcade preview" referrerpolicy="same-origin" src="/arcade/?preview=touch" allow="fullscreen; gamepad"></iframe>
 </main>
 </body></html>

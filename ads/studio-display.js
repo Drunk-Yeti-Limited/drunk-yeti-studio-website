@@ -1,5 +1,6 @@
 const placement = document.querySelector('[data-studio-ad]');
 const privacyButtons = document.querySelectorAll('[data-ad-privacy]');
+const studioPromo = document.querySelector('[data-studio-promo]');
 const codes = new Set(['studio_content', 'arcade_catalog', 'arcade_play', 'websocket_lobby']);
 
 const entitlementOrigin = 'https://www.drunkyetistudio.com';
@@ -47,10 +48,22 @@ function checkAdEntitlement() {
 }
 
 async function startStudioAds() {
-  if (!placement || !codes.has(placement.dataset.studioAd) || document.documentElement.clientWidth < 300 ||
+  if (window.top !== window.self || !placement || !codes.has(placement.dataset.studioAd) || document.documentElement.clientWidth < 300 ||
       !placement.parentElement.getClientRects().length) return;
   const target = placement.querySelector('.studio-ad-slot');
+  let stopped = false;
+  function stop() {
+    stopped = true;
+    placement.hidden = true;
+    if (studioPromo) studioPromo.hidden = true;
+    delete document.documentElement.dataset.studioAds;
+    document.dispatchEvent(new Event('studio-ads-stopped'));
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === null || /^sb-.*-auth-token$/.test(event.key)) stop();
+  });
   if (!target?.id || !await checkAdEntitlement()) return;
+  if (stopped) return;
   const gpt = window.googletag ||= { cmd: [] };
   const cmp = window.googlefc ||= {};
   cmp.callbackQueue ||= [];
@@ -60,7 +73,7 @@ async function startStudioAds() {
       for (const button of privacyButtons) {
         button.hidden = false;
         button.addEventListener('click', () => {
-          placement.hidden = true;
+          stop();
           cmp.callbackQueue.push(cmp.showRevocationMessage);
         });
       }
@@ -68,6 +81,7 @@ async function startStudioAds() {
   });
 
   gpt.cmd.push(() => {
+    if (stopped) return;
     gpt.setConfig({ safeFrame: { forceSafeFrame: true } });
     const ads = gpt.pubads();
     // GPT applies the published Google CMP's TCF signals to ad serving.
@@ -77,23 +91,28 @@ async function startStudioAds() {
     const gameId = gameIdForPlacement(placement);
     if (gameId) slot.setConfig({ targeting: { arcade_game: gameId } });
     ads.addEventListener('slotRenderEnded', event => {
-      if (event.slot !== slot) return;
+      if (event.slot !== slot || stopped) return;
       placement.hidden = event.isEmpty;
       placement.style.removeProperty('visibility');
+      // First-party membership information only after a confirmed empty response.
+      if (studioPromo) studioPromo.hidden = event.isEmpty !== true;
     });
     gpt.enableServices();
     placement.style.visibility = 'hidden';
     placement.hidden = false;
     gpt.display(target.id);
+    if (!stopped) {
+      document.documentElement.dataset.studioAds = 'allowed';
+      document.dispatchEvent(new Event('studio-ads-allowed'));
+    }
   });
 
   const script = document.createElement('script');
   script.async = true;
+  script.onerror = stop;
   script.crossOrigin = 'anonymous';
   script.src = 'https://securepubads.g.doubleclick.net/tag/js/gpt.js';
   document.head.appendChild(script);
-  document.documentElement.dataset.studioAds = 'allowed';
-  document.dispatchEvent(new Event('studio-ads-allowed'));
 }
 
 void startStudioAds();

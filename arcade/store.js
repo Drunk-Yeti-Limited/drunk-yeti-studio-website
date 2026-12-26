@@ -1,4 +1,4 @@
-import { guestChange, publicGame } from './core.js';
+import { guestChange, publicGame } from './core.js?v=5';
 const project='rgafawpucqdhjrzodayl';
 const base='https://'+project+'.supabase.co';
 const apiKey='sb_publishable_1cU8zRpm6Rcn5iWBs2bvgQ_Nrej-tsy';

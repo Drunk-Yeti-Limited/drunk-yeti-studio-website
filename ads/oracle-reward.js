@@ -111,5 +111,9 @@ if (offer) {
   }
 
   document.addEventListener('studio-ads-allowed', showIfAllowed, { once: true });
+  document.addEventListener('studio-ads-stopped', () => {
+    offer.hidden = true;
+    if (started) finishOffer('Ad preferences changed.');
+  });
   showIfAllowed();
 }

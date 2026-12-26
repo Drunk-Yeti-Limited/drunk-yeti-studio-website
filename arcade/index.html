@@ -10,8 +10,8 @@
   <meta property="og:image" content="https://www.drunkyetistudio.com/arcade/ice-ring.webp">
   <link rel="icon" href="/assets/account-logo.webp">
   <link rel="stylesheet" href="/ads/studio-display.css?v=frostpass-v3">
-  <link rel="stylesheet" href="/arcade/arcade.css?v=4">
-  <script type="module" src="/arcade/app.js?v=4"></script>
+  <link rel="stylesheet" href="/arcade/arcade.css?v=5">
+  <script type="module" src="/arcade/app.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to games</a>
@@ -46,18 +46,19 @@
         <h2 id="heading">Explore games</h2>
         <span id="number" role="status"></span>
         <div class="tools push">
-          <button id="shuffle" title="Play a random matching game"><i data-icon="shuffle"></i>Random game</button>
+          <button id="shuffle" title="Start a matching game, prioritizing games you haven’t played"><i data-icon="shuffle"></i>Quick play</button>
           <label class="select"><i data-icon="sliders"></i><select id="order" aria-label="Sort games">
             <option value="">Featured</option><option value="rating">Top rated</option><option value="likes">Most liked</option>
-            <option value="az">A to Z</option><option value="recent">Recently played</option><option value="time">My play time</option>
+            <option value="az">A to Z</option><option value="recent">Recently played</option><option value="time">My play time</option><option value="plays">My sessions</option><option value="personal">My ratings</option>
           </select></label>
         </div>
       </div>
       <div class="filters">
         <div id="categories" class="categories" role="group" aria-label="Filter games"></div>
+        <div class="preferences"><button id="fresh" aria-pressed="false">Unplayed</button>
         <label class="select device"><i data-icon="monitor"></i><select id="device" aria-label="Device compatibility">
           <option value="">Desktop</option><option value="both">Desktop + touch</option>
-        </select></label>
+        </select></label></div>
       </div>
       <div id="grid" class="grid"></div>
       <div id="empty" hidden><h3>No games here yet</h3><p></p><a class="primary" href="/arcade/">Browse games</a></div>

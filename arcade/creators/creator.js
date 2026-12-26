@@ -1,4 +1,4 @@
-import {studioClient, state, loadVotes} from '../store.js';
+import {studioClient, state, loadVotes} from '../store.js?v=5';
 const authClient=await studioClient();
 const portal = document.querySelector('#portal');
 const sendForm = document.querySelector('#send');
@@ -7,6 +7,57 @@ const status = document.querySelector('#status');
 const labels = { received: 'Received', changes_requested: 'Changes requested', approved: 'Approved', declined: 'Declined' };
 const loginOptions = document.querySelector('#login-options');
 let access = null;
+const stage = document.querySelector('#test-stage');
+function closeTest() {
+  stage.replaceChildren();
+  stage.hidden = true;
+}
+function testBuild(url, title, desktop, touch, close) {
+  const group=element('div','');
+  const frame=element('iframe','');
+  frame.title=title || 'Private game preview';
+  frame.setAttribute('sandbox','allow-scripts allow-pointer-lock');
+  frame.allow='fullscreen; gamepad';
+  frame.referrerPolicy='no-referrer';
+  group.className='tools';
+  const choices=[];
+  if(touch)choices.push(['Phone','390px'],['Landscape','844px'],['Tablet','768px']);
+  if(desktop)choices.push(['Desktop','100%']);
+  for(const [label,size] of choices) {
+    const button=element('button',label);
+    button.type='button';
+    button.onclick=()=>{
+      frame.dataset.width=size;
+      for(const b of group.querySelectorAll('button[data-size]'))b.setAttribute('aria-pressed',String(b===button));
+    };
+    button.dataset.size=size;
+    group.append(button);
+  }
+  group.firstElementChild?.click();
+  const stop=element('button','Close preview');
+  stop.type='button';
+  stop.onclick=close;
+  group.append(stop);
+  frame.src=url;
+  return [group,element('p','Check controls and screen fit. Verify touch input on a phone or tablet before release.'),frame];
+}
+function playURL(value){
+  const url=new URL(value);
+  if(url.protocol!=='https:'||url.username||url.password)throw Error('Enter a public HTTPS play link.');
+  return url.href;
+}
+document.querySelector('#test-link').onclick=()=>{
+  const fields=sendForm.elements;
+  if(!fields.play_url.reportValidity())return;
+  try {
+    const devices=fields.devices.value;
+    stage.replaceChildren(...testBuild(playURL(fields.play_url.value),fields.title.value,devices!=='mobile',devices!=='desktop',closeTest));
+    stage.hidden=false;
+    stage.scrollIntoView({block:'nearest'});
+  }catch(error){status.textContent=error.message;status.scrollIntoView({block:'center'});}
+};
+for(const name of ['devices','play_url'])sendForm.elements[name].addEventListener('input',closeTest);
+sendForm.addEventListener('reset',closeTest);
 
 async function call(action, input = {}) {
   const { data, error } = await authClient.rpc('dy_creator_portal', { p_action: action, p_input: input });
@@ -25,7 +76,7 @@ function resetSession() {
 function run(form, handler) {
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    const button = form.querySelector('button');
+    const button = form.querySelector('button:not([type="button"])');
     button.disabled = true;
     status.textContent = '';
     try { await handler(Object.fromEntries(new FormData(form))); }
@@ -95,25 +146,9 @@ async function loadList() {
       const preview = element('button', 'Test in arcade sandbox');
       preview.type = 'button';
       preview.addEventListener('click', () => {
-        const frame = element('iframe', '');
-        frame.title = entry.title;
-        frame.setAttribute('sandbox', 'allow-scripts allow-pointer-lock');
-        frame.allow = 'fullscreen; gamepad';
-        frame.referrerPolicy = 'no-referrer';
-        frame.src = url.href;
         const group=element('div','');
-        group.className='tools';
-        for (const [label,size] of [['Phone','390px'],['Tablet','768px'],['Desktop','100%']]) {
-          const resize=element('button',label);
-          resize.type='button';
-          resize.onclick=()=>frame.setAttribute('data-width',size);
-          group.append(resize);
-        }
-        const stop=element('button','Close game');
-        stop.type='button';
-        stop.onclick=()=>{group.remove();frame.replaceWith(preview);};
-        group.append(stop);
-        preview.replaceWith(group,frame);
+        group.append(...testBuild(playURL(url.href),entry.title,!phoneOnly,entry.touch_claimed,()=>group.replaceWith(preview)));
+        preview.replaceWith(group);
       });
       card.append(preview, form);
       if (entry.status === 'approved' && entry.can_publish && entry.summary && entry.creator_credit) {
@@ -134,7 +169,8 @@ async function loadList() {
           checkbox.name = 'touch_verified';
           checkbox.required = phoneOnly;
           mobile.prepend(checkbox);
-          publication.append(report, mobile);
+          publication.append(report);
+          if(entry.touch_claimed)publication.append(mobile);
         }
         publication.append(element('button', entry.published_at ? 'Unpublish' : 'Publish to arcade'));
         run(publication, async values => {
@@ -195,7 +231,15 @@ run(sendForm, async values => {
   await loadList();
 });
 
-authClient.auth.onAuthStateChange(event=>{
-  if(event==='SIGNED_OUT'){resetSession();status.textContent='Signed out.';}
+let account;
+authClient.auth.onAuthStateChange((event,session)=>{
+  const next=session?.user.id;
+  if(event==='INITIAL_SESSION'){account=next;return;}
+  if(event==='SIGNED_OUT'){account=undefined;resetSession();status.textContent='Signed out.';}
+  else if(event==='SIGNED_IN' && next!==account){
+    account=next;
+    resetSession();
+    setTimeout(restoreSession,0);
+  }
 });
 restoreSession();

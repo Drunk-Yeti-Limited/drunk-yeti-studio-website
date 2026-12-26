@@ -7,8 +7,8 @@
 <title>Creator studio · Drunk Yeti Arcade</title>
 <link rel="icon" href="/assets/account-logo.webp">
 <link rel="stylesheet" href="/arcade/arcade.css">
-<link rel="stylesheet" href="creator.css?v=3">
-<script type="module" src="creator.js?v=3"></script>
+<link rel="stylesheet" href="creator.css?v=4">
+<script type="module" src="creator.js?v=4"></script>
 </head><body class="creator"><header class="mast"><div class="wrap bar">
 <a class="logo" href="/arcade/"><img src="/assets/account-logo.webp" alt="" width="54" height="46"><span>Drunk Yeti <b>Arcade</b></span></a>
 <a class="push" href="/arcade/">Games</a><a href="https://developers.drunkyetistudio.com/sdk/">Accounts SDK ↗</a>
@@ -38,7 +38,8 @@
         <p>Include the controls for each device above. A reviewer tests touch support before a mobile listing goes live.</p>
         <label class="check"><input name="can_publish" type="checkbox"> If approved, I authorize Drunk Yeti Studio to list and embed this build in the arcade with ads around the player.</label>
         <label class="check"><input name="permissions" type="checkbox" required> I have permission to share this build with Drunk Yeti Studio for review.</label>
-        <button class="primary">Send for review</button>
+        <div class="tools preflight"><button class="primary" type="submit">Send for review</button><button type="button" id="test-link">Test my build</button></div>
+        <div id="test-stage" hidden></div>
       </form>
       <section><h2 id="list-title">Submissions</h2><div id="submissions"></div></section>
     </section>

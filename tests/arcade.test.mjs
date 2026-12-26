@@ -7,7 +7,7 @@ import path from 'node:path';
 const root=path.resolve(process.argv[2]||process.env.STUDIO_ROOT||'.');
 const load=p=>import(pathToFileURL(path.join(root,'arcade',p)));
 const {games}=await load('games.js');
-const {selectGames,guestChange,onPhone,publicGame,compatible,duration}=await load('core.js');
+const {selectGames,guestChange,onPhone,publicGame,compatible,duration,pickNext}=await load('core.js');
 const rows=Object.fromEntries(games.map(g=>[g.id,{favorite:true,rating:4,liked:true,plays:1,seconds:12}]));
 test('Every game has a distinct route, device setting and accounting key',()=>{
  assert.equal(games.length,53);assert.equal(new Set(games.map(g=>g.id)).size,53);
@@ -36,6 +36,33 @@ test('Unapproved inputs fail closed and mobile-only projects never appear on des
  assert.equal(selectGames([g],false,{}).length,0);assert.equal(selectGames([g],true,{}).length,1);
  for(const play_url of ['http://example.com','javascript:alert(0)','https://a:b@example.com/'])assert.equal(publicGame({...entry,play_url}),undefined);
  assert.equal(publicGame({...entry,slug:'test'}),undefined);
+ assert.equal(publicGame({...entry,mobile:false}),undefined);
+ assert.equal(publicGame({...entry,desktop:'true',mobile:'true'}),undefined);
+ assert.equal(publicGame({...entry,desktop:undefined}).desktop,false);
+ assert.equal(selectGames([g],false,{touch:true}).length,0);
+});
+test('Search handles game aliases, genres and devices together',()=>{
+ const ids=(search,mobile=false)=>selectGames(games,mobile,{search}).map(g=>g.id);
+ assert.deepEqual(ids('clay karts racing'),['klay-karts']);
+ assert.deepEqual(ids('racing',true),[]);
+ assert.deepEqual(ids('pinball',true),['flipper-riot']);
+ assert.ok(ids('arena').includes('ar3na-all-stars'));
+ assert.ok(ids('ar3na gameboy').includes('arena-circuit-gb'));
+ assert.equal(ids('web sockets',true).length,4);
+ assert.deepEqual(ids('solitaire',true),['sixfold-klondike']);
+});
+test('Quick play draws from the compatible filtered list and avoids immediate repeats',()=>{
+ const played={...rows};
+ delete played.xero;delete played.avalanca;
+ const eligible=selectGames(games,true,{category:'Online',fresh:true},played);
+ assert.deepEqual(eligible.map(g=>g.id),['xero']);
+ assert.equal(pickNext(selectGames(games,false,{touch:true}),played).id,'xero');
+ assert.equal(pickNext([],played),undefined);
+ assert.equal(pickNext([games[1]],rows),games[1]);
+ const items=games.slice(0,3);
+ items.forEach((g,i)=>played[g.id]={plays:1,last_played:'2026-12-0'+(i+1)});
+ assert.equal(pickNext(items,played,()=>0.98),items[1]);
+ assert.equal(pickNext(items,played,()=>0),items[0]);
 });
 test('Guest state persists independently, timestamps are monotonic, ratings can be withdrawn',()=>{
  let r=guestChange({},'play',0,'a');
@@ -66,22 +93,45 @@ test('Reward flow requires opt in and a grant from the active slot',()=>{
  watch.onclick();handlers.rewardedSlotGranted({slot:{}});assert.equal(classes.size,0);
  handlers.rewardedSlotGranted({slot});assert.ok(classes.has('aurora-frame'));
  handlers.rewardedSlotClosed({slot});assert.equal(load.disabled,true);
+ doc['studio-ads-stopped']();assert.equal(offer.hidden,true);
 });
 const display=fs.readFileSync(path.join(root,'ads/studio-display.js'),'utf8');
-async function checkDisplay({unit,id,host='www.drunkyetistudio.com',showAds=true,visible=true,width=390}){
+async function checkDisplay({unit,id,host='www.drunkyetistudio.com',showAds=true,visible=true,width=390,embedded=false,empty=true,blocked=false,changed=false,inspect=false}){
+ const promo={hidden:true};
  const ad={dataset:{studioAd:unit,gameId:id},parentElement:{getClientRects(){return visible?[{}]:[]}},querySelector(){return {id:'slot'}},style:{removeProperty(){}},hidden:true};
  let requested=false,slotPath='',target=null,listener=null,rendered=null;
  const slot={addService(){return this},setConfig(config){target=config.targeting.arcade_game}};
  const tag={cmd:[],setConfig(){},pubads(){return {setPrivacySettings(){},addEventListener(name,f){rendered=f}}},defineSlot(name){slotPath=name;return slot},enableServices(){},display(){requested=true}};
- const doc={querySelector(){return ad},querySelectorAll(){return []},documentElement:{clientWidth:width,dataset:{}},createElement(){return {contentWindow:{},remove(){}}},dispatchEvent(){},
-  body:{appendChild(frame){listener({source:{},origin:'https://example.com',data:{type:'drunk-yeti:ad-entitlement',showAds:true}});listener({source:frame.contentWindow,origin:'https://www.drunkyetistudio.com',data:{type:'drunk-yeti:ad-entitlement',showAds}})}},head:{appendChild(){}}};
- const win={googletag:tag,addEventListener(n,f){listener=f},removeEventListener(){}};
+ const doc={querySelector(q){return q==='[data-studio-promo]'?promo:ad},querySelectorAll(){return []},documentElement:{clientWidth:width,dataset:{}},createElement(){return {contentWindow:{},remove(){}}},dispatchEvent(){},
+  body:{appendChild(frame){listener({source:{},origin:'https://example.com',data:{type:'drunk-yeti:ad-entitlement',showAds:true}});listener({source:frame.contentWindow,origin:'https://www.drunkyetistudio.com',data:{type:'drunk-yeti:ad-entitlement',showAds}})}},head:{appendChild(script){if(blocked)script.onerror()}}};
+ const win={top:embedded?{}:undefined,googletag:tag,addEventListener(n,f){if(n==='message')listener=f;else this[n]=f},removeEventListener(){}};
  vm.runInNewContext(display,{document:doc,window:win,setTimeout(){},clearTimeout(){},Event,location:{hostname:host,pathname:'/arcade/'}});
  await new Promise(r=>setImmediate(r));
  for(const cb of tag.cmd)cb();
- if(rendered)rendered({slot,isEmpty:true});
+ if(rendered)rendered({slot,isEmpty:empty});
+ if(changed){
+   win.storage({key:'sb-studio-auth-token'});
+   rendered?.({slot,isEmpty:empty});
+ }
+ if(inspect)return {promo:!promo.hidden,ad:!ad.hidden,allowed:doc.documentElement.dataset.studioAds==='allowed'};
  return {target,slotPath,requested,collapsed:ad.hidden};
 }
+test('Membership offer only follows a confirmed empty display request, and stale callbacks stay hidden',async()=>{
+ const run=opts=>checkDisplay({unit:'arcade_play',id:'xero',inspect:true,...opts});
+ assert.deepEqual(await run({}),{promo:true,ad:false,allowed:true});
+ assert.deepEqual(await run({empty:false}),{promo:false,ad:true,allowed:true});
+ for(const opts of [{showAds:false},{blocked:true},{embedded:true},{changed:true},{changed:true,empty:false}])
+   assert.deepEqual(await run(opts),{promo:false,ad:false,allowed:false});
+});
+test('Frostpass links open only the membership pane on the account page',()=>{
+ let clicks=0;
+ const win={addEventListener(name,fn){this[name]=fn}};
+ const location={hash:'#other'};
+ const document={querySelector(s){assert.equal(s,'nav [data-tab="frostpass"]');return {click(){clicks++}}}};
+ const source=fs.readFileSync(path.join(root,'account/arcade-links.js'),'utf8');
+ vm.runInNewContext(source,{window:win,location,document});
+ assert.equal(clicks,0);location.hash='#frostpass';win.hashchange();assert.equal(clicks,1);
+});
 test('Ad entitlement, invisible containers, narrow devices and no-fill',async()=>{
  for(const options of [{showAds:false},{visible:false},{width:299}])assert.equal((await checkDisplay({unit:'arcade_play',id:'ar3na',...options})).requested,false);
  for(const id of ['studio_content','arcade_catalog'])assert.equal((await checkDisplay({unit:id})).slotPath,'/23415879812/'+id);
