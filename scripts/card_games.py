@@ -5,6 +5,8 @@ import csv
 from hashlib import sha256
 import io
 import json
+import os
+import illustrated_mpc
 from pathlib import Path
 import re
 import toys
@@ -147,7 +149,7 @@ def collection():
     return f"""{toys.nav().replace('/tabletop/#card-games', PATH)}
     <section class="cg-lead wide"><div><small>Drunk Yeti Studio · Physical editions</small>
     <h1>Card games &amp; decks</h1>
-    <p>Explore the new illustrated cards and print rules for all 20 games. MPC currently sells the original editions.</p>
+    <p>Explore the new illustrated cards and print rules for all 20 games. Choose a game to see which edition is available on MPC.</p>
     <div class="cg-links"><a href="#games">{len(GAMES)} games ↓</a><a href="#decks">{len(DECKS)} decks ↓</a>
     <a href="{RIFT}">Riftbreak →</a><a href="{ARENA}">AR3NA starters &amp; boosters →</a></div></div>
     {fan([pictures(GAMES[2])[0],pictures(GAMES[0])[0],pictures(GAMES[1])[0]])}</section>
@@ -207,10 +209,16 @@ def detail(g):
     note = 'MakePlayingCards lists current prices, printing options and shipping.'
     if not deck:
         action += '<a href="#rule-cards">Rules cards ↓</a>'
-        note = 'The artwork shown is a preview. MPC sells the original edition. Print the new rules cards below.'
+        inserts = len(INSERTS[g['slug']]['sides']) // 2
+        if illustrated_mpc.is_live(g):
+            note = f'This illustrated edition includes {inserts} double-sided rules cards. Set them aside before playing.'
+        else:
+            total = g['count'] + inserts
+            note = (f'The artwork shown previews the {total}-card illustrated edition. '
+                    'MPC still sells the original edition. Print the new rules cards below.')
     if url(g)==MATCH:
         copy += (f'</p><p>Looking for the collectible set? <a href="{ARENA}">Browse AR3NA Three Lanes</a>. '
-                 'Match Point is a separate 108-card game.')
+                 'Match Point is a standalone game with 108 play cards.')
     art = ''.join(f'<a href="{img}"><img src="{img}" alt="{e(heading)} — {side}"></a>'
                   for img,side in zip(pictures(g),['ace preview'] if deck else g['art']))
     return f"""<div class="cg-links"><a href="{PATH}#{'decks' if deck else 'games'}">← All {'playing decks' if deck else 'games'}</a>
@@ -317,6 +325,11 @@ def rift(manifest):
 
 def build(page, write, manifest):
     validate()
+    # Keep offline builds deterministic. Only the existing catalog refresh checks MPC.
+    if os.getenv('GITHUB_WORKFLOW') == 'Daily website content refresh':
+        if illustrated_mpc.activate(GAMES):
+            validate()
+            write(PATH[1:] + 'catalog.json', json.dumps(CATALOG, ensure_ascii=False, indent=2) + '\n')
     urls = []
     def emit(path, title, description, body, image, typ='CollectionPage', entries=None):
         schema = {'@context':'https://schema.org','@type':typ,'name':title,'url':SITE+path,
