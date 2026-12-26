@@ -48,6 +48,7 @@ async function loadList() {
     const card = element('article', '');
     card.append(element('h3', entry.title), element('p', labels[entry.status]), element('p', entry.controls));
     const phoneOnly=entry.desktop_supported===false;
+    card.append(element('p','Device request · '+(phoneOnly?'Mobile only':entry.touch_claimed?'Desktop and mobile':'Desktop only')));
     const url = new URL(entry.play_url);
     if (url.protocol === 'https:' && !url.username && !url.password) {
       const link = element('a', 'Open submitted game');
@@ -100,8 +101,20 @@ async function loadList() {
         frame.allow = 'fullscreen; gamepad';
         frame.referrerPolicy = 'no-referrer';
         frame.src = url.href;
-        preview.replaceWith(frame);
-      }, { once: true });
+        const group=element('div','');
+        group.className='tools';
+        for (const [label,size] of [['Phone','390px'],['Tablet','768px'],['Desktop','100%']]) {
+          const resize=element('button',label);
+          resize.type='button';
+          resize.onclick=()=>frame.setAttribute('data-width',size);
+          group.append(resize);
+        }
+        const stop=element('button','Close game');
+        stop.type='button';
+        stop.onclick=()=>{group.remove();frame.replaceWith(preview);};
+        group.append(stop);
+        preview.replaceWith(group,frame);
+      });
       card.append(preview, form);
       if (entry.status === 'approved' && entry.can_publish && entry.summary && entry.creator_credit) {
         const publication = element('form', '');
@@ -162,8 +175,11 @@ async function restoreSession() {
     if (error) throw error;
     if (data.session) await openPortal();
     else status.textContent = "";
-  } catch {
-    status.textContent = 'Could not restore your sign-in. Please sign in again.';
+  } catch (error) {
+    status.textContent = error.message==='account_deletion_pending'
+      ? 'Creator access is paused while account deletion is pending. Check your studio account for details.'
+      : error.message==='account_suspended' ? 'Creator access is unavailable for this account.'
+      : 'The studio could not load your submissions. Check your account or try again later.';
   }
 }
 

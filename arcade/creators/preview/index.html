@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Arcade device preview · Drunk Yeti Studio</title>
+  <link rel="stylesheet" href="/arcade/arcade.css?v=3">
+  <style>
+    .tools{margin:18px 0}
+    button[aria-pressed=true]{color:var(--cyan);border-color:var(--cyan)}
+    .wrap{margin-block:20px;max-width:1300px}
+    iframe{width:min(100%,var(--width,390px));height:var(--height,844px);display:block;margin:auto;border:none;outline:2px solid var(--border);border-radius:12px}
+  </style>
+  <script type="module" src="preview.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <a href="../" class="back">← Creator studio</a>
+  <h1>Device preview</h1>
+  <p class="sub">Check how the public catalog fits a smaller screen. Touch layouts use the mobile catalog. Test actual controls on a physical device too.</p>
+  <div class="tools" aria-label="Preview size">
+    <button data-size="320,568">Small phone</button>
+    <button data-size="390,844" aria-pressed="true">Phone</button>
+    <button data-size="844,390">Landscape</button>
+    <button data-size="768,1024">Tablet</button>
+    <button data-size="1280,850">Desktop</button>
+    <span role="status"></span>
+  </div>
+  <iframe title="Arcade preview" referrerpolicy="same-origin" src="/arcade/?preview=touch" allow="fullscreen; gamepad"></iframe>
+</main>
+</body></html>

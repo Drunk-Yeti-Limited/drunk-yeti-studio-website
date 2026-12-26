@@ -148,3 +148,7 @@ body:has(.expanded){overflow:hidden}
 @media(max-width:410px){nav a{gap:5px;font-size:.82rem}.logo img{width:36px}#user i{padding:4px}.logo span{font-size:.73rem}.logo b{font-size:.58rem}#hero{background-position:center,80% 0}#find{padding-inline:6px}#search::placeholder{font-size:.82rem}.bar{gap:3px 6px}}
 @media(max-width:355px){#find i,nav a i{display:none}.logo span{display:none}.select{font-size:.8rem}.stagebar button{padding-inline:7px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+#hero h1{letter-spacing:-.05em;word-spacing:.06em}
+@media(max-width:650px){.tile .save{width:42px;min-height:42px}.rating button{width:43px}.categories button{min-height:42px}.stagebar button{min-height:44px}}
+@media(min-width:651px) and (max-width:860px){#hero{background-position:75% center;background-image:linear-gradient(90deg,#030b33fa,#090f3980 48%,transparent 74%),url(ice-ring.webp)}}

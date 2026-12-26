@@ -19,3 +19,4 @@ input:not([type=checkbox]),textarea,select{border:1px solid #41516f;border-radiu
 #submissions a{display:inline-block;margin:6px 12px 6px 0}
 iframe{width:100%;height:60svh;border:0}
 @media(max-width:800px){.steps,#send{grid-template-columns:minmax(0,1fr)}.bar{padding-block:12px}.bar a:not(.logo){font-size:.82rem}#send button,#submissions button,.ghost{white-space:normal}}
+iframe[data-width="390px"]{width:min(100%,390px);height:720px}iframe[data-width="768px"]{width:min(100%,768px)}

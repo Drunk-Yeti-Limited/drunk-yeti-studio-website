@@ -1,12 +1,17 @@
-import {games} from './games.js';
+import {games} from './games.js?v=3';
 import {selectGames,onPhone,compatible,duration} from './core.js';
 import {icon} from './icons.js';
-import {state,initialize,community,loadVotes,change} from './store.js';
+import {state,initialize,community,loadVotes,change} from './store.js?v=3';
 const $=sel=>document.querySelector(sel);
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const params=new URLSearchParams(location.search);
 const media=matchMedia('(hover:none) and (pointer:coarse)');
-const mobile=onPhone(navigator,media.matches);
+const preview=window.self!==window.top && document.referrer.startsWith(location.origin+'/arcade/creators/preview/');
+const mobile=onPhone(navigator,media.matches) || (preview && params.get('preview')==='touch');
+if(preview){
+  $('#user').hidden=true;
+  document.documentElement.classList.add('preview');
+}
 const key=params.get('game');
 const views={favorites:'Favorites',recent:'Recently played',liked:'Liked',rated:'Rated',stats:'Stats'};
 const view=Object.hasOwn(views,params.get('view'))?params.get('view'):'';
@@ -25,7 +30,7 @@ const mine=g=>state.mine[g.id]||{};
 const votes=g=>state.votes[g.id]||{};
 const isGuest=()=>!state.member;
 const deviceList=()=>list.filter(g=>compatible(g,mobile));
-const profile=initialize();
+const profile=preview?Promise.resolve():initialize();
 const buttons=()=>document.querySelectorAll('[data-action]');
 function toast(msg){
   const node=$('#toast');node.textContent=msg;node.hidden=false;
@@ -40,7 +45,10 @@ function userInfo(){
   $('#account p').textContent=state.member?'Your favorites, likes, ratings and play history sync to your Drunk Yeti account. Only overall likes and ratings are public.':
     state.persistent?'Your favorites, ratings, likes and play time stay in this browser. Sign in for account sync and public voting. Guest activity stays separate.':'Storage is unavailable. Guest activity lasts only on this page.';
   $('#account a').textContent=isGuest()?'Sign in or join':'Manage account';
-  if(state.unavailable)status('Account sync is unavailable. You’re playing as a guest. Reload to reconnect.');
+  $('#mode').hidden=!state.signed || state.paused;
+  $('#mode').textContent=state.guestMode?'Use studio account':'Play as guest';
+  if(state.paused)status('Account sync is paused. You can still play as a guest.');
+  else if(state.unavailable)status('Account sync is unavailable. You’re playing as a guest. Reload to reconnect.');
   else if(!state.persistent)status('Browser storage is unavailable. This visit won’t be saved.');
 }
 function syncButtons(){
@@ -57,7 +65,7 @@ function syncButtons(){
 }
 function card(g,stats=false){
   const data=mine(g),v=votes(g);
-  const details=stats||view==='recent' ? (data.plays||0)+' plays · '+duration(data.seconds) :
+  const details=stats||view==='recent' ? (data.plays||0)+(data.plays===1?' play · ':' plays · ')+duration(data.seconds) :
     g.credit?'By '+g.credit:g.genre+(g.edition==='HTML5'?'':' · '+g.edition);
   const score=v.count?Number(v.average).toFixed(1):'';
   return `<article class="tile"><a href="${playLink(g)}" title="${esc(g.title)} · ${deviceName(g)}">
@@ -95,6 +103,7 @@ function drawShelf(){
   } else shelf.hidden=true;
 }
 function updateURL() {
+  if(preview)return;
   const query=new URLSearchParams(location.search);
   for(const [k,v] of Object.entries({q:filters.search,category:filters.category==='All'?'':filters.category,sort:filters.order,touch:filters.touch?'1':''}))v?query.set(k,v):query.delete(k);
   const href='/arcade/'+(query.size?'?'+query:'');
@@ -106,7 +115,7 @@ function draw(){
   drawShelf();
   if(view==='stats'){syncButtons();return;}
   $('#catalog').hidden=false;
-  if(!categories.includes(filters.category))filters.category='All';
+  if(!categories.includes(filters.category) && filters.category!=='Community')filters.category='All';
   $('#hero').hidden=!!view||!!filters.search||filters.category!=='All'||!deviceList().some(g=>g.id==='yeti-brawl');
   matches=selectGames(list,mobile,filters,state.mine,state.votes);
   $('#heading').textContent=filters.search?'Search results':views[view]|| (filters.category==='All'?'Explore games':filters.category==='Online'?'Online arenas':filters.category+' games');
@@ -166,7 +175,7 @@ function ads(g) {
   }
 }
 function refreshPlayer(){
-  if(!current)return;
+  if(!current){syncButtons();return;}
   syncButtons();
   const g=current,v=votes(g),row=mine(g);
   $('#like-count').textContent=v.likes?'Like · '+v.likes:'Like';
@@ -269,6 +278,11 @@ async function mutate(action,id,value){
     if(!state.persistent)userInfo();
   }catch{toast('Change could not be saved. Try again.');}
 }
+if(preview)document.addEventListener('click',event=>{
+  if(event.target.closest('a, [data-action], #shuffle')){
+    event.preventDefault(); event.stopImmediatePropagation();toast('Open the arcade to play and save games.');
+  }
+},true);
 document.addEventListener('click',async event=>{
   const b=event.target.closest('button');
   if(!b)return;
@@ -283,6 +297,10 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();search.focus();
   }
 });
+$('#mode').onclick=()=>{
+  try{sessionStorage.setItem('dy.arcade.mode',state.guestMode?'account':'guest');location.reload();}
+  catch{toast('This browser does not allow session storage.');}
+};
 $('#user').onclick=()=>$('#account').showModal();
 $('#clear').onclick=()=>{$('#account').close();$('#confirm').showModal();};
 $('#confirm').onclose=()=>{if($('#confirm').returnValue==='clear')mutate('clear');$('#confirm').returnValue='';};
@@ -302,7 +320,7 @@ async function init(){
     if(key)await lookup;
     else lookup.then(draw);
   }
-  if(key)showPlayer(list.find(g=>g.id===key));
+  if(key)showPlayer(preview?undefined:list.find(g=>g.id===key));
   else ads();
   await profile;userInfo();draw();syncButtons();
   loadVotes().then(draw).catch(()=>{if(current)$('#rating-note').textContent='Community ratings are offline.';});

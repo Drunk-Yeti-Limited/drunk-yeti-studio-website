@@ -10,8 +10,8 @@
   <meta property="og:image" content="https://www.drunkyetistudio.com/arcade/ice-ring.webp">
   <link rel="icon" href="/assets/account-logo.webp">
   <link rel="stylesheet" href="/ads/studio-display.css?v=frostpass-v3">
-  <link rel="stylesheet" href="/arcade/arcade.css">
-  <script type="module" src="/arcade/app.js"></script>
+  <link rel="stylesheet" href="/arcade/arcade.css?v=3">
+  <script type="module" src="/arcade/app.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to games</a>
@@ -70,7 +70,7 @@
     <form method="dialog"><button class="square" aria-label="Close"><i data-icon="close"></i></button></form>
     <h2>Guest profile</h2><p></p>
     <div class="tools"><a class="primary" href="/account/" target="_blank" rel="noopener">Sign in</a>
-    <button id="clear">Clear my data</button></div>
+    <button id="mode" hidden>Play as guest</button><button id="clear">Clear my data</button></div>
   </dialog>
   <dialog id="confirm"><h2>Clear arcade data?</h2><p>This removes favorites, play history, likes and ratings for this profile. Game saves stay intact.</p><form method="dialog" class="tools"><button value="cancel" autofocus>Cancel</button><button value="clear" class="danger">Clear data</button></form></dialog>
   <div role="status" id="toast" hidden></div>

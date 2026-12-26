@@ -36,7 +36,9 @@ async function sync(p_op,p_game=null,p_value=null,p_run=null) {
 }
 export async function initialize() {
   try {
-    if(localStorage.getItem(authKey)){
+    state.guestMode=sessionStorage.getItem('dy.arcade.mode')==='guest';
+    state.signed=!!localStorage.getItem(authKey);
+    if(state.signed && !state.guestMode){
       client=await studioClient();
       const session=await client.auth.getSession();
       userId=session.data.session?.user.id;
@@ -49,14 +51,17 @@ export async function initialize() {
         return;
       }
     }
-  }catch{state.unavailable=true;}
+  }catch(error){
+    state.unavailable=true;
+    state.paused=['account_suspended','account_deletion_pending','account_deleted'].includes(error?.message);
+  }
   state.mine=localData();
 }
 window.addEventListener('storage',event=>{
   if(event.key===authKey){
     let next;
     try{next=JSON.parse(event.newValue)?.user?.id;}catch{}
-    if(next!==userId)location.reload();
+    if(!state.guestMode && next!==userId)location.reload();
   } else if(!state.member && event.key===guestKey) {
     state.mine=localData();document.dispatchEvent(new Event('libraryupdate'));
   }
