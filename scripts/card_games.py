@@ -149,7 +149,7 @@ def collection():
     return f"""{toys.nav().replace('/tabletop/#card-games', PATH)}
     <section class="cg-lead wide"><div><small>Drunk Yeti Studio · Physical editions</small>
     <h1>Card games &amp; decks</h1>
-    <p>Explore the new illustrated cards and print rules for all 20 games. Choose a game to see which edition is available on MPC.</p>
+    <p>All 20 illustrated games come with double-sided rules cards. Choose a game to see the cards, print the rules or buy a deck on MPC.</p>
     <div class="cg-links"><a href="#games">{len(GAMES)} games ↓</a><a href="#decks">{len(DECKS)} decks ↓</a>
     <a href="{RIFT}">Riftbreak →</a><a href="{ARENA}">AR3NA starters &amp; boosters →</a></div></div>
     {fan([pictures(GAMES[2])[0],pictures(GAMES[0])[0],pictures(GAMES[1])[0]])}</section>
