@@ -1,0 +1,310 @@
+import {games} from './games.js';
+import {selectGames,onPhone,compatible,duration} from './core.js';
+import {icon} from './icons.js';
+import {state,initialize,community,loadVotes,change} from './store.js';
+const $=sel=>document.querySelector(sel);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const params=new URLSearchParams(location.search);
+const media=matchMedia('(hover:none) and (pointer:coarse)');
+const mobile=onPhone(navigator,media.matches);
+const key=params.get('game');
+const views={favorites:'Favorites',recent:'Recently played',liked:'Liked',rated:'Rated',stats:'Stats'};
+const view=Object.hasOwn(views,params.get('view'))?params.get('view'):'';
+const section=key?'':view==='stats'?'stats':view?'library':'discover';
+const categories=['All','Online','Retro','Action','Adventure','Sports','Strategy','Puzzle','Cards'];
+const hashCategory={'#online-arenas':'Online','#retro-games':'Retro'}[location.hash];
+const filters={view,category:params.get('category')||hashCategory||'All',search:params.get('q')||'',touch:!mobile&&params.get('touch')==='1',
+  order:params.get('sort')||(view==='recent'?'recent':'')};
+const list=games.slice();
+let matches=[],current,toastTimer,communityFailed=false;
+const search=$('#search');
+const renderIcons=()=>document.querySelectorAll('i[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));
+const playLink=g=>'/arcade/?game='+encodeURIComponent(g.id);
+const deviceName=g=>g.mobile&&g.desktop?'Desktop + mobile':g.mobile?'Mobile':'Desktop';
+const mine=g=>state.mine[g.id]||{};
+const votes=g=>state.votes[g.id]||{};
+const isGuest=()=>!state.member;
+const deviceList=()=>list.filter(g=>compatible(g,mobile));
+const profile=initialize();
+const buttons=()=>document.querySelectorAll('[data-action]');
+function toast(msg){
+  const node=$('#toast');node.textContent=msg;node.hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.hidden=true,3300);
+}
+function status(msg){$('#notice').textContent=msg;}
+function userInfo(){
+  $('#user span').textContent=isGuest()?'Guest':'Account';
+  $('#user').classList.toggle('member',state.member);
+  $('#user').setAttribute('aria-label',isGuest()?'Guest profile':'My account');
+  $('#account h2').textContent=isGuest()?'Guest profile':'My arcade';
+  $('#account p').textContent=state.member?'Your favorites, likes, ratings and play history sync to your Drunk Yeti account. Only overall likes and ratings are public.':
+    state.persistent?'Your favorites, ratings, likes and play time stay in this browser. Sign in for account sync and public voting. Guest activity stays separate.':'Storage is unavailable. Guest activity lasts only on this page.';
+  $('#account a').textContent=isGuest()?'Sign in or join':'Manage account';
+  if(state.unavailable)status('Account sync is unavailable. You’re playing as a guest. Reload to reconnect.');
+  else if(!state.persistent)status('Browser storage is unavailable. This visit won’t be saved.');
+}
+function syncButtons(){
+  for(const b of buttons()){
+    const row=state.mine[b.dataset.id]||{};
+    const selected=!!row[b.dataset.action];
+    b.setAttribute('aria-pressed',String(selected));
+    if(b.dataset.action==='favorite'){
+      const title=list.find(g=>g.id===b.dataset.id)?.title||'game';
+      b.title=selected?'Remove from favorites':'Add to favorites';
+      b.setAttribute('aria-label',b.title+' · '+title);
+    }
+  }
+}
+function card(g,stats=false){
+  const data=mine(g),v=votes(g);
+  const details=stats||view==='recent' ? (data.plays||0)+' plays · '+duration(data.seconds) :
+    g.credit?'By '+g.credit:g.genre+(g.edition==='HTML5'?'':' · '+g.edition);
+  const score=v.count?Number(v.average).toFixed(1):'';
+  return `<article class="tile"><a href="${playLink(g)}" title="${esc(g.title)} · ${deviceName(g)}">
+    <div class="cover"><span aria-hidden="true">${esc(g.title)}</span>
+    ${g.cover?`<img loading="lazy" alt="" src="${esc(g.cover)}">`:''}
+    <div class="hardware" role="img" aria-label="${deviceName(g)}">${g.desktop?icon('monitor'):''}${g.mobile?icon('phone'):''}</div></div>
+    <h3 class="card-title">${esc(g.title)}</h3><div class="meta"><span>${esc(details)}</span>
+    ${score?`<span class="score" aria-label="${score} out of 5">${icon('star')} ${score}</span>`:''}</div></a>
+    <button class="save" data-id="${g.id}" data-action="favorite" aria-label="Favorite ${esc(g.title)}">${icon('heart')}</button></article>`;
+}
+document.addEventListener('error',e=>{if(e.target.matches?.('.cover img'))e.target.remove();},true);
+function gameGrid(node,items,stats=false){
+  const fingerprint=items.map(g=>[g.id,votes(g).count,votes(g).average,stats||view==='recent'?mine(g).seconds:null]).join(';');
+  if(node.dataset.signature===fingerprint)return;
+  node.dataset.signature=fingerprint;
+  node.innerHTML=items.map(g=>card(g,stats)).join('');
+}
+function drawShelf(){
+  const shelf=$('#shelf');
+  const played=selectGames(list,mobile,{view:'recent',order:'recent',touch:filters.touch},state.mine);
+  shelf.hidden=false;
+  if(view==='stats'){
+    const total=prop=>deviceList().reduce((sum,g)=>sum+Number(mine(g)[prop]||0),0);
+    const ranked=played.sort((a,b)=>(mine(b).seconds||0)-(mine(a).seconds||0));
+    shelf.innerHTML=`<h1>My stats</h1><p class="sub">For games on this device · ${isGuest()?'Guest history in this browser':'Synced to your account'}</p>
+      <div class="totals">${[[played.length,'Games played'],[total('plays'),'Sessions'],[duration(total('seconds')),'Active time'],[total('favorite'),'Favorites']].map(([n,l])=>'<p><strong>'+n+'</strong>'+l+'</p>').join('')}</div>
+      <p class="sub">Time counts while the game has focus in a visible tab.</p>
+      ${ranked.length?'<h2>Most played</h2><div class="grid" id="played"></div>':'<a class="primary" href="/arcade/">Play your first game</a>'}`;
+    if(ranked.length)gameGrid($('#played'),ranked,true);
+  } else if(view){
+    shelf.innerHTML='<h1>My library</h1><div class="categories">'+Object.entries(views).filter(([v])=>v!=='stats').map(([v,label])=>`<button data-view="${v}" aria-pressed="${view===v}">${label}</button>`).join('')+'</div>';
+  } else if(played.length && !filters.search && filters.category==='All'){
+    shelf.innerHTML='<div class="section-head"><h2>Play again</h2><a class="push" href="/arcade/?view=recent">All recent →</a></div><div class="grid" id="played"></div>';
+    gameGrid($('#played'),played.slice(0,mobile?2:4));
+  } else shelf.hidden=true;
+}
+function updateURL() {
+  const query=new URLSearchParams(location.search);
+  for(const [k,v] of Object.entries({q:filters.search,category:filters.category==='All'?'':filters.category,sort:filters.order,touch:filters.touch?'1':''}))v?query.set(k,v):query.delete(k);
+  const href='/arcade/'+(query.size?'?'+query:'');
+  history.replaceState(null,'',href);
+  try{sessionStorage.setItem('dy.arcade.back',href);}catch{}
+}
+function draw(){
+  if(key){refreshPlayer();return;}
+  drawShelf();
+  if(view==='stats'){syncButtons();return;}
+  $('#catalog').hidden=false;
+  if(!categories.includes(filters.category))filters.category='All';
+  $('#hero').hidden=!!view||!!filters.search||filters.category!=='All'||!deviceList().some(g=>g.id==='yeti-brawl');
+  matches=selectGames(list,mobile,filters,state.mine,state.votes);
+  $('#heading').textContent=filters.search?'Search results':views[view]|| (filters.category==='All'?'Explore games':filters.category==='Online'?'Online arenas':filters.category+' games');
+  $('#number').textContent=matches.length;
+  $('#number').setAttribute('aria-label',matches.length+' compatible games');
+  $('#shuffle').disabled=!matches.length;
+  const tabs=$('#categories');
+  if(tabs.childElementCount!==categories.length) tabs.innerHTML=categories.map(label=>`<button data-category="${label}">${({All:icon('grid'),Online:icon('online'),Retro:icon('pad')})[label]||''}${label==='All'?'All games':label}</button>`).join('');
+  for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.category===filters.category));
+  gameGrid($('#grid'),matches);
+  $('#empty').hidden=matches.length!==0;
+  $('#empty h3').textContent=filters.search||filters.category!=='All'?'No matching games':'No games here yet';
+  $('#empty p').textContent=filters.search||filters.category!=='All'?'Try a different title, genre or collection.':({favorites:'Tap the heart on a game to save it here.',recent:'Choose a game and start playing to see it here.',liked:'Like a game from its player page.',rated:'Give a game a star rating from its player page.'})[view]||'Try a different filter.';
+  syncButtons();
+}
+function configureFilters(){
+  search.value=filters.search;
+  $('#order').value=filters.order;
+  if(mobile){
+    $('.device').innerHTML=icon('phone')+' Mobile games';
+  }else{
+    $('#device').value=filters.touch?'both':'';
+    $('#device').onchange=e=>{filters.touch=!!e.target.value;updateURL();draw();};
+  }
+  $('#order').onchange=e=>{filters.order=e.target.value;updateURL();draw();};
+  $('#categories').onclick=e=>{
+    const b=e.target.closest('button');
+    if(b){filters.category=b.dataset.category;updateURL();draw();}
+  };
+  $('#shuffle').onclick=()=>{
+    const game=matches[Math.floor(Math.random()*matches.length)];
+    if(game)location.assign(playLink(game));
+  };
+  if(view!=='stats'){
+    $('#find').onsubmit=e=>{e.preventDefault();$('#catalog').scrollIntoView();};
+    search.oninput=()=>{filters.search=search.value.trim();updateURL();draw();};
+  }
+  updateURL();
+}
+function backLink(){
+  let href='/arcade/';
+  try{const stored=sessionStorage.getItem('dy.arcade.back');if(/^\/arcade\/(\?|$)/.test(stored))href=stored;}catch{}
+  return `<a href="${esc(href)}" class="back">${icon('back')} Back to games</a>`;
+}
+function ads(g) {
+  if(window.top!==window.self || view || (key&&!g))return;
+  const slot=g?'arcade_play':'arcade_catalog';
+  const reward=g && !g.community;
+  $('#commerce').innerHTML=(reward?`<section class="reward" data-oracle-reward data-game-id="${g.id}" hidden>
+    <strong>Aurora frame</strong><p>Watch an optional ad to unlock a glowing game frame for this visit.</p>
+    <button data-load-reward>Check availability</button><button data-watch-reward hidden>Watch ad</button>
+    <button data-cancel-reward hidden>Cancel</button><p role="status"></p></section>`:'')+
+    `<aside class="studio-ad" data-studio-ad="${slot}" ${g?'data-game-id="'+g.id+'"':''} aria-label="Advertisement" hidden>
+    <span class="studio-ad-label">Advertisement</span><div id="studio-ad-${slot}" class="studio-ad-slot"></div></aside>`;
+  for(const src of ['studio-display.js',...(reward?['oracle-reward.js']:[])]){
+    const script=document.createElement('script');script.src='/ads/'+src+'?v=arcade-2';document.head.append(script);
+  }
+}
+function refreshPlayer(){
+  if(!current)return;
+  syncButtons();
+  const g=current,v=votes(g),row=mine(g);
+  $('#like-count').textContent=v.likes?'Like · '+v.likes:'Like';
+  for(const b of document.querySelectorAll('[data-star]')){
+    b.classList.toggle('filled',Number(b.dataset.star)<=row.rating);
+    b.setAttribute('aria-pressed',String(Number(b.dataset.star)===row.rating));
+  }
+  $('#rating-note').textContent=(v.count?Number(v.average).toFixed(1)+' / 5 · '+v.count+' rating'+(v.count===1?'':'s'):'No public ratings yet')+
+    (row.rating?' · Yours '+row.rating+'/5':'')+(isGuest()?' · Guest votes stay on this device':'');
+  $('#unrate').hidden=!row.rating;
+}
+function track(g,frame) {
+  const run=crypto.randomUUID();
+  let last=performance.now(),elapsed=0,started=false,sent=0;
+  const active=()=>document.visibilityState==='visible' && document.hasFocus() && document.activeElement===frame;
+  function tick(flush=false){
+    const now=performance.now(),dt=now-last;last=now;
+    if(active()){
+      if(!started){
+        started=true;
+        change('play',g.id,0,run).catch(()=>{started=false;status('Your play history couldn’t sync. You can keep playing.');});
+      }else if(dt<3000)elapsed+=dt;
+    }
+    const seconds=Math.floor(elapsed/1000);
+    if(started&&seconds>sent&&(flush||seconds-sent>=(isGuest()?3:15))){
+      sent=seconds;change('time',g.id,seconds,run).catch(()=>{sent=0;});
+    }
+  }
+  setInterval(()=>tick(),1000);
+  for(const event of ['focus','blur','pagehide'])window.addEventListener(event,()=>tick(true));
+  document.addEventListener('visibilitychange',()=>tick(true));
+  frame.addEventListener('focus',()=>tick());
+}
+function setupStage(g) {
+  const frame=$('#stage iframe'), stage=$('#stage'),full=$('#full'),fit=$('#fit');
+  const expanded=()=>document.fullscreenElement===stage || stage.classList.contains('expanded');
+  function paint(){
+    const yes=expanded();
+    full.innerHTML=icon(yes?'fit':'full')+(yes?'Exit fullscreen':'Fullscreen');
+    full.setAttribute('aria-pressed',String(yes));
+    fit.hidden=yes;
+  }
+  async function toggle(native){
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else if(stage.classList.contains('expanded'))stage.classList.remove('expanded');
+    else {
+      if(native && document.fullscreenEnabled && stage.requestFullscreen){
+        try{await stage.requestFullscreen();}catch{stage.classList.add('expanded');}
+      }else stage.classList.add('expanded');
+      frame.focus();
+    }
+    paint();
+  }
+  fit.onclick=()=>toggle(false);full.onclick=()=>toggle(true);
+  document.addEventListener('fullscreenchange',paint);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape' && stage.classList.contains('expanded'))toggle(false);});
+  $('#share').onclick=async()=>{
+    try{await navigator.clipboard.writeText(location.origin+playLink(g));toast('Play link copied');}
+    catch{window.prompt('Copy this play link',location.origin+playLink(g));}
+  };
+  paint();frame.src=g.src;
+  profile.then(()=>track(g,frame));
+}
+function showPlayer(g){
+  const player=$('#player');player.hidden=false;
+  if(!g||!compatible(g,mobile)){
+    player.innerHTML=backLink()+'<div class="note"><h1>'+(g?(mobile?'Desktop controls required':'Mobile controls required'):communityFailed?'Couldn’t load this game':'Game unavailable')+'</h1><p>Choose a game that works on your device.</p><a class="primary" href="/arcade/">Browse games</a></div><div class="grid" style="margin-top:24px" id="related"></div>';
+    gameGrid($('#related'),deviceList().slice(0,4));syncButtons();return;
+  }
+  current=g;
+  document.title=g.title+' · Drunk Yeti Arcade';
+  player.innerHTML=backLink()+`
+    <div class="row"><div><h1>${esc(g.title)}</h1><small>${esc(g.edition)} · ${deviceName(g)}${g.credit?' · By '+esc(g.credit):''}</small></div>
+    <div class="tools push"><button data-action="favorite" data-id="${g.id}">${icon('heart')} Favorite</button>
+    <button data-action="liked" data-id="${g.id}">${icon('like')} <span id="like-count">Like</span></button>
+    <button id="share">${icon('share')} Copy link</button></div></div>
+    <div id="stage"><iframe title="${esc(g.title)}" allowfullscreen allow="fullscreen; gamepad; autoplay"
+    ${g.community?'sandbox="allow-scripts allow-pointer-lock" referrerpolicy="no-referrer"':''}></iframe>
+    <div class="stagebar"><small>Click or tap the game to play</small>
+    <button id="fit">${icon('fit')} Fill window</button><button id="full">Fullscreen</button></div></div>
+    <section class="details"><div><p>${esc(g.about||'Select the game to start. Check the game menu for controls.')}</p>
+    ${!g.community?`<a class="text" href="${esc(g.src)}" target="_blank" rel="noopener noreferrer">Open directly ↗</a>`:''}
+    ${g.publisher?` · <a class="text" target="_blank" rel="noopener noreferrer" href="${esc(g.publisher)}">Publisher page ↗</a>`:''}
+    ${g.id==='a-rockets-intensity'?'<a class="text" href="https://arcade.drunkyetistudio.com/play/a-rockets-intensity/">Original account edition ↗</a>':''}</div>
+    <div><strong>Rate this game</strong><div class="rating" role="group" aria-label="Rate this game">
+    ${[1,2,3,4,5].map(n=>`<button aria-label="${n} out of 5" data-star="${n}">${icon('star')}</button>`).join('')}
+    <button id="unrate" data-star="0" hidden>Clear</button></div><p id="rating-note"></p></div></section>
+    <h2>More to play</h2><div id="related" class="grid" style="margin-top:18px"></div>`;
+  gameGrid($('#related'),deviceList().filter(i=>i.id!==g.id).sort((a,b)=>Number(b.genre===g.genre)-Number(a.genre===g.genre)).slice(0,mobile?4:5));
+  setupStage(g);refreshPlayer();ads(g);
+}
+async function mutate(action,id,value){
+  await profile;
+  try{
+    await change(action,id,value);
+    if(state.member && ['liked','rating','clear'].includes(action))await loadVotes().catch(()=>status('Community scores could not refresh.'));
+    draw();syncButtons();
+    toast(action==='clear'?'Arcade data cleared':action==='favorite'?(value?'Added to favorites':'Removed from favorites'):
+      isGuest()?'Saved on this device':'Vote updated');
+    if(!state.persistent)userInfo();
+  }catch{toast('Change could not be saved. Try again.');}
+}
+document.addEventListener('click',async event=>{
+  const b=event.target.closest('button');
+  if(!b)return;
+  if(b.dataset.view){location.assign('/arcade/?view='+b.dataset.view);return;}
+  if(b.dataset.action){
+    await profile;const {action,id}=b.dataset;
+    await mutate(action,id,state.mine[id]?.[action]?0:1);
+  }else if(b.dataset.star && current)await mutate('rating',current.id,Number(b.dataset.star));
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches('input,textarea,select')&&!$('dialog[open]')){
+    e.preventDefault();search.focus();
+  }
+});
+$('#user').onclick=()=>$('#account').showModal();
+$('#clear').onclick=()=>{$('#account').close();$('#confirm').showModal();};
+$('#confirm').onclose=()=>{if($('#confirm').returnValue==='clear')mutate('clear');$('#confirm').returnValue='';};
+document.addEventListener('libraryupdate',draw);
+media.addEventListener('change',()=>{if(mobile!==onPhone(navigator,media.matches))location.reload();});
+window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+renderIcons();
+if(section)$('[data-section="'+section+'"]').setAttribute('aria-current','page');
+async function init(){
+  if(!key)configureFilters();
+  if(!view&&!key)draw();
+  if(!key || key.startsWith('creator-')){
+    const lookup=community(key).then(rows=>{
+      list.push(...rows);
+      if(rows.some(g=>compatible(g,mobile)))categories.push('Community');
+    }).catch(()=>{communityFailed=true;});
+    if(key)await lookup;
+    else lookup.then(draw);
+  }
+  if(key)showPlayer(list.find(g=>g.id===key));
+  else ads();
+  await profile;userInfo();draw();syncButtons();
+  loadVotes().then(draw).catch(()=>{if(current)$('#rating-note').textContent='Community ratings are offline.';});
+}
+init().catch(()=>status('The arcade couldn’t load completely. Reload or open the original collection from the studio site.'));

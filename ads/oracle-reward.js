@@ -7,6 +7,7 @@ if (offer) {
   const message = offer.querySelector('[role="status"]');
   const unit = '/23415879812/oracle_games_rewarded';
   let started = false;
+  let attempt = 0;
   let finishOffer;
   let readinessTimer;
 
@@ -32,7 +33,7 @@ if (offer) {
     let shown = false;
     const listeners = {
       rewardedSlotReady(event) {
-        if (event.slot !== slot || !started) return;
+        if (event.slot !== slot || !started || shown) return;
         clearTimeout(readinessTimer);
         watch.hidden = false;
         watch.onclick = () => {
@@ -78,6 +79,7 @@ if (offer) {
     const tag = window.googletag;
     if (!tag) return;
     started = true;
+    const request = ++attempt;
     load.disabled = true;
     cancel.hidden = false;
     report('Checking for an ad…');
@@ -93,7 +95,11 @@ if (offer) {
       load.disabled = document.body.classList.contains('aurora-frame');
       report(text);
     };
-    tag.cmd.push(() => requestReward(tag));
+    tag.cmd.push(() => {
+      if (!started || request !== attempt) return;
+      try { requestReward(tag); }
+      catch { finishOffer('Rewards are unavailable. You can keep playing.'); }
+    });
   });
 
   cancel.addEventListener('click', () => {

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090e1b">
+  <title>Drunk Yeti Arcade · Free browser games</title>
+  <meta name="description" content="Play Drunk Yeti games in your browser. Drop into an online arena, explore retro releases, save favorites and track your play time.">
+  <link rel="canonical" href="https://www.drunkyetistudio.com/arcade/">
+  <meta property="og:image" content="https://www.drunkyetistudio.com/arcade/ice-ring.webp">
+  <link rel="icon" href="/assets/account-logo.webp">
+  <link rel="stylesheet" href="/ads/studio-display.css?v=frostpass-v3">
+  <link rel="stylesheet" href="/arcade/arcade.css">
+  <script type="module" src="/arcade/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to games</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="logo" href="/arcade/"><img src="/assets/account-logo.webp" alt="" width="54" height="46"><span>Drunk Yeti <b>Arcade</b></span></a>
+      <nav aria-label="Arcade">
+        <a href="/arcade/" data-section="discover"><i data-icon="compass"></i>Discover</a>
+        <a href="/arcade/?view=favorites" data-section="library"><i data-icon="heart"></i>My library</a>
+        <a href="/arcade/?view=stats" data-section="stats"><i data-icon="stats"></i>Stats</a>
+      </nav>
+      <form id="find" role="search" action="/arcade/">
+        <i data-icon="search"></i><input id="search" name="q" type="search" aria-label="Search games" placeholder="Search games" maxlength="100" autocomplete="off"><kbd>/</kbd>
+      </form>
+      <button id="user" aria-haspopup="dialog"><i data-icon="user"></i><span>Guest</span></button>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div id="notice" role="status"></div>
+    <section id="hero" hidden>
+      <div class="eyebrow"><i data-icon="bolt"></i> Studio spotlight</div>
+      <h1>Yeti Brawl</h1>
+      <p>Jump, guard and knock your rivals off the ice in Ice Ring 3D.</p>
+      <div class="tools"><a class="primary" href="/arcade/?game=yeti-brawl"><i data-icon="play"></i>Drop in</a>
+        <button data-action="favorite" data-id="yeti-brawl" class="square" aria-label="Favorite Yeti Brawl"><i data-icon="heart"></i></button>
+      </div>
+    </section>
+    <div id="player" hidden></div>
+    <section id="shelf" hidden></section>
+    <section id="catalog" aria-labelledby="heading" hidden>
+      <div class="section-head">
+        <h2 id="heading">Explore games</h2>
+        <span id="number" role="status"></span>
+        <div class="tools push">
+          <button id="shuffle" title="Play a random matching game"><i data-icon="shuffle"></i>Random game</button>
+          <label class="select"><i data-icon="sliders"></i><select id="order" aria-label="Sort games">
+            <option value="">Featured</option><option value="rating">Top rated</option><option value="likes">Most liked</option>
+            <option value="az">A to Z</option><option value="recent">Recently played</option><option value="time">My play time</option>
+          </select></label>
+        </div>
+      </div>
+      <div class="filters">
+        <div id="categories" class="categories" role="group" aria-label="Filter games"></div>
+        <label class="select device"><i data-icon="monitor"></i><select id="device" aria-label="Device compatibility">
+          <option value="">Desktop</option><option value="both">Desktop + touch</option>
+        </select></label>
+      </div>
+      <div id="grid" class="grid"></div>
+      <div id="empty" hidden><h3>No games here yet</h3><p></p><a class="primary" href="/arcade/">Browse games</a></div>
+    </section>
+    <noscript><p>Enable JavaScript for the interactive arcade, or <a href="https://arcade.drunkyetistudio.com/">open the original collection</a>.</p></noscript>
+    <div id="commerce"></div>
+  </main>
+  <footer class="wrap"><a href="/">Drunk Yeti Studio</a><a href="/arcade/creators/">Developers</a><a href="/jams/">Game jams</a><a href="https://arcade.drunkyetistudio.com/studio-picks/">Studio Picks</a><a href="/account/#frostpass">Frostpass</a><a href="/privacy/#arcade-library">Privacy</a><button type="button" data-ad-privacy hidden>Privacy and cookie settings</button></footer>
+  <dialog id="account">
+    <form method="dialog"><button class="square" aria-label="Close"><i data-icon="close"></i></button></form>
+    <h2>Guest profile</h2><p></p>
+    <div class="tools"><a class="primary" href="/account/" target="_blank" rel="noopener">Sign in</a>
+    <button id="clear">Clear my data</button></div>
+  </dialog>
+  <dialog id="confirm"><h2>Clear arcade data?</h2><p>This removes favorites, play history, likes and ratings for this profile. Game saves stay intact.</p><form method="dialog" class="tools"><button value="cancel" autofocus>Cancel</button><button value="clear" class="danger">Clear data</button></form></dialog>
+  <div role="status" id="toast" hidden></div>
+</body>
+</html>

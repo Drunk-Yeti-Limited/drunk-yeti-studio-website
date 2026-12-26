@@ -1,0 +1,21 @@
+main.wrap{max-width:1000px;padding-block:clamp(30px,6vw,78px)}
+.creator h1{font-size:clamp(2.1rem,5vw,3.8rem);margin-top:14px}
+.creator .sub{max-width:620px;font-size:1.12rem}
+#status:not(:empty){color:var(--cyan);margin-block:22px}
+#portal,.steps,#login-options{margin-top:32px}
+.steps,#send,#submissions{display:grid;gap:22px}
+.steps{grid-template-columns:repeat(3,1fr)}
+.steps p,.creator form p,article p{color:var(--muted);margin:6px 0}
+h3,.creator a:not(.primary,.logo){color:var(--cyan)}
+article,.sheet{overflow-wrap:anywhere}
+#send{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:36px}
+#send h2,#send .check,#send button{grid-column:1/-1}
+label:not(.check){display:grid;gap:8px;align-content:start}
+input:not([type=checkbox]),textarea,select{border:1px solid #41516f;border-radius:9px;padding:12px;color:white;background:var(--bg);width:100%;min-width:0;height:auto}
+.check{display:flex;align-items:flex-start;gap:8px}
+[type=checkbox]{accent-color:var(--cyan);flex:none;width:18px;height:18px}
+#submissions article{margin-top:15px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px}
+#submissions form{display:grid;gap:12px;margin:24px 0}
+#submissions a{display:inline-block;margin:6px 12px 6px 0}
+iframe{width:100%;height:60svh;border:0}
+@media(max-width:800px){.steps,#send{grid-template-columns:minmax(0,1fr)}.bar{padding-block:12px}.bar a:not(.logo){font-size:.82rem}#send button,#submissions button,.ghost{white-space:normal}}
