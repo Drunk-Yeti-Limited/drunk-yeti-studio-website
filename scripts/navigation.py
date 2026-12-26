@@ -20,11 +20,13 @@ def anchor(title, url, path=''):
 def header(path):
     direct = [('Play','/play/'),('Create','/create/'),('Retro Maker',MAKER),('ROMs','/roms/'),('Tabletop','/tabletop/'),('Worlds','/worlds/')]
     if path == '/':
-        direct = [('Games','/games/'),('Play','/play/'),('Create','/create/'),('Retro Maker',MAKER),('ROMs','/roms/'),('Tabletop','/tabletop/'),('Worlds','/worlds/')]
+        direct = [('Games','/games/'),('Arcade','/arcade/'),('Create','/create/'),('Retro Maker',MAKER),('ROMs','/roms/'),('Tabletop','/tabletop/'),('Worlds','/worlds/')]
     links = ''.join(anchor(label, url, path) for label,url in direct)
     groups = ''.join('<div><strong>'+esc(label)+'</strong>'+''.join(anchor(t,u,path) for t,u in items)+'</div>' for label,items in GROUPS)
     if path == '/':
         groups = groups.replace('Retro Maker 2.1', 'Retro Maker 2.2')
+        groups = groups.replace('<strong>Play</strong>', '<strong>Play</strong>'+anchor('Drunk Yeti Arcade','/arcade/'))
+        groups = groups.replace('<strong>Create</strong>', '<strong>Create</strong>'+anchor('Developer portal','/arcade/creators/'))
     return f"""<header class="dy-head"><div class="dy-bar">
     <a class="dy-brand" aria-label="Drunk Yeti Studio home" href="/"><img src="/assets/account-logo.webp" width="49" height="42" alt=""><span>DRUNK YETI<small>STUDIO</small></span></a>
     <nav class="dy-direct" aria-label="Main navigation">{links}</nav>
@@ -36,14 +38,15 @@ def header(path):
 
 def directory(page,write,pages,origin):
     """Use generator metadata so new product and article routes show up automatically."""
-    groups = [('Games',('games','play','roms','mods')),('Tools & assets',('create','tools','assets','os')),
-              ('Tabletop & toys',('tabletop',)),('Comics & media',('comics','worlds','short-films','soundtracks','gifs','magazines')),
+    groups = [('Games',('games','play','roms','mods','arcade','jams','roblox','fortnite')),('Tools & assets',('create','tools','assets','os')),
+              ('Tabletop & toys',('tabletop',)),('Comics & media',('comics','worlds','short-films','soundtracks','gifs','giphy','magazines')),
               ('Platforms',('windows','steam','android','apple')),('News',('news',)),('Studio & help',())]
     entries = [[] for _ in groups]
     allpages = {**pages, '/desktop-buddy/':('Desktop Buddy',''), '/press/game-coverage/':('Game coverage',''),
         '/worlds/field-guide/':('Field guide',''), '/gifs/':('Studio GIFs',''), '/privacy/':('Privacy','')}
     for url,(title,_) in allpages.items():
-        group=next(i for i,(_,kinds) in enumerate(groups) if not kinds or url.split('/')[1] in kinds)
+        family = 'create' if url == '/arcade/creators/' else url.split('/')[1]
+        group=next(i for i,(_,kinds) in enumerate(groups) if not kinds or family in kinds)
         entries[group].append((title,url))
     jumps=''.join(anchor(title,'#group-'+str(i)) for i,(title,_) in enumerate(groups))
     sections=[]
@@ -69,7 +72,7 @@ def update_static():
         if n!=1:raise ValueError('Missing site header for '+route)
         if ASSETS not in text:text=text.replace('</head>',ASSETS+'</head>')
         if route=='/':
-            text=text.replace('catalog.js?v=studio-search-1','catalog.js?v=21').replace('studio-search.js?v=1','studio-search.js?v=21')
+            text=text.replace('catalog.js?v=studio-search-1','catalog.js?v=21').replace('studio-search.js?v=1','studio-search.js?v=22').replace('studio-search.js?v=21','studio-search.js?v=22')
             text=text.replace('href="#work">Skip to the work','href="#home">Skip to content')
             if '<div class="footer-links"><a href="/explore/">' not in text:
                 text=text.replace('<div class="footer-links">','<div class="footer-links"><a href="/explore/">Directory</a><a href="/tools/retro-maker/">Retro Maker</a><a href="/roms/">ROMs &amp; emulation</a>')

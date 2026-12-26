@@ -31,7 +31,7 @@ def page(path,title,description,body,schema=None,intro=None,*,image=None,indexab
     url=ORIGIN+path
     social_image = image if image and urlparse(image).scheme == 'https' else ORIGIN + (image or '/assets/social-preview-v1.png')
     robots = 'index,follow,max-image-preview:large' if indexable else 'noindex,follow'
-    analytics = METRICOOL if indexable else ''
+    analytics = METRICOOL if indexable and path != '/explore/' else ''
     if indexable and path in {'/play/', '/news/', '/games/'}:
         analytics += '<link rel="stylesheet" href="/ads/studio-display.css?v=frostpass-v3"><script defer src="/ads/studio-display.js?v=20261223-frostpass-v3"></script>'
         body += '<aside class="studio-ad" data-studio-ad="studio_content" aria-label="Advertisement" hidden><span class="studio-ad-label">Advertisement</span><div id="studio-ad-studio_content" class="studio-ad-slot"></div></aside><button type="button" data-ad-privacy hidden>Privacy and cookie settings</button>'
@@ -47,13 +47,27 @@ def write(path,data):
     p=R/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(data)
 class IndexMetadata(HTMLParser):
     def __init__(self, text):
-        super().__init__(); self.canonical = None; self.noindex = False; self.feed(text)
+        super().__init__()
+        self.canonical = None
+        self.noindex = self.in_title = False
+        self.title = self.description = ''
+        self.feed(text)
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'title':
+            self.in_title = True
+        if tag == 'meta' and attrs.get('name', '').lower() == 'description':
+            self.description = attrs.get('content', '').strip()
         if tag == 'link' and attrs.get('rel') == 'canonical':
             self.canonical = attrs.get('href')
         if tag == 'meta' and attrs.get('name', '').lower() in ('robots', 'googlebot'):
             self.noindex |= 'noindex' in attrs.get('content', '').lower()
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+    def handle_endtag(self, tag):
+        if tag == 'title':
+            self.in_title = False
 
 def privacy_urls(root=R):
     # New app policies are published separately; catalog refresh must retain them.
@@ -248,7 +262,11 @@ def main():
     urls.append(retro_maker.guide(recorded_page,write,ORIGIN))
     # Discover hand-authored public pages on every sitemap and search rebuild.
     curated = [page for directory in ('magazines', 'jams') for page in (R/directory).rglob('index.html')]
-    curated.extend(R/directory/'index.html' for directory in ('play/websocket', 'play/rocket-clip'))
+    # Only public landing pages belong here. Never discover creator previews,
+    # session URLs, sign-in pages or a submitted build by walking /arcade/.
+    curated.extend(R/directory/'index.html' for directory in (
+        'arcade', 'arcade/creators', 'play/websocket', 'play/rocket-clip',
+        'roms/play', 'roms/play-nes', 'giphy'))
     for source_file in sorted(curated):
         if not source_file.is_file():
             continue
@@ -256,10 +274,9 @@ def main():
         source = source_file.read_text(encoding='utf-8')
         meta = IndexMetadata(source)
         if not meta.noindex and meta.canonical == ORIGIN + url:
-            title = re.search(r'<title>(.*?)</title>', source, re.S)
-            description = re.search(r'<meta name="description" content="([^"]+)"', source)
-            if title and description:
-                search_pages[url] = (html.unescape(title.group(1)).split(' · Drunk Yeti Studio')[0], html.unescape(description.group(1)))
+            title = re.sub(r' (?:·|\|) Drunk Yeti (?:Studio|Arcade)$', '', meta.title.strip())
+            if title and meta.description:
+                search_pages[url] = (title, meta.description)
                 urls.append(url)
     if (R / "fortnite/index.html").is_file():
         urls.append("/fortnite/")
@@ -269,13 +286,14 @@ def main():
     urls = list(dict.fromkeys(urls))
     site_search.build(page, write, search_pages, products, posts, cards)
     article_dates = {news_pages.article_path(post): post.get('updated', post['date']) for post in posts}
-    article_dates.update({u:'2026-12-15' for u in [retro_maker.PATH,navigation.GUIDE,'/explore/']})
+    # Keep dates for articles with known editorial updates. The generated
+    # directory and tool guides can change independently of a release.
     comic_images = bookshelf.sitemap_images(ORIGIN)
     entries = [
         '<url><loc>' + ORIGIN + url + '</loc>'
         + (f'<lastmod>{article_dates[url]}</lastmod>' if url in article_dates else '')
         + comic_images.get(url, '')
-        + (short_films.video_sitemap_entry() if url == short_films.PATH else '')
+        + short_films.video_sitemap_entry(url, ORIGIN)
         + (retro_games.video_sitemap_entry(ORIGIN) if url == retro_games.PATH else '')
         + '</url>'
         for url in urls

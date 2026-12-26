@@ -1,0 +1,20 @@
+/* Embedded studio cartridges keep their original save keys, controls and URL. */
+html,body,body.studio-page,#main,.cart,.cart .cab,.cart .desk{box-sizing:border-box;margin:0!important;padding:0!important;width:100%!important;max-width:none!important;min-height:0!important;height:100%!important;background:#070d19!important;overflow:hidden}
+body>:not(main,script),#main>:not(.cart),.cart>:not(.cab),.cart .cab>:not(.desk),.desk .expand{display:none!important}
+.cart .cab{display:block}
+.cart .desk{display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:0;gap:5px;padding:5px!important}
+.cart .desk canvas{flex:1 1 0%;min-height:0;max-height:none;border-radius:0;background:transparent}
+.cart .tools,.cart .touch{flex:none;margin:0;gap:5px}
+.cart .tools>*{font:600 13px/1.2 system-ui;padding:8px}
+.cart .touch{width:min(100%,540px);display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.cart .touch button{min-width:0;min-height:43px;padding:6px;touch-action:none}
+.cart .touch button:active{background:white}
+.cart .desk [role=status]:empty{display:none}
+@media(max-width:440px){.cart .touch{grid-template-columns:repeat(4,1fr)}}
+@media(max-height:410px) and (min-width:530px){
+ .cart .desk{display:grid;grid-template-columns:minmax(0,1fr) 184px;grid-template-rows:1fr auto auto 1fr}
+ .cart .desk canvas{grid-area:1 / 1 / 5 / 2;height:100%}
+ .cart .tools{grid-area:2 / 2}
+ .cart .touch{grid-area:3 / 2;grid-template-columns:repeat(4,1fr)}
+ .cart .desk [role=status]{grid-area:4 / 2;font-size:12px}
+}

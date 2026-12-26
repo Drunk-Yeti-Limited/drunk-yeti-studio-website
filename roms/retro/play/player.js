@@ -174,6 +174,22 @@ function frame(now){
   render();requestAnimationFrame(frame)
  }catch(e){fail(e)}
 }
+// Keep each playable title and edition distinct. Stage, match and campaign
+// parameters describe a visit, so they must not split the game's search URL.
+function describeEdition(game, ext, more, three){
+ const url=new URL('https://www.drunkyetistudio.com/roms/retro/play/')
+ if(more)url.searchParams.set('collection','arcade')
+ url.searchParams.set('game',game.slug)
+ url.searchParams.set('system',ext)
+ if(game.files[ext].three&&!three)url.searchParams.set('mode','arcade')
+ const canonical=document.querySelector('link[rel="canonical"]')||document.createElement('link')
+ canonical.rel='canonical'
+ canonical.href=url.href
+ if(!canonical.isConnected)document.head.append(canonical)
+ const edition=systems[ext]+(three?' 3D':'')
+ document.title=game.name+' · '+edition+' | Drunk Yeti Studio'
+ document.querySelector('meta[name="description"]').content='Play '+game.name+' on '+edition+' in your browser. '+(three?game.course.help:game.description)
+}
 async function init(){
  const catalog=await (await fetch(more?'../brands/catalog.json?v=yeti26b':'../catalog.json?v=yeti26b')).json()
  game=catalog.find(g=>g.slug===query.get('game'))||catalog[0]
@@ -190,7 +206,8 @@ async function init(){
  for(const g of catalog)$('chooser').add(new Option(g.name,g.slug,false,g===game))
  function change(){location.href='?'+(more?'collection=arcade&':'')+'game='+$('chooser').value+'&system='+$('system').value+(query.get('mode')==='arcade'?'&mode=arcade':'')}
  $('chooser').onchange=$('system').onchange=change
- $('title').textContent=game.name;document.title=game.name+' · '+systems[ext]+' | Drunk Yeti Studio'
+ $('title').textContent=game.name
+ describeEdition(game,ext,more,three)
  $('back').href=(more?'../brands/#':'../#')+game.slug;$('download').href='../'+file.path
  $('genre').textContent=game.genre
  $('instructions').textContent=three?game.course.keys:game.controls

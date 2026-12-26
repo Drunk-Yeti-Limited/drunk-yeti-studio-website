@@ -1,5 +1,5 @@
-import {onPhone,selectGames} from '../../core.js?v=5';
-import {games} from '../../games.js?v=4';
+import {onPhone,selectGames} from '../../core.js?v=10';
+import {games} from '../../games.js?v=10';
 const frame=document.querySelector('iframe');
 const buttons=document.querySelectorAll('button');
 const desktop=buttons[buttons.length-1];
@@ -33,7 +33,7 @@ for (const button of buttons) button.onclick=()=>{
   frame.style.setProperty('--width',width+'px');
   frame.style.setProperty('--height',height+'px');
   for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
-  const next='/arcade/?preview='+(button===desktop?'desktop':'touch')+'&release=7';
+  const next='/arcade/?preview='+(button===desktop?'desktop':'touch')+'&release=10';
   if(next!==frame.getAttribute('src')){inventory(button!==desktop);frame.src=next;}
 };
 new ResizeObserver(()=>document.querySelector('[role=status]').textContent=frame.clientWidth+' × '+frame.clientHeight).observe(frame);

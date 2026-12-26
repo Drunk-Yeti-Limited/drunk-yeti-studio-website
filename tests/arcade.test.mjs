@@ -10,17 +10,17 @@ const {games}=await load('games.js');
 const {selectGames,guestChange,onPhone,publicGame,compatible,duration,pickNext}=await load('core.js');
 const rows=Object.fromEntries(games.map(g=>[g.id,{favorite:true,rating:4,liked:true,plays:1,seconds:12}]));
 test('Every game has a distinct route, device setting and accounting key',()=>{
- assert.equal(games.length,53);assert.equal(new Set(games.map(g=>g.id)).size,53);
- assert.equal(new Set(games.map(g=>g.src)).size,53);
+ assert.equal(games.length,69);assert.equal(new Set(games.map(g=>g.id)).size,69);
+ assert.equal(new Set(games.map(g=>g.src)).size,69);
  for(const g of games){assert.match(g.id,/^[a-z0-9-]{1,48}$/);assert.ok(g.desktop||g.mobile);assert.ok(g.src.startsWith('https://'));}
 });
 test('Compatibility stays mandatory in every view and sort',()=>{
  for(const mobile of [true,false]) for(const view of ['','favorites','recent','rated','liked'])for(const order of ['','rating','az','recent','likes','time']){
   const found=selectGames(games,mobile,{view,order},rows);
-  assert.equal(found.length,mobile?32:53);assert.ok(found.every(g=>compatible(g,mobile)));
+  assert.equal(found.length,mobile?48:69);assert.ok(found.every(g=>compatible(g,mobile)));
   assert.equal(selectGames(games,mobile,{view,order,category:'Online'},rows).length,mobile?4:5);
  }
- assert.equal(selectGames(games,false,{touch:true}).length,32);
+ assert.equal(selectGames(games,false,{touch:true}).length,48);
  assert.equal(selectGames(games,true,{search:'avalanca'}).length,0);
  assert.equal(selectGames(games,false,{search:'Xero retro'}).length,1);
  assert.equal(selectGames(games,true,{search:'rocket'}).length,1);
@@ -49,7 +49,7 @@ test('Search handles game aliases, genres and devices together',()=>{
  assert.ok(ids('arena').includes('ar3na-all-stars'));
  assert.ok(ids('ar3na gameboy').includes('arena-circuit-gb'));
  assert.equal(ids('web sockets',true).length,4);
- assert.deepEqual(ids('solitaire',true),['sixfold-klondike']);
+ assert.deepEqual(ids('solitaire',true),['sixfold-klondike','sixfold-genesis']);
 });
 test('Quick play draws from the compatible filtered list and avoids immediate repeats',()=>{
  const played={...rows};
@@ -154,4 +154,37 @@ test('AR3NA uses its standalone lobby and arcade links stay on the correct studi
  assert.equal(hosted.length,1);assert.equal(hosted[0].id,'ar3na');
  assert.equal(new URL(hosted[0].lobby).origin,new URL(hosted[0].src).origin);
  for(const game of games)assert.ok(game.cover && (game.cover.startsWith('/')||game.cover.startsWith('https://')));
+});
+test('All new cartridges are present with working controls, local art, and matching WebAssembly',async()=>{
+ const {localMultiplayer}=await load('core.js');
+ const selected=selectGames(games,true,{edition:'Genesis'});
+ assert.equal(selected.length,26);
+ const couch=selectGames(games,true,{edition:'Genesis',local:true});
+ assert.equal(couch.length,7);
+ assert.ok(couch.every(localMultiplayer));
+ assert.deepEqual(selectGames(games,true,{edition:'Genesis',local:true,search:'foosball'}).map(g=>g.id),['ar3na-foosball-circuit']);
+ const added=games.filter(g=>g.controls);
+ assert.equal(added.length,16);
+ for(const g of added){
+   const folder=path.join(root,new URL(g.src).pathname);
+   const page=fs.readFileSync(path.join(folder,'index.html'),'utf8');
+   assert.ok(g.controls.length && fs.existsSync(path.join(root,g.cover)));
+   assert.equal((page.match(/data-pad=/g)||[]).length,8);
+   const id=page.match(/class="desk" data-game="([^"]+)"/)[1];
+   const wasm=await WebAssembly.instantiate(fs.readFileSync(path.join(folder,id+'.wasm')),{});
+   const api=wasm.instance.exports;
+   api.init(20261226);
+   assert.ok(api.memory.buffer.byteLength>0);
+   assert.ok(api.board()>=0 && api.pixels()>=0);
+ }
+});
+test('Discovery links and structured list stay in sync with the playable catalog',()=>{
+ const html=fs.readFileSync(path.join(root,'arcade/index.html'),'utf8');
+ const schema=JSON.parse(html.match(/<script id="catalog-schema" type="application\/ld\+json">(.+?)<\/script>/)[1]);
+ const links=html.split('<!-- game index -->')[1].split('<!-- end index -->')[0];
+ assert.equal(schema.mainEntity.numberOfItems,games.length);
+ for(const [i,g] of games.entries()){
+   assert.ok(links.includes('href="/arcade/?game='+g.id+'"'));
+   assert.equal(schema.mainEntity.itemListElement[i].name,g.title);
+ }
 });

@@ -1,19 +1,38 @@
+import {compatible, onPhone} from './arcade/core.js';
+
 const priority = {product: 26, news: 12, support: 6, page: 2, release: 0};
 
+function mobileDevice() {
+    return typeof window !== 'undefined' && onPhone(window.navigator, window.matchMedia('(hover:none) and (pointer:coarse)').matches);
+}
+
 function normalize(value) {
-    return value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+    return value.normalize('NFKD').replace(/[\p{M}'’]/gu, '').toLowerCase()
         .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
-export function findResults(index, value) {
+const prepared = new WeakMap();
+
+function prepare(entry) {
+    if (!prepared.has(entry)) {
+        prepared.set(entry, {
+            title: normalize(entry.title),
+            description: normalize(entry.description),
+            keywords: normalize(entry.terms ?? '')
+        });
+    }
+    return prepared.get(entry);
+}
+
+export function findResults(index, value, mobile = mobileDevice()) {
     const query = normalize(value.slice(0, 120));
     if (!query) return [];
     const terms = [...new Set(query.split(' '))];
+    const playQuery = query.replace(/^play /, '');
     const results = [];
     for (const entry of index) {
-        const title = normalize(entry.title);
-        const description = normalize(entry.description);
-        const keywords = normalize(entry.terms ?? '');
+        if (entry.desktop !== undefined && !compatible(entry, mobile)) continue;
+        const {title, description, keywords} = prepare(entry);
         const matches = terms.map(term => {
             if (title.includes(term)) return 12;
             if (description.includes(term)) return 4;
@@ -23,8 +42,9 @@ export function findResults(index, value) {
         if (matches.includes(0)) continue;
         const phrase = title.includes(query) ? 15 : 0;
         const exactTitle = title === query ? 8 : 0;
+        const arcadeBoost = entry.url.startsWith('/arcade/') ? (title === playQuery ? 20 : 5) : 0;
         const score = matches.reduce((sum, weight) => sum + weight, 0)
-            + phrase + exactTitle + priority[entry.kind];
+            + phrase + exactTitle + priority[entry.kind] + arcadeBoost;
         results.push({entry, score});
     }
     return results.sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title))

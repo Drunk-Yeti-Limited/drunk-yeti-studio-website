@@ -1,4 +1,4 @@
-import { guestChange, publicGame } from './core.js?v=5';
+import { guestChange, publicGame } from './core.js?v=10';
 const project='rgafawpucqdhjrzodayl';
 const base='https://'+project+'.supabase.co';
 const apiKey='sb_publishable_1cU8zRpm6Rcn5iWBs2bvgQ_Nrej-tsy';
@@ -62,7 +62,7 @@ window.addEventListener('storage',event=>{
     let next;
     try{next=JSON.parse(event.newValue)?.user?.id;}catch{}
     if(!state.guestMode && next!==userId)location.reload();
-  } else if(!state.member && event.key===guestKey) {
+  } else if(!state.member && state.persistent && (event.key===guestKey || event.key===null)) {
     state.mine=localData();document.dispatchEvent(new Event('libraryupdate'));
   }
 });

@@ -5,7 +5,8 @@ import retro_collection
 PATH = '/roms/'
 TITLE = 'ROMs & emulation'
 INTRO = 'Play Arena Circuit for Game Boy and AR3NA Circuit for NES in your browser, or explore 144 editions of 16 games across nine consoles.'
-DATE = '2026-12-15'
+# Publication time of both gameplay recordings on the studio site (763ef8c3).
+DATE = '2026-12-15T09:40:22-07:00'
 GAMES = (
     dict(slug='game-boy', name='Arena Circuit', platform='Game Boy', player='/roms/play/', media='gb', youtube='pyYPECueySo',
          file='play/rom/arena-circuit.gb', size='256 KB', stats='15 arenas · 8 tours',

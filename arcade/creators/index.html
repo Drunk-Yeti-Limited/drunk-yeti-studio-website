@@ -1,47 +1,97 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://rgafawpucqdhjrzodayl.supabase.co; frame-src https:; form-action 'none'; base-uri 'none'">
-<title>Creator studio · Drunk Yeti Arcade</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://rgafawpucqdhjrzodayl.supabase.co; frame-src https:; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Developer Portal | Drunk Yeti Arcade</title>
+<meta name="description" content="Preview a browser game on desktop and mobile, submit it for private review, track feedback and publish approved builds to Drunk Yeti Arcade.">
+<link rel="canonical" href="https://www.drunkyetistudio.com/arcade/creators/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Drunk Yeti Studio">
+<meta property="og:url" content="https://www.drunkyetistudio.com/arcade/creators/">
+<meta property="og:title" content="Developer Portal | Drunk Yeti Arcade">
+<meta property="og:description" content="Preview a browser game on desktop and mobile, submit it for private review, track feedback and publish approved builds to Drunk Yeti Arcade.">
+<meta property="og:image" content="https://www.drunkyetistudio.com/assets/social-preview-v1.png">
+<meta property="og:image:alt" content="Drunk Yeti Studio mascot on a blue grid">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Developer Portal | Drunk Yeti Arcade">
+<meta name="twitter:description" content="Preview a browser game on desktop and mobile, submit it for private review, track feedback and publish approved builds to Drunk Yeti Arcade.">
+<meta name="twitter:image" content="https://www.drunkyetistudio.com/assets/social-preview-v1.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Developer Portal | Drunk Yeti Arcade", "description": "Preview a browser game on desktop and mobile, submit it for private review, track feedback and publish approved builds to Drunk Yeti Arcade.", "url": "https://www.drunkyetistudio.com/arcade/creators/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Drunk Yeti Studio", "url": "https://www.drunkyetistudio.com/"}, "publisher": {"@type": "Organization", "name": "Drunk Yeti Studio", "url": "https://www.drunkyetistudio.com/", "logo": "https://www.drunkyetistudio.com/assets/icon-512.png"}}</script>
 <link rel="icon" href="/assets/account-logo.webp">
-<link rel="stylesheet" href="/arcade/arcade.css">
-<link rel="stylesheet" href="creator.css?v=4">
-<script type="module" src="creator.js?v=4"></script>
-</head><body class="creator"><header class="mast"><div class="wrap bar">
+<link rel="preload" href="/arcade/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/arcade/arcade.css?v=10">
+<link rel="stylesheet" href="creator.css?v=10">
+<script type="module" src="creator.js?v=10"></script>
+</head>
+<body class="creator">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar">
 <a class="logo" href="/arcade/"><img src="/assets/account-logo.webp" alt="" width="54" height="46"><span>Drunk Yeti <b>Arcade</b></span></a>
-<a class="push" href="/arcade/">Games</a><a href="https://developers.drunkyetistudio.com/sdk/">Accounts SDK ↗</a>
+<nav class="push" aria-label="Arcade"><a href="/arcade/">Games</a><a href="/jams/">Game jams</a><a href="https://developers.drunkyetistudio.com/sdk/">Accounts SDK →</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow">Developer portal</div>
-<h1>Bring your game to the arcade</h1>
-<p class="sub">Submit a playable HTTPS build for private review. Track feedback and see how players rate your published games.</p>
-<a href="preview/" class="ghost">Preview device layouts →</a><p id="status" role="status">Checking your studio account…</p>
-<section id="login-options">
- <div class="sheet"><h2>Use your studio account</h2><p>Sign in or create a Drunk Yeti account, then return to this tab. You can also submit through the standalone developer portal.</p>
- <div class="tools"><a class="primary" href="/account/" target="_blank" rel="noopener">Sign in or join ↗</a><a class="ghost" href="https://developers.drunkyetistudio.com/submit/">Standalone portal ↗</a></div></div>
- <div class="steps"><article><h3>01 · Prepare</h3><p>Have a build link, creator credit and controls ready. Only submit games you can share. Each account can submit five builds in 24 hours.</p></article>
- <article><h3>02 · Test</h3><p>List the supported devices. A reviewer checks the build in a sandbox and sends feedback to your account.</p></article>
- <article><h3>03 · Publish</h3><p>Publication needs separate permission and a registered ad reporting ID. Private builds stay ad-free. Approval alone keeps the game private.</p></article></div>
-</section>
+<main class="wrap" id="main">
+<div class="launch">
+<div class="pitch">
+<p class="eyebrow">Developer portal</p>
+<h1>Bring your game<br>to the <em>arcade.</em></h1>
+<p class="sub">Try your browser build in our player, send it for private review and track feedback in your studio account.</p>
+<div class="tools" id="login-options">
+<a class="primary" href="/account/" target="_blank" rel="noopener">Sign in to submit →</a>
+<a class="ghost" href="#review">How review works</a>
+</div>
+<div class="tools" id="signed-actions" hidden><a class="primary" href="#portal">Your studio →</a><a class="ghost" href="#submissions-panel">Review status</a></div>
+</div>
+<form class="bench sheet" id="try" method="post">
+<h2>Test a build</h2>
+<p>Preview a game without submitting it. The link goes directly to your host.</p>
+<label>HTTPS play link<input type="url" name="build" autocomplete="off" inputmode="url" spellcheck="false" placeholder="https://yourgame.example/play/" maxlength="500" required></label>
+<div class="tools"><button class="primary" type="submit" aria-controls="try-stage">Open preview</button><a href="preview/">View arcade layouts →</a></div>
+<p id="preview-error" role="alert"></p>
+</form></div>
+<div class="sheet" id="try-stage" hidden></div>
+<noscript><p>Enable JavaScript to preview your game and load submissions.</p></noscript>
+<p id="status" role="status" tabindex="-1">Checking your studio account…</p>
 <section id="portal" hidden>
-      <div class="row"><h2>Your studio</h2><a href="/account/" class="ghost push">Manage account</a></div>
+<div class="row"><h2>Your studio</h2><a href="/account/" class="ghost push">Manage account</a></div>
       <form id="send" class="sheet" method="post" hidden>
         <h2>Submit a browser game</h2>
+        <p class="full">Only the studio review team can see your submission. Anyone with the original public link can still open the game on your host.</p>
         <label>Game title <input name="title" maxlength="120" required></label>
         <label>Public HTTPS play link <input name="play_url" type="url" pattern="https://.+" maxlength="500" required></label>
         <label>Controls and testing notes <textarea name="controls" maxlength="960" required rows="4"></textarea></label>
         <label>Public game description <textarea name="summary" maxlength="500" required rows="3"></textarea></label>
         <label>Creator or team credit <input name="creator_credit" maxlength="120" required></label>
         <label>Supported devices<select name="devices"><option value="desktop">Desktop only</option><option value="both">Desktop and touch</option><option value="mobile">Mobile only</option></select></label>
-        <p>Include the controls for each device above. A reviewer tests touch support before a mobile listing goes live.</p>
+        <p>Test every supported device. We check touch controls before a game appears on phones.</p>
         <label class="check"><input name="can_publish" type="checkbox"> If approved, I authorize Drunk Yeti Studio to list and embed this build in the arcade with ads around the player.</label>
         <label class="check"><input name="permissions" type="checkbox" required> I have permission to share this build with Drunk Yeti Studio for review.</label>
         <div class="tools preflight"><button class="primary" type="submit">Send for review</button><button type="button" id="test-link">Test my build</button></div>
         <div id="test-stage" hidden></div>
       </form>
-      <section><h2 id="list-title">Submissions</h2><div id="submissions"></div></section>
-    </section>
-  
-</main><footer class="wrap"><a href="/">Drunk Yeti Studio</a><a href="/arcade/">Arcade</a><a href="/jams/">Game jams</a><a href="/privacy/">Privacy</a></footer></body></html>
+
+<section id="submissions-panel">
+<div class="row"><h2 id="list-title">Submissions</h2><button class="push" type="button" id="refresh">Refresh</button></div>
+<div class="search-submissions" hidden><label>Find a game<input type="search" id="lookup" placeholder="Game title or creator"></label>
+<label>Review status<select id="stage"><option value="">All statuses</option><option value="received">Received</option><option value="changes_requested">Changes requested</option><option value="approved">Approved</option><option value="declined">Declined</option><option value="live">Published</option></select></label></div>
+<p id="shown" role="status"></p>
+<div id="submissions"></div>
+</section>
+</section>
+<section id="review" aria-labelledby="how">
+<h2 id="how">How review works</h2>
+<div class="steps">
+<article><span class="eyebrow">01</span><h3>Prepare your build</h3><p>Host your game on HTTPS and test the direct link in a private window. Include keyboard controls and any touch gestures, a short description and creator credit.</p></article>
+<article><span class="eyebrow">02</span><h3>Submit for review</h3><p><a href="/account/" target="_blank" rel="noopener">Sign in or create an account</a> and return here. You can send up to five builds in 24 hours. Check this page for decisions and feedback.</p></article>
+<article><span class="eyebrow">03</span><h3>Choose who can play</h3><p>Approval keeps your build private until the studio publishes it with your permission and a registered ad reporting ID. Published games show likes and ratings here.</p></article>
+</div></section>
+<div class="resources">
+<section><h2>Connect player accounts</h2><p>The optional Accounts SDK supports sign-in, Frostpass checks and registered game statistics from a Node.js server.</p><a href="https://developers.drunkyetistudio.com/sdk/">Get the SDK and integration guide →</a></section>
+<section><h2>Already submitted a game?</h2><p>Return to your studio account to see your review history. You can also sign in on the standalone submission portal.</p><a href="https://developers.drunkyetistudio.com/submit/">Open standalone submissions →</a></section>
+</div>
+</main>
+<footer class="wrap"><a href="/">Drunk Yeti Studio</a><a href="/arcade/">Arcade</a><a href="/jams/">Game jams</a><a href="/privacy/">Privacy</a></footer>
+</body></html>

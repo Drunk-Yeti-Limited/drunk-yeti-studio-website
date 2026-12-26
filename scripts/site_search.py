@@ -1,5 +1,7 @@
 """Index public studio pages, release posts, support topics and catalog releases."""
 import json
+from pathlib import Path
+from urllib.parse import quote
 import board_games
 import bookshelf
 import toys
@@ -13,6 +15,29 @@ import roblox_games
 from news_pages import article_path
 from studio_pages import path as product_path
 from support_page import SEARCH_TOPICS
+
+
+def arcade_games():
+    """Read the same static catalog used by the player without evaluating JS."""
+    source = Path(__file__).resolve().parents[1] / 'arcade' / 'games.js'
+    data = source.read_text(encoding='utf-8').strip().removeprefix('export const games = ').removesuffix(';')
+    for game in json.loads(data):
+        desktop, mobile = game['desktop'], game['mobile']
+        if not (desktop or mobile):
+            continue
+        device = 'Desktop and mobile' if desktop and mobile else 'Mobile' if mobile else 'Desktop'
+        edition = game['edition']
+        terms = ['play free browser game arcade', game['id'], game['genre'], edition, device]
+        if mobile:
+            terms.append('touch phone tablet')
+        if edition == 'Online':
+            terms.append('multiplayer websocket')
+        if 'AR3NA' in game['title']:
+            terms.append('arena')
+        yield dict(url='/arcade/?game=' + quote(game['id'], safe=''), title=game['title'],
+                   description=game.get('about') or f"{game['genre']} · {edition} · {device}",
+                   kind='product', label='Play in arcade · ' + edition,
+                   desktop=desktop, mobile=mobile, terms=' '.join(terms))
 
 
 def build(page, write, pages, products, posts, catalog):
@@ -30,6 +55,8 @@ def build(page, write, pages, products, posts, catalog):
     add('/', 'Drunk Yeti Studio', 'Independent games, creative software, comics and music.', 'page', 'Studio')
     add('/desktop-buddy/', 'Drunk Yeti Desktop Buddy', 'Download our desktop pet and connect it to the studio website.',
         'product', 'Tool', 'virtual companion desktop Windows Mac macOS Linux mascot')
+    if '/arcade/' in pages:
+        index.extend(arcade_games())
     for name, _, _, description in roblox_games.GAMES:
         add(roblox_games.PATH + '#' + roblox_games.anchor(name), name + ' on Roblox',
             description, 'product', 'Game', 'Roblox Yeti Crossroads drinkyetistudio')
@@ -58,6 +85,10 @@ def build(page, write, pages, products, posts, catalog):
     for url, (title, description) in pages.items():
         if url in comics:
             index.append(bookshelf.entry(comics[url]))
+        elif url == '/arcade/':
+            add(url, title, description, 'product', 'Play online', 'play arcade browser games html5 guest games library favorites multiplayer')
+        elif url == '/arcade/creators/':
+            add(url, title, description, 'product', 'Developer tools', 'developers creator studio publisher arcade submissions submit html5 SDK preview')
         elif url == '/roms/retro/flipper-riot/':
             add(url,title,description,'product','Browser game','Flipper Riot pinball Adventure Circuit Arena Workshop local multiplayer controller 12 players browser game play online')
         elif url == retro_maker.PATH:
@@ -115,13 +146,13 @@ def build(page, write, pages, products, posts, catalog):
         <input type="search" id="site-query" name="q" placeholder="Search games, tools, guides and support" maxlength="120" required>
         <button class="button ink" type="submit">Search</button>
     </form>
-    <div class="dy-jumps"><a href="/tools/retro-maker/">Retro Maker 2.2</a><a href="/roms/">ROMs &amp; emulation</a><a href="/play/">Play online</a><a href="/explore/">Browse the directory</a></div>
+    <div class="dy-jumps"><a href="/arcade/">Play in the arcade</a><a href="/arcade/creators/">Developer portal</a><a href="/tools/retro-maker/">Retro Maker 2.2</a><a href="/roms/">ROMs &amp; emulation</a><a href="/play/">Play online</a><a href="/explore/">Browse the directory</a></div>
     <div data-search-results>
         <p role="status" data-search-status>Enter a title, topic, or platform.</p>
         <ol class="site-search-list" data-search-list></ol>
     </div>
     <noscript><p>Enable JavaScript to search, or browse <a href="/games/">Games</a>,
     <a href="/tools/">Tools</a>, <a href="/news/">News</a>, and <a href="/help/">Support</a>.</p></noscript>
-    <script type="module" src="/studio-search.js?v=21"></script>
+    <script type="module" src="/studio-search.js?v=22"></script>
     '''
     write('search/index.html', page('/search/', 'Search the studio', description, body, indexable=False))
