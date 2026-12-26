@@ -173,7 +173,9 @@ body:has(.expanded){overflow:hidden}
 .membership div{flex:1;min-width:min(235px,100%)}
 .membership img{object-fit:contain}
 @media(max-width:1080px){
-  .filters{align-items:stretch;flex-direction:column;gap:4px}
+  .filters{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:4px}
+  .filters .categories{min-width:0;max-width:100%;justify-self:stretch;margin-inline:0}
+  .filters .preferences{min-width:0;flex-wrap:wrap}
   .preferences{justify-content:space-between;gap:4px}
   .categories{mask-image:linear-gradient(to right,#000 calc(100% - 16px),transparent);padding-right:18px}
 }
