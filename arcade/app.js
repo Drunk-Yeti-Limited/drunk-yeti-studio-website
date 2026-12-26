@@ -213,11 +213,13 @@ async function ads(g) {
   if(state.paused || state.unavailable || !state.persistent)return;
   const slot=g?'arcade_play':'arcade_catalog';
   const reward=g && !g.community;
+  // Keep the original catalog ID for links and account data. Ad Manager uses a compact UUID.
+  const reportingID=g?.community?'creator-'+g.id.slice('creator-'.length).replaceAll('-',''):g?.id;
   $('#commerce').innerHTML=(reward?`<section class="reward" data-oracle-reward data-game-id="${g.id}" hidden>
     <strong>Aurora frame</strong><p>Watch an optional ad to unlock a glowing game frame for this visit.</p>
     <button data-load-reward>Check availability</button><button data-watch-reward hidden>Watch ad</button>
     <button data-cancel-reward hidden>Cancel</button><p role="status"></p></section>`:'')+
-    `<aside class="studio-ad" data-studio-ad="${slot}" ${g?'data-game-id="'+g.id+'"':''} aria-label="Advertisement" hidden>
+    `<aside class="studio-ad" data-studio-ad="${slot}" ${g?'data-game-id="'+reportingID+'"':''} aria-label="Advertisement" hidden>
     <span class="studio-ad-label">Advertisement</span><div id="studio-ad-${slot}" class="studio-ad-slot"></div></aside>
     <aside class="membership" hidden data-studio-promo>
       <img src="/assets/account-logo.webp" alt="" width="64" height="55">

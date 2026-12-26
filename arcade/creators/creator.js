@@ -244,7 +244,7 @@ function addReviewerControls(card, entry) {
   if (entry.status !== 'approved' || !(entry.can_publish && entry.summary && entry.creator_credit)) return;
   const publication = node('form');
   publication.method = 'post';
-  const key = 'creator-' + entry.id;
+  const key = 'creator-' + entry.id.replaceAll('-', '');
   publication.append(node('p','Reporting ID ' + key));
   if (!entry.published_at) {
     const report = node('label','Enter the registered Ad Manager arcade_game value after testing in the sandbox');
@@ -308,7 +308,7 @@ function render() {
       play.href = '/arcade/?game=' + encodeURIComponent(slug);
       const votes = state.votes[slug];
       card.append(node('p','Live on ' + (phoneOnly ? 'mobile only' : entry.touch_verified ? 'desktop and mobile' : 'desktop only')));
-      card.append(node('p','Ad reporting ID · ' + slug));
+      card.append(node('p','Ad reporting ID · creator-' + entry.id.replaceAll('-', '')));
       if (votes) card.append(node('p',votes.likes+' likes · '+(votes.count ? votes.average+' / 5 from '+votes.count+' ratings' : 'No ratings yet')));
       links.append(play);
     }
