@@ -19,7 +19,7 @@ class StoreFeatured(unittest.TestCase):
     def test_platform_cards(self):
         home = (ROOT/'index.html').read_text()
         for store, section, page, minimum in (
-            ('Microsoft Store', 'windows-games', 'windows', 16),
+            ('Microsoft Store', 'windows-games', 'windows', 24),
             ('Google Play', 'android-games', 'android', 11),
         ):
             cards = [c for c in CATALOG if c.get('storefront') == store]
@@ -31,6 +31,11 @@ class StoreFeatured(unittest.TestCase):
             for card in cards:
                 self.assertIn(card['url'], homepage_links)
                 self.assertIn(card['url'], collection_links)
+    def test_december_26_windows_products_retained(self):
+        windows_ids = {urlsplit(c['url']).path.rsplit('/', 1)[-1].lower()
+                       for c in CATALOG if c.get('storefront') == 'Microsoft Store'}
+        for product_id in ('9plgt34ckpvt', '9mwrlwpfcsj7', '9pcphvl2v2xn', '9ns0z1qhhqfz', '9nqb0nqnqtjz', '9mzrl42qpk4l', '9n0zx4mrrrxr', '9nbzmxc7mjrl'):
+            self.assertIn(product_id, windows_ids)
     def test_dlc_is_grouped_and_labeled(self):
         steam = (ROOT/'steam/index.html').read_text()
         game_grid, add_ons = steam.split('id="steam-addons"',1)

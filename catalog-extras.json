@@ -670,5 +670,109 @@
     "platforms": [
       "windows"
     ]
+  },
+  {
+    "title": "Splinter & Fuse",
+    "url": "https://apps.microsoft.com/detail/9plgt34ckpvt?hl=en-US&gl=US",
+    "image": "./assets/covers/splinter-fuse-windows-9plgt34ckpvt.webp",
+    "description": "Deliver an arcade cabinet across the neighborhood, collect ramp parts, build shortcuts, and team up in local co-op.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ],
+    "coverSource": "https://store-images.s-microsoft.com/image/apps.37807.14318091064545542.b06efa6f-cbc2-4db9-9458-bcda547a1512.57e099bc-19a7-4210-80d1-67aca3a3bd7d"
+  },
+  {
+    "title": "MANA by Drunk Yeti Studio",
+    "url": "https://apps.microsoft.com/detail/9mwrlwpfcsj7?hl=en-US&gl=US",
+    "image": "./assets/covers/mana-windows-9mwrlwpfcsj7.webp",
+    "description": "Draw shapes to summon fighters, choose spells and manage mana in offline arena battles.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ],
+    "coverSource": "https://store-images.s-microsoft.com/image/apps.39474.13834046988062776.5de03f08-5010-4d7b-bc5c-3ab28f21ea36.99bdb52e-29e1-4c65-ab2c-17f43f9f2768"
+  },
+  {
+    "title": "Xero: From Xéro To Xēro",
+    "url": "https://apps.microsoft.com/detail/9pcphvl2v2xn?hl=en-US&gl=US",
+    "image": "./assets/covers/xero-windows-9pcphvl2v2xn.webp",
+    "description": "Explore Neo City by motorcycle or BMX, take on arena challenges, and venture to the Mars Frontier.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ],
+    "coverSource": "https://store-images.s-microsoft.com/image/apps.11103.14169731059185939.7d8d6a7f-69a3-4f64-b3c2-256a8c058f66.672e93b6-553e-4580-81bb-764793af180d"
+  },
+  {
+    "title": "Super Nexus War",
+    "url": "https://apps.microsoft.com/detail/9ns0z1qhhqfz?hl=en-US&gl=US",
+    "image": "./assets/covers/super-nexus-war-windows-9ns0z1qhhqfz.webp",
+    "description": "Preview tactical moves, contest territory, and adapt to rival moves across the board.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ],
+    "coverSource": "https://store-images.s-microsoft.com/image/apps.38731.14373006915146132.9d06aa79-76fb-450d-8545-3060f1aadfe9.34ad8798-d1eb-4e1f-a75e-bd6bc4326e11"
+  },
+  {
+    "title": "Avalanca!",
+    "url": "https://apps.microsoft.com/detail/9nqb0nqnqtjz?hl=en-US&gl=US",
+    "image": "./assets/covers/avalanca-windows-9nqb0nqnqtjz.webp",
+    "description": "Carve downhill on skis or a snowboard in Race, Time Attack, Trick Attack, Endless and Yeti Chase.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ],
+    "coverSource": "https://store-images.s-microsoft.com/image/apps.16172.13777202548255446.96b26a8f-2061-4fac-b750-4253d95a0ad5.04b743cb-fc4f-4d58-9f4e-e131a25a0275"
+  },
+  {
+    "title": "Raiders: Margin Play",
+    "url": "https://apps.microsoft.com/detail/9mzrl42qpk4l?hl=en-US&gl=US",
+    "image": "./assets/covers/raiders-margin-play-windows-9mzrl42qpk4l.webp",
+    "description": "Follow friends through a school year, a final show and one last summer, making choices about their future.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ],
+    "coverSource": "https://store-images.s-microsoft.com/image/apps.46663.13869397487909921.84566961-3889-492b-9116-73d7eb019c6b.676165e8-7d8f-4476-b414-62c521de0041"
+  },
+  {
+    "title": "Clock Out, Ghost In",
+    "url": "https://apps.microsoft.com/detail/9n0zx4mrrrxr?hl=en-US&gl=US",
+    "image": "./assets/covers/clock-out-ghost-in-windows-9n0zx4mrrrxr.webp",
+    "description": "Coordinate ghosts of previous shifts to solve route puzzles across 18 contracts and an offline Daily Desk.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ],
+    "coverSource": "https://store-images.s-microsoft.com/image/apps.57718.13911528402580084.2dcfa1a7-4e4b-4ee5-a386-0cab43b51b6c.b08f414c-aafe-46e0-8d75-80fc49d01cca"
+  },
+  {
+    "title": "The Paper Arcade",
+    "url": "https://apps.microsoft.com/detail/9nbzmxc7mjrl?hl=en-US&gl=US",
+    "image": "./assets/covers/paper-arcade-windows-9nbzmxc7mjrl.webp",
+    "description": "Explore a handmade sketchbook of arcade games, from marble bounces to soccer.",
+    "category": "Games",
+    "browser": false,
+    "storefront": "Microsoft Store",
+    "platforms": [
+      "windows"
+    ],
+    "coverSource": "https://store-images.s-microsoft.com/image/apps.9873.13573831242384155.b0819445-61ac-4931-85f6-5d55fe878a31.d71f42bd-f6e9-4d9b-b3bf-8142aadef34d"
   }
 ]
