@@ -17,6 +17,36 @@ GAMES = (
 )
 
 
+ARCADE_PREVIEWS = (
+    ("Yeti Below", "yeti-below", "Dig beneath the cabin, collect amber fossils and find your way home. Blue crystals give your lamp four more moves."),
+    ("Parcel Junction", "parcel-junction", "Rotate rails to connect the gold depots. Trace the mint route and make sure it passes every priority stop."),
+    ("Bubble Buddies", "bubble-buddies", "Combine matching bubbles to pack a gift. Plan each merge to reach the right size before your moves run out."),
+    ("Oddly Stacked", "oddly-stacked", "Time each drop to build a tower. Overhanging edges break away, and perfect landings widen the next block."),
+    ("Comet Kettle", "comet-kettle", "Launch a comet into a golden cup. Adjust elevation and power, watch the flight path and use the planet’s gravity to bend the next shot."),
+    ("Pocket Patch", "pocket-patch", "Plant carrots, corn and berries. Time your watering around the rain and fill the market order before closing time."),
+    ("Chainfall", "chainfall", "Copy a cyan piece or jump two spaces to flip nearby rivals. Outnumber the coral team across eight island boards."),
+    ("A Rocket's Intensity", "a-rockets-intensity-classic", "Steer between incoming asteroids and collect gold beacons. Keep your shields intact on the flight home."),
+    ("Tidebreak", "tidebreak-desktop-platformer", "Guide a tide buddy through the reefs. Push driftwood onto every brass anchor while leaving yourself an escape route."),
+    ("Quadrift", "quadrift", "Fire gems toward four walls and turn gravity to collect groups of four. Chain the bursts to beat your best score."),
+)
+
+
+def preview_section():
+    published = {name for name, *_ in GAMES}
+    previews = [
+        f'<article id="preview-{key}"><img src="/assets/roblox/{key}-icon.png" '
+        f'width="512" height="512" loading="lazy" alt="" style="height:auto;aspect-ratio:1">'
+        f'<h3>{escape(name)}</h3><p>{escape(description)}</p></article>'
+        for name, key, description in ARCADE_PREVIEWS if name not in published
+    ]
+    if not previews:
+        return ''
+    return ('<section id="arcade"><h2>Inside the Yeti Arcade</h2>'
+            '<p>These games are in testing. Each has eight stages, three stars per stage '
+            'and a trophy display. Play links will appear here when the games are public.</p>'
+            '<div class="grid">' + ''.join(previews) + '</div></section>')
+
+
 def anchor(name):
     return name.lower().replace(' ', '-')
 
@@ -33,7 +63,8 @@ def build(page):
         )
     body = ('<aside class="collection-intro"><p><strong>Ages 16+ on Roblox.</strong> '
             'Choose a game below or explore the plaza. Use Lodge in any game to return to Yeti Crossroads.</p></aside>'
-            '<div class="grid">' + ''.join(cards) + '</div><p><a href="/games/">Browse all studio games</a></p>')
+            '<div class="grid">' + ''.join(cards) + '</div>' + preview_section()
+            + '<p><a href="/games/">Browse all studio games</a></p>')
     return page(PATH, 'Drunk Yeti on Roblox',
                 'Meet the Yeti in the snowy plaza or jump straight into one of ten games. Race a kart, round up cloud calves or track down a hidden Meepmop. Each game has five stages and three stars to earn per stage.',
                 body, image='/assets/roblox/Crossroads.webp')
