@@ -3,7 +3,7 @@ from html import escape
 
 PATH = '/roblox/'
 GAMES = (
-    ('Yeti Crossroads', 94566099766527, 'roblox/Crossroads.webp', 'Meet the waving Yeti in the snowy plaza. Pick a gate to explore ten worlds, collect passport stamps or jump into a full game.'),
+    ('Yeti Crossroads', 94566099766527, 'roblox/Crossroads.webp', 'Meet the waving Yeti in the snowy plaza. Explore the ten gates, collect passport stamps or open Map and choose Arcade for ten more games.'),
     ('Avalanca', 137103264907111, 'roblox/Avalanca.webp', 'Carve through slalom gates and hit the ramps before the snow catches you. String clean turns together for a burst of speed.'),
     ('Dillingham', 128180451157611, 'roblox/Dillingham.webp', 'Match the catch to its sorting belt, then drive the forklift to the waiting truck. Can you finish your shift before the ferry leaves?'),
     ('Squirrel Tycoon', 110273165067230, 'roblox/SquirrelTycoon.webp', 'Hire squirrels to help mine ice. Spend your earnings on a faster drill or ship water now to fill the next order.'),
@@ -36,14 +36,16 @@ def preview_section():
     previews = [
         f'<article id="preview-{key}"><img src="/assets/roblox/{key}-icon.png" '
         f'width="512" height="512" loading="lazy" alt="" style="height:auto;aspect-ratio:1">'
-        f'<h3>{escape(name)}</h3><p>{escape(description)}</p></article>'
+        f'<h3>{escape(name)}</h3><p>{escape(description)}</p>'
+        f'<a class="release" href="https://www.roblox.com/games/{GAMES[0][1]}" '
+        f'aria-label="Play {escape(name)} in Yeti Crossroads">Play in Yeti Crossroads ↗</a></article>'
         for name, key, description in ARCADE_PREVIEWS if name not in published
     ]
     if not previews:
         return ''
     return ('<section id="arcade"><h2>Inside the Yeti Arcade</h2>'
-            '<p>These games are in testing. Each has eight stages, three stars per stage '
-            'and a trophy display. Play links will appear here when the games are public.</p>'
+            '<p>Open <strong>Map → Arcade</strong> in Yeti Crossroads and choose a game below. '
+            'Each has eight stages and up to three stars per stage. Your Arcade stars last for this visit.</p>'
             '<div class="grid">' + ''.join(previews) + '</div></section>')
 
 
@@ -62,9 +64,10 @@ def build(page):
             f'<a class="release" href="{url}">Play {name} on Roblox ↗</a></article>'
         )
     body = ('<aside class="collection-intro"><p><strong>Ages 16+ on Roblox.</strong> '
-            'Choose a game below or explore the plaza. Use Lodge in any game to return to Yeti Crossroads.</p></aside>'
+            'Choose a game below or <a href="#arcade">see the ten games in the Arcade</a>. '
+            'Use Lodge in a standalone game to return to Yeti Crossroads.</p></aside>'
             '<div class="grid">' + ''.join(cards) + '</div>' + preview_section()
             + '<p><a href="/games/">Browse all studio games</a></p>')
     return page(PATH, 'Drunk Yeti on Roblox',
-                'Meet the Yeti in the snowy plaza or jump straight into one of ten games. Race a kart, round up cloud calves or track down a hidden Meepmop. Each game has five stages and three stars to earn per stage.',
+                'Play twenty games with Drunk Yeti on Roblox. Race a kart, round up cloud calves or open the Arcade in Yeti Crossroads for eighty stages of puzzles and challenges.',
                 body, image='/assets/roblox/Crossroads.webp')
