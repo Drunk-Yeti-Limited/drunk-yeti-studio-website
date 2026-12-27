@@ -31,7 +31,7 @@ function addCopyButton(row, label, title, value) {
   row.append(button);
 }
 
-for (const card of document.querySelectorAll(".island-grid article, .festival-card")) {
+for (const card of document.querySelectorAll(".island-grid article, .festival-card, .table-preview, .peak-feature")) {
   const row = card.querySelector(".island-code");
   const code = row?.querySelector("strong")?.textContent.trim();
   const release = card.querySelector(".release");
@@ -42,7 +42,7 @@ for (const card of document.querySelectorAll(".island-grid article, .festival-ca
     }
     continue;
   }
-  const link = card.querySelector("h3 a");
+  const link = card.querySelector("h3 a, h2");
   const actions = card.querySelector(".festival-actions");
   if (!link || !actions || !card.id) continue;
   const url = new URL(document.querySelector('link[rel="canonical"]').href);

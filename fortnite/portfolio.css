@@ -173,3 +173,33 @@
   .island-portfolio .festival-grid,
   .island-portfolio .island-grid { grid-template-columns: minmax(0,1fr); }
 }
+
+.island-portfolio :is(.island-grid article, .festival-card, .table-preview, .peak-feature, #studio-tables, #live) {
+  scroll-margin-top: 6rem;
+}
+.island-portfolio .table-preview a { color: var(--ice); }
+.island-portfolio .table-preview h3 a { text-decoration: none; }
+.island-portfolio .table-preview h3 a:hover { text-decoration: underline; }
+.island-portfolio .table-preview .festival-actions { margin-top: 1.1rem; clear: both; }
+.island-portfolio .peak-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 1.25rem clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  background: linear-gradient(115deg, #102d43, #0c2434);
+}
+.island-portfolio .peak-cover img { width: 100%; height: auto; display: block; border-radius: 14px; }
+.island-portfolio .peak-copy h2 { font-size: clamp(2rem, 3.3vw, 3.15rem); line-height: 1.06; }
+.island-portfolio .peak-copy p { line-height: 1.5; margin: .8rem 0; }
+.island-portfolio .peak-state { color: #ffda96; font-size: .96rem; }
+.island-portfolio .peak-feature .festival-actions { margin: 1rem 0 0; }
+.island-portfolio .peak-feature .festival-actions:empty { display: none; }
+.island-portfolio .peak-feature .release { color: var(--ice); }
+.island-portfolio .peak-games { grid-column: 1 / -1; border-top: 1px solid #426073; padding-top: 1rem; }
+.island-portfolio .peak-games summary { cursor: pointer; color: var(--ice); font-weight: 750; }
+.island-portfolio .peak-games ul { columns: 4 11rem; padding-left: 1.25em; line-height: 1.8; }
+.island-portfolio .peak-games li { break-inside: avoid; }
+.island-portfolio .peak-games p { margin-bottom: 0; }
+@media (max-width: 850px) {
+  .island-portfolio .peak-feature { grid-template-columns: minmax(0,1fr); }
+}

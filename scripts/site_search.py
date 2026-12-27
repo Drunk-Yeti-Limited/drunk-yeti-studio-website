@@ -1,5 +1,7 @@
 """Index public studio pages, release posts, support topics and catalog releases."""
 import json
+import re
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
 import board_games
@@ -15,6 +17,71 @@ import roblox_games
 from news_pages import article_path
 from studio_pages import path as product_path
 from support_page import SEARCH_TOPICS
+
+
+class IslandIndex(HTMLParser):
+    """Read the public cards. Preview links must never be interpreted as island codes."""
+
+    def __init__(self):
+        super().__init__()
+        self.items = []
+        self.outer = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = set(attrs.get('class', '').split())
+        if self.outer is None:
+            if not attrs.get('id') or not (
+                tag == 'article' or classes.intersection({'festival-card', 'table-preview', 'peak-feature'})
+            ):
+                return
+            self.outer, self.depth, self.anchor = tag, 1, attrs['id']
+            self.field, self.code = None, ''
+            self.text = {'title': [], 'description': [], 'terms': []}
+        elif tag == self.outer:
+            self.depth += 1
+        elif tag in ('h2', 'h3'):
+            self.field = 'title'
+        elif tag == 'p' and not classes and not self.text['description']:
+            self.field = 'description'
+        elif tag == 'li' or classes.intersection({'festival-meta', 'players'}):
+            self.field = 'terms'
+        elif tag == 'a' and 'release' in classes:
+            match = re.fullmatch(r'https://www\.fortnite\.com/creative/island-codes/(\d{4}-\d{4}-\d{4})', attrs.get('href', ''))
+            if not match:
+                raise ValueError(f'Check the public Fortnite URL for {self.anchor}')
+            self.code = match[1]
+
+    def handle_data(self, text):
+        if self.outer and self.field and text.strip():
+            self.text[self.field].append(text.strip())
+
+    def handle_endtag(self, tag):
+        if tag in ('h2', 'h3', 'p', 'li'):
+            self.field = None
+        if tag != self.outer:
+            return
+        self.depth -= 1
+        if self.depth:
+            return
+        title, description, terms = (' '.join(self.text[key]) for key in ('title', 'description', 'terms'))
+        if not title or not description:
+            raise ValueError(f'Incomplete Fortnite card for {self.anchor}')
+        label = 'Fortnite island' if self.code else 'Fortnite preview'
+        if self.code:
+            description = f'Island code {self.code} · {description}'
+        self.items.append(dict(url='/fortnite/#' + self.anchor, title=title + ' on Fortnite',
+                               description=description, kind='product', label=label,
+                               terms=f'drunkyetistudio {terms} {self.code.replace("-", "")}'.strip()))
+        self.outer = None
+
+
+def fortnite_islands():
+    page = Path(__file__).resolve().parents[1] / 'fortnite' / 'index.html'
+    parser = IslandIndex()
+    parser.feed(page.read_text(encoding='utf-8'))
+    parser.close()
+    return parser.items
 
 
 def arcade_games():
@@ -57,6 +124,8 @@ def build(page, write, pages, products, posts, catalog):
         'product', 'Tool', 'virtual companion desktop Windows Mac macOS Linux mascot')
     if '/arcade/' in pages:
         index.extend(arcade_games())
+    if '/fortnite/' in pages:
+        index.extend(fortnite_islands())
     for name, _, _, description in roblox_games.GAMES:
         add(roblox_games.PATH + '#' + roblox_games.anchor(name), name + ' on Roblox',
             description, 'product', 'Game', 'Roblox Yeti Crossroads drinkyetistudio')
