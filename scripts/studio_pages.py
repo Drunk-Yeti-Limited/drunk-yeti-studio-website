@@ -56,6 +56,7 @@ JOYSTUMBLE_GAMES = (
 def storefront_section():
     links = (
         ('https://drunkyeti.itch.io/', 'itch.io'),
+        ('https://drunkyetistudio.itch.io/', 'itch.io asset packs'),
         ('/steam/', 'Steam'),
         ('/steam/#steam-addons', 'Steam add-ons'),
         ('/windows/', 'Microsoft Store'),
@@ -89,7 +90,8 @@ def product_titles(products):
     return {path(product): product['name'] for product in products} | {'/desktop-buddy/': 'Desktop Buddy'}
 
 def catalog_slug(url):
-    return urlsplit(url).path.rstrip('/').rsplit('/', 1)[-1]
+    from itch_profiles import catalog_key
+    return catalog_key(url)
 
 def asset(c):
     return '/' + c['image'].removeprefix('./')

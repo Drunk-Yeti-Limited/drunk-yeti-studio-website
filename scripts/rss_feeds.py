@@ -8,6 +8,7 @@ import json
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
+from itch_profiles import HOSTS
 from news_pages import article_path
 from web_comics import PATH as COMICS_PATH, art_path, episode_path
 
@@ -84,7 +85,7 @@ def build(root, page, write, origin, cards, products, posts, product_titles, des
     ]
     for slug, title, host in platforms:
         entries = [news_entry(post) for post in posts if any(
-            urlsplit(link['url']).hostname == host or urlsplit(link['url']).path == f'/{slug}/'
+            urlsplit(link['url']).hostname in (HOSTS if slug == 'itch' else (host,)) or urlsplit(link['url']).path == f'/{slug}/'
             and urlsplit(link['url']).hostname == urlsplit(origin).hostname
             for link in post.get('links', []))]
         register('Studio news', f'{title} news', f'news-{slug}', '/news/',
@@ -118,7 +119,7 @@ def build(root, page, write, origin, cards, products, posts, product_titles, des
         register('Store catalogs', store, slug, section, f'Drunk Yeti Studio listings on {store}.',
                  [catalog_entry(card, storefront=True) for card in cards if card.get('storefront') == store])
     register('Store catalogs', 'itch.io', 'itch', '/games/', 'Drunk Yeti Studio listings on itch.io.',
-             [catalog_entry(card, storefront=True) for card in cards if urlsplit(card['url']).hostname == 'drunkyeti.itch.io'])
+             [catalog_entry(card, storefront=True) for card in cards if urlsplit(card['url']).hostname in HOSTS])
     apple = [Entry(product['name'], product['appStoreUrl'], product['tagline'], 'Apple App Store')
              for product in products if product.get('appStoreUrl')]
     apple.extend(Entry(release['name'], release['url'], release['description'], 'Apple App Store', release['image'])

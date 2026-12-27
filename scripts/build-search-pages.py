@@ -125,7 +125,7 @@ def main():
         markup = []
         listing_links = []
         for c in items:
-            assert urlparse(c['url']).scheme=='https' and urlparse(c['url']).hostname in ('drunkyeti.itch.io','store.steampowered.com','play.google.com','apps.microsoft.com','www.crazygames.com','arcade.drunkyetistudio.com')
+            assert urlparse(c['url']).scheme=='https' and urlparse(c['url']).hostname in ('drunkyeti.itch.io','drunkyetistudio.itch.io','store.steampowered.com','play.google.com','apps.microsoft.com','www.crazygames.com','arcade.drunkyetistudio.com')
             img='/'+c['image'].removeprefix('./') if c['image'].startswith('./') else c['image']
             destination = catalog_destination(c)
             listing_links.append(destination)
@@ -143,6 +143,11 @@ def main():
             )
         hub={'windows':'play','steam':'play','android':'play','games':'play','tools':'create','assets':'create','mods':'play','soundtracks':'worlds','os':'create','comics':'worlds'}[slug]
         intro=f'<aside class="collection-intro"><p>Looking for a place to start? <a href="/{hub}/">Explore our {"games" if hub=="play" else "creative software" if hub=="create" else "worlds and media"} guide →</a></p></aside>'
+        if slug == 'assets':
+            intro += ('<p class="studio-links">'
+                      + store_link('https://drunkyeti.itch.io/', 'Drunk Yeti on itch.io ↗', 'release')
+                      + ' · ' + store_link('https://drunkyetistudio.itch.io/', 'Drunk Yeti Studio on itch.io ↗', 'release')
+                      + '</p>')
         if slug == 'tools':
             intro = navigation.PROMO
         if slug == 'soundtracks':
@@ -151,7 +156,8 @@ def main():
                       '<a href="https://3ichael7ambert.com/music/a-rockets-intensity/">A Rocket’s Intensity</a>.</p>')
         if slug == 'games':
             intro = ('<aside class="collection-intro"><p><a href="/windows/">Browse Microsoft Store releases</a> · <a href="/android/">Browse Android releases</a> · <a href="/steam/">Browse Steam releases</a> · <a href="/steam/#steam-addons">Steam add-ons</a> · <a href="/apple/">Browse App Store releases</a> · <a href="/play/">Find browser games</a> · <a href="/roms/">ROMs &amp; emulation</a> · <a href="/tabletop/board-games/">Browse board games</a></p><p>'
-                     + store_link('https://drunkyeti.itch.io/', 'Browse our itch.io catalog ↗', 'release') + '</p></aside>')
+                     + store_link('https://drunkyeti.itch.io/', 'Browse our itch.io catalog ↗', 'release') + ' · '
+                     + store_link('https://drunkyetistudio.itch.io/', 'Browse itch.io asset packs ↗', 'release') + '</p></aside>')
         if slug == 'games':
             intro = '<p class="studio-links"><a href="/fortnite/">Explore our Fortnite islands</a> &middot; <a href="/roblox/">Play Yeti Crossroads and ten games on Roblox ↗</a></p>' + intro
         if is_android:

@@ -15,6 +15,23 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 class CatalogRetention(unittest.TestCase):
+    def test_studio_profile_ownership_and_matching_slugs(self):
+        def html(host):
+            return ('<div class="game_cell"><img src="https://img.itch.zone/test.png">'
+                    f'<a href="https://{host}/shared" class="title game_link">Test asset pack</a></div>')
+        a, b = 'drunkyeti.itch.io', 'drunkyetistudio.itch.io'
+        raw = html(a) + html(b) + html(b) + html(b+'.example.org')
+        first, second = (module.profile_cards(raw, host) for host in (a,b))
+        self.assertEqual((len(first),len(second)),(1,1))
+        self.assertEqual(second[0]['category'],'Assets')
+        self.assertNotEqual(first[0]['image'], second[0]['image'])
+        self.assertNotEqual(first[0]['url'], second[0]['url'])
+        with self.assertRaises(ValueError):
+            module.normalize({'url':'https://drunkyetistudio.itch.io.example.org/x','title':'X'})
+        combined, retained = retain_missing(first, second, lambda c: c['url'], {})
+        self.assertEqual(len(combined),2)
+        self.assertEqual(retained,[second[0]['url']])
+
     def test_partial_seen_and_unseen(self):
         previous = [{'id':'a','title':'old'},{'id':'b','title':'keep'}]
         fresh = [{'id':'a','title':'new'},{'id':'c','title':'newer'}]

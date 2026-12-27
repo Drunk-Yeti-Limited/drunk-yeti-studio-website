@@ -47,7 +47,7 @@ The same command also refreshes the public Redbubble shop into `assets/merch.jso
 
 The merch gallery shows eight products initially, with a More merch button. Prices and options are left to Redbubble so cached prices are never presented as current. New products appear on the website after rerunning the script and committing the generated files. A daily GitHub Actions job now runs this same updater automatically; manual runs are also supported.
 
-The script reads the public itch.io profile, classifies the listings, downloads new or changed artwork, verifies cached images, and writes `assets/catalog.json` and `assets/catalog-meta.json`. It preserves the existing catalog if the profile response appears incomplete. Listings without cover artwork use the studio logo. It requires Python 3.9+, Pillow and network access. No API key or Actions workflow is required.
+The script reads both public itch.io profiles (drunkyeti and drunkyetistudio), classifies the listings, downloads new or changed artwork, verifies cached images, and writes `assets/catalog.json` and `assets/catalog-meta.json`. It preserves the existing catalog if the profile response appears incomplete. Listings without cover artwork use the studio logo. It requires Python 3.9+, Pillow and network access. No API key or Actions workflow is required.
 
 `catalog-extras.json` holds explicitly verified external store listings, currently the Hover Rancher Soundtrack on Steam. Do not populate it with guessed or unpublished page URLs. As of the October 23 refresh, no soundtracks appeared on the public itch.io profile; newly listed soundtracks will be classified automatically on the next refresh. The mod and music buttons clear other filters before opening their category.
 

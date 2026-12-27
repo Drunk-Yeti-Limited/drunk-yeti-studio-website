@@ -7,6 +7,7 @@ ICONS = {
     'play.google.com': 'googleplay',
     'store.steampowered.com': 'steam',
     'drunkyeti.itch.io': 'itchio',
+    'drunkyetistudio.itch.io': 'itchio',
 }
 
 

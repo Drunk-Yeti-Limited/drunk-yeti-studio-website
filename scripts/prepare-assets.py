@@ -21,10 +21,13 @@ from urllib.request import Request, urlopen
 from PIL import Image
 from catalog_retention import retain_missing, reviewed_retirements
 
+from itch_profiles import STUDIO, HOSTS, PROFILES, catalog_key
+
 ROOT = Path(__file__).resolve().parents[1]
-PROFILE = 'https://drunkyeti.itch.io/'
+
+PROFILE = PROFILES[0]
 EXTRA_STOREFRONT_HOSTS = frozenset({
-    'store.steampowered.com', 'drunkyeti.itch.io', 'play.google.com',
+    'store.steampowered.com', *HOSTS, 'play.google.com',
     'apps.microsoft.com', 'www.crazygames.com', 'arcade.drunkyetistudio.com',
 })
 
@@ -134,14 +137,14 @@ class DescriptionParser(HTMLParser):
 
 def refresh_frostpass(card, previous=None, pages_dir=None):
     """A failed fetch must not silently remove a previously verified badge."""
-    if urlparse(card['url']).hostname != 'drunkyeti.itch.io':
+    if urlparse(card['url']).netloc not in HOSTS:
         return None
     try:
         if pages_dir is not None:
             slug = urlparse(card['url']).path.strip('/')
             if not re.fullmatch(r'[a-z0-9-]+', slug):
                 raise ValueError('Invalid product slug')
-            html = (pages_dir / (slug + '.html')).read_text(encoding='utf-8')
+            html = (pages_dir / (catalog_key(card['url']) + '.html')).read_text(encoding='utf-8')
         else:
             html = fetch(card['url']).decode('utf-8')
         parser = DescriptionParser()
@@ -168,7 +171,7 @@ def classify(card):
     # Curated OS identities survive missing tags and title/description edits.
     os_slugs = json.loads((ROOT / 'os-projects.json').read_text())
     slug = urlparse(card.get('url', '')).path.strip('/')
-    if slug in os_slugs:
+    if urlparse(card.get('url', '')).hostname != STUDIO and slug in os_slugs:
         return 'OS'
     title = card['title'].lower()
     text = f"{title} {card.get('description', '')}".lower()
@@ -199,7 +202,7 @@ def classify(card):
 def normalize(card):
     url = card.get('url', '').split('?', 1)[0].rstrip('/')
     parsed = urlparse(url)
-    if parsed.scheme != 'https' or parsed.hostname != 'drunkyeti.itch.io':
+    if parsed.scheme != 'https' or parsed.netloc not in HOSTS:
         raise ValueError(f'Unexpected product URL: {url}')
     slug = parsed.path.strip('/')
     if not re.fullmatch(r'[a-z0-9-]+', slug):
@@ -208,6 +211,7 @@ def normalize(card):
     card['description'] = ' '.join(card.get('description', '').split()).rstrip(' ]')
     if not card['title']:
         raise ValueError(f'Missing product title: {url}')
+    slug = catalog_key(url)
     return dict(title=card['title'], url=url,
                 image=f'./assets/covers/{slug}.webp' if card.get('coverSource') else './assets/logo.png',
                 description=card['description'], category=classify(card),
@@ -215,7 +219,7 @@ def normalize(card):
 
 
 def apply_itch_overrides(card):
-    if urlparse(card['url']).hostname != 'drunkyeti.itch.io':
+    if urlparse(card['url']).netloc not in HOSTS:
         return card
     category = json.loads((ROOT / 'category-overrides.json').read_text()).get(card['url'])
     if category:
@@ -265,26 +269,46 @@ def refresh_cover(card, previous=None):
         return f"{card['title']}: {error}"
 
 
+def profile_cards(html, owner):
+    """Only take products owned by this profile, never its recommendations."""
+    parser = ProfileParser()
+    parser.feed(html)
+    parser.close()
+    result = {}
+    for raw in parser.cards:
+        if urlparse(raw.get('url', '')).netloc != owner:
+            continue
+        card = normalize(raw)
+        result.setdefault(card['url'], card)
+    return list(result.values())
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--html', type=Path, help='Use a saved profile page for offline checks')
     cli.add_argument('--pages-dir', type=Path, help='Read saved product descriptions from <slug>.html files')
+    cli.add_argument('--studio-html', type=Path, help='Saved drunkyetistudio profile for offline checks')
     args = cli.parse_args()
-    parser = ProfileParser()
-    parser.feed(args.html.read_text() if args.html else fetch(PROFILE).decode('utf-8'))
-    cards = []
-    seen = set()
-    for raw in parser.cards:
-        card = normalize(raw)
-        if card['url'] not in seen:
-            cards.append(card)
-            seen.add(card['url'])
+    cards, source_warnings = [], []
+    # Offline fixtures never trigger a request to the other profile.
+    for url, fixture in zip(PROFILES, (args.html, args.studio_html)):
+        if (args.html or args.studio_html) and not fixture:
+            continue
+        try:
+            html = fixture.read_text() if fixture else fetch(url).decode('utf-8')
+            fresh = profile_cards(html, urlparse(url).hostname)
+            if not fresh:
+                raise ValueError('No published listings returned')
+            cards.extend(fresh)
+        except (OSError, ValueError, TimeoutError) as error:
+            source_warnings.append(f'{url} {error}. Keeping previous listings.')
+            print(source_warnings[-1], file=sys.stderr)
     old_path = ROOT / 'assets/catalog.json'
     old = json.loads(old_path.read_text()) if old_path.exists() else []
     retired = reviewed_retirements('itch')
     if not cards:
         raise RuntimeError('Empty itch profile response; existing catalog was preserved.')
-    previous_itch = [c for c in old if urlparse(c['url']).hostname == 'drunkyeti.itch.io']
+    previous_itch = [c for c in old if urlparse(c['url']).netloc in HOSTS]
     cards, retained = retain_missing(cards, previous_itch, lambda c: c['url'], retired)
     seen = {c['url'] for c in cards}
     extras_path = ROOT / 'catalog-extras.json'
@@ -307,7 +331,7 @@ def main():
     with ThreadPoolExecutor(max_workers=6) as pool:
         warnings = [warning for warning in pool.map(
             lambda card: refresh_cover(card, previous.get(card['url'])) if card['url'] not in retained else None, cards) if warning]
-    warnings = ([f'Profile omitted {len(retained)} prior itch listings; retained until reviewed: ' + ', '.join(retained)] if retained else []) + description_warnings + warnings
+    warnings = source_warnings + ([f'Profile omitted {len(retained)} prior itch listings; retained until reviewed: ' + ', '.join(retained)] if retained else []) + description_warnings + warnings
     from retro_maker import include_release
     include_release(cards)
     cards = [c for c in cards if c['url'] not in retired]
@@ -315,13 +339,15 @@ def main():
     changed = write_if_changed(old_path, (json.dumps(cards, ensure_ascii=False, indent=2) + '\n').encode())
     categories = dict(sorted(Counter(card['category'] for card in cards).items()))
     metadata_path = ROOT / 'assets/catalog-meta.json'
-    if changed or not metadata_path.exists():
-        metadata = dict(source=PROFILE, updated=datetime.now(timezone.utc).isoformat(),
+    if changed or not metadata_path.exists() or json.loads(metadata_path.read_text()).get('sources') != list(PROFILES):
+        metadata = dict(source=PROFILE, sources=list(PROFILES), updated=datetime.now(timezone.utc).isoformat(),
                         count=len(cards), categories=categories, frostpass=frostpass_count, warnings=warnings)
         write_if_changed(metadata_path, (json.dumps(metadata, indent=2) + '\n').encode())
     print(json.dumps(dict(count=len(cards), added=len(seen - {p['url'] for p in old}),
                           categories=categories, frostpass=frostpass_count, changed=changed, warnings=warnings), indent=2))
-    if warnings:
+    if source_warnings:
+        print('Profile refresh warnings:', *source_warnings, file=sys.stderr)
+    if len(warnings) > len(source_warnings):
         print('Failed description checks retained prior Frostpass labels; cover failures retained existing artwork or the studio-logo fallback.', file=sys.stderr)
 
 
