@@ -31,6 +31,18 @@ ARCADE_PREVIEWS = (
 )
 
 
+ARCADE_PLACES = {
+    'chainfall': 112336864660901,
+    'a-rockets-intensity-classic': 75227648151700,
+    'tidebreak-desktop-platformer': 140708753668625,
+    'quadrift': 84984018793940,
+}
+GAMES += tuple(
+    (name, ARCADE_PLACES[key], f'roblox/{key}-icon.png', description)
+    for name, key, description in ARCADE_PREVIEWS if key in ARCADE_PLACES
+)
+
+
 def preview_section():
     published = {name for name, *_ in GAMES}
     previews = [
@@ -50,7 +62,7 @@ def preview_section():
 
 
 def anchor(name):
-    return name.lower().replace(' ', '-')
+    return name.lower().replace("'", '').replace(' ', '-')
 
 
 def build(page):
@@ -63,10 +75,12 @@ def build(page):
             f'<h2>{name}</h2></a><p>{escape(text)}</p>'
             f'<a class="release" href="{url}">Play {name} on Roblox ↗</a></article>'
         )
-    body = ('<aside class="collection-intro"><p><strong>Ages 16+ on Roblox.</strong> '
-            'Choose a game below or <a href="#arcade">see the ten games in the Arcade</a>. '
+    arcade = preview_section()
+    guide = ('Choose a game below or <a href="#arcade">see which games to play inside Yeti Crossroads</a>. '
+             if arcade else 'Choose any game below to play it on Roblox. ')
+    body = ('<aside class="collection-intro"><p><strong>Ages 16+ on Roblox.</strong> ' + guide +
             'Use Lodge in a standalone game to return to Yeti Crossroads.</p></aside>'
-            '<div class="grid">' + ''.join(cards) + '</div>' + preview_section()
+            '<div class="grid">' + ''.join(cards) + '</div>' + arcade
             + '<p><a href="/games/">Browse all studio games</a></p>')
     return page(PATH, 'Drunk Yeti on Roblox',
                 'Play twenty games with Drunk Yeti on Roblox. Race a kart, round up cloud calves or open the Arcade in Yeti Crossroads for eighty stages of puzzles and challenges.',
