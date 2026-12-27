@@ -18,5 +18,17 @@
     "host": "drunkyetistudio.itch.io",
     "slug": "petalstead-godot-gardening-kit",
     "channels": []
+  },
+  "studio-embervault-godot-inventory-kit": {
+    "title": "Embervault – Godot 4 RPG Inventory & Equipment Kit",
+    "host": "drunkyetistudio.itch.io",
+    "slug": "embervault-godot-inventory-kit",
+    "channels": []
+  },
+  "studio-moonstill-godot-potion-crafting-kit": {
+    "title": "Moonstill – Godot 4 Potion Crafting Kit",
+    "host": "drunkyetistudio.itch.io",
+    "slug": "moonstill-godot-potion-crafting-kit",
+    "channels": []
   }
 }

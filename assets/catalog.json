@@ -309,6 +309,28 @@
     "frostpassCheck": "verified"
   },
   {
+    "title": "Embervault – Godot 4 RPG Inventory & Equipment Kit",
+    "url": "https://drunkyetistudio.itch.io/embervault-godot-inventory-kit",
+    "image": "./assets/covers/studio--embervault-godot-inventory-kit.webp",
+    "description": "Equip gear, compare stats and run an RPG shop with GDScript, item sprites, low-poly models and music.",
+    "category": "Assets",
+    "browser": false,
+    "coverSource": "https://img.itch.zone/aW1nLzM1MDE1NTA4LnBuZw==/315x250%23c/H9MVQy.png",
+    "frostpass": false,
+    "frostpassCheck": "verified"
+  },
+  {
+    "title": "Moonstill – Godot 4 Potion Crafting Kit",
+    "url": "https://drunkyetistudio.itch.io/moonstill-godot-potion-crafting-kit",
+    "image": "./assets/covers/studio--moonstill-godot-potion-crafting-kit.webp",
+    "description": "Combine ingredients, discover recipes and fill potion orders with GDScript, sprites, 3D bottles and music.",
+    "category": "Assets",
+    "browser": false,
+    "coverSource": "https://img.itch.zone/aW1nLzM1MDE1OTIxLnBuZw==/315x250%23c/ofT62f.png",
+    "frostpass": false,
+    "frostpassCheck": "verified"
+  },
+  {
     "title": "Lantern Shoal – Godot 4 Fishing Kit",
     "url": "https://drunkyetistudio.itch.io/lantern-shoal-godot-fishing-kit",
     "image": "./assets/covers/studio--lantern-shoal-godot-fishing-kit.webp",
