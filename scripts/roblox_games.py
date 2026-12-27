@@ -32,6 +32,7 @@ ARCADE_PREVIEWS = (
 
 
 ARCADE_PLACES = {
+    'oddly-stacked': 129200890730657,
     'chainfall': 112336864660901,
     'a-rockets-intensity-classic': 75227648151700,
     'tidebreak-desktop-platformer': 140708753668625,
