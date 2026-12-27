@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--navy:#0c1232;--gold:#ffcc66;--pink:#f6b5ea;--pale:#cbd0e9}
+body{margin:0;color:white;background:var(--navy);font:17px/1.58 system-ui,"Segoe UI",sans-serif}
+a{color:inherit;text-underline-offset:5px}
+a:hover,summary:hover{color:var(--gold)}
+a:focus-visible,video:focus-visible,summary:focus-visible{outline:3px solid #ffe997;outline-offset:5px}
+.skip{position:fixed;top:-80px;background:var(--navy);padding:12px;z-index:4}.skip:focus{top:0}
+header,nav,footer,.actions,.brand,.numbers,.numbers span{display:flex;align-items:center;gap:clamp(16px,3vw,44px)}
+header,footer{padding:16px 6vw;font-size:15px;font-weight:700}
+header{justify-content:space-between;border-bottom:1px solid #ffffff25}
+header a,.actions a,footer a{text-decoration:none}
+.brand{font-size:18px;gap:11px;letter-spacing:-.03em}
+.catalog{border:1px solid #8993ba;border-radius:28px;padding:8px 18px}
+.hero{display:flex;align-items:center;min-height:clamp(570px,55vw,820px);padding:54px 7vw;background:linear-gradient(90deg,#0b1230df 0%,#0b123078 34%,transparent 64%),url(festival.png) center 46%/cover}
+.lead{max-width:50vw}
+p{margin:0 0 1.2em}
+.kicker{font:800 .78rem/1.4 system-ui;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.kicker span{margin-right:7px}
+h1,h2,h3{font-family:"Arial Black","Segoe UI",system-ui,sans-serif;letter-spacing:-.045em;line-height:1.03;margin:0 0 .45em;font-weight:950;text-wrap:balance}
+h1{text-transform:uppercase;font-size:clamp(58px,7.1vw,120px);line-height:.94;letter-spacing:-.06em;text-shadow:0 .07em 0 #281846}
+em{color:var(--pink);font-style:normal;font-size:1.24em;letter-spacing:-.03em}
+.intro{font-size:clamp(18px,1.46vw,24px);max-width:22em;text-shadow:0 1px 5px #040922}
+.actions{font-size:16px;font-weight:760;gap:25px;flex-wrap:wrap}
+.cta{color:#191433;background:var(--gold);border-radius:32px;padding:15px 24px;box-shadow:0 4px #c97d40}
+.cta:hover{color:#191433;background:#ffe9a9}
+.cta span{margin-right:7px}
+.numbers{justify-content:center;background:#181f49;padding:23px 6vw;gap:7vw;border-block:1px solid #c9bbf521}
+.numbers span{gap:14px;font-weight:650;color:#eceaff}
+.numbers b{font-size:clamp(22px,3vw,44px);color:var(--pink);letter-spacing:-.05em}
+.content{width:min(88%,1200px);margin:auto}
+.content section{padding:clamp(45px,6vw,92px) 0;border-bottom:1px solid #bbc7ff33;scroll-margin-top:12px}
+.show,.stops{display:grid;align-items:center;gap:6%;grid-template-columns: .85fr 1.25fr}
+.stops{grid-template-columns:repeat(3,1fr);align-items:start;gap:26px;margin-top:38px}
+h2{font-size:clamp(36px,4vw,62px)}
+h3{font-size:clamp(21px,1.8vw,28px);margin:22px 0 12px}
+.content p:not(.kicker){color:var(--pale);max-width:72ch}
+.small{font-size:14px}
+article img,video{width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:15px;border:1px solid #f6b5ea40;background:#121730}
+video{box-shadow:0 12px 60px #020724}
+#guide{max-width:920px;margin:auto}
+.release{border-left:3px solid var(--gold);padding:4px 0 4px 20px;margin:30px 0}
+strong,details a{color:white}
+details{border-top:1px solid #c4b9f141}summary{cursor:pointer;padding:20px 0;font-weight:750;font-size:1.1em}
+summary::marker{color:var(--pink)}
+kbd{color:white;border:1px solid #65709c;padding:3px 5px;border-radius:5px;line-height:2.5}
+footer{padding-block:40px;color:var(--pale);flex-wrap:wrap}footer a:first-child{margin-right:auto}
+@media(max-width:840px){.show,.stops{grid-template-columns:1fr;gap:23px}header nav a:not(.catalog){display:none}.hero{padding:58vw 6vw 42px;background:linear-gradient(0deg,var(--navy) 0%,var(--navy) 34%,transparent 62%),url(festival.png) 82% top/auto 78vw no-repeat}.lead{max-width:100%}h1{font-size:clamp(50px,12vw,86px)}.numbers{font-size:14px;text-align:center;gap:0;justify-content:space-around}.numbers span{flex-direction:column;gap:0}.numbers b{font-size:26px}.actions{gap:18px;font-size:15px}.cta{padding:12px 15px}.brand{gap:7px;font-size:15px}.brand img{width:37px;height:auto}.catalog{font-size:13px;padding:8px 11px}header{padding:14px 4vw;gap:6px}}
+@media(max-width:380px){.actions{flex-direction:column;align-items:start}.numbers{font-size:12px}.brand{font-size:14px}.hero{padding-top:54vw;background-size:100% 100%,auto 80vw}}

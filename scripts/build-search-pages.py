@@ -174,7 +174,7 @@ def main():
         if android_development:
             intro = '<p class="studio-links"><a href="#android-in-development">Android games in development ↓</a></p>' + intro
         if slug == 'steam':
-            intro += '<p class="studio-links"><a href="#steam-addons">Browse downloadable game add-ons ↓</a> · <a href="#steam-soundtracks">Soundtracks ↓</a></p>'
+            intro += '<p class="studio-links"><a href="/drunk-yeti-world/">Drunk Yeti World · Bonus game preview →</a> · <a href="#steam-addons">Browse downloadable game add-ons ↓</a> · <a href="#steam-soundtracks">Soundtracks ↓</a></p>'
             intro += '<p>' + store_link('https://store.steampowered.com/curator/45875400/', 'Follow Drunk Yeti Studio on Steam ↗', 'release') + '</p>'
         if slug == 'windows':
             intro = '<aside class="collection-intro"><p>' + store_link(MICROSOFT_PUBLISHER, 'Browse the Microsoft Store publisher catalog', 'release') + '</p><p><a href="/games/">All games</a> · <a href="/steam/">Steam releases</a> · <a href="/android/">Google Play releases</a></p></aside>'
@@ -271,7 +271,7 @@ def main():
     # Only public landing pages belong here. Never discover creator previews,
     # session URLs, sign-in pages or a submitted build by walking /arcade/.
     curated.extend(R/directory/'index.html' for directory in (
-        'arcade', 'arcade/creators', 'play/websocket', 'play/rocket-clip',
+        'drunk-yeti-world', 'arcade', 'arcade/creators', 'play/websocket', 'play/rocket-clip',
         'roms/play', 'roms/play-nes', 'giphy'))
     for source_file in sorted(curated):
         if not source_file.is_file():
