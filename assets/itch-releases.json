@@ -1,5 +1,23 @@
 {
   "snowlight": {
     "versions": {}
+  },
+  "studio-lantern-shoal-godot-fishing-kit": {
+    "versions": {}
+  },
+  "studio-petalstead-godot-gardening-kit": {
+    "versions": {}
+  },
+  "studio-embervault-godot-inventory-kit": {
+    "versions": {}
+  },
+  "studio-moonstill-godot-potion-crafting-kit": {
+    "versions": {}
+  },
+  "studio-copperkeep-godot-tower-defense-kit": {
+    "versions": {}
+  },
+  "studio-wispwild-godot-arena-survival-kit": {
+    "versions": {}
   }
 }
