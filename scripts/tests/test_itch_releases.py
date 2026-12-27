@@ -48,3 +48,24 @@ class ItchReleases(unittest.TestCase):
             ])
             state = json.loads((root / 'assets/itch-releases.json').read_text())
             self.assertEqual(state['snowlight']['versions']['windows-full'], '1.2')
+
+    def test_second_studio_devlogs_stay_with_their_publisher(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "assets").mkdir()
+            config = {"studio-pond": {"host": "drunkyetistudio.itch.io", "slug": "pond",
+                                      "title": "Test Pond", "channels": []}}
+            (root / "itch-releases.json").write_text(json.dumps(config))
+            def read(url):
+                self.assertEqual(url, "https://drunkyetistudio.itch.io/pond/devlog.rss")
+                return b"""<rss><channel>
+                    <item><title>New fish</title><link>https://drunkyetistudio.itch.io/pond/devlog/12/fish</link>
+                    <pubDate>Mon, 16 Nov 2026 16:00:00 GMT</pubDate></item>
+                    <item><title>Wrong profile</title><link>https://drunkyeti.itch.io/pond/devlog/13/post</link>
+                    <pubDate>Mon, 16 Nov 2026 16:00:00 GMT</pubDate></item>
+                    </channel></rss>"""
+            refresh_itch_releases(root, read)
+            refresh_itch_releases(root, read)
+            posts = json.loads((root / "news-drafts.json").read_text())
+            self.assertEqual([p["title"] for p in posts], ["Test Pond — New fish"])
+            self.assertFalse((root / "news.json").exists())

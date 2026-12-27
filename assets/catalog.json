@@ -309,6 +309,28 @@
     "frostpassCheck": "verified"
   },
   {
+    "title": "Lantern Shoal – Godot 4 Fishing Kit",
+    "url": "https://drunkyetistudio.itch.io/lantern-shoal-godot-fishing-kit",
+    "image": "./assets/covers/studio--lantern-shoal-godot-fishing-kit.webp",
+    "description": "Cast, hook and reel in two fishing spots. Includes GDScript, swim sprites, 3D fish and music.",
+    "category": "Assets",
+    "browser": false,
+    "coverSource": "https://img.itch.zone/aW1nLzM1MDExNTQ3LnBuZw==/315x250%23c/Tuhecb.png",
+    "frostpass": false,
+    "frostpassCheck": "verified"
+  },
+  {
+    "title": "Petalstead – Godot 4 Gardening Kit",
+    "url": "https://drunkyetistudio.itch.io/petalstead-godot-gardening-kit",
+    "image": "./assets/covers/studio--petalstead-godot-gardening-kit.webp",
+    "description": "Grow crops, fill orders and sell your harvest with GDScript, growth sprites, 3D plants and music.",
+    "category": "Assets",
+    "browser": false,
+    "coverSource": "https://img.itch.zone/aW1nLzM1MDEyNjI4LnBuZw==/315x250%23c/7wPTjH.png",
+    "frostpass": false,
+    "frostpassCheck": "verified"
+  },
+  {
     "title": "New Years Midnight Top-Down Asset Pack",
     "url": "https://drunkyeti.itch.io/new-years-midnight-top-down-asset-packk",
     "image": "./assets/covers/new-years-midnight-top-down-asset-packk.webp",

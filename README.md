@@ -118,6 +118,15 @@ refreshing and publishing the generated catalog alongside the website files.
 
 ## Automatic daily content refresh
 
+The public portfolio, Assets collection, search and itch.io feed include both
+[Drunk Yeti](https://drunkyeti.itch.io/) and [Drunk Yeti Studio](https://drunkyetistudio.itch.io/).
+A missing profile retains previously seen URLs until a reviewed retirement.
+The studio profile uses a separate cover filename prefix. To replay stored
+profiles locally, pass both `--html primary.html` and `--studio-html studio.html`.
+The two Godot packs also have entries in `itch-releases.json`. Their empty
+channel lists select devlog checks only because these ZIPs use direct uploads.
+New posts follow the existing news draft review process.
+
 `.github/workflows/refresh-content.yml` runs every day at 13:23 UTC
 (6:23 AM Denver standard time / 7:23 AM daylight time). GitHub may delay
 scheduled jobs. Use **Actions → Daily website content refresh → Run workflow**

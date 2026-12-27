@@ -1,6 +1,22 @@
 {
   "snowlight": {
     "title": "Snowlight",
-    "channels": ["windows-full", "linux-full", "mac-full"]
+    "channels": [
+      "windows-full",
+      "linux-full",
+      "mac-full"
+    ]
+  },
+  "studio-lantern-shoal-godot-fishing-kit": {
+    "title": "Lantern Shoal – Godot 4 Fishing Kit",
+    "host": "drunkyetistudio.itch.io",
+    "slug": "lantern-shoal-godot-fishing-kit",
+    "channels": []
+  },
+  "studio-petalstead-godot-gardening-kit": {
+    "title": "Petalstead – Godot 4 Gardening Kit",
+    "host": "drunkyetistudio.itch.io",
+    "slug": "petalstead-godot-gardening-kit",
+    "channels": []
   }
 }

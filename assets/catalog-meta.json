@@ -4,10 +4,10 @@
     "https://drunkyeti.itch.io/",
     "https://drunkyetistudio.itch.io/"
   ],
-  "updated": "2026-12-27T06:42:47.606868+00:00",
-  "count": 230,
+  "updated": "2026-12-27T06:56:02.627660+00:00",
+  "count": 232,
   "categories": {
-    "Assets": 18,
+    "Assets": 20,
     "Comics": 1,
     "Games": 147,
     "Mods": 5,
@@ -17,7 +17,6 @@
   },
   "frostpass": 23,
   "warnings": [
-    "https://drunkyetistudio.itch.io/ No published listings returned. Keeping previous listings.",
     "Trading Card Maker Frostpass check: Product description missing; page may be unavailable",
     "AR3NA: All-Stars Frostpass check: HTTP Error 429: Too Many Requests",
     "Novel Maker Frostpass check: HTTP Error 429: Too Many Requests",

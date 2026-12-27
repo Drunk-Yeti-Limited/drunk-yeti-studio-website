@@ -12,7 +12,8 @@ from zoneinfo import ZoneInfo
 
 from refresh_google_play import ROOT, read_json, save
 
-PROFILE = 'https://drunkyeti.itch.io'
+from itch_profiles import HOSTS, PRIMARY
+
 LATEST = 'https://api.itch.io/wharf/latest'
 DENVER = ZoneInfo('America/Denver')
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
@@ -27,8 +28,8 @@ def fetch(url):
     return payload
 
 
-def check_version(slug, channel, read):
-    query = urlencode({'target': 'drunkyeti/' + slug, 'channel_name': channel})
+def check_version(slug, channel, read, host=PRIMARY):
+    query = urlencode({'target': host.split('.')[0] + '/' + slug, 'channel_name': channel})
     result = json.loads(read(LATEST + '?' + query))
     if result.get('errors') == ['invalid channel']:
         return None
@@ -42,9 +43,9 @@ def check_version(slug, channel, read):
     return version
 
 
-def devlogs(slug, read):
+def devlogs(slug, read, host=PRIMARY):
     try:
-        tree = ElementTree.fromstring(read(f'{PROFILE}/{slug}/devlog.rss'))
+        tree = ElementTree.fromstring(read(f'https://{host}/{slug}/devlog.rss'))
     except HTTPError as error:
         if error.code == 404:
             return
@@ -54,7 +55,7 @@ def devlogs(slug, read):
     for item in tree.findall('./channel/item'):
         url = (item.findtext('link') or '').strip()
         target = urlparse(url)
-        if (target.scheme != 'https' or target.netloc != 'drunkyeti.itch.io'
+        if (target.scheme != 'https' or target.netloc != host
                 or not target.path.startswith(f'/{slug}/devlog/')):
             continue
         title = ' '.join((item.findtext('title') or '').split())[:150]
@@ -93,16 +94,20 @@ def refresh_itch_releases(root=ROOT, read=fetch):
             known.add(entry['slug'])
             added += 1
 
-    for slug, project in config.items():
+    for key, project in config.items():
+        host = project.get('host', PRIMARY)
+        if host not in HOSTS:
+            raise ValueError('Unknown itch.io publisher')
+        slug = project.get('slug', key)
         if not SLUG.fullmatch(slug) or any(not SLUG.fullmatch(c) for c in project['channels']):
             raise ValueError('Invalid itch.io project or channel in configuration')
         title = project['title']
-        record = state.setdefault(slug, {})
+        record = state.setdefault(key, {})
         versions = record.setdefault('versions', {})
         changes = {}
         for channel in project['channels']:
             try:
-                version = check_version(slug, channel, read)
+                version = check_version(slug, channel, read, host)
             except (OSError, ValueError) as error:
                 print(f'itch.io {slug}/{channel}: {error}. Retaining previous version.')
                 continue
@@ -111,13 +116,13 @@ def refresh_itch_releases(root=ROOT, read=fetch):
                     changes.setdefault(version, []).append(channel)
                 versions[channel] = version
         for version, channels in sorted(changes.items()):
-            queue(post(slug, f'{title} {version} on itch.io', today,
+            queue(post(key, f'{title} {version} on itch.io', today,
                        f'{title} build {version} is available for {", ".join(sorted(channels))}.',
-                       f'{PROFILE}/{slug}', 'build:' + version))
+                       f'https://{host}/{slug}', 'build:' + version))
 
         try:
-            for url, heading, date in devlogs(slug, read):
-                queue(post(slug, f'{title} — {heading}', date,
+            for url, heading, date in devlogs(slug, read, host):
+                queue(post(key, f'{title} — {heading}', date,
                            f'Drunk Yeti Studio posted a {title} update on itch.io.', url, url))
         except (OSError, ValueError, ElementTree.ParseError) as error:
             print(f'itch.io devlog for {slug}: {error}. Retaining existing drafts.')
