@@ -309,6 +309,28 @@
     "frostpassCheck": "verified"
   },
   {
+    "title": "Copperkeep – Godot 4 Tower Defense Kit",
+    "url": "https://drunkyetistudio.itch.io/copperkeep-godot-tower-defense-kit",
+    "image": "./assets/covers/studio--copperkeep-godot-tower-defense-kit.webp",
+    "description": "Build towers, upgrade defenses and stop clockwork crawlers with GDScript, animated sprites, GLBs and music.",
+    "category": "Assets",
+    "browser": false,
+    "coverSource": "https://img.itch.zone/aW1nLzM1MDE4OTkzLnBuZw==/315x250%23c/FEc%2FfI.png",
+    "frostpass": false,
+    "frostpassCheck": "verified"
+  },
+  {
+    "title": "Wispwild – Godot 4 Arena Survival Kit",
+    "url": "https://drunkyetistudio.itch.io/wispwild-godot-arena-survival-kit",
+    "image": "./assets/covers/studio--wispwild-godot-arena-survival-kit.webp",
+    "description": "Dodge waves, collect XP and pick perks with GDScript, animated mage and monster sprites, 3D models and music.",
+    "category": "Assets",
+    "browser": false,
+    "coverSource": "https://img.itch.zone/aW1nLzM1MDE5MTYxLnBuZw==/315x250%23c/OCHBIS.png",
+    "frostpass": false,
+    "frostpassCheck": "verified"
+  },
+  {
     "title": "Embervault – Godot 4 RPG Inventory & Equipment Kit",
     "url": "https://drunkyetistudio.itch.io/embervault-godot-inventory-kit",
     "image": "./assets/covers/studio--embervault-godot-inventory-kit.webp",

@@ -30,5 +30,17 @@
     "host": "drunkyetistudio.itch.io",
     "slug": "moonstill-godot-potion-crafting-kit",
     "channels": []
+  },
+  "studio-copperkeep-godot-tower-defense-kit": {
+    "title": "Copperkeep – Godot 4 Tower Defense Kit",
+    "host": "drunkyetistudio.itch.io",
+    "slug": "copperkeep-godot-tower-defense-kit",
+    "channels": []
+  },
+  "studio-wispwild-godot-arena-survival-kit": {
+    "title": "Wispwild – Godot 4 Arena Survival Kit",
+    "host": "drunkyetistudio.itch.io",
+    "slug": "wispwild-godot-arena-survival-kit",
+    "channels": []
   }
 }
