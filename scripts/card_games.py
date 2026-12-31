@@ -53,11 +53,14 @@ def validate():
     assert len(CATALOG) == len(BY_URL) == len({g['shop'] for g in CATALOG})
     for g in CATALOG:
         assert re.fullmatch('[a-z0-9-]+', g['slug'])
-        assert re.fullmatch(re.escape(MERCHANT) + r'[a-z0-9-]+\.html', g['shop'])
+        if g['shop']:
+            assert re.fullmatch(re.escape(MERCHANT) + r'[a-z0-9-]+\.html', g['shop'])
+        else:
+            assert g.get('code') == 'DY53' and g['style'] == 'Full-art preview'
         if 'suits' in g:
             assert g['count'] == 13 * g['suits'] + g.get('jokers', 0)
         if g.get('suits') == 4:
-            assert g['jokers'] == 2 and g['art'] == ['back', 'front']
+            assert g['jokers'] == 2 and g['art'] == ['back', 'front', 'hearts', 'diamonds', 'clubs', 'joker']
             assert re.fullmatch(r'\d{12}', g['mpc_id'])
         for asset in pictures(g) + ([] if 'suits' in g else [url(g) + 'rules.pdf']):
             assert (ROOT / asset[1:]).is_file(), asset
@@ -79,8 +82,8 @@ def pitch(g):
     if 'suits' not in g:
         return g['pitch']
     if g['suits'] == 4:
-        return (f"A poker-size deck featuring {g['series']} artwork on the faces and backs. "
-                "Each suit runs from ace to king, with two jokers for games that use them.")
+        return (f"Explore {g['series']} in 15 full-card illustrations. Each rank shares a scene across "
+                "all four suits, and each joker gets its own. Bold corner marks read either way up.")
     return (f"{g['count']} poker-size cards in {g['suits']} full suits, each running from ace to king. "
             + EDITIONS[g['style']])
 
@@ -98,7 +101,7 @@ def players(g):
 
 def terms(g):
     if g.get('suits') == 4:
-        return g['series'] + ' tabletop printed MPC standard playing cards four suits 4 suits 52 cards 54 cards 2 jokers'
+        return g['series'] + ' full art full-art tabletop printed MPC standard playing cards four suits 4 suits 52 cards 54 cards 2 jokers'
     standard = ' standard deck 52 cards' if g.get('standard') else ''
     return ' '.join([g['series'], g['style'], g.get('mode', ''), 'tabletop printed MPC',
         'playing cards multi-suit deck' if 'suits' in g else 'card game rules',
@@ -145,7 +148,7 @@ def tile(g, n):
     if g.get('standard'):
         kind += '|Standard deck'
     imgs = ''.join(f'<img alt="" src="{img}"' + (' loading="lazy"' if n > 3 or g.get('suits') == 4 else '') + '>'
-                   for img in pictures(g))
+                   for img in (pictures(g)[:2] if g.get('suits') == 4 else pictures(g)))
     return f"""<li data-item data-category="{kind}" data-seats="{'|'.join(players(g))}"
     data-suits="{g.get('suits','')}" data-search="{e(terms(g))}">
     <a href="{url(g)}" class="cg-tile">
@@ -217,7 +220,7 @@ def detail(g):
     if four:
         heading = g['series']
         meta += ['4 suits', '2 jokers']
-        label = 'Four-suit playing cards'
+        label = 'Four-suit playing cards · ' + g['style']
         intro = 'Play with a standard deck'
         copy = ('Set the jokers aside to play with 52 cards. Pick a game below and open its rules. '
                 'You can use this deck for each one.')
@@ -262,6 +265,21 @@ def detail(g):
     if url(g)==MATCH:
         copy += (f'</p><p>Looking for the collectible set? <a href="{ARENA}">Browse AR3NA Three Lanes</a>. '
                  'Match Point is a standalone game with 108 play cards.')
+    gallery = ''
+    buy = 'Buy on MPC ↗'
+    if four:
+        if g['style'] == 'Full-art preview':
+            note = 'The full-art edition shown here is coming soon.'
+            if g['shop']:
+                note += ' The original edition on MPC has different artwork.'
+                buy = 'Original edition on MPC ↗'
+        cards = ''.join(
+            f'<a href="{src}"><img src="{src}" width="500" height="700" loading="lazy" alt="{e(heading)} — {side}">'
+            f'<span>{side} ↗</span></a>'
+            for src,side in zip(pictures(g)[2:], ['Queen of hearts','Seven of diamonds','King of clubs','Red joker']))
+        gallery = f'<section class="wide cg-samples"><h2>Inside the deck</h2><div>{cards}</div></section>'
+    store = (f'<a class="button ink" href="{g["shop"]}" rel="noopener noreferrer" target="_blank">{buy}</a>'
+             if g['shop'] else '')
     art = ''.join(f'<a href="{img}"><img src="{img}" alt="{e(heading)} — {side}"></a>'
                   for img,side in zip(pictures(g),['back', 'ace of spades'] if four else ['ace preview'] if deck else g['art']))
     return f"""<div class="cg-links"><a href="{PATH}#{anchor}">← All {'four-suit decks' if four else 'playing decks' if deck else 'games'}</a>
@@ -271,8 +289,8 @@ def detail(g):
     <div class="cg-info"><small>{e(label)}</small><h1>{e(heading)}</h1>
     <div class="cg-facts">{''.join('<span>'+e(s)+'</span>' for s in meta)}</div>
     <p>{e(pitch(g))}</p><div class="cg-links">
-    <a class="button ink" href="{g['shop']}" rel="noopener noreferrer" target="_blank">Buy on MPC ↗</a>{action}</div>
-    <p class="cg-note">{note}</p></div></section>
+    {store}{action}</div>
+    <p class="cg-note">{note}</p></div></section>{gallery}
     <section class="cg-start"{' id="play"' if four else ''}><h2>{intro}</h2><p>{copy}</p></section>
 {("    " + rule_cards(g)) if not deck else ""}
     <section class="wide"><h2>{more}</h2><ul class="cg-grid cg-three">
@@ -386,6 +404,8 @@ def build(page, write, manifest):
         out = out[:out.index(marker)+len(marker)] + body + out[out.index('</main>'):]
         out = out.replace('class="studio-page"', 'class="studio-page cg-page"',1)
         assets = CSS + (JS if path in (PATH, ARENA) else '')
+        if path in BY_URL and BY_URL[path].get('suits') == 4:
+            assets += f'<link rel="stylesheet" href="{PATH}full-art.css">'
         if path in BY_URL and 'suits' not in BY_URL[path]:
             assets += f'<link rel="stylesheet" href="{PATH}rule-cards.css">'
         if path == ARENA:
@@ -400,7 +420,7 @@ def build(page, write, manifest):
          collection(),pictures(GAMES[0])[0],entries=[(g['title'],url(g)) for g in CATALOG])
     for g in CATALOG:
         title = g['title'] + ('' if 'suits' in g else ' — ' + g['series'])
-        emit(url(g),title,pitch(g),detail(g),pictures(g)[0],'Product' if 'suits' in g else 'Game')
+        emit(url(g),title,pitch(g),detail(g),pictures(g)[1 if g.get('suits') == 4 else 0],'Product' if 'suits' in g else 'Game')
     emit(ARENA,'AR3NA Three Lanes · Starters, boosters & card gallery','Shop the Signal and Foundry starter decks and three AR3NA booster packs. Get the rules, print the court and browse all 50 cards.',
          arena(),ARENA+'cards/F01.webp',entries=[(c['name'],ARENA+'#'+c['id']) for c in CARDS])
     emit(RIFT,'Yeti Crossroads · Riftbreak','Choose a starter deck, see booster packs and browse every Riftbreak Series 1 card.',rift(manifest),'/assets/tabletop/cards/YC-001.webp','Game')

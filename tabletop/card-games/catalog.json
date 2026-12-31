@@ -533,812 +533,1102 @@
   {
     "slug": "a-rockets-intensity-four-suit",
     "series": "A Rocket's Intensity",
-    "title": "A Rocket's Intensity · Four-Suit Playing Cards",
+    "title": "A Rocket's Intensity · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/a-rockets-intensity-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612183543"
+    "mpc_id": "162612183543",
+    "code": "DY01"
   },
   {
     "slug": "allsport-anarchy-four-suit",
     "series": "Allsport Anarchy",
-    "title": "Allsport Anarchy · Four-Suit Playing Cards",
+    "title": "Allsport Anarchy · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/allsport-anarchy-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612023250"
+    "mpc_id": "162612023250",
+    "code": "DY02"
   },
   {
     "slug": "avalanca-four-suit",
     "series": "Avalanca",
-    "title": "Avalanca · Four-Suit Playing Cards",
+    "title": "Avalanca · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/avalanca-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612702963"
+    "mpc_id": "162612702963",
+    "code": "DY03"
   },
   {
     "slug": "blackout-salvage-four-suit",
     "series": "Blackout Salvage",
-    "title": "Blackout Salvage · Four-Suit Playing Cards",
+    "title": "Blackout Salvage · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/blackout-salvage-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612079717"
+    "mpc_id": "162612079717",
+    "code": "DY04"
   },
   {
     "slug": "block-battler-four-suit",
     "series": "Block Battler",
-    "title": "Block Battler · Four-Suit Playing Cards",
+    "title": "Block Battler · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/block-battler-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612254382"
+    "mpc_id": "162612254382",
+    "code": "DY05"
   },
   {
     "slug": "bottle-tuesdays-four-suit",
-    "series": "Bottle Tuesdays",
-    "title": "Bottle Tuesdays · Four-Suit Playing Cards",
+    "series": "Bottled Tuesdays",
+    "title": "Bottled Tuesdays · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/bottle-tuesdays-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612307997"
+    "mpc_id": "162612307997",
+    "code": "DY06"
   },
   {
     "slug": "brassroot-hallow-four-suit",
     "series": "Brassroot Hallow",
-    "title": "Brassroot Hallow · Four-Suit Playing Cards",
+    "title": "Brassroot Hallow · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/brassroot-hallow-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612495455"
+    "mpc_id": "162612495455",
+    "code": "DY07"
   },
   {
     "slug": "bubble-buddies-four-suit",
     "series": "Bubble Buddies",
-    "title": "Bubble Buddies · Four-Suit Playing Cards",
+    "title": "Bubble Buddies · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/bubble-buddies-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612565002"
+    "mpc_id": "162612565002",
+    "code": "DY08"
   },
   {
     "slug": "carnival-collision-four-suit",
     "series": "Carnival Collision",
-    "title": "Carnival Collision · Four-Suit Playing Cards",
+    "title": "Carnival Collision · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/carnival-collision-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612311632"
+    "mpc_id": "162612311632",
+    "code": "DY09"
   },
   {
     "slug": "comet-kettle-four-suit",
     "series": "Comet Kettle",
-    "title": "Comet Kettle · Four-Suit Playing Cards",
+    "title": "Comet Kettle · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/comet-kettle-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612539584"
+    "mpc_id": "162612539584",
+    "code": "DY10"
   },
   {
     "slug": "cornerfall-chaos-circuit-four-suit",
     "series": "Cornerfall – Chaos Circuit",
-    "title": "Cornerfall – Chaos Circuit · Four-Suit Playing Cards",
+    "title": "Cornerfall – Chaos Circuit · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/cornerfall-chaos-circuit-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612247405"
+    "mpc_id": "162612247405",
+    "code": "DY11"
   },
   {
     "slug": "cross-world-overdive-four-suit",
-    "series": "Cross World Overdive",
-    "title": "Cross World Overdive · Four-Suit Playing Cards",
+    "series": "Cross World Overdrive",
+    "title": "Cross World Overdrive · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/cross-world-overdive-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612115571"
+    "mpc_id": "162612115571",
+    "code": "DY12"
   },
   {
     "slug": "deathwish-everafter-garden-four-suit",
     "series": "DeathWish – Everafter Garden",
-    "title": "DeathWish – Everafter Garden · Four-Suit Playing Cards",
+    "title": "DeathWish – Everafter Garden · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/deathwish-everafter-garden-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612670437"
+    "mpc_id": "162612670437",
+    "code": "DY13"
   },
   {
     "slug": "deathwish-the-hour-that-would-never-end-four-suit",
     "series": "DeathWish – The Hour That Would Never End",
-    "title": "DeathWish – The Hour That Would Never End · Four-Suit Playing Cards",
+    "title": "DeathWish – The Hour That Would Never End · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/deathwish-the-hour-that-would-never-end-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612803304"
+    "mpc_id": "162612803304",
+    "code": "DY14"
   },
   {
     "slug": "desktop-daydream-four-suit",
     "series": "Desktop Daydream",
-    "title": "Desktop Daydream · Four-Suit Playing Cards",
+    "title": "Desktop Daydream · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/desktop-daydream-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612387626"
+    "mpc_id": "162612387626",
+    "code": "DY15"
   },
   {
     "slug": "desktop-impact-four-suit",
     "series": "Desktop Impact",
-    "title": "Desktop Impact · Four-Suit Playing Cards",
+    "title": "Desktop Impact · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/desktop-impact-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612215627"
+    "mpc_id": "162612215627",
+    "code": "DY16"
   },
   {
     "slug": "drunk-yeti-space-pinball-four-suit",
     "series": "Drunk Yeti Space Pinball",
-    "title": "Drunk Yeti Space Pinball · Four-Suit Playing Cards",
+    "title": "Drunk Yeti Space Pinball · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/drunk-yeti-space-pinball-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612880577"
+    "mpc_id": "162612880577",
+    "code": "DY17"
   },
   {
     "slug": "drunk-yetis-house-of-wilds-four-suit",
     "series": "Drunk Yeti's House of Wilds",
-    "title": "Drunk Yeti's House of Wilds · Four-Suit Playing Cards",
+    "title": "Drunk Yeti's House of Wilds · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/drunk-yetis-house-of-wilds-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612106910"
+    "mpc_id": "162612106910",
+    "code": "DY18"
   },
   {
     "slug": "emu-empire-four-suit",
     "series": "Emu Empire",
-    "title": "Emu Empire · Four-Suit Playing Cards",
+    "title": "Emu Empire · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/emu-empire-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612977654"
+    "mpc_id": "162612977654",
+    "code": "DY19"
   },
   {
     "slug": "ex-can-spray-the-great-lid-off-four-suit",
     "series": "Ex, Can & Spray – The Great Lid Off",
-    "title": "Ex, Can & Spray – The Great Lid Off · Four-Suit Playing Cards",
+    "title": "Ex, Can & Spray – The Great Lid Off · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/ex-can-spray-the-great-lid-off-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612829508"
+    "mpc_id": "162612829508",
+    "code": "DY20"
   },
   {
     "slug": "figure-four-suit",
     "series": "FIGURE",
-    "title": "FIGURE · Four-Suit Playing Cards",
+    "title": "FIGURE · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/figure-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612336818"
+    "mpc_id": "162612336818",
+    "code": "DY21"
   },
   {
     "slug": "flipper-riot-four-suit",
     "series": "Flipper Riot",
-    "title": "Flipper Riot · Four-Suit Playing Cards",
+    "title": "Flipper Riot · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/flipper-riot-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612927168"
+    "mpc_id": "162612927168",
+    "code": "DY22"
   },
   {
     "slug": "hexfold-four-suit",
     "series": "Hexfold",
-    "title": "Hexfold · Four-Suit Playing Cards",
+    "title": "Hexfold · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/hexfold-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612199600"
+    "mpc_id": "162612199600",
+    "code": "DY23"
   },
   {
     "slug": "hope-despair-the-cruet-four-suit",
     "series": "Hope & Despair – The Cruet",
-    "title": "Hope & Despair – The Cruet · Four-Suit Playing Cards",
+    "title": "Hope & Despair – The Cruet · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/hope-despair-the-cruet-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612798259"
+    "mpc_id": "162612798259",
+    "code": "DY24"
   },
   {
     "slug": "hover-rancher-four-suit",
     "series": "Hover Rancher",
-    "title": "Hover Rancher · Four-Suit Playing Cards",
+    "title": "Hover Rancher · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/hover-rancher-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612050025"
+    "mpc_id": "162612050025",
+    "code": "DY25"
   },
   {
     "slug": "lastlight-battery-four-suit",
     "series": "Lastlight Battery",
-    "title": "Lastlight Battery · Four-Suit Playing Cards",
+    "title": "Lastlight Battery · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/lastlight-battery-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612603529"
+    "mpc_id": "162612603529",
+    "code": "DY26"
   },
   {
     "slug": "mana-four-suit",
     "series": "MANA",
-    "title": "MANA · Four-Suit Playing Cards",
+    "title": "MANA · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/mana-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612959002"
+    "mpc_id": "162612959002",
+    "code": "DY27"
   },
   {
     "slug": "mannequin-fighter-after-hours-four-suit",
     "series": "Mannequin Fighter – After Hours",
-    "title": "Mannequin Fighter – After Hours · Four-Suit Playing Cards",
+    "title": "Mannequin Fighter – After Hours · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/mannequin-fighter-after-hours-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612848493"
+    "mpc_id": "162612848493",
+    "code": "DY28"
   },
   {
     "slug": "midnight-loot-four-suit",
     "series": "Midnight Loot",
-    "title": "Midnight Loot · Four-Suit Playing Cards",
+    "title": "Midnight Loot · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/midnight-loot-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612663722"
+    "mpc_id": "162612663722",
+    "code": "DY29"
   },
   {
     "slug": "mikeyland-an-inked-odyssey-four-suit",
     "series": "Mikeyland – An Inked Odyssey",
-    "title": "Mikeyland – An Inked Odyssey · Four-Suit Playing Cards",
+    "title": "Mikeyland – An Inked Odyssey · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/mikeyland-an-inked-odyssey-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612272165"
+    "mpc_id": "162612272165",
+    "code": "DY30"
   },
   {
     "slug": "moly-bart-skid-the-lost-spring-four-suit",
     "series": "Moly, Bart & Skid – The Lost Spring",
-    "title": "Moly, Bart & Skid – The Lost Spring · Four-Suit Playing Cards",
+    "title": "Moly, Bart & Skid – The Lost Spring · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/moly-bart-skid-the-lost-spring-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612097808"
+    "mpc_id": "162612097808",
+    "code": "DY31"
   },
   {
     "slug": "moonlight-commons-four-suit",
     "series": "Moonlight Commons",
-    "title": "Moonlight Commons · Four-Suit Playing Cards",
+    "title": "Moonlight Commons · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/moonlight-commons-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612659699"
+    "mpc_id": "162612659699",
+    "code": "DY32"
   },
   {
     "slug": "odd-fixes-four-suit",
     "series": "Odd Fixes",
-    "title": "Odd Fixes · Four-Suit Playing Cards",
+    "title": "Odd Fixes · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/odd-fixes-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612968980"
+    "mpc_id": "162612968980",
+    "code": "DY33"
   },
   {
     "slug": "oddly-stacked-four-suit",
     "series": "Oddly Stacked",
-    "title": "Oddly Stacked · Four-Suit Playing Cards",
+    "title": "Oddly Stacked · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/oddly-stacked-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612964672"
+    "mpc_id": "162612964672",
+    "code": "DY34"
   },
   {
     "slug": "parcel-junction-four-suit",
     "series": "Parcel Junction",
-    "title": "Parcel Junction · Four-Suit Playing Cards",
+    "title": "Parcel Junction · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/parcel-junction-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612472733"
+    "mpc_id": "162612472733",
+    "code": "DY35"
   },
   {
     "slug": "penpals-battle-for-the-blank-four-suit",
     "series": "PenPals – Battle for the Blank",
-    "title": "PenPals – Battle for the Blank · Four-Suit Playing Cards",
+    "title": "PenPals – Battle for the Blank · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/penpals-battle-for-the-blank-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612136805"
+    "mpc_id": "162612136805",
+    "code": "DY36"
   },
   {
     "slug": "penpals-postcards-after-dark-four-suit",
     "series": "PenPals – Postcards After Dark",
-    "title": "PenPals – Postcards After Dark · Four-Suit Playing Cards",
+    "title": "PenPals – Postcards After Dark · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/penpals-postcards-after-dark-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612992153"
+    "mpc_id": "162612992153",
+    "code": "DY37"
   },
   {
     "slug": "pocket-bellworks-four-suit",
     "series": "Pocket Bellworks",
-    "title": "Pocket Bellworks · Four-Suit Playing Cards",
+    "title": "Pocket Bellworks · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/pocket-bellworks-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612619292"
+    "mpc_id": "162612619292",
+    "code": "DY38"
   },
   {
     "slug": "pocket-pandemonium-four-suit",
     "series": "Pocket Pandemonium",
-    "title": "Pocket Pandemonium · Four-Suit Playing Cards",
+    "title": "Pocket Pandemonium · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/pocket-pandemonium-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612834162"
+    "mpc_id": "162612834162",
+    "code": "DY39"
   },
   {
     "slug": "pocket-patch-four-suit",
     "series": "Pocket Patch",
-    "title": "Pocket Patch · Four-Suit Playing Cards",
+    "title": "Pocket Patch · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/pocket-patch-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612869994"
+    "mpc_id": "162612869994",
+    "code": "DY40"
   },
   {
     "slug": "punk-skeleton-the-last-nerve-four-suit",
     "series": "Punk Skeleton – The Last Nerve",
-    "title": "Punk Skeleton – The Last Nerve · Four-Suit Playing Cards",
+    "title": "Punk Skeleton – The Last Nerve · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/punk-skeleton-the-last-nerve-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612478794"
+    "mpc_id": "162612478794",
+    "code": "DY41"
   },
   {
     "slug": "rubberban-frenzy-four-suit",
     "series": "Rubberban Frenzy",
-    "title": "Rubberban Frenzy · Four-Suit Playing Cards",
+    "title": "Rubberban Frenzy · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/rubberban-frenzy-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612981977"
+    "mpc_id": "162612981977",
+    "code": "DY42"
   },
   {
     "slug": "schmuck-deluxe-four-suit",
     "series": "Schmuck Deluxe",
-    "title": "Schmuck Deluxe · Four-Suit Playing Cards",
+    "title": "Schmuck Deluxe · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/schmuck-deluxe-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612865730"
+    "mpc_id": "162612865730",
+    "code": "DY43"
   },
   {
     "slug": "sixfold-four-suit",
     "series": "Sixfold",
-    "title": "Sixfold · Four-Suit Playing Cards",
+    "title": "Sixfold · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/sixfold-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612674415"
+    "mpc_id": "162612674415",
+    "code": "DY44"
   },
   {
     "slug": "snowball-showdown-four-suit",
     "series": "Snowball Showdown",
-    "title": "Snowball Showdown · Four-Suit Playing Cards",
+    "title": "Snowball Showdown · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/snowball-showdown-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612799030"
+    "mpc_id": "162612799030",
+    "code": "DY45"
   },
   {
     "slug": "snowlight-four-suit",
     "series": "Snowlight",
-    "title": "Snowlight · Four-Suit Playing Cards",
+    "title": "Snowlight · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/snowlight-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612286290"
+    "mpc_id": "162612286290",
+    "code": "DY46"
   },
   {
     "slug": "splinter-fuse-break-the-plan-four-suit",
     "series": "Splinter & Fuse – Break The Plan",
-    "title": "Splinter & Fuse – Break The Plan · Four-Suit Playing Cards",
+    "title": "Splinter & Fuse – Break The Plan · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/splinter-fuse-break-the-plan-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612602251"
+    "mpc_id": "162612602251",
+    "code": "DY47"
   },
   {
     "slug": "squirrel-idle-tycoon-four-suit",
     "series": "Squirrel Idle Tycoon",
-    "title": "Squirrel Idle Tycoon · Four-Suit Playing Cards",
+    "title": "Squirrel Idle Tycoon · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/squirrel-idle-tycoon-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612779522"
+    "mpc_id": "162612779522",
+    "code": "DY48"
   },
   {
     "slug": "the-paper-arcade-four-suit",
     "series": "The Paper Arcade",
-    "title": "The Paper Arcade · Four-Suit Playing Cards",
+    "title": "The Paper Arcade · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/the-paper-arcade-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612939084"
+    "mpc_id": "162612939084",
+    "code": "DY49"
   },
   {
     "slug": "tidebreak-desktop-platformer-four-suit",
     "series": "Tidebreak Desktop Platformer",
-    "title": "Tidebreak Desktop Platformer · Four-Suit Playing Cards",
+    "title": "Tidebreak Desktop Platformer · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/tidebreak-desktop-platformer-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612159494"
+    "mpc_id": "162612159494",
+    "code": "DY50"
   },
   {
     "slug": "voxel-royale-four-suit",
     "series": "Voxel Royale",
-    "title": "Voxel Royale · Four-Suit Playing Cards",
+    "title": "Voxel Royale · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/voxel-royale-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612799417"
+    "mpc_id": "162612799417",
+    "code": "DY51"
   },
   {
     "slug": "wilderfront-elemental-rts-four-suit",
     "series": "Wilderfront Elemental RTS",
-    "title": "Wilderfront Elemental RTS · Four-Suit Playing Cards",
+    "title": "Wilderfront Elemental RTS · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/wilderfront-elemental-rts-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612931672"
+    "mpc_id": "162612931672",
+    "code": "DY52"
+  },
+  {
+    "slug": "xero-from-xero-to-xero-four-suit",
+    "shop": "",
+    "mpc_id": "162701736644",
+    "suits": 4,
+    "count": 54,
+    "jokers": 2,
+    "series": "Xero – From Xéro to Xero",
+    "title": "Xero – From Xéro to Xero · Full-Art Playing Cards",
+    "style": "Full-art preview",
+    "art": [
+      "back",
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
+    ],
+    "code": "DY53"
   },
   {
     "slug": "yeti-below-four-suit",
     "series": "Yeti Below",
-    "title": "Yeti Below · Four-Suit Playing Cards",
+    "title": "Yeti Below · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/yeti-below-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612147261"
+    "mpc_id": "162612147261",
+    "code": "DY54"
   },
   {
     "slug": "yeti-brawl-four-suit",
     "series": "Yeti Brawl",
-    "title": "Yeti Brawl · Four-Suit Playing Cards",
+    "title": "Yeti Brawl · Full-Art Playing Cards",
     "shop": "https://www.makeplayingcards.com/sell/marketplace/yeti-brawl-four-suit-playing-cards.html",
-    "style": "Four-suit deck",
+    "style": "Full-art preview",
     "count": 54,
     "suits": 4,
     "jokers": 2,
     "art": [
       "back",
-      "front"
+      "front",
+      "hearts",
+      "diamonds",
+      "clubs",
+      "joker"
     ],
-    "mpc_id": "162612505975"
+    "mpc_id": "162612505975",
+    "code": "DY55"
   },
   {
     "slug": "fivefold-blush-yeti",

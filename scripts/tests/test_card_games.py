@@ -68,7 +68,7 @@ class CardPages(unittest.TestCase):
         for url,item in cg.BY_URL.items():
             self.assertIn(url,catalog.links)
             page = Document(self.page(url))
-            self.assertEqual([link for link in page.links if link.startswith(cg.MERCHANT)],[item['shop']])
+            self.assertEqual([link for link in page.links if link.startswith(cg.MERCHANT)],[item['shop']] if item['shop'] else [])
             if 'suits' in item:
                 self.assertEqual(item['count'], 13*item['suits'] + item.get('jokers',0))
             else:
@@ -77,7 +77,7 @@ class CardPages(unittest.TestCase):
 
     def test_playing_deck_inventory(self):
         self.assertEqual(len(cg.MULTI_SUIT), 24)
-        self.assertEqual(len(cg.FOUR_SUIT), 54)
+        self.assertEqual(len(cg.FOUR_SUIT), 55)
         self.assertEqual(len({d['mpc_id'] for d in cg.FOUR_SUIT}), len(cg.FOUR_SUIT))
         self.assertEqual({d['suits'] for d in cg.DECKS}, set(range(4, 11)))
         catalog = self.page(cg.PATH)
@@ -87,7 +87,20 @@ class CardPages(unittest.TestCase):
         for deck in cg.FOUR_SUIT:
             with self.subTest(deck=deck['slug']):
                 self.assertEqual((deck['count'],deck['jokers']), (54,2))
-                self.assertTrue(deck['shop'].endswith('-four-suit-playing-cards.html'))
+                html = self.page(cg.url(deck))
+                self.assertEqual(len(cg.pictures(deck)), 6)
+                self.assertIn('Inside the deck', html)
+                if deck['style'] == 'Full-art preview':
+                    self.assertIn('coming soon', html)
+                    self.assertNotIn('Buy on MPC', html)
+                    if deck['shop']:
+                        self.assertIn('Original edition on MPC', html)
+                        self.assertTrue(deck['shop'].endswith('-four-suit-playing-cards.html'))
+                    else:
+                        self.assertEqual(deck['code'], 'DY53')
+                else:
+                    self.assertIn('Buy on MPC', html)
+                    self.assertIn('full-art-playing-cards',deck['shop'])
                 doc = Document(self.page(cg.url(deck)))
                 for image in cg.pictures(deck):
                     self.assertIn(image, doc.images)
