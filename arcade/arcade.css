@@ -125,7 +125,11 @@ body:has(.expanded){overflow:hidden}
 .aurora-frame #stage{box-shadow:0 0 0 3px var(--cyan),0 0 26px #b258ff}
 .reward{margin:24px auto;max-width:660px;text-align:center}
 .reward p{color:var(--muted);margin:8px 0}
-#commerce{margin-top:clamp(90px,12vw,165px)}
+.connection{margin:16px 0;padding:clamp(16px,3vw,28px);border:1px solid var(--border);border-radius:16px;background:var(--panel)}
+.connection h2{font-size:1.25rem;margin:0 0 8px}
+.connection p{color:var(--muted);line-height:1.55;margin:0 0 16px}
+.connection .tools{flex-wrap:wrap;gap:12px}
+#commerce{margin-top:clamp(150px,12vw,165px)}
 #commerce:empty{margin:0}
 @media(min-width:1520px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:1170px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wrap{width:93%}#hero{background-position:55% center}.categories button{padding-inline:13px}nav a{font-size:.875rem}}

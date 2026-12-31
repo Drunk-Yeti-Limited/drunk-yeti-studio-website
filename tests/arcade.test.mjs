@@ -96,19 +96,33 @@ test('Reward flow requires opt in and a grant from the active slot',()=>{
  doc['studio-ads-stopped']();assert.equal(offer.hidden,true);
 });
 const display=fs.readFileSync(path.join(root,'ads/studio-display.js'),'utf8');
-async function checkDisplay({unit,id,host='www.drunkyetistudio.com',showAds=true,visible=true,width=390,embedded=false,empty=true,blocked=false,changed=false,inspect=false}){
+async function checkDisplay({unit,id,host='www.drunkyetistudio.com',showAds=true,visible=true,width=390,embedded=false,empty=true,blocked=false,changed=false,inspect=false,revoke}){
  const promo={hidden:true};
  const ad={dataset:{studioAd:unit,gameId:id},parentElement:{getClientRects(){return visible?[{}]:[]}},querySelector(){return {id:'slot'}},style:{removeProperty(){}},hidden:true};
- let requested=false,slotPath='',target=null,listener=null,rendered=null;
+ let requested=false,slotPath='',target=null,listener=null,rendered=null,frameWindow,destroyed=0;
  const slot={addService(){return this},setConfig(config){target=config.targeting.arcade_game}};
  const tag={cmd:[],setConfig(){},pubads(){return {setPrivacySettings(){},addEventListener(name,f){rendered=f}}},defineSlot(name){slotPath=name;return slot},enableServices(){},display(){requested=true}};
  const doc={querySelector(q){return q==='[data-studio-promo]'?promo:ad},querySelectorAll(){return []},documentElement:{clientWidth:width,dataset:{}},createElement(){return {contentWindow:{},remove(){}}},dispatchEvent(){},
   body:{appendChild(frame){listener({source:{},origin:'https://example.com',data:{type:'drunk-yeti:ad-entitlement',showAds:true}});listener({source:frame.contentWindow,origin:'https://www.drunkyetistudio.com',data:{type:'drunk-yeti:ad-entitlement',showAds}})}},head:{appendChild(script){if(blocked)script.onerror()}}};
  const win={top:embedded?{}:undefined,googletag:tag,addEventListener(n,f){if(n==='message')listener=f;else this[n]=f},removeEventListener(){}};
+ const addFrame=doc.body.appendChild;
+ doc.body.appendChild=frame=>{frameWindow=frame.contentWindow;addFrame(frame);};
+ tag.destroySlots=slots=>{assert.equal(slots[0],slot);destroyed++;};
  vm.runInNewContext(display,{document:doc,window:win,setTimeout(){},clearTimeout(){},Event,location:{hostname:host,pathname:'/arcade/'}});
  await new Promise(r=>setImmediate(r));
  for(const cb of tag.cmd)cb();
  if(rendered)rendered({slot,isEmpty:empty});
+ if(revoke){
+    const denied={origin:'https://www.drunkyetistudio.com',source:frameWindow,data:{type:'drunk-yeti:ad-entitlement',showAds:false}};
+    listener({...denied,source:{}});
+    listener({...denied,origin:'https://example.com'});
+    assert.equal(destroyed,0);
+    if(revoke==='account')listener(denied);
+    else win['studio-ads-revoke']();
+    assert.equal(destroyed,1);
+    rendered({slot,isEmpty:false});
+    rendered({slot,isEmpty:true});
+ }
  if(changed){
    win.storage({key:'sb-studio-auth-token'});
    rendered?.({slot,isEmpty:empty});
@@ -116,6 +130,21 @@ async function checkDisplay({unit,id,host='www.drunkyetistudio.com',showAds=true
  if(inspect)return {promo:!promo.hidden,ad:!ad.hidden,allowed:doc.documentElement.dataset.studioAds==='allowed'};
  return {target,slotPath,requested,collapsed:ad.hidden};
 }
+test('Account changes and empty searches retire the display slot and the reward permission',async()=>{
+ for(const revoke of ['account','empty']) {
+   const result=await checkDisplay({unit:'arcade_play',id:'xero',inspect:true,revoke,empty:false});
+   assert.deepEqual(result,{promo:false,ad:false,allowed:false});
+ }
+});
+test('Mothlight links use one compact reporting ID and malformed creator keys never request inventory',async()=>{
+ const slug='creator-0282a157-e5b2-47e7-947c-87c4ba3cb95c';
+ const compact='creator-0282a157e5b247e7947c87c4ba3cb95c';
+ for(const id of [slug,compact])assert.equal((await checkDisplay({unit:'arcade_play',id})).target,compact);
+ for(const id of [undefined,'creator','creator-00000',slug+'a','bad key'])assert.equal((await checkDisplay({unit:'arcade_play',id})).requested,false);
+ assert.equal((await checkDisplay({unit:'websocket_lobby'})).requested,false);
+ const guide=fs.readFileSync(path.join(root,'play/websocket/index.html'),'utf8');
+ assert.ok(guide.includes('data-studio-ad="studio_content"')&&!guide.includes('websocket_lobby'));
+});
 test('Membership offer only follows a confirmed empty display request, and stale callbacks stay hidden',async()=>{
  const run=opts=>checkDisplay({unit:'arcade_play',id:'xero',inspect:true,...opts});
  assert.deepEqual(await run({}),{promo:true,ad:false,allowed:true});

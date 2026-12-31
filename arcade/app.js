@@ -152,6 +152,9 @@ function draw(){
   for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.category===filters.category));
   gameGrid($('#grid'),matches);
   $('#empty').hidden=matches.length!==0;
+  // Do not monetize a no-results screen or refresh inventory on every keystroke.
+  $('#commerce').hidden=!matches.length;
+  if(!matches.length)window.dispatchEvent(new Event('studio-ads-revoke'));
   const narrowing=narrowed()||filters.touch;
   $('#reset-search').hidden=!narrowing;
   $('#empty h3').textContent=narrowing?'No matching games':'No games here yet';
@@ -210,7 +213,7 @@ function backLink(){
 async function ads(g) {
   if(window.top!==window.self || view || (key&&!g))return;
   await profile;
-  if(state.paused || state.unavailable || !state.persistent)return;
+  if(state.paused || state.unavailable || !state.persistent || (!g && !matches.length))return;
   const slot=g?'arcade_play':'arcade_catalog';
   const reward=g && !g.community;
   // Keep the original catalog ID for links and account data. Ad Manager uses a compact UUID.
@@ -227,7 +230,7 @@ async function ads(g) {
       <a class="ghost" href="/account/#frostpass" target="_blank" rel="noopener">View benefits ↗</a>
     </aside>`;
   for(const src of ['studio-display.js',...(reward?['oracle-reward.js']:[])]){
-    const script=document.createElement('script');script.src='/ads/'+src+'?v=arcade-3';document.head.append(script);
+    const script=document.createElement('script');script.src='/ads/'+src+'?v=arcade-4';document.head.append(script);
   }
 }
 function playerStats(){
@@ -344,6 +347,23 @@ function setupStage(g) {
   paint();frame.src=g.src;
   profile.then(()=>track(g,frame));
 }
+async function checkLobby(g){
+  const notice=$('#connection');
+  const retry=$('#retry-connection');
+  retry.disabled=true;
+  try {
+    // Probe only the selected studio host. An opaque response proves connectivity,
+    // not a working game session. Leave the real player and any match untouched.
+    await fetch(g.lobby||g.src,{method:'HEAD',mode:'no-cors',credentials:'omit',
+      referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(8500)});
+  } catch {
+    notice.hidden=false;
+    retry.disabled=false;
+    return;
+  }
+  notice.hidden=true;
+  if(!g.lobby)void ads(g);
+}
 function showPlayer(g){
   const player=$('#player');player.hidden=false;
   if(!g||!compatible(g,mobile)||filters.touch&&!compatible(g,true)){
@@ -357,6 +377,12 @@ function showPlayer(g){
     <div class="tools push"><button data-action="favorite" data-id="${g.id}">${icon('heart')} Favorite</button>
     <button data-action="liked" data-id="${g.id}">${icon('like')} <span id="like-count">Like</span></button>
     <button id="share">${icon('share')} Copy link</button></div></div>
+    ${g.edition==='Online'?`<section id="connection" class="connection" role="status" hidden>
+      <h2>Having trouble connecting?</h2>
+      <p>We couldn’t reach the ${esc(g.title)} server from this browser. Checking again won’t restart your game.</p>
+      <div class="tools"><button type="button" id="retry-connection">Check again</button>
+      <a class="primary" href="/arcade/?game=comet-kettle">Play Comet Kettle</a>
+      <a class="text" href="/play/websocket/">Controls and connection help</a></div></section>`:''}
     <div id="stage"><iframe title="${esc(g.title)}" allowfullscreen allow="fullscreen; gamepad; autoplay"
     ${g.community?'sandbox="allow-scripts allow-pointer-lock" referrerpolicy="no-referrer"':''}></iframe>
     <div class="stagebar"><small>Click or tap the game to play</small>
@@ -375,7 +401,10 @@ function showPlayer(g){
   gameGrid($('#related'),deviceList().filter(i=>i.id!==g.id).sort((a,b)=>relevance(b)-relevance(a)).slice(0,mobile?4:5));
   setupStage(g);refreshPlayer();
   // The standalone lobby runs the existing Frostpass check before its own ad request.
-  if(!g.lobby)ads(g);
+  if(g.edition==='Online'){
+    $('#retry-connection').onclick=()=>checkLobby(g);
+    void checkLobby(g);
+  }else if(!g.lobby)ads(g);
 }
 async function mutate(action,id,value){
   await profile;
