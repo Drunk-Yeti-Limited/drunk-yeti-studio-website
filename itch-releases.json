@@ -42,5 +42,11 @@
     "host": "drunkyetistudio.itch.io",
     "slug": "wispwild-godot-arena-survival-kit",
     "channels": []
+  },
+  "studio-starloom-toastbell-godot-4-kits": {
+    "title": "Starloom & Toastbell – Godot 4 Deckbuilder + Café Kits",
+    "host": "drunkyetistudio.itch.io",
+    "slug": "starloom-toastbell-godot-4-kits",
+    "channels": []
   }
 }

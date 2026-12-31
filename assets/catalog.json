@@ -309,6 +309,17 @@
     "frostpassCheck": "verified"
   },
   {
+    "title": "Starloom & Toastbell – Godot 4 Deckbuilder + Café Kits",
+    "url": "https://drunkyetistudio.itch.io/starloom-toastbell-godot-4-kits",
+    "image": "./assets/covers/studio--starloom-toastbell-godot-4-kits.webp",
+    "description": "Build a deckbuilder and run a café with two playable Godot kits, GDScript, animated sprites, GLBs and music.",
+    "category": "Assets",
+    "browser": false,
+    "coverSource": "https://img.itch.zone/aW1nLzM1NTk1MTMwLnBuZw==/315x250%23c/7qrd%2B0.png",
+    "frostpass": false,
+    "frostpassCheck": "verified"
+  },
+  {
     "title": "New Years Midnight Top-Down Asset Pack",
     "url": "https://drunkyeti.itch.io/new-years-midnight-top-down-asset-packk",
     "image": "./assets/covers/new-years-midnight-top-down-asset-packk.webp",
