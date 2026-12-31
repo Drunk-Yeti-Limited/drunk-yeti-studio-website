@@ -32,6 +32,11 @@ ARCADE_PREVIEWS = (
 
 
 ARCADE_PLACES = {
+    'yeti-below': 95397473813893,
+    'parcel-junction': 72967362684229,
+    'bubble-buddies': 81538162581230,
+    'comet-kettle': 81195313450629,
+    'pocket-patch': 117795957643912,
     'oddly-stacked': 129200890730657,
     'chainfall': 112336864660901,
     'a-rockets-intensity-classic': 75227648151700,
