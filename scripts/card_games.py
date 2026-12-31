@@ -24,6 +24,8 @@ PRODUCTS = json.loads((ROOT / ARENA[1:] / 'products.json').read_text())
 BY_URL = {PATH + g['slug'] + '/': g for g in CATALOG}
 GAMES = [g for g in CATALOG if 'suits' not in g]
 DECKS = [g for g in CATALOG if 'suits' in g]
+FOUR_SUIT = [g for g in DECKS if g['suits'] == 4]
+MULTI_SUIT = [g for g in DECKS if g['suits'] > 4]
 CSS = f'<link rel="stylesheet" href="{PATH}cards.css">'
 JS = f'<script defer src="{PATH}cards.js"></script>'
 MATCH = PATH + 'match-point-rc4/'
@@ -42,7 +44,7 @@ def url(g):
 
 
 def pictures(g):
-    if 'suits' in g:
+    if g.get('suits', 0) > 4:
         return [PATH + g['art'][0]]
     return [url(g) + side + '.webp' for side in g['art']]
 
@@ -52,6 +54,11 @@ def validate():
     for g in CATALOG:
         assert re.fullmatch('[a-z0-9-]+', g['slug'])
         assert re.fullmatch(re.escape(MERCHANT) + r'[a-z0-9-]+\.html', g['shop'])
+        if 'suits' in g:
+            assert g['count'] == 13 * g['suits'] + g.get('jokers', 0)
+        if g.get('suits') == 4:
+            assert g['jokers'] == 2 and g['art'] == ['back', 'front']
+            assert re.fullmatch(r'\d{12}', g['mpc_id'])
         for asset in pictures(g) + ([] if 'suits' in g else [url(g) + 'rules.pdf']):
             assert (ROOT / asset[1:]).is_file(), asset
     assert set(INSERTS) == {g['slug'] for g in GAMES}
@@ -71,6 +78,9 @@ def validate():
 def pitch(g):
     if 'suits' not in g:
         return g['pitch']
+    if g['suits'] == 4:
+        return (f"A poker-size deck featuring {g['series']} artwork on the faces and backs. "
+                "Each suit runs from ace to king, with two jokers for games that use them.")
     return (f"{g['count']} poker-size cards in {g['suits']} full suits, each running from ace to king. "
             + EDITIONS[g['style']])
 
@@ -87,6 +97,8 @@ def players(g):
 
 
 def terms(g):
+    if g.get('suits') == 4:
+        return g['series'] + ' tabletop printed MPC standard playing cards four suits 4 suits 52 cards 54 cards 2 jokers'
     standard = ' standard deck 52 cards' if g.get('standard') else ''
     return ' '.join([g['series'], g['style'], g.get('mode', ''), 'tabletop printed MPC',
         'playing cards multi-suit deck' if 'suits' in g else 'card game rules',
@@ -125,18 +137,19 @@ def gateway():
 
 def tile(g, n):
     isdeck = 'suits' in g
+    simple = g.get('suits', 0) > 4
     label = g['style'] if isdeck else g['series']
     title = g['series'] if isdeck else g['title']
     meta = str(g['suits']) + ' suits' if isdeck else g['players'] + ' players'
     kind = 'Playing decks' if isdeck else g['mode']
     if g.get('standard'):
         kind += '|Standard deck'
-    imgs = ''.join(f'<img alt="" src="{img}"' + (' loading="lazy"' if n > 3 else '') + '>'
+    imgs = ''.join(f'<img alt="" src="{img}"' + (' loading="lazy"' if n > 3 or g.get('suits') == 4 else '') + '>'
                    for img in pictures(g))
     return f"""<li data-item data-category="{kind}" data-seats="{'|'.join(players(g))}"
     data-suits="{g.get('suits','')}" data-search="{e(terms(g))}">
     <a href="{url(g)}" class="cg-tile">
-      <div class="cg-art {PALETTES[n % 5]} {'cg-deck' if isdeck else ''}">{imgs}</div>
+      <div class="cg-art {PALETTES[n % 5]} {'cg-deck' if simple else ''}">{imgs}</div>
       <div class="cg-caption"><small>{e(label)}</small><strong>{e(title)} →</strong>
       <span>{meta} · {g['count']} cards</span></div>
     </a></li>"""
@@ -149,16 +162,18 @@ def collection():
         ('suits','Suits','Any deck', sorted({g['suits'] for g in DECKS}))],len(CATALOG),'editions')
     groups = ''
     featured = sorted(GAMES, key=lambda game: not game.get('standard'))
-    for group, title, id in [(featured,'Card games','games'),(DECKS,'Multi-suit playing decks','decks')]:
+    for group, title, id in [(featured,'Card games','games'), (FOUR_SUIT,'Four-suit playing decks','four-suit'),
+                             (MULTI_SUIT,'Multi-suit playing decks','decks')]:
         groups += f'<section class="wide cg-group" id="{id}"><h2>{title}</h2><ul class="cg-grid">'
         groups += ''.join(tile(g,n) for n,g in enumerate(group)) + '</ul></section>'
     return f"""{toys.nav().replace('/tabletop/#card-games', PATH)}
     <section class="cg-lead wide"><div><small>Drunk Yeti Studio · Physical editions</small>
     <h1>Card games &amp; decks</h1>
-    <p>All {len(GAMES)} illustrated games include printed rules. Have a regular deck at home? Choose <b>Standard deck</b> under Type for {sum(1 for g in featured if g.get('standard'))} games you can play with 52 cards.</p>
-    <div class="cg-links"><a href="#games">{len(GAMES)} games ↓</a><a href="#decks">{len(DECKS)} decks ↓</a>
+    <p>Pick an illustrated game with printed rules, a themed deck with two jokers or a deck with up to ten suits. Choose <b>Standard deck</b> under Type to find games you can play with 52 cards.</p>
+    <div class="cg-links"><a href="#games">{len(GAMES)} games ↓</a><a href="#four-suit">{len(FOUR_SUIT)} four-suit decks ↓</a>
+    <a href="#decks">{len(MULTI_SUIT)} multi-suit decks ↓</a>
     <a href="{RIFT}">Riftbreak →</a><a href="{ARENA}">AR3NA starters &amp; boosters →</a></div></div>
-    {fan([pictures(featured[2])[0],pictures(featured[0])[0],pictures(featured[1])[0]])}</section>
+    {fan([pictures(FOUR_SUIT[0])[1],pictures(FOUR_SUIT[-1])[0],pictures(featured[0])[0]])}</section>
     {controls}{groups}"""
 
 
@@ -195,9 +210,23 @@ def rule_cards(g):
 
 def detail(g):
     deck = 'suits' in g
+    four = g.get('suits') == 4
+    anchor = 'four-suit' if four else 'decks' if deck else 'games'
     heading = g['title']
     meta = [str(g['count'])+' cards']
-    if deck:
+    if four:
+        heading = g['series']
+        meta += ['4 suits', '2 jokers']
+        label = 'Four-suit playing cards'
+        intro = 'Play with a standard deck'
+        copy = ('Set the jokers aside to play with 52 cards. Pick a game below and open its rules. '
+                'You can use this deck for each one.')
+        choices = [x for x in GAMES if x.get('standard')]
+        offset = FOUR_SUIT.index(g)
+        related = [choices[(offset + i) % len(choices)] for i in range(3)]
+        more = 'Games to try with this deck'
+        action = '<a href="#play">Find a game ↓</a>'
+    elif deck:
         meta += [str(g['suits'])+' suits', '13 ranks per suit']
         label = 'Multi-suit playing cards'
         intro = 'Choose a deck for your table'
@@ -234,18 +263,18 @@ def detail(g):
         copy += (f'</p><p>Looking for the collectible set? <a href="{ARENA}">Browse AR3NA Three Lanes</a>. '
                  'Match Point is a standalone game with 108 play cards.')
     art = ''.join(f'<a href="{img}"><img src="{img}" alt="{e(heading)} — {side}"></a>'
-                  for img,side in zip(pictures(g),['ace preview'] if deck else g['art']))
-    return f"""<div class="cg-links"><a href="{PATH}#{'decks' if deck else 'games'}">← All {'playing decks' if deck else 'games'}</a>
+                  for img,side in zip(pictures(g),['back', 'ace of spades'] if four else ['ace preview'] if deck else g['art']))
+    return f"""<div class="cg-links"><a href="{PATH}#{anchor}">← All {'four-suit decks' if four else 'playing decks' if deck else 'games'}</a>
     <a href="/tabletop/">Tabletop &amp; toys</a></div>
     <section class="cg-product wide">
-    <div class="cg-display {'cg-deck' if deck else ''}">{art}</div>
+    <div class="cg-display {'cg-deck' if deck and not four else ''}">{art}</div>
     <div class="cg-info"><small>{e(label)}</small><h1>{e(heading)}</h1>
     <div class="cg-facts">{''.join('<span>'+e(s)+'</span>' for s in meta)}</div>
     <p>{e(pitch(g))}</p><div class="cg-links">
     <a class="button ink" href="{g['shop']}" rel="noopener noreferrer" target="_blank">Buy on MPC ↗</a>{action}</div>
     <p class="cg-note">{note}</p></div></section>
-    <section class="cg-start"><h2>{intro}</h2><p>{copy}</p></section>
-    {rule_cards(g) if not deck else ""}
+    <section class="cg-start"{' id="play"' if four else ''}><h2>{intro}</h2><p>{copy}</p></section>
+{("    " + rule_cards(g)) if not deck else ""}
     <section class="wide"><h2>{more}</h2><ul class="cg-grid cg-three">
     {''.join(tile(x,i) for i,x in enumerate(related))}</ul></section>"""
 
@@ -367,7 +396,7 @@ def build(page, write, manifest):
         out = out.replace('</head>', toys.CSS + assets + '</head>')
         write(path[1:]+'index.html',out)
         urls.append(path)
-    emit(PATH,'Card games & decks','Browse physical games and multi-suit playing decks by player count, suit count or style. Read rules and shop each edition.',
+    emit(PATH,'Card games & decks','Shop illustrated games, themed four-suit playing cards and decks with five to ten suits. Filter by players or suits and read the rules.',
          collection(),pictures(GAMES[0])[0],entries=[(g['title'],url(g)) for g in CATALOG])
     for g in CATALOG:
         title = g['title'] + ('' if 'suits' in g else ' — ' + g['series'])

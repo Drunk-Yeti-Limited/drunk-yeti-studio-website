@@ -70,10 +70,31 @@ class CardPages(unittest.TestCase):
             page = Document(self.page(url))
             self.assertEqual([link for link in page.links if link.startswith(cg.MERCHANT)],[item['shop']])
             if 'suits' in item:
-                self.assertEqual(item['count'],13*item['suits'])
+                self.assertEqual(item['count'], 13*item['suits'] + item.get('jokers',0))
             else:
                 self.assertIn(url+'rules.pdf',page.links)
         self.assertNotIn('3',cg.players(cg.BY_URL[cg.MATCH]))
+
+    def test_playing_deck_inventory(self):
+        self.assertEqual(len(cg.MULTI_SUIT), 24)
+        self.assertEqual(len(cg.FOUR_SUIT), 54)
+        self.assertEqual(len({d['mpc_id'] for d in cg.FOUR_SUIT}), len(cg.FOUR_SUIT))
+        self.assertEqual({d['suits'] for d in cg.DECKS}, set(range(4, 11)))
+        catalog = self.page(cg.PATH)
+        self.assertIn('href="#four-suit"', catalog)
+        self.assertIn('value="4">4</option>', catalog)
+        self.assertEqual(catalog.count('data-suits="4"'), len(cg.FOUR_SUIT))
+        for deck in cg.FOUR_SUIT:
+            with self.subTest(deck=deck['slug']):
+                self.assertEqual((deck['count'],deck['jokers']), (54,2))
+                self.assertTrue(deck['shop'].endswith('-four-suit-playing-cards.html'))
+                doc = Document(self.page(cg.url(deck)))
+                for image in cg.pictures(deck):
+                    self.assertIn(image, doc.images)
+                self.assertIn(cg.PATH+'#four-suit', doc.links)
+                picks = [cg.BY_URL[href] for href in doc.links if href in cg.BY_URL]
+                self.assertEqual(len(picks), 3)
+                self.assertTrue(all(g.get('standard') for g in picks))
 
     def test_gallery(self):
         gallery = Document(self.page(cg.ARENA))
