@@ -32,6 +32,15 @@ export function pickNext(matches,mine,random=Math.random) {
   const byDate=matches.slice().sort((a,b)=>Date.parse(mine[a.id].last_played)-Date.parse(mine[b.id].last_played));
   return byDate[Math.floor(random()*(byDate.length-1))];
 }
+// The studio and approved creator editions ship the same Mothlight WASM.
+// Keep both URLs and their library records intact. Never merge games by title.
+const mothStudio='mothlight-commons';
+const mothCreator='creator-0282a157-e5b2-47e7-947c-87c4ba3cb95c';
+export function reportingId(game) {
+  if(!game)return;
+  const id=game.id===mothStudio?mothCreator:game.id;
+  return id.startsWith('creator-')?'creator-'+id.slice(8).replaceAll('-',''):id;
+}
 export function selectGames(games, mobile, {category='', search='', view='', order='', touch=false, fresh=false, edition='', local=false}, mine={}, votes={}) {
   const terms = words(search).split(' ');
   const matches = games.filter(g => {
@@ -39,6 +48,7 @@ export function selectGames(games, mobile, {category='', search='', view='', ord
     if (!editionMatches(g,edition) || (local && !localMultiplayer(g))) return false;
     const row = mine[g.id];
     if(fresh && row?.plays)return false;
+    if(fresh && (g.id===mothStudio || g.id===mothCreator) && (mine[mothStudio]?.plays || mine[mothCreator]?.plays))return false;
     if (view==='favorites' && !row?.favorite || view==='liked' && !row?.liked ||
       view==='recent' && !row?.plays || view==='rated' && !row?.rating) return false;
     if (category && category!=='All' && category!==g.genre && category!==g.edition &&
@@ -47,6 +57,15 @@ export function selectGames(games, mobile, {category='', search='', view='', ord
       g.desktop?'desktop':'',g.edition==='Online'?'multiplayer websocket':'',isRetro(g)?'retro':''].join(' '));
     return terms.every(t=>hay.includes(t));
   });
+  const studio=matches.findIndex(g=>g.id===mothStudio);
+  const creator=matches.findIndex(g=>g.id===mothCreator);
+  if(studio!==-1 && creator!==-1) {
+    // A saved legacy entry must still open the version the player recognizes.
+    const a=mine[mothStudio]||{},b=mine[mothCreator]||{};
+    const preferCreator=view!=='recent' && !!a.favorite!==!!b.favorite ? !!b.favorite :
+      (Date.parse(b.last_played)||0)>(Date.parse(a.last_played)||0);
+    matches.splice(preferCreator?studio:creator,1);
+  }
   const score = g => ({
     recent: Date.parse(mine[g.id]?.last_played)||0,
     likes: votes[g.id]?.likes||0,

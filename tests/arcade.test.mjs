@@ -7,7 +7,25 @@ import path from 'node:path';
 const root=path.resolve(process.argv[2]||process.env.STUDIO_ROOT||'.');
 const load=p=>import(pathToFileURL(path.join(root,'arcade',p)));
 const {games}=await load('games.js');
-const {selectGames,guestChange,onPhone,publicGame,compatible,duration,pickNext}=await load('core.js');
+const {selectGames,guestChange,onPhone,publicGame,compatible,duration,pickNext,reportingId}=await load('core.js');
+test('Identical Mothlight editions have one result and one reporting ID without changing saved game URLs',()=>{
+ const original=games.find(g=>g.id==='mothlight-commons');
+ const pilot={...original,id:'creator-0282a157-e5b2-47e7-947c-87c4ba3cb95c',edition:'Community',genre:'Community',community:true};
+ const library={[pilot.id]:{favorite:true,plays:2,last_played:'2026-12-27'}};
+ for(const mobile of [false,true]){
+   const pick=(filters={},mine={})=>selectGames([...games,pilot],mobile,{search:'mothlight',...filters},mine).map(g=>g.id);
+   assert.deepEqual(pick(),[original.id]);
+   assert.deepEqual(pick({category:'Community'}),[pilot.id]);
+   assert.deepEqual(pick({edition:'Genesis'}),[original.id]);
+   assert.deepEqual(pick({view:'favorites'},library),[pilot.id]);
+   assert.deepEqual(pick({},library),[pilot.id]);
+   assert.deepEqual(pick({fresh:true},library),[]);
+   assert.equal(selectGames([original,{...pilot,id:'creator-01234567-abcd-abcd-abcd-123456789abc'}],mobile,{}).length,2);
+ }
+ assert.equal(reportingId(original),reportingId(pilot));
+ assert.equal(reportingId(pilot),'creator-0282a157e5b247e7947c87c4ba3cb95c');
+ assert.equal(reportingId(games[0]),games[0].id);
+});
 const rows=Object.fromEntries(games.map(g=>[g.id,{favorite:true,rating:4,liked:true,plays:1,seconds:12}]));
 test('Every game has a distinct route, device setting and accounting key',()=>{
  assert.equal(games.length,69);assert.equal(new Set(games.map(g=>g.id)).size,69);

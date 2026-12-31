@@ -1,6 +1,6 @@
 import {spotlight} from './spotlight.js?v=10';
 import {games} from './games.js?v=10';
-import {selectGames,onPhone,compatible,duration,pickNext,localMultiplayer} from './core.js?v=10';
+import {selectGames,onPhone,compatible,duration,pickNext,localMultiplayer,reportingId} from './core.js?v=13';
 import {icon} from './icons.js';
 import {state,initialize,community,loadVotes,change} from './store.js?v=10';
 const $=sel=>document.querySelector(sel);
@@ -217,8 +217,8 @@ async function ads(g) {
   const slot=g?'arcade_play':'arcade_catalog';
   const reward=g && !g.community;
   // Keep the original catalog ID for links and account data. Ad Manager uses a compact UUID.
-  const reportingID=g?.community?'creator-'+g.id.slice('creator-'.length).replaceAll('-',''):g?.id;
-  $('#commerce').innerHTML=(reward?`<section class="reward" data-oracle-reward data-game-id="${g.id}" hidden>
+  const reportingID=reportingId(g);
+  $('#commerce').innerHTML=(reward?`<section class="reward" data-oracle-reward data-game-id="${reportingID}" hidden>
     <strong>Aurora frame</strong><p>Watch an optional ad to unlock a glowing game frame for this visit.</p>
     <button data-load-reward>Check availability</button><button data-watch-reward hidden>Watch ad</button>
     <button data-cancel-reward hidden>Cancel</button><p role="status"></p></section>`:'')+
@@ -398,7 +398,7 @@ function showPlayer(g){
     <button id="unrate" data-star="0" hidden>Clear</button></div><p id="rating-note"></p></div></section>
     <h2>More to play</h2><div id="related" class="grid" style="margin-top:18px"></div>`;
   const relevance=i=>Number(i.genre===g.genre)+2*Number(i.edition===g.edition&&g.edition==='Online');
-  gameGrid($('#related'),deviceList().filter(i=>i.id!==g.id).sort((a,b)=>relevance(b)-relevance(a)).slice(0,mobile?4:5));
+  gameGrid($('#related'),deviceList().filter(i=>reportingId(i)!==reportingId(g)).sort((a,b)=>relevance(b)-relevance(a)).slice(0,mobile?4:5));
   setupStage(g);refreshPlayer();
   // The standalone lobby runs the existing Frostpass check before its own ad request.
   if(g.edition==='Online'){
