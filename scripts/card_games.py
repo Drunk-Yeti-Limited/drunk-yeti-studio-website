@@ -7,6 +7,7 @@ import io
 import json
 import os
 import illustrated_mpc
+import full_art_mpc
 from pathlib import Path
 import re
 import toys
@@ -225,7 +226,7 @@ def detail(g):
         copy = ('Set the jokers aside to play with 52 cards. Pick a game below and open its rules. '
                 'You can use this deck for each one.')
         choices = [x for x in GAMES if x.get('standard')]
-        offset = FOUR_SUIT.index(g)
+        offset = next(i for i, deck in enumerate(FOUR_SUIT) if deck['code'] == g['code'])
         related = [choices[(offset + i) % len(choices)] for i in range(3)]
         more = 'Games to try with this deck'
         action = '<a href="#play">Find a game ↓</a>'
@@ -388,7 +389,9 @@ def build(page, write, manifest):
     validate()
     # Keep offline builds deterministic. Only the existing catalog refresh checks MPC.
     if os.getenv('GITHUB_WORKFLOW') == 'Daily website content refresh':
-        if illustrated_mpc.activate(GAMES):
+        changed = illustrated_mpc.activate(GAMES)
+        changed += full_art_mpc.activate(FOUR_SUIT)
+        if changed:
             validate()
             write(PATH[1:] + 'catalog.json', json.dumps(CATALOG, ensure_ascii=False, indent=2) + '\n')
     urls = []
