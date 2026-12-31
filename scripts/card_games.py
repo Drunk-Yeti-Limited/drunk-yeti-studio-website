@@ -57,7 +57,7 @@ def validate():
     assert set(INSERTS) == {g['slug'] for g in GAMES}
     for g in GAMES:
         info = INSERTS[g['slug']]
-        assert len(info['sides']) == (36 if url(g) == MATCH else 6)
+        assert len(info['sides']) == (36 if url(g) == MATCH else 2 if g.get('standard') else 6)
         assert len(info['samples']) == 2
         for name in ('rule-cards.pdf','rules-1a.webp','sample-2.webp','sample-3.webp'):
             assert (ROOT / url(g)[1:] / name).is_file(), name
@@ -78,6 +78,8 @@ def pitch(g):
 def players(g):
     if 'suits' in g:
         return []
+    if g['players'].isdigit():
+        return [g['players']]
     if ' or ' in g['players']:
         return g['players'].split(' or ')
     lo, hi = map(int, g['players'].split('–'))
@@ -85,10 +87,11 @@ def players(g):
 
 
 def terms(g):
+    standard = ' standard deck 52 cards' if g.get('standard') else ''
     return ' '.join([g['series'], g['style'], g.get('mode', ''), 'tabletop printed MPC',
         'playing cards multi-suit deck' if 'suits' in g else 'card game rules',
         'solo' if '1' in players(g) else '', 'co-op coop' if g.get('mode') == 'Cooperative' else '',
-        'arena sports soccer' if url(g) == MATCH else '', *[p+' players' for p in players(g)]])
+        'arena sports soccer' if url(g) == MATCH else '', *[p+' players' for p in players(g)]]) + standard
 
 
 def options(values):
@@ -126,6 +129,8 @@ def tile(g, n):
     title = g['series'] if isdeck else g['title']
     meta = str(g['suits']) + ' suits' if isdeck else g['players'] + ' players'
     kind = 'Playing decks' if isdeck else g['mode']
+    if g.get('standard'):
+        kind += '|Standard deck'
     imgs = ''.join(f'<img alt="" src="{img}"' + (' loading="lazy"' if n > 3 else '') + '>'
                    for img in pictures(g))
     return f"""<li data-item data-category="{kind}" data-seats="{'|'.join(players(g))}"
@@ -139,26 +144,33 @@ def tile(g, n):
 
 def collection():
     controls = filters('Game, world or style', [
-        ('category','Type','All types',['Cooperative','Competitive','Playing decks']),
+        ('category','Type','All types',['Cooperative','Competitive','Standard deck','Playing decks']),
         ('seats','Players','Any group',[1,2,3,4,5]),
         ('suits','Suits','Any deck', sorted({g['suits'] for g in DECKS}))],len(CATALOG),'editions')
     groups = ''
-    for group, title, id in [(GAMES,'Card games','games'),(DECKS,'Multi-suit playing decks','decks')]:
+    featured = sorted(GAMES, key=lambda game: not game.get('standard'))
+    for group, title, id in [(featured,'Card games','games'),(DECKS,'Multi-suit playing decks','decks')]:
         groups += f'<section class="wide cg-group" id="{id}"><h2>{title}</h2><ul class="cg-grid">'
         groups += ''.join(tile(g,n) for n,g in enumerate(group)) + '</ul></section>'
     return f"""{toys.nav().replace('/tabletop/#card-games', PATH)}
     <section class="cg-lead wide"><div><small>Drunk Yeti Studio · Physical editions</small>
     <h1>Card games &amp; decks</h1>
-    <p>All 20 illustrated games come with double-sided rules cards. Choose a game to see the cards, print the rules or buy a deck on MPC.</p>
+    <p>All {len(GAMES)} illustrated games include printed rules. Have a regular deck at home? Choose <b>Standard deck</b> under Type for {sum(1 for g in featured if g.get('standard'))} games you can play with 52 cards.</p>
     <div class="cg-links"><a href="#games">{len(GAMES)} games ↓</a><a href="#decks">{len(DECKS)} decks ↓</a>
     <a href="{RIFT}">Riftbreak →</a><a href="{ARENA}">AR3NA starters &amp; boosters →</a></div></div>
-    {fan([pictures(GAMES[2])[0],pictures(GAMES[0])[0],pictures(GAMES[1])[0]])}</section>
+    {fan([pictures(featured[2])[0],pictures(featured[0])[0],pictures(featured[1])[0]])}</section>
     {controls}{groups}"""
 
 
 def rule_cards(g):
     entry = INSERTS[g['slug']]
     total = len(entry['sides']) // 2
+    one = total == 1
+    count = '1 double-sided card' if one else f'{total} double-sided cards'
+    print_label = 'Print the rules card' if one else 'Print rules cards'
+    read_label = 'Read both sides of the rules card' if one else f'Read all {total} rules cards here'
+    directions = ('Cut around the pair and fold it in half. Set the rules card and both jokers aside before playing.'
+                  if one else 'Cut out each pair and fold it in half. Keep these cards out of play.')
     images = zip(('sample-2','sample-3','rules-1a'), [*entry['samples'], 'Rules · 1A'])
     examples = ''.join(
         f'<a href="{url(g)}{key}.webp"><img loading="lazy" width="600" height="840" '
@@ -173,11 +185,11 @@ def rule_cards(g):
         sections.append(f'<article><h3>Card {number}</h3>{blocks}</article>')
     return f"""<section class="wide cg-inserts" id="rule-cards">
       <div class="cg-spread">{examples}</div>
-      <div class="cg-handbook"><small>Illustrated edition · {total} double-sided cards</small>
+      <div class="cg-handbook"><small>Illustrated edition · {count}</small>
       <h2>Rules for the table</h2>
-      <p>Print single-sided at 100% on US Letter. Cut out each pair and fold it in half. Keep these cards out of play.</p>
-      <div class="cg-links"><a class="button ink" href="{url(g)}rule-cards.pdf">Print rules cards (PDF) ↓</a></div></div>
-      <details><summary>Read all {total} rules cards here</summary><div class="cg-rule-grid">{''.join(sections)}</div></details>
+      <p>Print single-sided at 100% on US Letter. {directions}</p>
+      <div class="cg-links"><a class="button ink" href="{url(g)}rule-cards.pdf">{print_label} (PDF) ↓</a></div></div>
+      <details><summary>{read_label}</summary><div class="cg-rule-grid">{''.join(sections)}</div></details>
     </section>"""
 
 
@@ -208,9 +220,11 @@ def detail(g):
         action = f'<a href="{url(g)}rules.pdf">Read the rules (PDF) ↓</a>'
     note = 'MakePlayingCards lists current prices, printing options and shipping.'
     if not deck:
-        action += '<a href="#rule-cards">Rules cards ↓</a>'
         inserts = len(INSERTS[g['slug']]['sides']) // 2
-        if illustrated_mpc.is_live(g):
+        action += '<a href="#rule-cards">Rules card ↓</a>' if inserts == 1 else '<a href="#rule-cards">Rules cards ↓</a>'
+        if inserts == 1:
+            note = 'This illustrated deck includes 52 playing cards, two jokers and one double-sided rules card. You can also play with any standard 52-card deck.'
+        elif illustrated_mpc.is_live(g):
             note = f'This illustrated edition includes {inserts} double-sided rules cards. Set them aside before playing.'
         else:
             total = g['count'] + inserts

@@ -138,5 +138,59 @@
     "total": 57,
     "original": "https://www.makeplayingcards.com/sell/marketplace/yeti-lost-found-wide-border.html",
     "usd": "22.55"
+  },
+  "last-light-relay": {
+    "id": "162612861110",
+    "url": "https://www.makeplayingcards.com/sell/marketplace/riggins-and-the-borrowed-sun-last-light-relay-illustrated-edition.html",
+    "total": 55,
+    "usd": "18.65"
+  },
+  "doorway-pairs": {
+    "id": "162612770777",
+    "url": "https://www.makeplayingcards.com/sell/marketplace/kingdom-kitty-doorway-pairs-illustrated-edition.html",
+    "total": 55,
+    "usd": "18.65"
+  },
+  "jump-ledger": {
+    "id": "162612607438",
+    "url": "https://www.makeplayingcards.com/sell/marketplace/chainfall-deluxe-jump-ledger-illustrated-edition.html",
+    "total": 55,
+    "usd": "18.65"
+  },
+  "bridge-council": {
+    "id": "162612970973",
+    "url": "https://www.makeplayingcards.com/sell/marketplace/nexus-wars-bridge-council-illustrated-edition.html",
+    "total": 55,
+    "usd": "18.65"
+  },
+  "core-slide": {
+    "id": "162612330960",
+    "url": "https://www.makeplayingcards.com/sell/marketplace/quadrift-core-slide-illustrated-edition.html",
+    "total": 55,
+    "usd": "18.65"
+  },
+  "kiln-hands": {
+    "id": "162612941668",
+    "url": "https://www.makeplayingcards.com/sell/marketplace/clay-cards-kiln-hands-illustrated-edition.html",
+    "total": 55,
+    "usd": "18.65"
+  },
+  "three-on-three": {
+    "id": "162612770976",
+    "url": "https://www.makeplayingcards.com/sell/marketplace/ar3na-all-stars-three-on-three-illustrated-edition.html",
+    "total": 55,
+    "usd": "18.65"
+  },
+  "claim-tickets": {
+    "id": "162612323716",
+    "url": "https://www.makeplayingcards.com/sell/marketplace/yeti-lost-found-claim-tickets-illustrated-edition.html",
+    "total": 55,
+    "usd": "18.65"
+  },
+  "fresh-tracks": {
+    "id": "162612952826",
+    "url": "https://www.makeplayingcards.com/sell/marketplace/klay-karts-fresh-tracks-illustrated-edition.html",
+    "total": 55,
+    "usd": "18.65"
   }
 }

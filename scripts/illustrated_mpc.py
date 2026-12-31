@@ -77,6 +77,7 @@ def activate(games, check=published):
     """Only replace exact original links. Keep all published and manually changed links."""
     pending = [(game, EDITION[game['slug']]) for game in games
                if 'suits' not in game and game['slug'] in EDITION
+               and EDITION[game['slug']].get('original')
                and game['shop'] == EDITION[game['slug']]['original']]
     if not pending:
         return 0

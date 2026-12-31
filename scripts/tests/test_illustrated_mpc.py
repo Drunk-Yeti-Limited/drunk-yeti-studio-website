@@ -12,16 +12,31 @@ import illustrated_mpc as mpc
 class IllustratedRelease(unittest.TestCase):
     def test_catalog_scope(self):
         self.assertEqual(set(mpc.EDITION), {g['slug'] for g in shop.GAMES})
-        self.assertEqual(len({d['id'] for d in mpc.EDITION.values()}), 20)
+        self.assertEqual(len({d['id'] for d in mpc.EDITION.values()}), 29)
         for game in shop.GAMES:
             d = mpc.EDITION[game['slug']]
             self.assertRegex(d['id'], r'^\d{12}$')
             self.assertTrue(mpc.PRODUCT_URL.fullmatch(d['url']))
-            self.assertEqual(d['total'], { '22.55': 57, '27.70': 75, '37.80': 126 }[d['usd']])
+            self.assertEqual(d['total'], {'18.65': 55, '22.55': 57, '27.70': 75, '37.80': 126}[d['usd']])
             if mpc.is_live(game):
                 self.assertEqual(game['count'], d['total'])
-            elif game['shop'] == d['original']:
+            else:
+                self.assertEqual(game['shop'], d['original'])
                 self.assertEqual(d['total'], game['count'] + len(shop.INSERTS[game['slug']]['sides']) // 2)
+
+    def test_single_rule_card_games(self):
+        short = [g for g in shop.GAMES if g['count'] == 55]
+        self.assertEqual(len(short), 9)
+        for g in short:
+            self.assertTrue(mpc.is_live(g))
+            self.assertEqual(len(shop.INSERTS[g['slug']]['sides']), 2)
+            html = shop.detail(g)
+            self.assertIn('one double-sided rules card', html)
+            self.assertIn('Read both sides', html)
+            self.assertIn(g['shop'], html)
+            if g['players'] == '2':
+                self.assertEqual(shop.players(g), ['2'])
+        self.assertEqual(0, mpc.activate(deepcopy(short), lambda _: self.fail('unexpected price check')))
 
     def test_soft_404_wrong_product_and_price(self):
         item = mpc.EDITION['bottle-the-forecast']
@@ -37,7 +52,7 @@ class IllustratedRelease(unittest.TestCase):
     def test_only_confirmed_link_changes_once(self):
         catalog = deepcopy(shop.CATALOG)
         for g in catalog:
-            if g['slug'] in mpc.EDITION:
+            if mpc.EDITION.get(g['slug'], {}).get('original'):
                 g['shop'] = mpc.EDITION[g['slug']]['original']
                 g['count'] = mpc.EDITION[g['slug']]['total'] - len(shop.INSERTS[g['slug']]['sides']) // 2
         target = next(g for g in catalog if g['slug'] == 'bottle-the-forecast')

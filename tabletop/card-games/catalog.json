@@ -360,6 +360,177 @@
     ]
   },
   {
+    "slug": "last-light-relay",
+    "series": "Riggins and the Borrowed Sun",
+    "title": "Last Light Relay",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/riggins-and-the-borrowed-sun-last-light-relay-illustrated-edition.html",
+    "style": "Team puzzle",
+    "pitch": "Light 14 windows in 12 turns. Pass the lamp between suits for a double score, or leave the right card in the shared reserve for a teammate.",
+    "play": "If the lamp is a 6 of hearts, a 7 of clubs lights two windows. A 9 of hearts lights just one. Save Meepmop’s free lamp change for a turn when nobody can make a useful match.",
+    "players": "1–4",
+    "minutes": "",
+    "count": 55,
+    "extra": "Paper and pencils",
+    "mode": "Cooperative",
+    "art": [
+      "back",
+      "front"
+    ],
+    "standard": true
+  },
+  {
+    "slug": "doorway-pairs",
+    "series": "Kingdom Kitty",
+    "title": "Doorway Pairs",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/kingdom-kitty-doorway-pairs-illustrated-edition.html",
+    "style": "Pair matching",
+    "pitch": "Collect bells by pairing cards along a street of four doorways. Each player can flip the value of one card just once in six rounds.",
+    "play": "Look for an equal rank first. A queen can fold to a 2, so a queen in your hand can claim a 2 on the street for two bells. Save the fold if a simpler pair is available.",
+    "players": "2–4",
+    "minutes": "",
+    "count": 55,
+    "extra": "Paper and pencils",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ],
+    "standard": true
+  },
+  {
+    "slug": "jump-ledger",
+    "series": "Chainfall Deluxe",
+    "title": "Jump Ledger",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/chainfall-deluxe-jump-ledger-illustrated-edition.html",
+    "style": "Number strategy",
+    "pitch": "Jump between neighboring cards in a row of five. Take a point now or replace a card to shape the next jump in this two-player duel.",
+    "play": "With a 4 and a 10 next to each other, play a 7 to score. If the 4 and 10 share a suit you earn two points. Watch the gap you leave for your opponent.",
+    "players": "2",
+    "minutes": "",
+    "count": 55,
+    "extra": "Paper and pencils",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ],
+    "standard": true
+  },
+  {
+    "slug": "bridge-council",
+    "series": "Nexus Wars",
+    "title": "Bridge Council",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/nexus-wars-bridge-council-illustrated-edition.html",
+    "style": "Secret voting",
+    "pitch": "Choose a bridge in secret and bid for control with one of five cards. A low card can win twice as many points if you pick the right crossing.",
+    "play": "On a heart bridge, the 4 of hearts has a strength of 9. If it wins, the low rank earns an extra point. Try to predict where the other players will spend their strongest cards.",
+    "players": "2–4",
+    "minutes": "",
+    "count": 55,
+    "extra": "Paper and pencils",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ],
+    "standard": true
+  },
+  {
+    "slug": "core-slide",
+    "series": "Quadrift",
+    "title": "Core Slide",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/quadrift-core-slide-illustrated-edition.html",
+    "style": "Spatial puzzle",
+    "pitch": "Four walls surround the core. Match ranks to release energy, slide a card into the next wall or rotate the whole arrangement to set up a teammate.",
+    "play": "Play a 6 of spades against a 7 on the north wall to gain two energy. Before a turn, look one wall ahead to see whether a rotation could set up another match.",
+    "players": "1–4",
+    "minutes": "",
+    "count": 55,
+    "extra": "Paper and pencils",
+    "mode": "Cooperative",
+    "art": [
+      "back",
+      "front"
+    ],
+    "standard": true
+  },
+  {
+    "slug": "kiln-hands",
+    "series": "Clay Cards",
+    "title": "Kiln Hands",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/clay-cards-kiln-hands-illustrated-edition.html",
+    "style": "Set collection",
+    "pitch": "Shape a pair on your pottery bench and choose a card to fuel the kiln. Matching colors scores quickly, but a precise sum is worth three times as much.",
+    "play": "Set a 4 and a 6 on the bench over two turns. Fire them with a 10 on a later turn for three points. Even if all three cards are red, the pair scores just once.",
+    "players": "2–4",
+    "minutes": "",
+    "count": 55,
+    "extra": "Paper and pencils",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ],
+    "standard": true
+  },
+  {
+    "slug": "three-on-three",
+    "series": "AR3NA All-Stars",
+    "title": "Three-on-Three",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/ar3na-all-stars-three-on-three-illustrated-edition.html",
+    "style": "Simultaneous play",
+    "pitch": "Two players compete for prizes in three lanes. Choose a lane in secret, then reveal together and see whether you have a clear run or a head-to-head clash.",
+    "play": "A face card is worth two points. If you expect your opponent to chase it, match its suit for extra strength or take an unguarded prize in another lane.",
+    "players": "2",
+    "minutes": "",
+    "count": 55,
+    "extra": "Paper and pencils",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ],
+    "standard": true
+  },
+  {
+    "slug": "claim-tickets",
+    "series": "Yeti Lost & Found",
+    "title": "Claim Tickets",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/yeti-lost-found-claim-tickets-illustrated-edition.html",
+    "style": "Hand management",
+    "pitch": "Work the lost-and-found counter for eight turns. Match a rank for a quick claim or save two cards of the right suit to earn an extra ticket.",
+    "play": "Check all five items before paying. A search lets you take a useful card from the counter, but it costs a whole turn. Make sure you have time to claim the item you want.",
+    "players": "2–4",
+    "minutes": "",
+    "count": 55,
+    "extra": "Paper and pencils",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ],
+    "standard": true
+  },
+  {
+    "slug": "fresh-tracks",
+    "series": "Klay Karts",
+    "title": "Fresh Tracks",
+    "shop": "https://www.makeplayingcards.com/sell/marketplace/klay-karts-fresh-tracks-illustrated-edition.html",
+    "style": "Racing",
+    "pitch": "Pick one of three curves in secret, then reveal your card with the other drivers. Race for a suit match or take an empty curve and save a burst of speed.",
+    "play": "On a curve showing a 9 of diamonds, a 7 of diamonds beats a 9 of clubs. On the final turn, use any bonus immediately because a saved boost will expire.",
+    "players": "2–4",
+    "minutes": "",
+    "count": 55,
+    "extra": "Paper and pencils",
+    "mode": "Competitive",
+    "art": [
+      "back",
+      "front"
+    ],
+    "standard": true
+  },
+  {
     "slug": "fivefold-blush-yeti",
     "series": "Fivefold",
     "title": "Fivefold Blush Yeti",

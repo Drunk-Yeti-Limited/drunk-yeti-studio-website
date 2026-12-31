@@ -1684,5 +1684,347 @@
         "continued": false
       }
     ]
+  },
+  "last-light-relay": {
+    "samples": [
+      "Lantern · 6",
+      "Sun · 7"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Before play",
+            "Set both jokers aside. Shuffle. A = 1, J = 11, Q = 12, K = 13. Ranks never wrap."
+          ],
+          [
+            "Prepare",
+            "Deal four each. Turn one card face up as the lamp. Leave space for one shared reserve. Start at zero windows."
+          ],
+          [
+            "Take a turn",
+            "Go clockwise. Light or store, then draw back to four. Once per game, call Meepmop before a turn to replace the lamp with a fresh draw for free. Discard the old lamp."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Light",
+            "Play from hand or use the reserve. Match the lamp’s suit or play exactly one rank higher or lower. Discard the old lamp. Your card is the new lamp. A step across suits lights two windows. Any other match lights one."
+          ],
+          [
+            "Store instead",
+            "Put a hand card in reserve. Discard any old reserve. Anyone may use it on a later turn. Reach 14 by turn 12 to win together."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "doorway-pairs": {
+    "samples": [
+      "Heart · 2",
+      "Grove · A"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Before play",
+            "Set both jokers aside. Shuffle. A = 1, J = 11, Q = 12, K = 13. Ranks never wrap."
+          ],
+          [
+            "The street",
+            "Deal four each. Reveal four street cards. Take one turn each per round, clockwise from the dealer’s left. Choose a hand card and a street card."
+          ],
+          [
+            "One fold per player",
+            "Once per game you may change your card’s rank to 14 minus its rank for this comparison. The suit stays. A queen folds to a 2."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Compare",
+            "Equal ranks earn two bells. Same suit and one rank apart earns one. Keep a scoring pair aside. Otherwise put your play in the street card’s place and discard the old card."
+          ],
+          [
+            "Refill",
+            "Refill the street, then draw to four. Recycle only unclaimed discards. Leave gaps if short. Pass if your hand or the street is empty. Share ties after round six."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "jump-ledger": {
+    "samples": [
+      "Ember · 4",
+      "Prism · 10"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Before play",
+            "Set both jokers aside. Shuffle. A = 1, J = 11, Q = 12, K = 13. Ranks never wrap."
+          ],
+          [
+            "Set the row",
+            "Deal four each and reveal a row of five. Choose a starter. Alternate turns, playing one card and drawing back to four. Recycle discards as needed."
+          ],
+          [
+            "A legal jump",
+            "Your card must fall strictly between the ranks of two neighbors in the row. Either order works. A 7 jumps 4 and 10, but a 4 cannot."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Jump",
+            "Score one for capturing the higher card. Add one if both row cards share a suit. Record the score. Discard both row cards. Put your play on the left and refill the right from stock."
+          ],
+          [
+            "Or replace",
+            "Swap your play for any row card. Discard the old card for zero. After eight turns, discard and redeal the row. Keep hands and swap starters. High total wins after three rounds. Share ties."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "bridge-council": {
+    "samples": [
+      "Void · A",
+      "Flux · 9"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Before play",
+            "Set both jokers aside. Shuffle. A = 1, J = 11, Q = 12, K = 13. Ranks never wrap."
+          ],
+          [
+            "Bridges",
+            "Deal five each. Reveal three bridges, numbered 1 to 3 from left to right. Have paper and pencils ready."
+          ],
+          [
+            "Vote together",
+            "Each player picks one hand card face down and secretly writes a bridge number. Reveal all votes together. A vote counts only at its chosen bridge. Never refill hands."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Influence",
+            "Add five to your rank if you match the bridge suit. Highest total there wins, even if alone. A tie for first or no votes leaves the bridge in place."
+          ],
+          [
+            "Score",
+            "Earn one point per win. Add one if your winning rank is 2 through 5. Discard every vote and each won bridge. Refill empty spaces. Share a tie for most points after five votes."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "core-slide": {
+    "samples": [
+      "South · A",
+      "West · 7"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Before play",
+            "Set both jokers aside. Shuffle. A = 1, J = 11, Q = 12, K = 13. Ranks never wrap."
+          ],
+          [
+            "Set four walls",
+            "Deal three each. Mark North as spades, East hearts, South diamonds, West clubs. Put a random card at each wall. Start at zero energy. Play clockwise."
+          ],
+          [
+            "Optional rotation",
+            "Once per block of four turns, before playing, move all four wall cards one position clockwise. Labels stay put. Unused rotations expire."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Play to your suit’s wall",
+            "If the old rank is equal or one away, discard both cards, earn two energy and refill the wall. Otherwise leave your play there and move the old card one wall clockwise. Discard the displaced card. Stop the slide."
+          ],
+          [
+            "Reset",
+            "Draw back to three. Recycle discards as needed. Reach 12 energy by turn 12 to win. Try eight energy for an easier game."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "kiln-hands": {
+    "samples": [
+      "Glaze · 4",
+      "Ochre · 6"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Before play",
+            "Set both jokers aside. Shuffle. A = 1, J = 11, Q = 12, K = 13. Ranks never wrap."
+          ],
+          [
+            "Set the bench",
+            "Deal five each. Begin left of the dealer. Go clockwise. Shape, reclaim or fire once per turn. Draw back to five. Recycle discards if needed."
+          ],
+          [
+            "Shape or reclaim",
+            "Shape a hand card face up on your bench. You may discard one old piece first. Keep at most three. To reclaim instead, discard a hand card to take one piece back."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Fuel",
+            "Discard a hand card as fuel to bank two bench cards. At least one test must pass. Matching the fuel color with both pieces earns one point. Hearts and diamonds are red. The others are black."
+          ],
+          [
+            "Rank sum",
+            "If the pieces add to the fuel rank, score three instead. Never score both. Set banked pairs aside. After eight turns each, unfired clay scores zero. Share ties."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "three-on-three": {
+    "samples": [
+      "Drive · K",
+      "Support · 2"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Before play",
+            "Set both jokers aside. Shuffle. A = 1, J = 11, Q = 12, K = 13. Ranks never wrap."
+          ],
+          [
+            "Set the court",
+            "Deal seven each. Reveal three prize cards in lanes 1, 2 and 3. Have pencils and paper ready."
+          ],
+          [
+            "Play a beat",
+            "Both choose one hand card face down and secretly write a lane number. Reveal together. Different lanes give each player their chosen prize. In the same lane, compare strength. Never draw during a period."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Clash",
+            "Add four to your rank if you match the prize suit. Higher strength wins. A tie leaves the prize. Score two points for a jack, queen or king prize, one for any other prize."
+          ],
+          [
+            "Next beat",
+            "Discard both plays. Refill vacant lanes. After period one keep the prizes in place and deal seven each. Recycle scored cards and discards if short. High total wins after two periods. Share ties."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "claim-tickets": {
+    "samples": [
+      "Gear · 4",
+      "Mitten · 6"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Before play",
+            "Set both jokers aside. Shuffle. A = 1, J = 11, Q = 12, K = 13. Ranks never wrap."
+          ],
+          [
+            "Open the counter",
+            "Deal four each and reveal five items. Start left of the dealer. Go clockwise. Claim or search once per turn. Refill the display first, then draw to four. Shuffle discards if short."
+          ],
+          [
+            "Search",
+            "Swap one hand card with any displayed item. No match is needed. This costs your turn and earns no tickets."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Two ways to pay",
+            "For two tickets, hand in one card equal in rank to the item. For three, pay two cards of the item’s suit whose ranks add to at least its rank. Choose one payment. Record the tickets and discard the item and payment."
+          ],
+          [
+            "Example",
+            "A 4 and 6 of clubs claim a 10 of clubs for three tickets. A single 10 earns two. After eight turns each, share ties."
+          ]
+        ],
+        "continued": false
+      }
+    ]
+  },
+  "fresh-tracks": {
+    "samples": [
+      "Drift · 7",
+      "Mold · 9"
+    ],
+    "sides": [
+      {
+        "blocks": [
+          [
+            "Before play",
+            "Set both jokers aside. Shuffle. A = 1, J = 11, Q = 12, K = 13. Ranks never wrap."
+          ],
+          [
+            "Race together",
+            "Deal five each. Reveal three curves numbered 1 to 3. Start at zero. Each driver secretly writes a curve number and plays a card face down. Reveal together. Everyone advances one."
+          ],
+          [
+            "Reset after scoring",
+            "Discard plays. Replace only entered curves, then draw to five. Recycle discards if needed. Share ties after eight turns."
+          ]
+        ],
+        "continued": false
+      },
+      {
+        "blocks": [
+          [
+            "Closest rank",
+            "At each curve consider only drivers matching its suit. Closest rank gains two extra spaces. If nobody matched suit, closest rank gains one extra. Use absolute distance. Tied winners each get the full bonus."
+          ],
+          [
+            "Wet print",
+            "A driver alone on a curve may trade that bonus for two extra spaces next turn. Add it once to normal movement. A print saved on turn eight is lost."
+          ]
+        ],
+        "continued": false
+      }
+    ]
   }
 }
