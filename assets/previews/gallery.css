@@ -42,6 +42,7 @@ footer p {width:100%}
  dl {display:block}
  dd+dt {margin-top:10px}
  nav {display:grid;grid-template-columns:1fr 1fr}
+ nav a:last-child {grid-column:1 / -1}
  figure {padding:0 14px 17px}
  figcaption {font-size:13px;gap:6px}
 }
