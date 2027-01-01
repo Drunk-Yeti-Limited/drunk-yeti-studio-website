@@ -45,3 +45,11 @@ footer p {width:100%}
  figure {padding:0 14px 17px}
  figcaption {font-size:13px;gap:6px}
 }
+#available {padding:14px 0 32px;scroll-margin-top:14px}
+#available h2 {font:bold clamp(30px,4vw,48px)/1.15 Georgia,serif;letter-spacing:-.02em;margin-bottom:12px}
+.live {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.live a {display:block;border-radius:10px;overflow:hidden}
+.live a:hover,.live a:focus-visible {outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:880px) {
+ .live {grid-template-columns:100%}
+}
