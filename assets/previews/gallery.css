@@ -1,0 +1,47 @@
+* {box-sizing:border-box}
+:root {color-scheme:dark;--ink:#88f3db}
+body {margin:auto;width:min(1180px,92%);background:#0c1831;color:#fff5da;font:17px/1.5 system-ui,sans-serif}
+a {color:var(--ink);text-underline-offset:.25em;text-decoration-thickness:1px}
+a:focus-visible {outline:3px solid #ffdd90;outline-offset:5px}
+a:hover {color:white}
+header,footer,nav,figcaption {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 22px}
+header {padding:20px 0;border-bottom:1px solid #35455c}
+.brand {font:bold 25px Georgia,serif;text-decoration:none;color:#fff5da}
+.intro {padding:36px 0 28px}
+.intro strong {font-size:13px;letter-spacing:.17em;text-transform:uppercase;color:#ffdd90}
+h1 {font:bold clamp(36px,5.1vw,70px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:7px 0 15px}
+p {margin:0 0 12px}
+.intro p {max-width:78ch}
+.intro p+p,footer p {color:#c8d6e5;font-size:15px}
+nav {margin-top:24px;justify-content:flex-start;gap:10px 28px;font-weight:650}
+article {scroll-margin-top:18px;display:grid;grid-template-columns:1fr 1.08fr;background:var(--panel);margin:0 0 28px;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #02091a3b}
+article:target {outline:2px solid var(--ink)}
+.info {align-self:start}
+h2,figure,dl,dd {margin:0}
+img,video {display:block;width:100%;height:auto}
+video {border-radius:9px;aspect-ratio:8/5;background:#071126}
+.copy {padding:20px 24px}
+dl {display:grid;grid-template-columns:max-content 1fr;gap:10px 14px;font-size:15.5px}
+dt,figcaption {font-weight:700;color:var(--ink)}
+figure {min-width:0;align-self:center;padding:20px}
+figcaption {font-size:14px;margin-top:12px}
+footer {padding:8px 0 38px}
+footer p {width:100%}
+@media(max-width:880px) {
+ body {max-width:640px}
+ article {grid-template-columns:100%}
+ figure {padding-top:0}
+ .copy {padding:18px}
+ .intro {padding:24px 0}
+}
+@media(max-width:480px) {
+ body {font-size:16px}
+ header {gap:6px}
+ .brand {font-size:19px}
+ header a {font-size:14px}
+ dl {display:block}
+ dd+dt {margin-top:10px}
+ nav {display:grid;grid-template-columns:1fr 1fr}
+ figure {padding:0 14px 17px}
+ figcaption {font-size:13px;gap:6px}
+}

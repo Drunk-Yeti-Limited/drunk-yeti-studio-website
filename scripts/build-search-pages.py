@@ -144,6 +144,10 @@ def main():
         hub={'windows':'play','steam':'play','android':'play','games':'play','tools':'create','assets':'create','mods':'play','soundtracks':'worlds','os':'create','comics':'worlds'}[slug]
         intro=f'<aside class="collection-intro"><p>Looking for a place to start? <a href="/{hub}/">Explore our {"games" if hub=="play" else "creative software" if hub=="create" else "worlds and media"} guide →</a></p></aside>'
         if slug == 'assets':
+            preview = '/assets/previews/'
+            urls.append(preview)
+            search_pages[preview] = ('Godot 4 kit previews', 'Watch Driftwing, Honeyfall, Gloamgate and Bramblekin in action. Compare the planned Core and Complete editions of four upcoming Drunk Yeti Studio asset packs.')
+            intro += '<p><a href="/assets/previews/">Preview four upcoming Godot 4 kits →</a></p>'
             intro += ('<p class="studio-links">'
                       + store_link('https://drunkyeti.itch.io/', 'Drunk Yeti on itch.io ↗', 'release')
                       + ' · ' + store_link('https://drunkyetistudio.itch.io/', 'Drunk Yeti Studio on itch.io ↗', 'release')
